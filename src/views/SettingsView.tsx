@@ -1,6 +1,7 @@
 /** Vue Réglages : navigation par onglets (tous les réglages sont découvrables ici). */
 import { Icon } from '../components/Icon';
 import { useT } from '../i18n';
+import { APP_VERSION } from '../lib/version';
 import { useStore, type SettingsTab } from '../store/store';
 import { AdvancedTab, AppearanceTab, BehaviorTab, DataTab } from './settings/GeneralTabs';
 import { ModelsTab, PromptsTab, ToolsTab } from './settings/LibraryTabs';
@@ -31,6 +32,7 @@ export function SettingsView() {
         )}
         <Icon name="settings" />
         <span className="header-title">{t('Réglages')}</span>
+        <span className="badge" title={t('Version de DACS')}>DACS v{APP_VERSION}</span>
         <span className="header-spacer" />
         <button className="btn small" onClick={() => s.set({ wizardOpen: true })} data-action="open-wizard">
           <Icon name="wand" size={14} /> <span className="hide-mobile">{t('Assistant de configuration')}</span>

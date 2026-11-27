@@ -65,6 +65,12 @@ Clé gratuite rapide pour essayer : OpenRouter (modèles `:free`), Groq ou Googl
   apparence (thème, accent, police, taille, largeur, police du code), comportement (FR/EN, touche
   d'envoi, confirmations), données (export Markdown/JSON, import, effacement), avancé (debug,
   journaux des requêtes brutes, proxy CORS, délai, raccourcis clavier).
+- **Thèmes décoratifs** (Réglages → Apparence) : Classique (défaut), Halloween, Noël, Kawaii,
+  Rose Glam, Tech, Futur, Léonard de Vinci et Love Forever, chacun en clair et en sombre
+  (contraste AA vérifié). Décorations en SVG originaux (motif de fond ≤ 5 %, coins, bordure
+  d'en-tête, puce des bulles), coupables avec l'interrupteur « Décorations ». Les thèmes sont des
+  données dans `src/lib/themes.ts` ; des images optionnelles peuvent remplacer les motifs
+  (`public/themes/<id>/background.png` et `banner.png`, repli automatique sur le SVG).
 
 ## Structure
 

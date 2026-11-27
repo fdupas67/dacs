@@ -197,7 +197,7 @@ export const MessageItem = memo(function MessageItem({ convId, msg, isLast, stre
           </details>
         )}
         {msg.content ? (
-          <div className={live ? 'cursor-blink-wrap' : ''}>
+          <div className={`msg-content ${live ? 'cursor-blink-wrap' : ''}`}>
             <Markdown text={msg.content} />
           </div>
         ) : (

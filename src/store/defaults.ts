@@ -70,6 +70,10 @@ export interface Appearance {
   density: 'comfortable' | 'compact';
   showAvatars: boolean;
   codeWrap: boolean;
+  /** Thème décoratif (« classic » = modes clair / sombre habituels, sans décoration). */
+  decorTheme: string;
+  /** Afficher les décorations du thème (motifs, ornements, animation). */
+  decorations: boolean;
 }
 
 export interface Behavior {
@@ -190,6 +194,8 @@ export const DEFAULT_APPEARANCE: Appearance = {
   density: 'comfortable',
   showAvatars: true,
   codeWrap: false,
+  decorTheme: 'classic',
+  decorations: true,
 };
 
 export const DEFAULT_BEHAVIOR: Behavior = {

@@ -1,7 +1,7 @@
 {
   "name": "dacs",
   "private": true,
-  "version": "1.0.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "DACS — Digital AI Chat Studio : chat IA multi-modèles (local, cloud gratuit, API payantes) avec génération d'images",
   "scripts": {

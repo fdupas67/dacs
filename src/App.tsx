@@ -6,7 +6,9 @@ import { useEffect } from 'react';
 import { Sidebar } from './components/Sidebar';
 import { GlobalDialogs } from './components/ui';
 import { tr } from './i18n';
+import { applyTheme } from './lib/themes';
 import { copyText } from './lib/util';
+import { ThemeDecor } from './components/ThemeDecor';
 import { stopGeneration } from './store/engine';
 import { FIRST_LAUNCH, hydrate, useStore } from './store/store';
 import { ChatView } from './views/ChatView';
@@ -27,11 +29,11 @@ function useAppearance() {
       const theme = a.theme === 'system' ? (mq.matches ? 'dark' : 'light') : a.theme;
       const root = document.documentElement;
       root.dataset.theme = theme;
-      root.style.setProperty('--accent', a.accent);
       root.style.setProperty('--font-size', a.fontSize + 'px');
       root.style.setProperty('--chat-width', a.chatWidth + 'px');
       root.style.setProperty('--font-code', a.codeFont);
-      root.style.setProperty('--font-ui', a.uiFont);
+      // Thème décoratif (couleurs, polices, rayons, décorations) ; « Classique » garde l'accent et la police choisis
+      applyTheme(root, { themeId: a.decorTheme, mode: theme, decorations: a.decorations, accent: a.accent, uiFont: a.uiFont });
       root.lang = lang;
     };
     apply();
@@ -182,6 +184,7 @@ export default function App() {
     <div className="app">
       <Sidebar />
       <main className="main">
+        <ThemeDecor />
         {!loaded ? null : view === 'chat' ? <ChatView /> : view === 'image' ? <ImageView /> : view === 'studio' ? <PromptStudioView /> : view === 'skills' ? <SkillsView /> : view === 'compare' ? <CompareView /> : <SettingsView />}
       </main>
       {loaded && wizardOpen && <SetupWizard />}

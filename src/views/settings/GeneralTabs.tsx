@@ -3,6 +3,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../../components/Icon';
+import { ThemePicker } from '../../components/ThemePicker';
 import { Segmented, SettingRow, Slider, Switch } from '../../components/ui';
 import { useT } from '../../i18n';
 import { idb, storageEstimate } from '../../lib/db';
@@ -43,11 +44,21 @@ export function AppearanceTab() {
     <div className="settings-inner">
       <h2>{t('Apparence')}</h2>
       <p className="lead">{t('Personnalisez l\'affichage pour un usage prolongé confortable.')}</p>
+      <div className="section-title">{t('Thème décoratif')}</div>
       <div className="card">
-        <SettingRow label={t('Thème')} desc={t('« Système » suit le réglage clair/sombre de votre appareil.')}>
+        <p className="hint" style={{ marginTop: 0 }}>
+          {t('Chaque thème a une variante claire (à gauche dans l’aperçu) et sombre (à droite), choisie par le mode ci-dessous. « Classique » est le thème habituel.')}
+        </p>
+        <ThemePicker />
+        <SettingRow label={t('Décorations')} desc={t('Motifs de fond, ornements des coins, bordure d’en-tête et petite animation du thème. Désactivez-les pour un affichage plus sobre ou plus léger.')}>
+          <Switch checked={a.decorations !== false} onChange={(v) => set('decorations', v)} />
+        </SettingRow>
+      </div>
+      <div className="card">
+        <SettingRow label={t('Mode')} desc={t('« Système » suit le réglage clair/sombre de votre appareil.')}>
           <Segmented value={a.theme} onChange={(v) => set('theme', v)} options={[{ value: 'light', label: t('Clair') }, { value: 'dark', label: t('Sombre') }, { value: 'system', label: t('Système') }]} />
         </SettingRow>
-        <SettingRow label={t('Couleur d\'accent')}>
+        <SettingRow label={t('Couleur d\'accent')} desc={a.decorTheme && a.decorTheme !== 'classic' ? t('Thème Classique uniquement : les thèmes décoratifs ont leurs propres couleurs.') : undefined}>
           <div className="row wrap" style={{ gap: 6 }}>
             {ACCENTS.map((c) => (
               <button key={c} aria-label={c} onClick={() => set('accent', c)} style={{ width: 24, height: 24, borderRadius: '50%', background: c, border: a.accent === c ? '3px solid var(--text)' : '2px solid var(--border)', cursor: 'pointer' }} />
@@ -65,7 +76,7 @@ export function AppearanceTab() {
             <Slider value={a.chatWidth} min={560} max={1600} step={20} onChange={(v) => set('chatWidth', v)} />
           </div>
         </SettingRow>
-        <SettingRow label={t('Police de l\'interface')}>
+        <SettingRow label={t('Police de l\'interface')} desc={a.decorTheme && a.decorTheme !== 'classic' ? t('Thème Classique uniquement : les thèmes décoratifs ont leurs propres polices.') : undefined}>
           <select className="select" style={{ width: 220 }} value={a.uiFont} onChange={(e) => set('uiFont', e.target.value)}>
             {UI_FONTS.map((f) => (
               <option key={f.v} value={f.v}>
