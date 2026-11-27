@@ -20,6 +20,12 @@ DACS réunit dans une seule interface vos modèles locaux (Ollama) et vos fourni
 
 ![Thème décoratif](docs/screenshots/theme-davinci.png)
 
+## 🌓 Mode sombre
+
+![Mode sombre](docs/screenshots/chat-dark.png)
+
+DACS s'adapte à votre confort visuel, avec un mode sombre complet pour les sessions nocturnes.
+
 ## 🚀 Installation
 
 ```bash
