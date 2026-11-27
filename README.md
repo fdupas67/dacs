@@ -4,7 +4,7 @@
 
 DACS réunit dans une seule interface vos modèles locaux (Ollama) et vos fournisseurs cloud (OpenAI, Anthropic, Gemini...), ainsi que plusieurs moteurs de génération d'images (GPT-Image, ComfyUI, Qwen-Image, MiniMax). Aucune donnée ne transite par un serveur tiers : vos clés et votre configuration restent stockées localement, dans votre navigateur.
 
-![Chat multi-modèles](docs/screenshots/chat.png)
+![Chat multi-modèles](docs/screenshots/chat01.png)
 
 ## ✨ Fonctionnalités
 
