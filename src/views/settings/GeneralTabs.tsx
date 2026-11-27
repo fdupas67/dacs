@@ -1,0 +1,457 @@
+/**
+ * Réglages > Apparence, Comportement, Données, Avancé (debug, journaux, raccourcis).
+ */
+import { useEffect, useRef, useState } from 'react';
+import { Icon } from '../../components/Icon';
+import { Segmented, SettingRow, Slider, Switch } from '../../components/ui';
+import { useT } from '../../i18n';
+import { idb, storageEstimate } from '../../lib/db';
+import { applyConfigImport, exportConfig, parseConfigFile } from '../../lib/configIO';
+import { exportAll, parseImport } from '../../lib/exporter';
+import { exportConversationAs, conversationHasTable, type ExportFormat } from '../../lib/docExport';
+import { useLogs } from '../../lib/logs';
+import { SHORTCUTS } from '../../lib/shortcuts';
+import { download, formatBytes, uid } from '../../lib/util';
+import { DEFAULT_ADVANCED, DEFAULT_APPEARANCE, DEFAULT_BEHAVIOR, defaultSettings } from '../../store/defaults';
+import { markAllDirty, mergeWithDefaults, useStore } from '../../store/store';
+
+const ACCENTS = ['#c96442', '#d97757', '#2f6db5', '#2e7d4f', '#8e6bbf', '#c2410c', '#0f766e', '#be185d', '#525252'];
+const CODE_FONTS = [
+  { v: "'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace", l: 'JetBrains Mono / Cascadia' },
+  { v: "'Fira Code', monospace", l: 'Fira Code' },
+  { v: "'Source Code Pro', monospace", l: 'Source Code Pro' },
+  { v: 'Consolas, monospace', l: 'Consolas' },
+  { v: "Menlo, Monaco, 'Courier New', monospace", l: 'Menlo / Monaco' },
+  { v: "ui-monospace, 'SF Mono', monospace", l: 'SF Mono (système)' },
+  { v: "'Courier New', monospace", l: 'Courier New' },
+];
+const UI_FONTS = [
+  { v: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif", l: 'Système' },
+  { v: "'Inter', system-ui, sans-serif", l: 'Inter' },
+  { v: "Georgia, 'Times New Roman', serif", l: 'Serif (Georgia)' },
+  { v: 'monospace', l: 'Monospace (terminal, comme la page Ollama)' },
+  { v: "'Segoe UI', sans-serif", l: 'Segoe UI' },
+  { v: 'Helvetica, Arial, sans-serif', l: 'Helvetica / Arial' },
+];
+
+export function AppearanceTab() {
+  const t = useT();
+  const s = useStore();
+  const a = s.settings.appearance;
+  const set = <K extends keyof typeof a>(k: K, v: (typeof a)[K]) => s.updateSettings((st) => void (st.appearance[k] = v));
+  return (
+    <div className="settings-inner">
+      <h2>{t('Apparence')}</h2>
+      <p className="lead">{t('Personnalisez l\'affichage pour un usage prolongé confortable.')}</p>
+      <div className="card">
+        <SettingRow label={t('Thème')} desc={t('« Système » suit le réglage clair/sombre de votre appareil.')}>
+          <Segmented value={a.theme} onChange={(v) => set('theme', v)} options={[{ value: 'light', label: t('Clair') }, { value: 'dark', label: t('Sombre') }, { value: 'system', label: t('Système') }]} />
+        </SettingRow>
+        <SettingRow label={t('Couleur d\'accent')}>
+          <div className="row wrap" style={{ gap: 6 }}>
+            {ACCENTS.map((c) => (
+              <button key={c} aria-label={c} onClick={() => set('accent', c)} style={{ width: 24, height: 24, borderRadius: '50%', background: c, border: a.accent === c ? '3px solid var(--text)' : '2px solid var(--border)', cursor: 'pointer' }} />
+            ))}
+            <input type="color" value={a.accent} onChange={(e) => set('accent', e.target.value)} style={{ width: 30, height: 26, border: 'none', background: 'none', cursor: 'pointer' }} aria-label={t('Couleur personnalisée')} />
+          </div>
+        </SettingRow>
+        <SettingRow label={t('Taille de police')} desc={`${a.fontSize} px`}>
+          <div style={{ width: 240 }}>
+            <Slider value={a.fontSize} min={12} max={22} step={1} onChange={(v) => set('fontSize', v)} />
+          </div>
+        </SettingRow>
+        <SettingRow label={t('Largeur du fil de discussion')} desc={`${a.chatWidth} px`}>
+          <div style={{ width: 240 }}>
+            <Slider value={a.chatWidth} min={560} max={1600} step={20} onChange={(v) => set('chatWidth', v)} />
+          </div>
+        </SettingRow>
+        <SettingRow label={t('Police de l\'interface')}>
+          <select className="select" style={{ width: 220 }} value={a.uiFont} onChange={(e) => set('uiFont', e.target.value)}>
+            {UI_FONTS.map((f) => (
+              <option key={f.v} value={f.v}>
+                {f.l}
+              </option>
+            ))}
+          </select>
+        </SettingRow>
+        <SettingRow label={t('Police monospace du code')} desc={<span style={{ fontFamily: a.codeFont }}>const exemple = () =&gt; 42;</span>}>
+          <select className="select" style={{ width: 220 }} value={a.codeFont} onChange={(e) => set('codeFont', e.target.value)}>
+            {CODE_FONTS.map((f) => (
+              <option key={f.v} value={f.v}>
+                {f.l}
+              </option>
+            ))}
+          </select>
+        </SettingRow>
+        <SettingRow label={t('Retour à la ligne dans les blocs de code')}>
+          <Switch checked={a.codeWrap} onChange={(v) => set('codeWrap', v)} />
+        </SettingRow>
+        <SettingRow label={t('Densité')}>
+          <Segmented value={a.density} onChange={(v) => set('density', v)} options={[{ value: 'comfortable', label: t('Confortable') }, { value: 'compact', label: t('Compacte') }]} />
+        </SettingRow>
+        <SettingRow label={t('Afficher l\'avatar de l\'assistant')}>
+          <Switch checked={a.showAvatars} onChange={(v) => set('showAvatars', v)} />
+        </SettingRow>
+      </div>
+      <button className="btn" onClick={() => s.updateSettings((st) => void (st.appearance = { ...DEFAULT_APPEARANCE }))}>
+        <Icon name="reset" size={14} /> {t('Réinitialiser l\'apparence')}
+      </button>
+    </div>
+  );
+}
+
+export function BehaviorTab() {
+  const t = useT();
+  const s = useStore();
+  const b = s.settings.behavior;
+  const set = <K extends keyof typeof b>(k: K, v: (typeof b)[K]) => s.updateSettings((st) => void (st.behavior[k] = v));
+  return (
+    <div className="settings-inner">
+      <h2>{t('Comportement')}</h2>
+      <p className="lead">{t('Langue, envoi des messages, confirmations et affichage des compteurs.')}</p>
+      <div className="card">
+        <SettingRow label={t('Langue de l\'interface')}>
+          <Segmented value={b.language} onChange={(v) => set('language', v)} options={[{ value: 'fr', label: 'Français' }, { value: 'en', label: 'English' }]} />
+        </SettingRow>
+        <SettingRow label={t('Touche d\'envoi')} desc={t('L\'autre combinaison insère un retour à la ligne.')}>
+          <Segmented value={b.sendKey} onChange={(v) => set('sendKey', v)} options={[{ value: 'enter', label: t('Entrée') }, { value: 'shift-enter', label: t('Maj+Entrée') }, { value: 'ctrl-enter', label: t('Ctrl+Entrée') }]} />
+        </SettingRow>
+        <SettingRow label={t('Confirmer avant suppression')}>
+          <Switch checked={b.confirmDelete} onChange={(v) => set('confirmDelete', v)} />
+        </SettingRow>
+        <SettingRow label={t('Titre automatique des conversations')} desc={t('« IA » demande un titre court au modèle (consomme quelques tokens).')}>
+          <Segmented value={b.autoTitle} onChange={(v) => set('autoTitle', v)} options={[{ value: 'first', label: t('1er message') }, { value: 'ai', label: t('IA') }, { value: 'off', label: t('Désactivé') }]} />
+        </SettingRow>
+        <SettingRow label={t('Compteur de tokens en direct')}>
+          <Switch checked={b.showTokenCounter} onChange={(v) => set('showTokenCounter', v)} />
+        </SettingRow>
+        <SettingRow label={t('Afficher les coûts estimés')}>
+          <Switch checked={b.showCost} onChange={(v) => set('showCost', v)} />
+        </SettingRow>
+        <SettingRow label={t('Défilement automatique pendant la génération')}>
+          <Switch checked={b.autoScroll} onChange={(v) => set('autoScroll', v)} />
+        </SettingRow>
+        <SettingRow label={t('Déplier le raisonnement par défaut')}>
+          <Switch checked={b.expandReasoning} onChange={(v) => set('expandReasoning', v)} />
+        </SettingRow>
+        <SettingRow label={t('Ouvrir une nouvelle conversation au démarrage')}>
+          <Switch checked={b.newChatOnStart} onChange={(v) => set('newChatOnStart', v)} />
+        </SettingRow>
+      </div>
+      <button className="btn" onClick={() => s.updateSettings((st) => void (st.behavior = { ...DEFAULT_BEHAVIOR, language: st.behavior.language }))}>
+        <Icon name="reset" size={14} /> {t('Réinitialiser le comportement')}
+      </button>
+    </div>
+  );
+}
+
+export function DataTab() {
+  const t = useT();
+  const s = useStore();
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [usage, setUsage] = useState<{ usage: number; quota: number } | null>(null);
+  const convs = Object.values(s.conversations);
+  const active = s.activeId ? s.conversations[s.activeId] : null;
+  useEffect(() => {
+    storageEstimate().then(setUsage);
+  }, [convs.length, s.gallery.length]);
+
+  const cfgRef = useRef<HTMLInputElement>(null);
+  const [includeKeys, setIncludeKeys] = useState(false);
+  const [importMode, setImportMode] = useState<'merge' | 'replace'>('merge');
+
+  /** Import d'un fichier de configuration (fusion ou remplacement), avec confirmation et compte rendu. */
+  const importConfigText = async (text: string) => {
+    try {
+      const { settings: raw, includesKeys, refImages } = parseConfigFile(text);
+      const nP = raw.providers.length;
+      const nW = Array.isArray(raw.comfyWorkflows) ? raw.comfyWorkflows.length : 0;
+      const msg =
+        importMode === 'replace'
+          ? t('Remplacer toute votre configuration par celle du fichier ({p} fournisseur(s), {w} workflow(s)) ? Vos conversations ne sont pas touchées.', { p: nP, w: nW })
+          : t('Fusionner le fichier ({p} fournisseur(s), {w} workflow(s)) avec votre configuration ?', { p: nP, w: nW });
+      if (!(await s.confirm(msg, importMode === 'replace'))) return;
+      const { settings, report } = applyConfigImport(s.settings, raw, importMode);
+      // Images de référence jointes au fichier : ajoutées à la bibliothèque (IndexedDB)
+      if (refImages.length) {
+        useStore.setState((st) => ({ refImages: { ...st.refImages, ...Object.fromEntries(refImages.map((r) => [r.id, r])) } }));
+        for (const r of refImages) idb.set('refimages', r.id, r).catch(() => {});
+      }
+      useStore.setState({ settings });
+      s.toast(
+        t('Configuration importée : {a} fournisseur(s) ajouté(s), {u} mis à jour, {w} workflow(s).', { a: report.providersAdded, u: report.providersUpdated, w: report.workflows }) +
+          (report.skills ? ' ' + t('{n} skill(s).', { n: report.skills }) : '') +
+          (includesKeys ? '' : ' ' + t('Le fichier ne contenait pas de clés API ({k} clé(s) existante(s) conservée(s)).', { k: report.keysKept })),
+        'success',
+      );
+    } catch (err) {
+      s.toast(t('Import impossible : ') + (err as Error).message, 'error');
+    }
+  };
+
+  /** Réglages exportables : les clés API sont retirées par défaut. */
+  const settingsForExport = (withKeys: boolean) => {
+    const st = structuredClone(s.settings);
+    if (!withKeys) st.providers.forEach((p) => (p.apiKey = ''));
+    return st;
+  };
+
+  return (
+    <div className="settings-inner">
+      <h2>{t('Données')}</h2>
+      <p className="lead">{t('Tout est stocké localement dans ce navigateur : conversations et images dans IndexedDB, réglages dans localStorage.')}</p>
+
+      <div className="section-title">{t('Configuration')}</div>
+      <div className="card" data-field="config-card">
+        <SettingRow
+          label={t('Sauvegarde automatique')}
+          desc={t("Fournisseurs, clés API, en-têtes, état activé, modèles, workflows ComfyUI (avec leurs correspondances), skills et domaines, panneau Image et apparence sont enregistrés à chaque modification et rechargés au démarrage. Ouvrez DACS toujours à la même adresse (même port) : un navigateur garde des données séparées par adresse.")}
+        >
+          <span className="badge green">✓ {t('active')}</span>
+        </SettingRow>
+        <SettingRow label={t('Exporter la configuration')} desc={t('Fichier JSON : fournisseurs, modèles, workflows ComfyUI, prompts, outils, skills et domaines, et tous les réglages (sans les conversations).')}>
+          <div className="row wrap">
+            <label className="row small" style={{ gap: 6 }}>
+              <input type="checkbox" data-field="cfg-include-keys" style={{ accentColor: 'var(--accent)' }} checked={includeKeys} onChange={(e) => setIncludeKeys(e.target.checked)} />
+              {t('Inclure les clés API')}
+            </label>
+            <button
+              className="btn small primary"
+              data-field="cfg-export"
+              onClick={() => {
+                exportConfig(s.settings, includeKeys, useStore.getState().refImages);
+                s.toast(includeKeys ? t('Configuration exportée AVEC les clés API : ne partagez pas ce fichier.') : t('Configuration exportée sans les clés API.'), includeKeys ? 'info' : 'success');
+              }}
+            >
+              <Icon name="download" size={14} /> {t('Exporter la configuration')}
+            </button>
+          </div>
+        </SettingRow>
+        <SettingRow
+          label={t('Importer la configuration')}
+          desc={importMode === 'merge' ? t('Fusionner : ajoute ou met à jour les fournisseurs, workflows, prompts et outils du fichier, sans toucher à vos autres réglages.') : t('Remplacer : la configuration du fichier remplace la vôtre (vos clés API sont gardées si le fichier n’en contient pas).')}
+        >
+          <div className="row wrap">
+            <div className="segmented" role="radiogroup">
+              <button className={importMode === 'merge' ? 'on' : ''} data-field="cfg-merge" onClick={() => setImportMode('merge')}>
+                {t('Fusionner')}
+              </button>
+              <button className={importMode === 'replace' ? 'on' : ''} data-field="cfg-replace" onClick={() => setImportMode('replace')}>
+                {t('Remplacer')}
+              </button>
+            </div>
+            <input
+              ref={cfgRef}
+              type="file"
+              accept=".json,application/json"
+              hidden
+              data-field="cfg-file"
+              onChange={async (e) => {
+                const f = e.target.files?.[0];
+                e.target.value = '';
+                if (f) await importConfigText(await f.text());
+              }}
+            />
+            <button className="btn small" onClick={() => cfgRef.current?.click()}>
+              <Icon name="upload" size={14} /> {t('Importer la configuration')}
+            </button>
+          </div>
+        </SettingRow>
+      </div>
+
+      <div className="section-title">{t('Conversations et sauvegardes')}</div>
+      <div className="card">
+        <SettingRow label={t('Stockage utilisé')} desc={t('{c} conversation(s), {i} image(s)', { c: convs.length, i: s.gallery.length })}>
+          <span className="small">{usage ? `${formatBytes(usage.usage)} / ${formatBytes(usage.quota)}` : '—'}</span>
+        </SettingRow>
+        <SettingRow label={t('Exporter la conversation active')} desc={active ? active.title : t('Aucune conversation ouverte')}>
+          <div className="row wrap">
+            {(['pdf', 'docx', 'xlsx', 'md', 'txt', 'json'] as ExportFormat[]).map((f) => (
+              <button
+                key={f}
+                className="btn small"
+                disabled={!active || (f === 'xlsx' && !conversationHasTable(active))}
+                title={f === 'xlsx' ? t('Disponible quand la conversation contient un tableau') : undefined}
+                onClick={() => active && exportConversationAs(active, f).catch((e) => s.toast(t('Export impossible : ') + e.message, 'error'))}
+              >
+                {f.toUpperCase()}
+              </button>
+            ))}
+          </div>
+        </SettingRow>
+        <SettingRow label={t('Exporter toutes les conversations')}>
+          <div className="row">
+            <button className="btn small" disabled={!convs.length} onClick={() => exportAll(convs, 'md')}>
+              Markdown
+            </button>
+            <button className="btn small" disabled={!convs.length} onClick={() => exportAll(convs, 'json')}>
+              JSON
+            </button>
+          </div>
+        </SettingRow>
+        <SettingRow label={t('Sauvegarde complète')} desc={t('Conversations + réglages + bibliothèque (sans les clés API, sauf si vous cochez l\'option).')}>
+          <div className="row wrap">
+            <button className="btn small" onClick={() => exportAll(convs, 'json', { settings: settingsForExport(false) })}>
+              <Icon name="download" size={14} /> {t('Sans les clés')}
+            </button>
+            <button className="btn small" onClick={async () => (await s.confirm(t('Le fichier contiendra vos clés API en clair. Continuer ?'))) && exportAll(convs, 'json', { settings: settingsForExport(true) })}>
+              {t('Avec les clés')}
+            </button>
+          </div>
+        </SettingRow>
+        <SettingRow label={t('Exporter les images de la galerie')} desc={t('Fichier JSON contenant les images (base64) et leurs prompts.')}>
+          <button className="btn small" disabled={!s.gallery.length} onClick={() => download(`galerie-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(s.gallery), 'application/json')}>
+            JSON
+          </button>
+        </SettingRow>
+        <SettingRow label={t('Importer')} desc={t('Fichier JSON exporté par cette application (conversations et, si présents, réglages).')}>
+          <>
+            <input
+              ref={fileRef}
+              type="file"
+              accept=".json,application/json"
+              hidden
+              onChange={async (e) => {
+                const f = e.target.files?.[0];
+                e.target.value = '';
+                if (!f) return;
+                try {
+                  const { conversations, settings } = await parseImport(f);
+                  const map = { ...useStore.getState().conversations };
+                  for (const c of conversations) {
+                    const id = map[c.id] ? uid() : c.id;
+                    map[id] = { ...c, id, params: { ...s.settings.defaultParams, ...c.params }, tags: c.tags || [], folder: c.folder || '' };
+                  }
+                  useStore.setState({ conversations: map });
+                  markAllDirty();
+                  if (settings && (await s.confirm(t('Le fichier contient aussi des réglages. Les importer (remplace les réglages actuels) ?')))) {
+                    const keys = Object.fromEntries(s.settings.providers.map((p) => [p.id, p.apiKey]));
+                    useStore.setState({ settings: mergeWithDefaults({ ...settings, providers: settings.providers.map((p: any) => ({ ...p, apiKey: p.apiKey || keys[p.id] || '' })) }) });
+                  }
+                  s.toast(t('{n} conversation(s) importée(s)', { n: conversations.length }), 'success');
+                } catch (err) {
+                  s.toast(t('Import impossible : ') + (err as Error).message, 'error');
+                }
+              }}
+            />
+            <button className="btn small" onClick={() => fileRef.current?.click()}>
+              <Icon name="upload" size={14} /> {t('Choisir un fichier…')}
+            </button>
+          </>
+        </SettingRow>
+      </div>
+      <div className="section-title">{t('Zone dangereuse')}</div>
+      <div className="card" style={{ borderColor: 'color-mix(in srgb, var(--danger) 40%, transparent)' }}>
+        <SettingRow label={t('Supprimer toutes les conversations')}>
+          <button className="btn danger small" onClick={async () => {
+              if (!(await s.confirm(t('Supprimer définitivement toutes les conversations ?'), true))) return;
+              await idb.clear('conversations');
+              useStore.setState({ conversations: {}, activeId: null });
+            }}>
+            {t('Supprimer')}
+          </button>
+        </SettingRow>
+        <SettingRow label={t('Vider la galerie d\'images')}>
+          <button className="btn danger small" onClick={async () => {
+              if (!(await s.confirm(t('Supprimer toutes les images ?'), true))) return;
+              await idb.clear('gallery');
+              useStore.setState({ gallery: [] });
+            }}>
+            {t('Vider')}
+          </button>
+        </SettingRow>
+        <SettingRow label={t('Effacement total')} desc={t('Conversations, images, réglages, clés API et bibliothèque : retour à l\'état d\'origine.')}>
+          <button className="btn danger small" onClick={async () => {
+              if (!(await s.confirm(t('Tout effacer et réinitialiser l\'application ? Exportez d\'abord si besoin.'), true))) return;
+              await idb.clear('conversations');
+              await idb.clear('gallery');
+              localStorage.clear();
+              location.reload();
+            }}>
+            <Icon name="trash" size={14} /> {t('Tout effacer')}
+          </button>
+        </SettingRow>
+      </div>
+    </div>
+  );
+}
+
+export function AdvancedTab() {
+  const t = useT();
+  const s = useStore();
+  const adv = s.settings.advanced;
+  const logs = useLogs();
+  const [lvl, setLvl] = useState<'all' | 'request' | 'response' | 'error' | 'info'>('all');
+  const [q, setQ] = useState('');
+  const set = <K extends keyof typeof adv>(k: K, v: (typeof adv)[K]) => s.updateSettings((st) => void (st.advanced[k] = v));
+  const entries = logs.entries.filter((e) => (lvl === 'all' || e.level === lvl) && (!q || (e.title + (e.detail || '')).toLowerCase().includes(q.toLowerCase()))).slice().reverse();
+  return (
+    <div className="settings-inner">
+      <h2>{t('Avancé')}</h2>
+      <p className="lead">{t('Mode debug, réseau, journaux des requêtes brutes et raccourcis clavier.')}</p>
+      <div className="card">
+        <SettingRow label={t('Mode debug')} desc={t('Journalise aussi les flux de réponse bruts (SSE / NDJSON). Les requêtes envoyées sont toujours visibles ci-dessous, clés masquées.')}>
+          <Switch checked={adv.debug} onChange={(v) => set('debug', v)} />
+        </SettingRow>
+        <SettingRow label={t('Délai maximum de connexion')} desc={`${adv.timeoutSec} s`}>
+          <div style={{ width: 220 }}>
+            <Slider value={adv.timeoutSec} min={10} max={600} step={10} onChange={(v) => set('timeoutSec', v)} />
+          </div>
+        </SettingRow>
+        <SettingRow label={t('Itérations d\'outils max')} desc={t('Nombre maximal d\'allers-retours modèle → outil → modèle par message.')}>
+          <div style={{ width: 220 }}>
+            <Slider value={adv.maxToolIterations} min={1} max={20} step={1} onChange={(v) => set('maxToolIterations', v)} />
+          </div>
+        </SettingRow>
+        <SettingRow label={t('Préfixe de proxy CORS')} desc={t('Optionnel : préfixe ajouté devant chaque URL d\'API (ex. https://mon-proxy.exemple/?url=). À utiliser seulement avec un proxy de confiance : il verra vos clés.')}>
+          <input className="input mono" style={{ width: 300 }} placeholder="https://…" value={adv.proxy} onChange={(e) => set('proxy', e.target.value.trim())} />
+        </SettingRow>
+        <div style={{ marginTop: 10 }}>
+          <button className="btn small" onClick={() => s.updateSettings((st) => void (st.advanced = { ...DEFAULT_ADVANCED }))}>
+            <Icon name="reset" size={14} /> {t('Réinitialiser')}
+          </button>
+        </div>
+      </div>
+
+      <div className="section-title">{t('Journaux et requêtes brutes')}</div>
+      <div className="row wrap" style={{ marginBottom: 8 }}>
+        <Segmented value={lvl} onChange={setLvl} options={[{ value: 'all', label: t('Tout') }, { value: 'request', label: t('Requêtes') }, { value: 'response', label: t('Réponses') }, { value: 'error', label: t('Erreurs') }, { value: 'info', label: t('Infos') }]} />
+        <input className="input" style={{ maxWidth: 220 }} placeholder={t('Filtrer…')} value={q} onChange={(e) => setQ(e.target.value)} />
+        <span className="grow" />
+        <button className="btn small" onClick={() => download(`journal-${Date.now()}.json`, JSON.stringify(logs.entries, null, 2), 'application/json')}>
+          <Icon name="download" size={14} /> {t('Exporter')}
+        </button>
+        <button className="btn small" onClick={logs.clear}>
+          <Icon name="trash" size={14} /> {t('Vider')}
+        </button>
+      </div>
+      <div className="log-list">
+        {!entries.length && <div style={{ padding: 14 }} className="muted">{t('Aucune entrée. Envoyez un message ou testez un fournisseur.')}</div>}
+        {entries.map((e) => (
+          <details key={e.id} className="log-item">
+            <summary>
+              <span className="muted">{new Date(e.at).toLocaleTimeString()}</span>
+              <span className={`lvl-${e.level}`}>{e.level.toUpperCase()}</span>
+              <span style={{ wordBreak: 'break-all' }}>{e.title}</span>
+            </summary>
+            {e.detail && <pre>{e.detail}</pre>}
+          </details>
+        ))}
+      </div>
+
+      <div className="section-title">{t('Raccourcis clavier')}</div>
+      <table className="shortcut-table">
+        <tbody>
+          {SHORTCUTS.map((x) => (
+            <tr key={x.keys}>
+              <td>
+                <span className="kbd">{x.keys}</span>
+              </td>
+              <td>{t(x.label)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}

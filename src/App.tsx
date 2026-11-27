@@ -1,0 +1,191 @@
+/**
+ * Racine de l'application : applique le thème, gère les raccourcis clavier, charge les données
+ * locales, détecte Ollama au premier lancement et affiche la vue active.
+ */
+import { useEffect } from 'react';
+import { Sidebar } from './components/Sidebar';
+import { GlobalDialogs } from './components/ui';
+import { tr } from './i18n';
+import { copyText } from './lib/util';
+import { stopGeneration } from './store/engine';
+import { FIRST_LAUNCH, hydrate, useStore } from './store/store';
+import { ChatView } from './views/ChatView';
+import { CompareView } from './views/CompareView';
+import { ImageView } from './views/ImageView';
+import { PromptStudioView } from './views/PromptStudioView';
+import { SetupWizard } from './components/SetupWizard';
+import { SkillsView } from './views/SkillsView';
+import { SettingsView } from './views/SettingsView';
+
+/** Applique thème et variables d'apparence sur <html>. */
+function useAppearance() {
+  const a = useStore((s) => s.settings.appearance);
+  const lang = useStore((s) => s.settings.behavior.language);
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => {
+      const theme = a.theme === 'system' ? (mq.matches ? 'dark' : 'light') : a.theme;
+      const root = document.documentElement;
+      root.dataset.theme = theme;
+      root.style.setProperty('--accent', a.accent);
+      root.style.setProperty('--font-size', a.fontSize + 'px');
+      root.style.setProperty('--chat-width', a.chatWidth + 'px');
+      root.style.setProperty('--font-code', a.codeFont);
+      root.style.setProperty('--font-ui', a.uiFont);
+      root.lang = lang;
+    };
+    apply();
+    mq.addEventListener('change', apply);
+    return () => mq.removeEventListener('change', apply);
+  }, [a, lang]);
+}
+
+/** Raccourcis clavier globaux (liste dans Réglages > Avancé). */
+function useShortcuts() {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const s = useStore.getState();
+      const mod = e.ctrlKey || e.metaKey;
+      const k = e.key.toLowerCase();
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement)?.tagName);
+      if (e.key === 'Escape' && s.activeId && s.streaming[s.activeId] && !document.querySelector('.modal-backdrop')) {
+        stopGeneration(s.activeId);
+        return;
+      }
+      if (!mod && e.key === '/' && !typing) {
+        e.preventDefault();
+        if (s.view !== 'chat') s.setView('chat');
+        setTimeout(() => window.dispatchEvent(new Event('studio:focus-composer')), 30);
+        return;
+      }
+      if (!mod) return;
+      if (e.shiftKey && k === 'o') {
+        e.preventDefault();
+        s.newConversation();
+      } else if (!e.shiftKey && k === 'k') {
+        e.preventDefault();
+        s.set({ sidebarOpen: true, searchFocus: Date.now() });
+      } else if (!e.shiftKey && k === 'm') {
+        e.preventDefault();
+        s.setView('chat');
+        s.set({ modelPickerFor: 'conversation' });
+      } else if (!e.shiftKey && k === 'b') {
+        e.preventDefault();
+        s.set({ sidebarOpen: !s.sidebarOpen });
+      } else if (e.shiftKey && k === 'p') {
+        e.preventDefault();
+        s.set({ paramsOpen: !s.paramsOpen, view: 'chat' });
+      } else if (!e.shiftKey && e.key === ',') {
+        e.preventDefault();
+        s.setView('settings');
+      } else if (e.shiftKey && k === 'i') {
+        e.preventDefault();
+        s.setView('image');
+      } else if (e.shiftKey && k === 'd') {
+        e.preventDefault();
+        s.updateSettings((st) => void (st.advanced.debug = !st.advanced.debug));
+        s.toast(tr('Mode debug') + ' : ' + (useStore.getState().settings.advanced.debug ? 'ON' : 'OFF'));
+      } else if (e.shiftKey && k === 'c') {
+        const c = s.activeId ? s.conversations[s.activeId] : null;
+        const last = c?.messages.filter((m) => m.role === 'assistant' && m.content).pop();
+        if (last) {
+          e.preventDefault();
+          copyText(last.content).then(() => s.toast(tr('Dernière réponse copiée'), 'success'));
+        }
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+}
+
+/** Ferme la barre latérale en passant en largeur mobile, la rouvre en revenant sur grand écran. */
+function useResponsiveSidebar() {
+  useEffect(() => {
+    let wasMobile = window.innerWidth <= 900;
+    const onResize = () => {
+      const mobile = window.innerWidth <= 900;
+      if (mobile !== wasMobile) useStore.setState({ sidebarOpen: !mobile });
+      wasMobile = mobile;
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+}
+
+/**
+ * Synchronise la vue avec l'adresse (#/chat, #/image, #/compare, #/settings/<onglet>) :
+ * liens directs et bouton « Précédent » du navigateur.
+ */
+const VIEWS = ['chat', 'image', 'studio', 'skills', 'compare', 'settings'] as const;
+const TABS = ['providers', 'models', 'prompts', 'tools', 'appearance', 'behavior', 'data', 'advanced'] as const;
+function useHashRoute() {
+  useEffect(() => {
+    const read = () => {
+      const [v, tab] = location.hash.replace(/^#\/?/, '').split('/');
+      if ((VIEWS as readonly string[]).includes(v)) {
+        const st = useStore.getState();
+        const settingsTab = (TABS as readonly string[]).includes(tab) ? (tab as (typeof TABS)[number]) : st.settingsTab;
+        if (st.view !== v || st.settingsTab !== settingsTab) useStore.setState({ view: v as (typeof VIEWS)[number], settingsTab });
+      }
+    };
+    read();
+    window.addEventListener('hashchange', read);
+    const unsub = useStore.subscribe((s, prev) => {
+      if (s.view === prev.view && s.settingsTab === prev.settingsTab) return;
+      const h = s.view === 'settings' ? `#/settings/${s.settingsTab}` : `#/${s.view}`;
+      if (location.hash !== h) history.pushState(null, '', h);
+    });
+    return () => {
+      window.removeEventListener('hashchange', read);
+      unsub();
+    };
+  }, []);
+}
+
+export default function App() {
+  useAppearance();
+  useShortcuts();
+  useResponsiveSidebar();
+  useHashRoute();
+  const view = useStore((s) => s.view);
+  const loaded = useStore((s) => s.loaded);
+  const wizardOpen = useStore((s) => s.wizardOpen);
+
+  useEffect(() => {
+    hydrate().then(() => {
+      const s = useStore.getState();
+      // Charge les modèles démo, puis tente de détecter Ollama en silence
+      for (const p of s.settings.providers) if (p.category === 'demo' && p.enabled && !p.models.length) s.refreshModels(p.id, true).catch(() => {});
+      if (s.settings.behavior.newChatOnStart) s.newConversation();
+      else {
+        const last = Object.values(s.conversations).sort((a, b) => b.updatedAt - a.updatedAt)[0];
+        if (last && window.innerWidth > 640) useStore.setState({ activeId: last.id });
+      }
+      const ollama = s.settings.providers.find((p) => p.preset === 'ollama' && p.enabled);
+      if (ollama) {
+        s.refreshModels(ollama.id, true)
+          .then(() => {
+            const n = useStore.getState().settings.providers.find((p) => p.id === ollama.id)?.models.length || 0;
+            // (pas de notification si l'assistant de configuration est ouvert : il affiche déjà les modèles)
+            if (!s.settings.onboarded && n && !useStore.getState().wizardOpen) s.toast(tr('Ollama détecté : {n} modèle(s) local(aux) disponible(s) dans le sélecteur.', { n }), 'success');
+          })
+          .catch(() => {});
+      }
+      if (!s.settings.onboarded) s.updateSettings((st) => void (st.onboarded = true));
+      // Premier lancement (aucune configuration enregistrée) : assistant de configuration pas à pas
+      if (FIRST_LAUNCH && !s.settings.setupWizardDone) useStore.setState({ wizardOpen: true });
+    });
+  }, []);
+
+  return (
+    <div className="app">
+      <Sidebar />
+      <main className="main">
+        {!loaded ? null : view === 'chat' ? <ChatView /> : view === 'image' ? <ImageView /> : view === 'studio' ? <PromptStudioView /> : view === 'skills' ? <SkillsView /> : view === 'compare' ? <CompareView /> : <SettingsView />}
+      </main>
+      {loaded && wizardOpen && <SetupWizard />}
+      <GlobalDialogs />
+    </div>
+  );
+}

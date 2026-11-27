@@ -1,0 +1,319 @@
+/**
+ * Types partagés par toute l'application.
+ * L'architecture "provider" repose sur l'interface ChatAdapter / ImageAdapter :
+ * ajouter un fournisseur = écrire un adaptateur + l'enregistrer dans registry.ts.
+ */
+
+/** Catégorie d'un fournisseur (pour le tri dans l'UI). */
+export type ProviderCategory = 'local' | 'cloud-free' | 'paid' | 'demo';
+
+/** Type technique d'adaptateur de chat. */
+export type ChatAdapterType = 'ollama' | 'openai-compat' | 'anthropic' | 'gemini' | 'mock';
+
+/** Type technique d'adaptateur d'image. */
+export type ImageAdapterType = 'openai-images' | 'a1111' | 'comfyui' | 'flux-bfl' | 'imagen' | 'mock-image';
+
+/** Capacités d'un modèle. */
+export interface Capabilities {
+  text: boolean;
+  vision: boolean;
+  image: boolean; // génération d'images
+  audio: boolean;
+  tools: boolean; // function calling
+  json: boolean; // mode JSON
+  thinking?: boolean; // raisonnement visible
+}
+
+/** Informations sur un modèle (issues de l'API, du catalogue intégré ou des surcharges utilisateur). */
+export interface ModelInfo {
+  id: string; // identifiant côté fournisseur
+  name: string; // nom affiché
+  providerId: string;
+  contextLength?: number;
+  capabilities: Capabilities;
+  /** Prix en dollars par million de tokens. */
+  pricing?: { input: number; output: number };
+  /** Taille/quantification (modèles locaux). */
+  details?: string;
+  free?: boolean;
+}
+
+/** Configuration d'un fournisseur saisie par l'utilisateur (stockée en local). */
+export interface ProviderConfig {
+  id: string;
+  preset: string; // clé du préréglage (voir registry.ts)
+  kind: 'chat' | 'image';
+  adapter: ChatAdapterType | ImageAdapterType;
+  name: string;
+  category: ProviderCategory;
+  baseUrl: string;
+  apiKey: string;
+  enabled: boolean;
+  /** En-têtes HTTP supplémentaires (JSON). */
+  extraHeaders: Record<string, string>;
+  /** Identifiants de modèles ajoutés à la main. */
+  customModels: string[];
+  /** OpenRouter : n'afficher que les modèles gratuits (:free). */
+  freeOnly?: boolean;
+  /** Modèles détectés lors du dernier rafraîchissement. */
+  models: ModelInfo[];
+  lastTest?: { ok: boolean; message: string; at: number };
+  /** Date de la dernière modification faite par l'utilisateur (départage les doublons). */
+  editedAt?: number;
+  lastRefresh?: number;
+  /** Modèles cochés dans l'assistant de configuration (absent = tous les modèles détectés). */
+  selectedModels?: string[];
+}
+
+/** Pièce jointe d'un message. */
+export interface Attachment {
+  id: string;
+  kind: 'image' | 'pdf' | 'text' | 'audio' | 'file';
+  name: string;
+  mime: string;
+  size: number;
+  /** data URL (images, pdf, audio). */
+  dataUrl?: string;
+  /** Texte extrait (pdf, fichiers texte). */
+  text?: string;
+}
+
+export interface ToolCall {
+  id: string;
+  name: string;
+  arguments: string; // JSON brut
+}
+
+export interface Usage {
+  input: number;
+  output: number;
+  estimated: boolean;
+}
+
+/** Message d'une conversation (format interne, converti par chaque adaptateur). */
+export interface Message {
+  id: string;
+  role: 'user' | 'assistant' | 'tool' | 'system';
+  content: string;
+  createdAt: number;
+  attachments?: Attachment[];
+  /** Modèle ayant produit la réponse (ref "providerId::modelId"). */
+  model?: string;
+  usage?: Usage;
+  cost?: number;
+  durationMs?: number;
+  error?: string;
+  errorKind?: ErrorKind;
+  reasoning?: string;
+  toolCalls?: ToolCall[];
+  toolCallId?: string;
+  toolName?: string;
+  /** Images générées (data URL). */
+  images?: string[];
+  pending?: boolean;
+  /** Skill actif au moment de la réponse (nom mémorisé pour l'historique). */
+  skillName?: string;
+}
+
+/** Paramètres de génération (par conversation + valeurs par défaut). */
+export interface GenParams {
+  systemPrompt: string;
+  temperature: number;
+  top_p: number;
+  top_k: number;
+  max_tokens: number;
+  frequency_penalty: number;
+  presence_penalty: number;
+  repeat_penalty: number;
+  stop: string[];
+  seed: number | null;
+  num_ctx: number;
+  memoryMessages: number; // 0 = tout l'historique
+  autoSummarize: boolean;
+  summarizeThreshold: number; // en % de la taille de contexte
+  responseFormat: 'text' | 'json';
+  toolsEnabled: boolean;
+  enabledTools: string[];
+  stream: boolean;
+  think: boolean; // demander le raisonnement (si supporté)
+  /** Paramètres envoyés : un paramètre désactivé n'est pas transmis à l'API. */
+  sendFlags: Partial<Record<ParamKey, boolean>>;
+}
+
+export type ParamKey =
+  | 'temperature'
+  | 'top_p'
+  | 'top_k'
+  | 'max_tokens'
+  | 'frequency_penalty'
+  | 'presence_penalty'
+  | 'repeat_penalty'
+  | 'stop'
+  | 'seed'
+  | 'num_ctx';
+
+/** Définition d'un outil (function calling). */
+export interface ToolDef {
+  id: string;
+  name: string;
+  description: string;
+  parameters: any; // JSON Schema
+  builtin?: boolean;
+  /** Réponse simulée pour les outils personnalisés (gabarit, {{args}} remplacé). */
+  mockResponse?: string;
+}
+
+/** Message "plat" envoyé à l'adaptateur. */
+export interface ChatRequest {
+  provider: ProviderConfig;
+  model: ModelInfo;
+  messages: Message[];
+  params: GenParams;
+  tools: ToolDef[];
+  /** Résumé du contexte long (ajouté au prompt système). */
+  summary?: string;
+  signal: AbortSignal;
+  onDelta: (d: { content?: string; reasoning?: string }) => void;
+}
+
+export interface ChatResult {
+  content: string;
+  reasoning?: string;
+  toolCalls?: ToolCall[];
+  usage?: { input: number; output: number };
+  images?: string[];
+}
+
+export type ErrorKind = 'auth' | 'notfound' | 'quota' | 'network' | 'cors' | 'badrequest' | 'server' | 'aborted' | 'unknown';
+
+/** Erreur normalisée renvoyée par les adaptateurs. */
+export class ProviderError extends Error {
+  kind: ErrorKind;
+  status?: number;
+  detail?: string;
+  constructor(kind: ErrorKind, message: string, status?: number, detail?: string) {
+    super(message);
+    this.kind = kind;
+    this.status = status;
+    this.detail = detail;
+  }
+}
+
+/** Contrat d'un adaptateur de chat. */
+export interface ChatAdapter {
+  type: ChatAdapterType;
+  /** Liste les modèles disponibles. */
+  listModels(p: ProviderConfig): Promise<ModelInfo[]>;
+  /** Teste la connexion (renvoie un message lisible). */
+  test(p: ProviderConfig): Promise<string>;
+  /** Envoie une conversation et diffuse la réponse. */
+  chat(req: ChatRequest): Promise<ChatResult>;
+}
+
+/** Options de génération d'images. */
+export interface ImageParams {
+  prompt: string;
+  negativePrompt: string;
+  width: number;
+  height: number;
+  ratio: string;
+  count: number;
+  steps: number;
+  cfg: number;
+  seed: number | null;
+  sampler: string;
+  model: string; // modèle / checkpoint
+  quality: string;
+  style: string;
+  /** Taille choisie : « auto », « LxH » (préréglage) ou « custom » (largeur × hauteur libres). */
+  size: string;
+  /** Fond (GPT-Image) : auto, transparent, opaque. */
+  background: string;
+  /** ComfyUI : workflow importé choisi (vide = workflow intégré avec un checkpoint). */
+  workflowId: string;
+  /** Images de référence choisies (ids de la bibliothèque de références, stockée dans IndexedDB). */
+  refImageIds: string[];
+  /** GPT-Image (édition) : fidélité à l'image de référence — « low » (standard) ou « high ». */
+  inputFidelity: 'low' | 'high';
+  /** Masque optionnel pour l'inpainting (id d'une image de référence ; vide = aucun). */
+  maskId: string;
+  /** Rempli au moment de la génération : images de référence et masque (non sauvegardés ici). */
+  refImages?: RefImage[];
+  mask?: RefImage;
+  /** Rempli au moment de la génération avec le workflow choisi (non sauvegardé). */
+  workflow?: import('./images/comfyWorkflow').ComfyWorkflow;
+}
+
+export interface ImageAdapter {
+  type: ImageAdapterType;
+  listModels(p: ProviderConfig): Promise<ModelInfo[]>;
+  /** Échantillonneurs disponibles (Stable Diffusion). */
+  listSamplers?(p: ProviderConfig): Promise<string[]>;
+  test(p: ProviderConfig): Promise<string>;
+  generate(p: ProviderConfig, params: ImageParams, signal: AbortSignal): Promise<string[]>;
+}
+
+/** Image enregistrée dans la galerie. */
+/** Image de référence (personnage, décor, masque…), conservée dans IndexedDB. */
+export interface RefImage {
+  id: string;
+  name: string;
+  dataUrl: string;
+  createdAt: number;
+}
+
+export interface GalleryImage {
+  id: string;
+  dataUrl: string;
+  prompt: string;
+  params: ImageParams;
+  providerId: string;
+  providerName: string;
+  createdAt: number;
+  /** Studio de prompts : origine, idée de départ, graine réellement utilisée, paire sauvegardée. */
+  source?: 'image' | 'studio' | 'chat';
+  idea?: string;
+  seed?: number | null;
+  saved?: boolean;
+  /** Nom du workflow ComfyUI utilisé, s'il y en a un. */
+  workflowName?: string;
+}
+
+/** Persona / prompt réutilisable. */
+export interface PromptItem {
+  id: string;
+  kind: 'persona' | 'prompt';
+  name: string;
+  icon: string;
+  content: string;
+  /** Persona : modèle préféré (ref) et température. */
+  model?: string;
+  temperature?: number;
+}
+
+export interface Conversation {
+  id: string;
+  title: string;
+  createdAt: number;
+  updatedAt: number;
+  pinned: boolean;
+  folder: string;
+  tags: string[];
+  /** Ref du modèle "providerId::modelId", vide = modèle global. */
+  model: string;
+  params: GenParams;
+  messages: Message[];
+  summary?: string;
+  summaryUpTo?: string;
+  personaId?: string;
+  /** Skill actif de la conversation (id dans la bibliothèque) et son nom au moment du choix. */
+  skillId?: string;
+  skillName?: string;
+}
+
+export type ModelRef = string;
+export const makeRef = (providerId: string, modelId: string) => `${providerId}::${modelId}`;
+export const parseRef = (ref: string) => {
+  const i = ref.indexOf('::');
+  return i < 0 ? { providerId: '', modelId: ref } : { providerId: ref.slice(0, i), modelId: ref.slice(i + 2) };
+};

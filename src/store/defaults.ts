@@ -1,0 +1,253 @@
+/** Valeurs par défaut sensées pour tous les réglages (utilisées aussi par les boutons "Réinitialiser"). */
+import { providerFromPreset } from '../providers/registry';
+import type { ComfyWorkflow } from '../providers/images/comfyWorkflow';
+import type { GenParams, ImageParams, PromptItem, ProviderConfig, ToolDef } from '../providers/types';
+import { DEFAULT_SKILL_DOMAINS, DEFAULT_SKILLS, type Skill } from '../lib/skills';
+
+export const DEFAULT_PARAMS: GenParams = {
+  systemPrompt: '',
+  temperature: 0.7,
+  top_p: 1,
+  top_k: 40,
+  max_tokens: 4096,
+  frequency_penalty: 0,
+  presence_penalty: 0,
+  repeat_penalty: 1.1,
+  stop: [],
+  seed: null,
+  num_ctx: 8192,
+  memoryMessages: 0,
+  autoSummarize: false,
+  summarizeThreshold: 80,
+  responseFormat: 'text',
+  toolsEnabled: false,
+  enabledTools: ['get_current_time', 'calculator', 'random_number'],
+  stream: true,
+  think: true,
+  sendFlags: {
+    temperature: true,
+    top_p: true,
+    top_k: false,
+    max_tokens: true,
+    frequency_penalty: true,
+    presence_penalty: true,
+    repeat_penalty: false,
+    stop: true,
+    seed: true,
+    num_ctx: true,
+  },
+};
+
+export const DEFAULT_IMAGE: ImageParams = {
+  prompt: '',
+  negativePrompt: '',
+  width: 1024,
+  height: 1024,
+  ratio: '1:1',
+  count: 1,
+  steps: 25,
+  cfg: 7,
+  seed: null,
+  sampler: 'Euler a',
+  model: '',
+  quality: 'auto',
+  style: 'vivid',
+  size: '1024x1024',
+  background: 'auto',
+  workflowId: '',
+  refImageIds: [],
+  inputFidelity: 'low',
+  maskId: '',
+};
+
+export interface Appearance {
+  theme: 'light' | 'dark' | 'system';
+  accent: string;
+  fontSize: number;
+  chatWidth: number;
+  codeFont: string;
+  uiFont: string;
+  density: 'comfortable' | 'compact';
+  showAvatars: boolean;
+  codeWrap: boolean;
+}
+
+export interface Behavior {
+  language: 'fr' | 'en';
+  sendKey: 'enter' | 'shift-enter' | 'ctrl-enter';
+  confirmDelete: boolean;
+  autoTitle: 'first' | 'ai' | 'off';
+  showTokenCounter: boolean;
+  showCost: boolean;
+  autoScroll: boolean;
+  expandReasoning: boolean;
+  newChatOnStart: boolean;
+}
+
+export interface Advanced {
+  debug: boolean;
+  proxy: string;
+  timeoutSec: number;
+  maxToolIterations: number;
+}
+
+/** Une version du prompt dans la session du Studio (avec les images générées pour elle). */
+export interface StudioVersion {
+  id: string;
+  instruction: string;
+  prompt: string;
+  negative: string;
+  notes: string;
+  imageIds: string[];
+  seed: number | null;
+  at: number;
+}
+
+export interface PromptStudioSettings {
+  /** Modèle de chat qui écrit les prompts (vide = modèle global). */
+  chatModel: string;
+  /** Fournisseur d'images cible (vide = fournisseur d'images par défaut). */
+  providerId: string;
+  /** Workflow ComfyUI cible (vide = workflow intégré) et modèle pour les autres fournisseurs. */
+  workflowId: string;
+  /** Images de référence du Studio (hors workflow ComfyUI, qui garde les siennes). */
+  refImageIds: string[];
+  model: string;
+  /** Style de prompt : « auto » = déduit de la cible. */
+  style: 'auto' | 'natural' | 'flux' | 'qwen' | 'sd-tags' | 'sdxl';
+  /** Consignes permanentes ajoutées au modèle (ex. « toujours en format portrait »). */
+  extraInstructions: string;
+  temperature: number;
+  size: string;
+  width: number;
+  height: number;
+  count: number;
+  /** Graine : aléatoire à chaque image, ou fixe. */
+  seedMode: 'random' | 'fixed';
+  seed: number;
+  /** Générer l'image automatiquement après chaque nouveau prompt. */
+  autoGenerate: boolean;
+  /** Session en cours (persistée) : idée, échanges avec le modèle et versions du prompt. */
+  idea: string;
+  turns: { role: 'user' | 'assistant'; content: string }[];
+  versions: StudioVersion[];
+}
+
+export const DEFAULT_PROMPT_STUDIO: PromptStudioSettings = {
+  chatModel: '',
+  providerId: '',
+  workflowId: '',
+  refImageIds: [],
+  model: '',
+  style: 'auto',
+  extraInstructions: '',
+  temperature: 0.7,
+  size: '1024x1024',
+  width: 1024,
+  height: 1024,
+  count: 1,
+  seedMode: 'random',
+  seed: 42,
+  autoGenerate: false,
+  idea: '',
+  turns: [],
+  versions: [],
+};
+
+export interface Settings {
+  version: number;
+  providers: ProviderConfig[];
+  defaultModel: string;
+  imageProvider: string;
+  defaultParams: GenParams;
+  imageDefaults: ImageParams;
+  modelOverrides: Record<string, { contextLength?: number; pricing?: { input: number; output: number }; capabilities?: Record<string, boolean>; alias?: string }>;
+  prompts: PromptItem[];
+  customTools: ToolDef[];
+  /** Workflows ComfyUI importés (format API). */
+  comfyWorkflows: ComfyWorkflow[];
+  /** Studio de prompts : réglages et session en cours (persistés). */
+  promptStudio: PromptStudioSettings;
+  appearance: Appearance;
+  behavior: Behavior;
+  advanced: Advanced;
+  folders: string[];
+  onboarded: boolean;
+  /** Bibliothèque de skills et domaines (personnalisables). */
+  skills: Skill[];
+  skillDomains: string[];
+  /** L'assistant de configuration a été terminé ou fermé au moins une fois. */
+  setupWizardDone: boolean;
+}
+
+export const DEFAULT_APPEARANCE: Appearance = {
+  theme: 'system',
+  accent: '#c96442',
+  fontSize: 15,
+  chatWidth: 768,
+  codeFont: "'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace",
+  uiFont: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  density: 'comfortable',
+  showAvatars: true,
+  codeWrap: false,
+};
+
+export const DEFAULT_BEHAVIOR: Behavior = {
+  language: 'fr',
+  sendKey: 'enter',
+  confirmDelete: true,
+  autoTitle: 'first',
+  showTokenCounter: true,
+  showCost: true,
+  autoScroll: true,
+  expandReasoning: false,
+  newChatOnStart: false,
+};
+
+export const DEFAULT_ADVANCED: Advanced = { debug: false, proxy: '', timeoutSec: 120, maxToolIterations: 5 };
+
+export const DEFAULT_PROMPTS: PromptItem[] = [
+  { id: 'p-assistant', kind: 'persona', name: 'Assistant polyvalent', icon: '✨', content: 'Tu es un assistant serviable, précis et concis. Réponds en français sauf demande contraire.' },
+  { id: 'p-dev', kind: 'persona', name: 'Développeur senior', icon: '💻', content: 'Tu es un développeur senior. Donne du code propre, commenté, avec les explications essentielles et les cas limites.', temperature: 0.2 },
+  { id: 'p-traducteur', kind: 'persona', name: 'Traducteur', icon: '🌍', content: 'Tu es un traducteur professionnel. Traduis fidèlement le texte fourni en conservant le ton et la mise en forme. Ne commente pas.', temperature: 0.3 },
+  { id: 'p-prof', kind: 'persona', name: 'Professeur patient', icon: '🎓', content: 'Tu expliques les notions pas à pas, avec des exemples simples et une question de vérification à la fin.' },
+  { id: 'p-resume', kind: 'prompt', name: 'Résumer', icon: '📝', content: 'Résume le texte suivant en 5 points clés :\n\n' },
+  { id: 'p-corriger', kind: 'prompt', name: 'Corriger l\'orthographe', icon: '✏️', content: 'Corrige l\'orthographe et la grammaire du texte suivant, sans changer le style :\n\n' },
+  { id: 'p-expliquer-code', kind: 'prompt', name: 'Expliquer ce code', icon: '🔍', content: 'Explique ce que fait ce code, ligne par ligne si nécessaire :\n\n```\n\n```' },
+];
+
+export function defaultProviders(): ProviderConfig[] {
+  return [providerFromPreset('mock', { id: 'demo' }), providerFromPreset('mock-image', { id: 'demo-images' }), providerFromPreset('ollama', { id: 'ollama' })];
+}
+
+export function defaultSettings(): Settings {
+  return {
+    version: 1,
+    providers: defaultProviders(),
+    defaultModel: 'demo::demo-rapide',
+    imageProvider: 'demo-images',
+    defaultParams: structuredClone(DEFAULT_PARAMS),
+    imageDefaults: structuredClone(DEFAULT_IMAGE),
+    modelOverrides: {},
+    prompts: structuredClone(DEFAULT_PROMPTS),
+    customTools: [
+      {
+        id: 'tool-meteo',
+        name: 'get_weather',
+        description: 'Donne la météo actuelle pour une ville (réponse simulée, exemple d\'outil personnalisé).',
+        parameters: { type: 'object', properties: { city: { type: 'string', description: 'Nom de la ville' } }, required: ['city'] },
+        mockResponse: '{"city": "{{city}}", "temperature_c": 18, "conditions": "partiellement nuageux"}',
+      },
+    ],
+    appearance: { ...DEFAULT_APPEARANCE },
+    behavior: { ...DEFAULT_BEHAVIOR },
+    advanced: { ...DEFAULT_ADVANCED },
+    folders: ['Tests', 'Projets'],
+    comfyWorkflows: [],
+    promptStudio: structuredClone(DEFAULT_PROMPT_STUDIO),
+    onboarded: false,
+    skills: structuredClone(DEFAULT_SKILLS),
+    skillDomains: [...DEFAULT_SKILL_DOMAINS],
+    setupWizardDone: false,
+  };
+}
