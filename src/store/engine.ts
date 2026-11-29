@@ -7,7 +7,9 @@ import { chatAdapterOf, imageAdapterOf } from '../providers/registry';
 import type { Attachment, ChatResult, Conversation, GenParams, Message, ModelInfo, ProviderConfig, ToolDef } from '../providers/types';
 import { log } from '../lib/logs';
 import { costOf, estimateTokens, messageTokens } from '../lib/tokens';
-import { applySkill, prefixFirstUser, skillOf, supportsSystemPrompt } from '../lib/skills';
+import { cancelScheduledPreload, isCloudModel, isModelLoaded, isPreloading } from '../lib/ollamaLoad';
+import { applySkill, prefixFirstUser, skillOf, skillPromptText, supportsSystemPrompt } from '../lib/skills';
+import { clampMaxTokens } from '../lib/tokenLimits';
 import { BUILTIN_TOOLS, runTool } from '../lib/tools';
 import { systemText } from '../providers/messages';
 import { uid } from '../lib/util';
@@ -40,7 +42,7 @@ export function contextMessages(c: Conversation): Message[] {
 /** Estimation des tokens d'entrée de la prochaine requête. */
 export function estimateContext(c: Conversation | null, draft: string, atts: Attachment[], params: GenParams): number {
   const skill = skillOf(st().settings.skills, c);
-  const base = estimateTokens(params.systemPrompt) + estimateTokens(skill?.instructions || '') + estimateTokens(c?.summary || '');
+  const base = estimateTokens(params.systemPrompt) + estimateTokens(skill ? skillPromptText(skill) : '') + estimateTokens(c?.summary || '');
   const hist = c ? contextMessages(c).reduce((s, m) => s + messageTokens(m), 0) : 0;
   return base + hist + messageTokens({ id: '', role: 'user', content: draft, createdAt: 0, attachments: atts });
 }
@@ -60,7 +62,9 @@ interface CallOpts {
 export async function callModel(o: CallOpts): Promise<ChatResult> {
   const adapter = chatAdapterOf(o.provider);
   if (!adapter) throw new Error(`Adaptateur inconnu : ${o.provider.adapter}`);
-  return adapter.chat({ provider: o.provider, model: o.model, messages: o.messages, params: o.params, tools: o.tools, summary: o.summary, signal: o.signal, onDelta: o.onDelta });
+  // « Tokens max » toujours dans le plafond du fournisseur / modèle (jamais de valeur invalide envoyée)
+  const params = clampMaxTokens(o.params, o.provider, o.model);
+  return adapter.chat({ provider: o.provider, model: o.model, messages: o.messages, params, tools: o.tools, summary: o.summary, signal: o.signal, onDelta: o.onDelta });
 }
 
 /** Résume les anciens messages quand le contexte dépasse le seuil choisi. */
@@ -131,7 +135,14 @@ export async function runAssistant(convId: string, modelRef?: string) {
       }
       const msgId = uid();
       const started = performance.now();
-      st().updateConversation(convId, (cv) => cv.messages.push({ id: msgId, role: 'assistant', content: '', createdAt: Date.now(), model: ref, pending: true, skillName: skill?.name }));
+      // Modèle Ollama local pas encore chargé en mémoire : indicateur de chargement dédié jusqu'au premier token
+      let loadingModel = false;
+      if (provider.adapter === 'ollama' && !isCloudModel(model.id)) {
+        cancelScheduledPreload();
+        if (isPreloading(provider, model.id)) loadingModel = true;
+        else loadingModel = (await Promise.race([isModelLoaded(provider, model.id, ctrl.signal), new Promise<null>((r) => setTimeout(() => r(null), 1500))])) === false;
+      }
+      st().updateConversation(convId, (cv) => cv.messages.push({ id: msgId, role: 'assistant', content: '', createdAt: Date.now(), model: ref, pending: true, skillName: skill?.name, loadingModel: loadingModel || undefined }));
 
       // Regroupement des fragments (rafraîchissement ~20 fois/s pour rester fluide)
       let bufC = '';
@@ -145,7 +156,8 @@ export async function runAssistant(convId: string, modelRef?: string) {
         bufC = bufR = '';
         st().updateConversation(convId, (cv) => {
           const i = cv.messages.findIndex((m) => m.id === msgId);
-          if (i >= 0) cv.messages[i] = { ...cv.messages[i], content: cv.messages[i].content + dc, reasoning: dr ? (cv.messages[i].reasoning || '') + dr : cv.messages[i].reasoning };
+          // Premier token reçu : le modèle est chargé, l'indicateur de chargement laisse place au streaming
+          if (i >= 0) cv.messages[i] = { ...cv.messages[i], content: cv.messages[i].content + dc, reasoning: dr ? (cv.messages[i].reasoning || '') + dr : cv.messages[i].reasoning, loadingModel: undefined };
         });
       };
 
@@ -177,6 +189,7 @@ export async function runAssistant(convId: string, modelRef?: string) {
           cv.messages[i] = {
             ...m,
             pending: false,
+            loadingModel: undefined,
             durationMs: performance.now() - started,
             error: aborted ? (m.content ? undefined : 'Génération arrêtée.') : describeError(e, provider),
             errorKind: aborted ? 'aborted' : e?.kind || 'unknown',
@@ -204,6 +217,7 @@ export async function runAssistant(convId: string, modelRef?: string) {
           toolCalls: result.toolCalls,
           images: result.images,
           pending: false,
+          loadingModel: undefined,
           usage,
           cost: costOf(model, usage.input, usage.output),
           durationMs: performance.now() - started,

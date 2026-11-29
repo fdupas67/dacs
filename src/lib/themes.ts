@@ -32,7 +32,7 @@ export interface ThemePalette {
   deco: [string, string, string];
 }
 
-export type DecorAnimation = 'sway' | 'float' | 'twinkle' | 'pulse' | 'spin' | 'blink';
+export type DecorAnimation = 'sway' | 'float' | 'twinkle' | 'pulse' | 'spin' | 'blink' | 'flicker';
 
 export interface ThemeDecor {
   /** Motif de fond (SVG) : tuile répétée, ou image unique en bas (« bottom »). */
@@ -55,6 +55,10 @@ export interface ThemeDecor {
   animation?: { name: DecorAnimation; on: 'top' | 'bottom' };
   /** Dégradé doux de fond (CSS), optionnel. */
   gradient?: string;
+  /** Coin de cadre ornementé (contenu SVG d'un carré 24×24 dessiné pour le coin haut-gauche), posé aux 4 coins des bulles et panneaux. */
+  frameCorner?: string;
+  /** Rivets aux coins des panneaux (zone de saisie, cartes, bulles de l'assistant). */
+  rivets?: boolean;
 }
 
 export interface DecorTheme {
@@ -62,7 +66,7 @@ export interface DecorTheme {
   name: string;
   icon: string;
   description: string;
-  fonts?: { ui: string; accent: string; /** Familles Google Fonts (paramètre « family » de css2). */ google?: string[] };
+  fonts?: { ui: string; accent: string; /** Police des blocs de code (sinon celle choisie dans Apparence). */ code?: string; /** Familles Google Fonts (paramètre « family » de css2). */ google?: string[] };
   radius: { sm: number; md: number; lg: number; bubble: number };
   shape?: 'round' | 'square' | 'bevel';
   border?: 'solid' | 'double';
@@ -394,8 +398,114 @@ const LOVE: DecorTheme = {
   },
 };
 
+// ——— Formes des thèmes Belle Époque, Gothique et Steampunk ———
+
+/** Fleur stylisée Art nouveau (5 pétales en ellipses) centrée en (x, y). */
+function flower(x: number, y: number, r: number, fill: string, center: string) {
+  let out = '';
+  for (let i = 0; i < 5; i++) out += `<ellipse cx="${x}" cy="${r1(y - r * 0.55)}" rx="${r1(r * 0.32)}" ry="${r1(r * 0.55)}" transform="rotate(${i * 72} ${x} ${y})" fill="${fill}"/>`;
+  return out + `<circle cx="${x}" cy="${y}" r="${r1(r * 0.22)}" fill="${center}"/>`;
+}
+
+/** Quadrilobe gothique (contour). */
+function quatrefoil(cx: number, cy: number, r: number) {
+  const o = r * 0.55;
+  return `<circle cx="${r1(cx - o)}" cy="${cy}" r="${r1(r * 0.5)}"/><circle cx="${r1(cx + o)}" cy="${cy}" r="${r1(r * 0.5)}"/><circle cx="${cx}" cy="${r1(cy - o)}" r="${r1(r * 0.5)}"/><circle cx="${cx}" cy="${r1(cy + o)}" r="${r1(r * 0.5)}"/>`;
+}
+
+/** Bougie avec sa flamme (groupe class="anim" pour le vacillement) ; pied en (x, y), hauteur h. */
+function candle(x: number, y: number, h: number, wax: string, flame: string) {
+  return `<rect x="${x - 6}" y="${y - h}" width="12" height="${h}" rx="2" fill="${wax}"/><path d="M${x - 6} ${y - h + 4}q3 5 0 9" stroke="${wax}" stroke-width="2.5" fill="none" opacity="0.6"/><line x1="${x}" y1="${y - h}" x2="${x}" y2="${y - h - 5}" stroke="{t}" stroke-width="1.2"/><g class="anim"><path d="M${x} ${y - h - 22}C${x + 7} ${y - h - 12} ${x + 6} ${y - h - 4} ${x} ${y - h - 3}C${x - 6} ${y - h - 4} ${x - 7} ${y - h - 12} ${x} ${y - h - 22}Z" fill="${flame}"/><path d="M${x} ${y - h - 13}C${x + 3} ${y - h - 8} ${x + 2} ${y - h - 5} ${x} ${y - h - 4}C${x - 2} ${y - h - 5} ${x - 3} ${y - h - 8} ${x} ${y - h - 13}Z" fill="#fff6d8"/></g>`;
+}
+
+/** Cadran de manomètre (décoratif). */
+function gauge(cx: number, cy: number, r: number) {
+  let ticks = '';
+  for (let i = 0; i <= 10; i++) {
+    const a = Math.PI * (0.75 + i * 0.15);
+    const r0 = i % 5 === 0 ? r * 0.68 : r * 0.76;
+    ticks += `M${r1(cx + r0 * Math.cos(a))} ${r1(cy + r0 * Math.sin(a))}L${r1(cx + r * 0.86 * Math.cos(a))} ${r1(cy + r * 0.86 * Math.sin(a))}`;
+  }
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="{s}" stroke="{1}" stroke-width="3.5"/><circle cx="${cx}" cy="${cy}" r="${r1(r - 5)}" fill="none" stroke="{3}" stroke-width="0.8"/><path d="${ticks}" stroke="{t}" stroke-width="1.4"/><path d="M${r1(cx + r * 0.55 * Math.cos(Math.PI * 1.85))} ${r1(cy + r * 0.55 * Math.sin(Math.PI * 1.85))}A${r1(r * 0.55)} ${r1(r * 0.55)} 0 0 1 ${r1(cx + r * 0.55 * Math.cos(Math.PI * 2.25))} ${r1(cy + r * 0.55 * Math.sin(Math.PI * 2.25))}" stroke="#b03a2e" stroke-width="2.4" fill="none"/><line x1="${cx}" y1="${cy}" x2="${r1(cx + r * 0.7 * Math.cos(Math.PI * 1.62))}" y2="${r1(cy + r * 0.7 * Math.sin(Math.PI * 1.62))}" stroke="#8b1e12" stroke-width="2" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="3.4" fill="{1}"/>`;
+}
+
+const rivet = (x: number, y: number, r = 3) => `<circle cx="${x}" cy="${y}" r="${r}" fill="{1}"/><circle cx="${r1(x - r * 0.3)}" cy="${r1(y - r * 0.3)}" r="${r1(r * 0.35)}" fill="#fff" opacity="0.55"/>`;
+
+// ——— 9. Belle Époque / Art nouveau ———
+
+const BELLE_EPOQUE: DecorTheme = {
+  id: 'belle-epoque',
+  name: 'Belle Époque',
+  icon: '🌿',
+  description: 'Art nouveau : ivoire, émeraude et bordeaux, filets dorés, courbes « coup de fouet » et cadres ornementés.',
+  fonts: { ui: "'Lora', Georgia, serif", accent: "'Cinzel', 'Trajan Pro', Georgia, serif", google: ['Cinzel:wght@500;700', 'Lora:wght@400;500;600'] },
+  radius: { sm: 4, md: 6, lg: 10, bubble: 6 },
+  light: { bg: '#fbf6ea', bgSidebar: '#f4ecd8', surface: '#fffdf6', surface2: '#f6efdf', border: '#e3d6b6', borderStrong: '#cfbd8f', text: '#2a2418', text2: '#4a3f2a', text3: '#5e5139', userBubble: '#e3eee5', assistantBubble: '#fffbf2', codeBg: '#f5eedd', accent: '#0f5e45', accentContrast: '#ffffff', deco: ['#0f5e45', '#7d1d34', '#b08a2e'] },
+  dark: { bg: '#18201b', bgSidebar: '#131a16', surface: '#212b25', surface2: '#1c2520', border: '#33423a', borderStrong: '#44574c', text: '#f3ead6', text2: '#d6c9aa', text3: '#ab9f84', userBubble: '#1f3d31', assistantBubble: '#1c2620', codeBg: '#101612', accent: '#d4b25a', accentContrast: '#18201b', deco: ['#3fae83', '#c0546d', '#d4b25a'] },
+  decor: {
+    pattern: svg(140, 140, `${flower(30, 32, 12, '{t}', '{t}')}${flower(104, 100, 9, '{t}', '{t}')}<path d="M70 20C90 30 60 50 84 64M14 96C30 86 46 112 60 100M118 30q8 10 0 20" stroke="{t}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`),
+    patternSize: 140,
+    patternOpacity: 0.045,
+    cornerTop: svg(200, 170, `<path d="M6 168V6H196" stroke="{3}" stroke-width="1.6" fill="none"/><path d="M13 160V13H188" stroke="{3}" stroke-width="0.7" fill="none"/><path d="M22 22C70 18 84 64 128 46C156 34 166 58 146 70C132 78 122 64 134 58" stroke="{1}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M22 22C18 70 62 84 46 128C36 154 58 162 68 146C74 134 62 124 56 134" stroke="{2}" stroke-width="2" fill="none" stroke-linecap="round"/>${flower(30, 30, 13, '{2}', '{3}')}<path d="M80 34q14 -12 26 -4q-12 4 -26 4ZM34 82q-12 14 -4 26q4 -12 4 -26Z" fill="{1}" opacity="0.85"/>`),
+    cornerBottom: svg(200, 160, `<path d="M6 0V154H196" stroke="{3}" stroke-width="1.6" fill="none"/><path d="M13 0V147H188" stroke="{3}" stroke-width="0.7" fill="none"/><path d="M24 140C64 146 90 110 128 120C156 128 170 108 156 96C146 88 134 100 144 108" stroke="{1}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M40 140C40 110 60 90 54 64" stroke="{1}" stroke-width="1.6" fill="none"/>${flower(54, 58, 14, '{2}', '{3}')}<path d="M54 100q-16 -6 -22 6q12 2 22 -6ZM54 118q16 -6 22 6q-12 2 -22 -6Z" fill="{1}" opacity="0.85"/>`),
+    header: svg(60, 12, `<path d="M0 6H18C24 6 24 1 30 1C36 1 36 11 42 11C48 11 48 6 60 6" stroke="{3}" stroke-width="1.3" fill="none"/><circle cx="30" cy="6" r="1.4" fill="{2}"/>`),
+    headerHeight: 10,
+    bullet: svg(32, 32, flower(16, 16, 14, '{2}', '{3}')),
+    frameCorner: `<path d="M1.5 22V5.5Q1.5 1.5 5.5 1.5H22" stroke="{3}" stroke-width="1.3" fill="none"/><path d="M5 12Q5 5 12 5" stroke="{3}" stroke-width="0.9" fill="none"/><circle cx="5" cy="5" r="1.6" fill="{2}"/>`,
+  },
+};
+
+// ——— 10. Gothique / Château ———
+
+const GOTHIQUE: DecorTheme = {
+  id: 'gothique',
+  name: 'Gothique',
+  icon: '🕯️',
+  description: 'Château gothique : anthracite, bordeaux, or vieilli et lueur de bougie ; arcs en ogive et remplages.',
+  fonts: { ui: "'Crimson Pro', Georgia, serif", accent: "'UnifrakturMaguntia', 'Old English Text MT', Georgia, serif", google: ['UnifrakturMaguntia', 'Crimson+Pro:wght@400;500;600'] },
+  radius: { sm: 3, md: 5, lg: 8, bubble: 8 },
+  light: { bg: '#f2efeb', bgSidebar: '#e8e3dd', surface: '#faf8f5', surface2: '#eeeae4', border: '#d6cec4', borderStrong: '#bfb3a5', text: '#1f1a1c', text2: '#423a3d', text3: '#584e52', userBubble: '#efdcdc', assistantBubble: '#f8f5f1', codeBg: '#ece7e1', accent: '#7a1526', accentContrast: '#ffffff', deco: ['#7a1526', '#8a7a55', '#2b2427'] },
+  dark: { bg: '#17141a', bgSidebar: '#121015', surface: '#211d25', surface2: '#1c1920', border: '#362f3b', borderStrong: '#4a414f', text: '#ece6e0', text2: '#c9bfb7', text3: '#a39890', userBubble: '#3d1a22', assistantBubble: '#1e1a21', codeBg: '#0f0d11', accent: '#e0a95a', accentContrast: '#17141a', deco: ['#b0364c', '#b39a5e', '#e0a95a'] },
+  decor: {
+    pattern: svg(120, 120, `<g stroke="{t}" stroke-width="1.3" fill="none">${quatrefoil(30, 30, 14)}${quatrefoil(90, 90, 10)}</g><path d="M90 20v12M84 26h12M30 84v10M25 89h10" stroke="{t}" stroke-width="1.3"/>`),
+    patternSize: 120,
+    patternOpacity: 0.05,
+    cornerTop: svg(200, 170, `<path d="${web(70)}" stroke="{3}" stroke-width="0.9" fill="none" opacity="0.5"/><g stroke="{2}" fill="none"><path d="M12 170V92C12 52 42 22 92 10" stroke-width="2.2"/><path d="M22 170V96C22 62 48 36 92 22" stroke-width="1"/><path d="M92 10C142 22 172 52 172 92V112" stroke-width="2.2"/><g stroke-width="1.2">${quatrefoil(92, 72, 22)}</g><circle cx="92" cy="72" r="26" stroke-width="1.6"/><path d="M92 98V170M60 120H124" stroke-width="1"/></g>`),
+    cornerBottom: svg(190, 150, `<path d="M10 150H120M24 150V140H106V150" stroke="{2}" stroke-width="2" fill="{2}" fill-opacity="0.25"/>${candle(44, 140, 58, '#efe6d2', '{3}')}${candle(78, 140, 40, '#e4d9c2', '{3}')}<path d="M106 150V110Q120 96 134 110V150" stroke="{2}" stroke-width="1.6" fill="none"/>`),
+    header: svg(40, 12, `<path d="M0 12V7Q5 0 10 7V12M10 12V7Q15 0 20 7V12M20 12V7Q25 0 30 7V12M30 12V7Q35 0 40 7V12" stroke="{2}" stroke-width="1.1" fill="none"/>`),
+    headerHeight: 10,
+    bullet: svg(32, 32, `<path d="M6 30V14Q6 5 16 2Q26 5 26 14V30Z" fill="{1}"/><g stroke="{3}" stroke-width="1.2" fill="none">${quatrefoil(16, 15, 9)}</g>`),
+    animation: { name: 'flicker', on: 'bottom' },
+  },
+};
+
+// ——— 11. Steampunk ———
+
+const STEAMPUNK: DecorTheme = {
+  id: 'steampunk',
+  name: 'Steampunk',
+  icon: '⚙️',
+  description: 'Laiton, cuivre et noyer sur papier vieilli, vert-de-gris, engrenages, rivets et manomètre.',
+  fonts: { ui: "'Barlow', system-ui, sans-serif", accent: "'Rye', Georgia, serif", code: "'Special Elite', 'Courier New', monospace", google: ['Rye', 'Special+Elite', 'Barlow:wght@400;500;600'] },
+  radius: { sm: 3, md: 6, lg: 10, bubble: 8 },
+  light: { bg: '#f1e6cf', bgSidebar: '#e8dabb', surface: '#f8efdb', surface2: '#ede0c3', border: '#d3bf95', borderStrong: '#bb9f68', text: '#2b1e12', text2: '#4a3522', text3: '#5c4733', userBubble: '#e6d4ac', assistantBubble: '#f7eed9', codeBg: '#ebdfc5', accent: '#8a4a1c', accentContrast: '#ffffff', deco: ['#a8702f', '#3f7f72', '#5a3b22'] },
+  dark: { bg: '#1c1510', bgSidebar: '#17110c', surface: '#271d15', surface2: '#221912', border: '#3d2e20', borderStrong: '#52402c', text: '#f0e2c8', text2: '#d4bf9c', text3: '#ad977a', userBubble: '#3e2a1a', assistantBubble: '#231a12', codeBg: '#120d09', accent: '#d9a05b', accentContrast: '#1c1510', deco: ['#d9a05b', '#5fae9c', '#c47a45'] },
+  decor: {
+    pattern: svg(160, 160, `<g stroke="{t}" stroke-width="1.5" fill="none"><path d="${gear(36, 36, 16, 10)}"/><circle cx="36" cy="36" r="5"/><path d="${gear(118, 112, 12, 8)}"/><path d="M0 92H54Q66 92 66 104V160M100 0V30Q100 44 114 44H160"/></g><g fill="{t}"><circle cx="20" cy="92" r="2.4"/><circle cx="66" cy="130" r="2.4"/><circle cx="130" cy="44" r="2.4"/></g>`),
+    patternSize: 160,
+    patternOpacity: 0.05,
+    cornerTop: svg(200, 170, `<g class="anim"><path d="${gear(70, 66, 44, 16)}" fill="{1}" stroke="{3}" stroke-width="1.5"/><circle cx="70" cy="66" r="26" fill="none" stroke="{3}" stroke-width="2"/><path d="M70 40V92M44 66H96M52 48L88 84M88 48L52 84" stroke="{3}" stroke-width="2.4"/><circle cx="70" cy="66" r="7" fill="{3}"/></g><path d="${gear(140, 116, 24, 10)}" fill="{2}" stroke="{3}" stroke-width="1.2"/><circle cx="140" cy="116" r="6" fill="{3}"/><path d="M0 150H40Q52 150 52 162V170" stroke="{3}" stroke-width="7" fill="none"/><path d="M0 150H40Q52 150 52 162V170" stroke="{1}" stroke-width="3" fill="none"/>${rivet(18, 150)}`),
+    cornerBottom: svg(190, 150, `<path d="M0 118H40M120 118H190" stroke="{3}" stroke-width="8"/><path d="M0 118H40M120 118H190" stroke="{1}" stroke-width="3.5"/>${gauge(80, 104, 40)}${rivet(52, 72)}${rivet(108, 72)}${rivet(22, 118)}${rivet(160, 118)}`),
+    header: svg(40, 10, `<path d="M0 5H40" stroke="{1}" stroke-width="3"/>${rivet(10, 5, 2.4)}${rivet(30, 5, 2.4)}`),
+    headerHeight: 9,
+    bullet: svg(32, 32, `<path d="${gear(16, 16, 14, 10)}" fill="{1}" stroke="{3}" stroke-width="1"/><circle cx="16" cy="16" r="4.5" fill="{s}" stroke="{3}" stroke-width="1"/>`),
+    animation: { name: 'spin', on: 'top' },
+    rivets: true,
+  },
+};
+
 /** Tous les thèmes, dans l'ordre du sélecteur (« Classique » en premier : c'est le défaut). */
-export const THEMES: DecorTheme[] = [CLASSIC, HALLOWEEN, NOEL, KAWAII, ROSE_GLAM, TECH, FUTUR, VINCI, LOVE];
+export const THEMES: DecorTheme[] = [CLASSIC, HALLOWEEN, NOEL, KAWAII, ROSE_GLAM, TECH, FUTUR, VINCI, LOVE, BELLE_EPOQUE, GOTHIQUE, STEAMPUNK];
 
 export const themeById = (id: string | undefined): DecorTheme => THEMES.find((t) => t.id === id) || CLASSIC;
 
@@ -432,8 +542,9 @@ const THEME_VARS = [
   '--bg', '--bg-sidebar', '--surface', '--surface-2', '--hover', '--active', '--border', '--border-strong', '--text', '--text-2', '--text-3',
   '--user-bubble', '--assistant-bubble', '--code-bg', '--accent-contrast', '--radius-sm', '--radius', '--radius-lg', '--bubble-radius',
   '--decor-pattern', '--decor-pattern-size', '--decor-pattern-opacity', '--decor-header', '--decor-header-h', '--decor-bullet', '--decor-gradient', '--decor-corner-opacity',
+  '--decor-frame-tl', '--decor-frame-tr', '--decor-frame-bl', '--decor-frame-br', '--decor-rivet',
 ];
-const THEME_ATTRS = ['themed', 'decorOn', 'decorShape', 'decorBorder', 'decorGlow'] as const;
+const THEME_ATTRS = ['themed', 'decorOn', 'decorShape', 'decorBorder', 'decorGlow', 'decorFrame', 'decorRivets'] as const;
 
 /** Charge les polices Google du thème (une seule balise <link>, remplacée au changement de thème). */
 function loadFonts(th: DecorTheme) {
@@ -510,6 +621,13 @@ export function applyTheme(root: HTMLElement, o: ApplyOptions) {
     set['--decor-bullet'] = svgUrl(paint(d.bullet, p));
     set['--decor-gradient'] = d.gradient || 'none';
     set['--decor-corner-opacity'] = String(d.cornerOpacity ?? (o.mode === 'dark' ? 0.6 : 0.7));
+    if (d.frameCorner) {
+      // Le même coin, retourné pour les quatre angles
+      const body = paint(d.frameCorner, p);
+      const flips: Record<string, string> = { tl: '', tr: 'translate(24 0) scale(-1 1)', bl: 'translate(0 24) scale(1 -1)', br: 'translate(24 24) scale(-1 -1)' };
+      for (const [k, tr] of Object.entries(flips)) set[`--decor-frame-${k}`] = svgUrl(svg(24, 24, `<g transform="${tr}">${body}</g>`));
+    }
+    if (d.rivets) set['--decor-rivet'] = p.deco[0];
   }
   for (const [k, v] of Object.entries(set)) st.setProperty(k, v);
   root.dataset.themed = th.id;
@@ -519,6 +637,12 @@ export function applyTheme(root: HTMLElement, o: ApplyOptions) {
   else delete root.dataset.decorShape;
   if (th.border === 'double') root.dataset.decorBorder = 'double';
   else delete root.dataset.decorBorder;
+  if (o.decorations && d?.frameCorner) root.dataset.decorFrame = '';
+  else delete root.dataset.decorFrame;
+  if (o.decorations && d?.rivets) root.dataset.decorRivets = '';
+  else delete root.dataset.decorRivets;
+  // Police des blocs de code propre au thème (Steampunk : machine à écrire)
+  if (th.fonts?.code) st.setProperty('--font-code', th.fonts.code);
   if (th.glow) root.dataset.decorGlow = '';
   else delete root.dataset.decorGlow;
   loadFonts(th);

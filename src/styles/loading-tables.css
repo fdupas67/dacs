@@ -1,0 +1,242 @@
+/* ==========================================================================
+   Indicateur de chargement de modèle (chronomètre / sablier) et défilement des tableaux.
+   ========================================================================== */
+
+/* ---------- Chargement du modèle (Ollama local pas encore en mémoire) ---------- */
+.model-loading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px 10px 12px;
+  margin: 2px 0;
+  max-width: 520px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-2);
+}
+.model-loading-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.loader-icon {
+  width: 58px;
+  height: 58px;
+  display: block;
+  overflow: visible;
+}
+.model-loading-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 0.85em;
+  color: var(--text);
+  line-height: 1.1;
+}
+.model-loading-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.88em;
+  line-height: 1.4;
+  min-width: 0;
+}
+.model-loading-text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Chronomètre : l'aiguille avance d'un cran par seconde (animation CSS uniquement) */
+.stopwatch .sw-hand {
+  transform-box: view-box;
+  transform-origin: 50px 56px;
+  animation: sw-turn 60s steps(60) infinite;
+}
+.stopwatch .sw-minute {
+  transform-box: view-box;
+  transform-origin: 50px 68px;
+  animation: sw-turn 3600s linear infinite;
+}
+@keyframes sw-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Bougie : flamme qui vacille doucement, halo qui respire, cire qui raccourcit très lentement */
+.candle .cd-flame {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: cd-flicker 2.4s ease-in-out infinite;
+}
+.candle .cd-halo {
+  animation: cd-halo 2.4s ease-in-out infinite;
+}
+@keyframes cd-flicker {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(0deg);
+  }
+  25% {
+    transform: scale(0.94, 1.06) rotate(-2deg);
+  }
+  50% {
+    transform: scale(1.04, 0.95) rotate(1.5deg);
+  }
+  75% {
+    transform: scale(0.97, 1.03) rotate(-1deg);
+  }
+}
+@keyframes cd-halo {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+/* Manomètre : l'aiguille monte et redescend comme sous la pression */
+.gauge .gg-needle {
+  transform-box: view-box;
+  transform-origin: 50px 54px;
+  animation: gg-swing 3.2s ease-in-out infinite;
+}
+@keyframes gg-swing {
+  0%,
+  100% {
+    transform: rotate(-110deg);
+  }
+  45% {
+    transform: rotate(95deg);
+  }
+  60% {
+    transform: rotate(80deg);
+  }
+}
+
+/* Sablier : le sable descend, les grains tombent, puis le sablier se retourne (cycle de 6 s) */
+.hourglass .hg-glass {
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+  animation: hg-flip 6s ease-in-out infinite;
+}
+.hourglass .hg-sand-top {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: hg-top 6s linear infinite;
+}
+.hourglass .hg-sand-bottom {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: hg-bottom 6s linear infinite;
+}
+.hourglass .hg-stream {
+  animation: hg-fall 0.45s linear infinite, hg-stream 6s linear infinite;
+}
+@keyframes hg-flip {
+  0%,
+  90% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(180deg);
+  }
+}
+@keyframes hg-top {
+  0% {
+    transform: scaleY(1);
+  }
+  88%,
+  100% {
+    transform: scaleY(0);
+  }
+}
+@keyframes hg-bottom {
+  0% {
+    transform: scaleY(0);
+  }
+  88%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+@keyframes hg-fall {
+  to {
+    stroke-dashoffset: -4.2;
+  }
+}
+@keyframes hg-stream {
+  0%,
+  86% {
+    opacity: 1;
+  }
+  88%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Tableaux du rendu Markdown : défilement horizontal propre ---------- */
+.md .table-outer {
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+}
+.md .table-outer > .table-wrap {
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+/* Ombres de bord, visibles seulement quand le tableau déborde (classes posées par ScrollTable) */
+.md .table-outer::before,
+.md .table-outer::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  bottom: calc(0.85em + 1px);
+  width: 18px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease;
+  z-index: 1;
+}
+.md .table-outer::before {
+  left: 1px;
+  border-radius: var(--radius) 0 0 var(--radius);
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.18), transparent);
+}
+.md .table-outer::after {
+  right: 1px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.18), transparent);
+}
+[data-theme='dark'] .md .table-outer::before {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.5), transparent);
+}
+[data-theme='dark'] .md .table-outer::after {
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.5), transparent);
+}
+.md .table-outer.shadow-left::before,
+.md .table-outer.shadow-right::after {
+  opacity: 1;
+}
+/*
+ * Écrans étroits (iPhone, iPad en portrait) : le texte Markdown peut se couper au milieu des mots,
+ * ce qui écrasait les tableaux lettre par lettre. Ici les cellules gardent les mots entiers et le
+ * tableau prend sa largeur naturelle (cellules plafonnées pour rester lisibles) : il défile alors
+ * horizontalement dans son conteneur. Les grands écrans ne sont pas concernés.
+ */
+@media (max-width: 1024px) {
+  .md .table-outer table {
+    width: max-content;
+    min-width: 100%;
+  }
+  .md .table-outer :is(th, td) {
+    overflow-wrap: normal;
+    word-break: normal;
+    max-width: 16em;
+  }
+}

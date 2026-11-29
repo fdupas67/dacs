@@ -140,6 +140,7 @@ export function ModelPicker({ value, onSelect, onClose, title }: { value: string
               <button
                 key={ref}
                 className={`model-row ${ref === value ? 'on' : ''}`}
+                data-model={m.id}
                 onClick={() => {
                   onSelect(ref);
                   onClose();

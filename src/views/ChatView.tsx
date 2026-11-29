@@ -13,6 +13,8 @@ import { ParamsPanel } from '../components/ParamsPanel';
 import { SkillPicker } from '../components/SkillPicker';
 import { MenuButton, type MenuItem } from '../components/ui';
 import { useT } from '../i18n';
+import { schedulePreload } from '../lib/ollamaLoad';
+import { maxTokensLimit } from '../lib/tokenLimits';
 import { formatCost, formatTokens } from '../lib/tokens';
 import { modKey } from '../lib/util';
 import type { GenParams } from '../providers/types';
@@ -53,6 +55,13 @@ export function ChatView() {
   const setModel = (r: string) => {
     if (conv) s.updateConversation(conv.id, (c) => void (c.model = r));
     else s.updateSettings((st) => void (st.defaultModel = r));
+    // Modèle Ollama local : chargement en mémoire lancé en arrière-plan pendant que l'utilisateur écrit
+    const sel = resolveModel(useStore.getState().settings, r);
+    schedulePreload(sel.provider, sel.model?.id);
+    // Nouveau fournisseur / modèle : « Tokens max » ramené dans son plafond s'il le dépasse
+    const { limit } = maxTokensLimit(sel.provider, sel.model);
+    if (conv && conv.params.max_tokens > limit) s.updateConversation(conv.id, (c) => void (c.params.max_tokens = limit));
+    if (!conv && useStore.getState().settings.defaultParams.max_tokens > limit) s.updateSettings((st) => void (st.defaultParams.max_tokens = limit));
   };
 
   const updateParams = (fn: (p: GenParams) => void) => {

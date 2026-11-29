@@ -8,13 +8,15 @@ import { Segmented, SettingRow, Slider, Switch } from '../../components/ui';
 import { useT } from '../../i18n';
 import { idb, storageEstimate } from '../../lib/db';
 import { applyConfigImport, exportConfig, parseConfigFile } from '../../lib/configIO';
-import { exportAll, parseImport } from '../../lib/exporter';
+import { exportAll } from '../../lib/exporter';
+import { exportBackupZip, parseBackupFile } from '../../lib/backup';
+import { clearImageStore, storedImageCount } from '../../lib/imageStore';
 import { exportConversationAs, conversationHasTable, type ExportFormat } from '../../lib/docExport';
 import { useLogs } from '../../lib/logs';
 import { SHORTCUTS } from '../../lib/shortcuts';
 import { download, formatBytes, uid } from '../../lib/util';
-import { DEFAULT_ADVANCED, DEFAULT_APPEARANCE, DEFAULT_BEHAVIOR, defaultSettings } from '../../store/defaults';
-import { markAllDirty, mergeWithDefaults, useStore } from '../../store/store';
+import { CHAT_WIDTH_MAX, CHAT_WIDTH_MIN, clampChatWidth, DEFAULT_ADVANCED, DEFAULT_APPEARANCE, DEFAULT_BEHAVIOR, defaultSettings } from '../../store/defaults';
+import { markAllDirty, mergeWithDefaults, scheduleImageCleanup, useStore } from '../../store/store';
 
 const ACCENTS = ['#c96442', '#d97757', '#2f6db5', '#2e7d4f', '#8e6bbf', '#c2410c', '#0f766e', '#be185d', '#525252'];
 const CODE_FONTS = [
@@ -71,9 +73,12 @@ export function AppearanceTab() {
             <Slider value={a.fontSize} min={12} max={22} step={1} onChange={(v) => set('fontSize', v)} />
           </div>
         </SettingRow>
-        <SettingRow label={t('Largeur du fil de discussion')} desc={`${a.chatWidth} px`}>
-          <div style={{ width: 240 }}>
-            <Slider value={a.chatWidth} min={560} max={1600} step={20} onChange={(v) => set('chatWidth', v)} />
+        <SettingRow
+          label={t('Largeur du fil de discussion')}
+          desc={`${a.chatWidth} px · ${t('de {min} à {max} px ; le fil ne dépasse jamais la largeur de la fenêtre.', { min: CHAT_WIDTH_MIN, max: CHAT_WIDTH_MAX })}`}
+        >
+          <div style={{ width: 280, maxWidth: '100%' }}>
+            <Slider value={a.chatWidth} min={CHAT_WIDTH_MIN} max={CHAT_WIDTH_MAX} step={20} clampInput onChange={(v) => set('chatWidth', clampChatWidth(v))} />
           </div>
         </SettingRow>
         <SettingRow label={t('Police de l\'interface')} desc={a.decorTheme && a.decorTheme !== 'classic' ? t('Thème Classique uniquement : les thèmes décoratifs ont leurs propres polices.') : undefined}>
@@ -163,8 +168,10 @@ export function DataTab() {
   const [usage, setUsage] = useState<{ usage: number; quota: number } | null>(null);
   const convs = Object.values(s.conversations);
   const active = s.activeId ? s.conversations[s.activeId] : null;
+  const [imgFiles, setImgFiles] = useState<number | null>(null);
   useEffect(() => {
     storageEstimate().then(setUsage);
+    storedImageCount().then(setImgFiles);
   }, [convs.length, s.gallery.length]);
 
   const cfgRef = useRef<HTMLInputElement>(null);
@@ -197,6 +204,18 @@ export function DataTab() {
       );
     } catch (err) {
       s.toast(t('Import impossible : ') + (err as Error).message, 'error');
+    }
+  };
+
+  /** Archive .zip : conversations (et galerie) avec leurs images en fichiers. */
+  const zipExport = async (o: { withGallery: boolean; settings?: any }) => {
+    try {
+      s.toast(t('Préparation de l’archive…'), 'info');
+      const st = useStore.getState();
+      const size = await exportBackupZip(Object.values(st.conversations), o.withGallery ? st.gallery : [], o.settings ? { settings: o.settings } : {}, o.withGallery ? 'sauvegarde' : 'conversations');
+      s.toast(t('Archive exportée ({size}).', { size: formatBytes(size) }), 'success');
+    } catch (err) {
+      s.toast(t('Export impossible : ') + (err as Error).message, 'error');
     }
   };
 
@@ -272,7 +291,10 @@ export function DataTab() {
 
       <div className="section-title">{t('Conversations et sauvegardes')}</div>
       <div className="card">
-        <SettingRow label={t('Stockage utilisé')} desc={t('{c} conversation(s), {i} image(s)', { c: convs.length, i: s.gallery.length })}>
+        <SettingRow
+          label={t('Stockage utilisé')}
+          desc={t('{c} conversation(s), {i} image(s) dans la galerie', { c: convs.length, i: s.gallery.length }) + (imgFiles !== null ? ` · ${t('{n} fichier(s) image enregistré(s)', { n: imgFiles })}` : '')}
+        >
           <span className="small">{usage ? `${formatBytes(usage.usage)} / ${formatBytes(usage.quota)}` : '—'}</span>
         </SettingRow>
         <SettingRow label={t('Exporter la conversation active')} desc={active ? active.title : t('Aucune conversation ouverte')}>
@@ -290,22 +312,25 @@ export function DataTab() {
             ))}
           </div>
         </SettingRow>
-        <SettingRow label={t('Exporter toutes les conversations')}>
-          <div className="row">
+        <SettingRow label={t('Exporter toutes les conversations')} desc={t('ZIP : conversations et leurs images en fichiers (plus léger que le JSON).')}>
+          <div className="row wrap">
             <button className="btn small" disabled={!convs.length} onClick={() => exportAll(convs, 'md')}>
               Markdown
             </button>
             <button className="btn small" disabled={!convs.length} onClick={() => exportAll(convs, 'json')}>
               JSON
             </button>
+            <button className="btn small" data-action="export-convs-zip" disabled={!convs.length} onClick={() => zipExport({ withGallery: false })}>
+              <Icon name="download" size={14} /> {t('ZIP avec images')}
+            </button>
           </div>
         </SettingRow>
-        <SettingRow label={t('Sauvegarde complète')} desc={t('Conversations + réglages + bibliothèque (sans les clés API, sauf si vous cochez l\'option).')}>
+        <SettingRow label={t('Sauvegarde complète')} desc={t('Archive .zip : conversations, images de la galerie et du chat, réglages et bibliothèque (sans les clés API, sauf si vous le choisissez).')}>
           <div className="row wrap">
-            <button className="btn small" onClick={() => exportAll(convs, 'json', { settings: settingsForExport(false) })}>
+            <button className="btn small" data-action="backup-zip" onClick={() => zipExport({ withGallery: true, settings: settingsForExport(false) })}>
               <Icon name="download" size={14} /> {t('Sans les clés')}
             </button>
-            <button className="btn small" onClick={async () => (await s.confirm(t('Le fichier contiendra vos clés API en clair. Continuer ?'))) && exportAll(convs, 'json', { settings: settingsForExport(true) })}>
+            <button className="btn small" onClick={async () => (await s.confirm(t('Le fichier contiendra vos clés API en clair. Continuer ?'))) && zipExport({ withGallery: true, settings: settingsForExport(true) })}>
               {t('Avec les clés')}
             </button>
           </div>
@@ -315,19 +340,20 @@ export function DataTab() {
             JSON
           </button>
         </SettingRow>
-        <SettingRow label={t('Importer')} desc={t('Fichier JSON exporté par cette application (conversations et, si présents, réglages).')}>
+        <SettingRow label={t('Importer')} desc={t('Sauvegarde .zip (conversations, images, réglages) ou fichier JSON exporté par cette application, y compris les anciens exports sans images.')}>
           <>
             <input
               ref={fileRef}
               type="file"
-              accept=".json,application/json"
+              accept=".zip,.json,application/zip,application/json"
               hidden
+              data-field="backup-file"
               onChange={async (e) => {
                 const f = e.target.files?.[0];
                 e.target.value = '';
                 if (!f) return;
                 try {
-                  const { conversations, settings } = await parseImport(f);
+                  const { conversations, gallery, settings, images } = await parseBackupFile(f);
                   const map = { ...useStore.getState().conversations };
                   for (const c of conversations) {
                     const id = map[c.id] ? uid() : c.id;
@@ -335,11 +361,15 @@ export function DataTab() {
                   }
                   useStore.setState({ conversations: map });
                   markAllDirty();
+                  // Images de la galerie : ajoutées si elles n'y sont pas déjà (elles sont enregistrées comme fichiers)
+                  const have = new Set(useStore.getState().gallery.map((g) => g.id));
+                  const newImgs = gallery.filter((g) => !have.has(g.id) && typeof g.dataUrl === 'string');
+                  if (newImgs.length) s.addImages(newImgs);
                   if (settings && (await s.confirm(t('Le fichier contient aussi des réglages. Les importer (remplace les réglages actuels) ?')))) {
                     const keys = Object.fromEntries(s.settings.providers.map((p) => [p.id, p.apiKey]));
                     useStore.setState({ settings: mergeWithDefaults({ ...settings, providers: settings.providers.map((p: any) => ({ ...p, apiKey: p.apiKey || keys[p.id] || '' })) }) });
                   }
-                  s.toast(t('{n} conversation(s) importée(s)', { n: conversations.length }), 'success');
+                  s.toast(t('{n} conversation(s) et {g} image(s) de galerie importée(s)', { n: conversations.length, g: newImgs.length }) + (images ? ` · ${t('{i} fichier(s) image restauré(s)', { i: images })}` : ''), 'success');
                 } catch (err) {
                   s.toast(t('Import impossible : ') + (err as Error).message, 'error');
                 }
@@ -358,6 +388,7 @@ export function DataTab() {
               if (!(await s.confirm(t('Supprimer définitivement toutes les conversations ?'), true))) return;
               await idb.clear('conversations');
               useStore.setState({ conversations: {}, activeId: null });
+              scheduleImageCleanup(300);
             }}>
             {t('Supprimer')}
           </button>
@@ -367,6 +398,7 @@ export function DataTab() {
               if (!(await s.confirm(t('Supprimer toutes les images ?'), true))) return;
               await idb.clear('gallery');
               useStore.setState({ gallery: [] });
+              scheduleImageCleanup(300);
             }}>
             {t('Vider')}
           </button>
@@ -376,6 +408,7 @@ export function DataTab() {
               if (!(await s.confirm(t('Tout effacer et réinitialiser l\'application ? Exportez d\'abord si besoin.'), true))) return;
               await idb.clear('conversations');
               await idb.clear('gallery');
+              await clearImageStore();
               localStorage.clear();
               location.reload();
             }}>

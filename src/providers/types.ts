@@ -113,6 +113,8 @@ export interface Message {
   pending?: boolean;
   /** Skill actif au moment de la réponse (nom mémorisé pour l'historique). */
   skillName?: string;
+  /** Le modèle local (Ollama) est en cours de chargement en mémoire : aucun token reçu pour l'instant. */
+  loadingModel?: boolean;
 }
 
 /** Paramètres de génération (par conversation + valeurs par défaut). */

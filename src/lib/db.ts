@@ -5,8 +5,9 @@
 // Nom historique conservé volontairement : le changer ferait perdre les conversations déjà enregistrées.
 const DB_NAME = 'studio-ia';
 // Version 2 : ajout de la bibliothèque d'images de référence (les données existantes sont conservées)
-const VERSION = 2;
-export const STORES = ['conversations', 'gallery', 'refimages'] as const;
+// Version 3 : magasin « blobs » — les images générées y sont gardées comme fichiers binaires (Blob)
+const VERSION = 3;
+export const STORES = ['conversations', 'gallery', 'refimages', 'blobs'] as const;
 type StoreName = (typeof STORES)[number];
 
 let dbPromise: Promise<IDBDatabase> | null = null;
@@ -33,6 +34,8 @@ function tx<T>(store: StoreName, mode: IDBTransactionMode, fn: (s: IDBObjectStor
         const r = fn(t.objectStore(store));
         t.oncomplete = () => resolve(r ? (r as IDBRequest<T>).result : (undefined as T));
         t.onerror = () => reject(t.error);
+        // Écriture refusée (stockage plein…) : la transaction est annulée, on le signale
+        t.onabort = () => reject(t.error || new DOMException('Transaction annulée', 'AbortError'));
       }),
   );
 }
@@ -42,6 +45,7 @@ export const idb = {
   set: (store: StoreName, key: string, value: unknown) => tx(store, 'readwrite', (s) => s.put(value, key)),
   del: (store: StoreName, key: string) => tx(store, 'readwrite', (s) => s.delete(key)),
   all: <T>(store: StoreName) => tx<T[]>(store, 'readonly', (s) => s.getAll()),
+  keys: (store: StoreName) => tx<IDBValidKey[]>(store, 'readonly', (s) => s.getAllKeys()),
   clear: (store: StoreName) => tx(store, 'readwrite', (s) => s.clear()),
 };
 

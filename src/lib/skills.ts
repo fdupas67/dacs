@@ -19,6 +19,29 @@ export interface Skill {
   temperature?: number;
   maxTokens?: number;
   updatedAt: number;
+  /** Fichiers de référence rattachés : envoyés au modèle seulement quand ce skill est actif. */
+  references?: SkillReference[];
+  /**
+   * Enchaînements « suivants » (skills à utiliser ensuite), s'ils existent dans vos données.
+   * DACS ne les modifie pas : ils sont seulement conservés, exportés (chaines.json) et réimportés.
+   */
+  suivants?: string[];
+}
+
+/** Fichier de référence (markdown ou texte) rattaché à un skill parent. */
+export interface SkillReference {
+  id: string;
+  /** Nom lisible (souvent le nom du fichier d'origine). */
+  name: string;
+  content: string;
+  addedAt: number;
+}
+
+/** Texte envoyé au modèle pour un skill : ses instructions, puis ses fichiers de référence. */
+export function skillPromptText(skill: Skill): string {
+  const refs = (skill.references || []).filter((r) => r.content.trim());
+  const refText = refs.length ? `\n\n---\n# Fichiers de référence du skill\n${refs.map((r) => `\n## ${r.name}\n\n${r.content.trim()}`).join('\n')}` : '';
+  return skill.instructions.trim() + refText;
 }
 
 export const DEFAULT_SKILL_DOMAINS = [
@@ -198,7 +221,8 @@ export function applySkill(params: GenParams, skill: Skill | null): GenParams {
   const own = params.systemPrompt?.trim();
   return {
     ...params,
-    systemPrompt: skill.instructions.trim() + (own ? `\n\n${own}` : ''),
+    // Instructions + fichiers de référence du skill (uniquement quand il est actif)
+    systemPrompt: skillPromptText(skill) + (own ? `\n\n${own}` : ''),
     temperature: skill.temperature ?? params.temperature,
     max_tokens: skill.maxTokens ?? params.max_tokens,
   };

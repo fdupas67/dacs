@@ -5,6 +5,7 @@ import App from './App';
 import './styles/app.css';
 import './styles/skills-setup.css';
 import './styles/themes.css';
+import './styles/loading-tables.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -2,8 +2,9 @@
  * Éditeur des paramètres de génération (utilisé par conversation et pour les valeurs par défaut).
  * Chaque paramètre a une case "envoyer" : décochée, il n'est pas transmis à l'API (valeur du serveur).
  */
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useT } from '../i18n';
+import { maxTokensLimit } from '../lib/tokenLimits';
 import { BUILTIN_TOOLS } from '../lib/tools';
 import { presetOf } from '../providers/presets';
 import type { GenParams, ModelInfo, ParamKey, ProviderConfig } from '../providers/types';
@@ -69,6 +70,11 @@ export function ParamsPanel({ params: p, onChange, model, provider }: Props) {
 
   const set = <K extends keyof GenParams>(k: K, v: GenParams[K]) => onChange((x) => void (x[k] = v));
   const ctx = { p, onChange, provider };
+  // Plafond de « Tokens max » selon le fournisseur / modèle ; une valeur au-delà est ramenée au plafond
+  const tokLimit = maxTokensLimit(provider, model);
+  useEffect(() => {
+    if (p.max_tokens > tokLimit.limit) onChange((x) => void (x.max_tokens = tokLimit.limit));
+  }, [tokLimit.limit, p.max_tokens, onChange]);
 
   return (
     <div>
@@ -115,7 +121,10 @@ export function ParamsPanel({ params: p, onChange, model, provider }: Props) {
         <Slider value={p.top_k} min={0} max={200} step={1} onChange={(v) => set('top_k', v)} />
       </Param>
       <Param c={ctx} k="max_tokens" label={t('Tokens max (réponse)')} hint={t('Longueur maximale de la réponse générée.')}>
-        <Slider value={p.max_tokens} min={16} max={65536} step={16} onChange={(v) => set('max_tokens', v)} />
+        <Slider value={Math.min(p.max_tokens, tokLimit.limit)} min={16} max={tokLimit.limit} step={16} onChange={(v) => set('max_tokens', Math.min(v, tokLimit.limit))} />
+        <div className="hint" data-token-limit={tokLimit.limit}>
+          {t('Plafond actuel : {n} ({src})', { n: tokLimit.limit.toLocaleString('fr-FR'), src: tokLimit.source })}
+        </div>
       </Param>
 
       <div className="section-title">{t('Pénalités')}</div>

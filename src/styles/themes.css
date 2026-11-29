@@ -160,7 +160,49 @@ html[data-decor-on][data-decor-glow] .decor-corner {
   filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 60%, transparent));
 }
 
+/* Coins de cadre ornementés (Belle Époque) aux quatre angles des bulles et des cartes */
+html[data-decor-on][data-decor-frame] :is(.msg.assistant .msg-content, .msg.user .bubble, .card) {
+  background-image: var(--decor-frame-tl), var(--decor-frame-tr), var(--decor-frame-bl), var(--decor-frame-br);
+  background-position: top 3px left 3px, top 3px right 3px, bottom 3px left 3px, bottom 3px right 3px;
+  background-size: 18px 18px;
+  background-repeat: no-repeat;
+}
+
+/* Rivets aux coins des panneaux (Steampunk) */
+html[data-decor-on][data-decor-rivets] :is(.composer, .card, .msg.assistant .msg-content) {
+  background-image:
+    radial-gradient(circle at 8px 8px, rgba(255, 255, 255, 0.55) 0 0.9px, var(--decor-rivet) 1.3px 2.6px, transparent 3.1px),
+    radial-gradient(circle at calc(100% - 8px) 8px, rgba(255, 255, 255, 0.55) 0 0.9px, var(--decor-rivet) 1.3px 2.6px, transparent 3.1px),
+    radial-gradient(circle at 8px calc(100% - 8px), rgba(255, 255, 255, 0.55) 0 0.9px, var(--decor-rivet) 1.3px 2.6px, transparent 3.1px),
+    radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), rgba(255, 255, 255, 0.55) 0 0.9px, var(--decor-rivet) 1.3px 2.6px, transparent 3.1px);
+  background-repeat: no-repeat;
+}
+
 /* ---------- Animation subtile (une par thème, coupée avec l'interrupteur) ---------- */
+.decor-layer[data-anim='flicker'][data-anim-on='top'] .top .anim,
+.decor-layer[data-anim='flicker'][data-anim-on='bottom'] .bottom .anim {
+  transform-origin: bottom center;
+  animation: decor-flicker 3.2s ease-in-out infinite;
+}
+@keyframes decor-flicker {
+  0%,
+  100% {
+    transform: scale(1, 1);
+    opacity: 1;
+  }
+  30% {
+    transform: scale(0.96, 1.05);
+    opacity: 0.92;
+  }
+  55% {
+    transform: scale(1.03, 0.96);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(0.98, 1.02);
+    opacity: 0.95;
+  }
+}
 .decor-layer .anim {
   transform-box: fill-box;
   transform-origin: center;

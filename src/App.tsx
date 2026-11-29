@@ -9,6 +9,7 @@ import { tr } from './i18n';
 import { applyTheme } from './lib/themes';
 import { copyText } from './lib/util';
 import { ThemeDecor } from './components/ThemeDecor';
+import { clampChatWidth } from './store/defaults';
 import { stopGeneration } from './store/engine';
 import { FIRST_LAUNCH, hydrate, useStore } from './store/store';
 import { ChatView } from './views/ChatView';
@@ -30,7 +31,7 @@ function useAppearance() {
       const root = document.documentElement;
       root.dataset.theme = theme;
       root.style.setProperty('--font-size', a.fontSize + 'px');
-      root.style.setProperty('--chat-width', a.chatWidth + 'px');
+      root.style.setProperty('--chat-width', clampChatWidth(a.chatWidth) + 'px');
       root.style.setProperty('--font-code', a.codeFont);
       // Thème décoratif (couleurs, polices, rayons, décorations) ; « Classique » garde l'accent et la police choisis
       applyTheme(root, { themeId: a.decorTheme, mode: theme, decorations: a.decorations, accent: a.accent, uiFont: a.uiFont });

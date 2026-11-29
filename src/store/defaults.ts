@@ -60,6 +60,16 @@ export const DEFAULT_IMAGE: ImageParams = {
   maskId: '',
 };
 
+/** Bornes du réglage « Largeur du fil de discussion » (petits portables → écrans 4K/5K/ultrawide). */
+export const CHAT_WIDTH_MIN = 560;
+export const CHAT_WIDTH_MAX = 4000;
+/** Ramène une largeur enregistrée ou saisie dans les bornes (valeur invalide → largeur par défaut). */
+export function clampChatWidth(v: unknown): number {
+  const n = Math.round(Number(v));
+  if (!Number.isFinite(n)) return 768;
+  return Math.min(CHAT_WIDTH_MAX, Math.max(CHAT_WIDTH_MIN, n));
+}
+
 export interface Appearance {
   theme: 'light' | 'dark' | 'system';
   accent: string;

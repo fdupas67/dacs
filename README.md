@@ -14,7 +14,8 @@ DACS réunit dans une seule interface vos modèles locaux (Ollama) et vos fourni
 - **Assistant de configuration** — un assistant pas à pas détecte et configure vos connexions (Ollama, clés API, ComfyUI) sans toucher à un fichier de config à la main
 - **Comparateur de modèles** — envoyez le même prompt à plusieurs modèles et comparez les réponses côte à côte
 - **Atelier de prompts** — un espace dédié pour construire et affiner vos prompts avant génération
-- **Thèmes décoratifs** — 8 thèmes visuels pour personnaliser l'interface
+- **Thèmes décoratifs** — 11 thèmes visuels pour personnaliser l'interface (Halloween, Noël, Kawaii, Rose Glam, Tech, Futur, Léonard de Vinci, Love Forever, Belle Époque, Gothique, Steampunk)
+- **Tokens max adaptés au fournisseur** — le plafond du réglage « Tokens max (réponse) » suit le fournisseur choisi (OpenAI 16 384, Claude 128 000, Gemini 8 192, compatible OpenAI 32 768, Ollama jusqu'à 1 048 576 ou le contexte réel du modèle)
 - **Installable (PWA)** — ajoutez DACS à votre écran d'accueil comme une vraie application
 - **Export / import de configuration** — sauvegardez ou transférez tous vos réglages en un clic
 

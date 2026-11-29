@@ -40,26 +40,45 @@ export function Switch({ checked, onChange, label, disabled }: { checked: boolea
   );
 }
 
-/** Curseur + champ numérique synchronisés. */
-export function Slider({ value, onChange, min, max, step = 1, disabled }: { value: number; onChange: (v: number) => void; min: number; max: number; step?: number; disabled?: boolean }) {
+/**
+ * Curseur + champ numérique synchronisés.
+ * clampInput : le champ accepte toute valeur saisie dans [min, max] (sans arrondi au pas du curseur) ;
+ * une valeur hors bornes est ramenée à la borne la plus proche en quittant le champ (ou avec Entrée).
+ */
+export function Slider({ value, onChange, min, max, step = 1, disabled, clampInput, inputWidth }: { value: number; onChange: (v: number) => void; min: number; max: number; step?: number; disabled?: boolean; clampInput?: boolean; inputWidth?: number }) {
   const [text, setText] = useState(String(value));
   useEffect(() => setText(String(value)), [value]);
+  const commit = () => {
+    const n = Number(text);
+    if (clampInput && text !== '' && !isNaN(n)) {
+      const c = Math.min(max, Math.max(min, Math.round(n)));
+      if (c !== value) onChange(c);
+      setText(String(c));
+      return;
+    }
+    setText(String(value));
+  };
   return (
     <div className="slider-row">
-      <input type="range" min={min} max={max} step={step} value={value} disabled={disabled} onChange={(e) => onChange(Number(e.target.value))} />
+      <input type="range" min={min} max={max} step={step} value={Math.min(max, Math.max(min, value))} disabled={disabled} onChange={(e) => onChange(Number(e.target.value))} />
       <input
         className="input"
         type="number"
         min={min}
-        step={step}
+        max={clampInput ? max : undefined}
+        step={clampInput ? 1 : step}
         value={text}
         disabled={disabled}
+        style={inputWidth ? { width: inputWidth } : undefined}
         onChange={(e) => {
           setText(e.target.value);
           const n = Number(e.target.value);
-          if (e.target.value !== '' && !isNaN(n)) onChange(n);
+          if (e.target.value === '' || isNaN(n)) return;
+          // Avec bornes : seules les valeurs déjà dans la plage s'appliquent pendant la frappe
+          if (!clampInput || (n >= min && n <= max)) onChange(clampInput ? Math.round(n) : n);
         }}
-        onBlur={() => setText(String(value))}
+        onKeyDown={(e) => clampInput && e.key === 'Enter' && (e.currentTarget as HTMLInputElement).blur()}
+        onBlur={commit}
       />
     </div>
   );

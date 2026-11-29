@@ -5,10 +5,22 @@
  */
 import { useT } from '../i18n';
 import type { Conversation } from '../providers/types';
+import { schedulePreload } from '../lib/ollamaLoad';
 import { skillOf } from '../lib/skills';
 import { allChatModels, effectiveModelRef, useStore } from '../store/store';
 import { Icon } from './Icon';
 import { MenuButton, type MenuItem } from './ui';
+
+/** Active (ou désactive avec null) un skill dans une conversation — mécanisme commun au sélecteur et au menu « / ». */
+export function activateSkill(id: string | null, convId: string, t: (s: string, v?: Record<string, string | number>) => string) {
+  const s = useStore.getState();
+  const sk = id ? s.settings.skills.find((x) => x.id === id) : null;
+  s.updateConversation(convId, (c) => {
+    c.skillId = sk?.id;
+    c.skillName = sk?.name;
+  });
+  if (sk) s.toast(t('Skill « {name} » activé : ses instructions guident les prochaines réponses.', { name: sk.name }), 'info');
+}
 
 export function SkillPicker({ conv, ensureConv }: { conv: Conversation | null; ensureConv: () => string }) {
   const t = useT();
@@ -18,15 +30,7 @@ export function SkillPicker({ conv, ensureConv }: { conv: Conversation | null; e
   // Skill supprimé de la bibliothèque : la conversation garde son nom en mémoire
   const missing = !active && conv?.skillId ? conv.skillName || t('skill supprimé') : '';
 
-  const setSkill = (id: string | null) => {
-    const sk = id ? skills.find((x) => x.id === id) : null;
-    const cid = conv?.id || ensureConv();
-    s.updateConversation(cid, (c) => {
-      c.skillId = sk?.id;
-      c.skillName = sk?.name;
-    });
-    if (sk) s.toast(t('Skill « {name} » activé : ses instructions guident les prochaines réponses.', { name: sk.name }), 'info');
-  };
+  const setSkill = (id: string | null) => activateSkill(id, conv?.id || ensureConv(), t);
 
   const items = (): MenuItem[] => {
     const out: MenuItem[] = [{ label: t('Aucun skill'), icon: !conv?.skillId ? 'check' : 'x', onClick: () => setSkill(null) }];
@@ -67,6 +71,7 @@ export function SkillPicker({ conv, ensureConv }: { conv: Conversation | null; e
           onClick={() => {
             const cid = conv?.id || ensureConv();
             s.updateConversation(cid, (c) => void (c.model = active!.model!));
+            schedulePreload(s.settings.providers.find((p) => p.id === rec.providerId), rec.id);
             s.toast(t('Modèle changé pour {m}', { m: rec.name }), 'success');
           }}
         >

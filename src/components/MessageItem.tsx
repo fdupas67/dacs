@@ -13,6 +13,7 @@ import { allChatModels, useStore } from '../store/store';
 import { messageExportItems } from './exportItems';
 import { Icon } from './Icon';
 import { Markdown } from './Markdown';
+import { ModelLoading } from './ModelLoading';
 import { Lightbox, MenuButton, type MenuItem } from './ui';
 
 const ERROR_TITLES: Record<string, string> = {
@@ -202,13 +203,16 @@ export const MessageItem = memo(function MessageItem({ convId, msg, isLast, stre
           </div>
         ) : (
           live &&
-          !msg.reasoning && (
+          !msg.reasoning &&
+          (msg.loadingModel ? (
+            <ModelLoading since={msg.createdAt} />
+          ) : (
             <div className="typing" aria-label={t('Génération…')}>
               <span />
               <span />
               <span />
             </div>
-          )
+          ))
         )}
         {msg.toolCalls?.map((tc) => (
           <span key={tc.id} className="tool-call" title={tc.arguments}>
@@ -217,14 +221,21 @@ export const MessageItem = memo(function MessageItem({ convId, msg, isLast, stre
         ))}
         {msg.images && msg.images.length > 0 && (
           <div className="gen-images">
-            {msg.images.map((src, i) => (
+            {msg.images.map((src, i) =>
+              src.startsWith('dacs-img:') ? (
+                // Fichier d'image introuvable dans le stockage (effacé par le navigateur ou autre adresse)
+                <div key={i} className="hint" style={{ padding: 12, border: '1px dashed var(--border)', borderRadius: 'var(--radius)' }}>
+                  {t('Image introuvable dans le stockage de ce navigateur.')}
+                </div>
+              ) : (
               <div key={i} style={{ position: 'relative' }}>
                 <img src={src} alt={`image ${i + 1}`} onClick={() => setZoom(src)} />
                 <button className="icon-btn sm" style={{ position: 'absolute', top: 6, right: 6, background: 'var(--surface)' }} title={t('Télécharger')} onClick={() => downloadDataUrl(`image-${i + 1}.png`, src)}>
                   <Icon name="download" size={14} />
                 </button>
               </div>
-            ))}
+              ),
+            )}
           </div>
         )}
         {msg.error && msg.errorKind !== 'aborted' && (

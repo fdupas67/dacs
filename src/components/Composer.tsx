@@ -12,6 +12,7 @@ import type { Attachment, Conversation, GenParams, ModelInfo } from '../provider
 import { estimateContext, generateImageInChat, sendMessage, stopGeneration } from '../store/engine';
 import { useStore } from '../store/store';
 import { Icon } from './Icon';
+import { activateSkill } from './SkillPicker';
 
 interface Props {
   conv: Conversation | null;
@@ -32,8 +33,28 @@ export function Composer({ conv, model, params, ensureConv }: Props) {
   const [drag, setDrag] = useState(false);
   const [busy, setBusy] = useState(false);
   const [slashIdx, setSlashIdx] = useState(0);
+  /** Position du curseur dans le texte (pour savoir si on tape un « / » de menu). */
+  const [caret, setCaret] = useState(0);
+  /** « / » dont le menu a été fermé avec Échap (position + texte avant) : il ne se rouvre pas pour ce « / ». */
+  const [slashDismissed, setSlashDismissed] = useState<string | null>(null);
+  const pendingCaret = useRef<number | null>(null);
+  const skills = useStore((s) => s.settings.skills);
   const ta = useRef<HTMLTextAreaElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+
+  // Menu « / » : oublie la fermeture par Échap dès que le « / » n'est plus là
+  const slashStart = /(^|\s)\/([^\s/]*)$/.exec(text.slice(0, caret)) ? text.slice(0, caret).lastIndexOf('/') : -1;
+  useEffect(() => {
+    if (slashStart < 0 && slashDismissed !== null) setSlashDismissed(null);
+  }, [slashStart, slashDismissed]);
+  // Replace le curseur après le retrait de « /recherche » (choix d'un skill)
+  useEffect(() => {
+    if (pendingCaret.current === null || !ta.current) return;
+    const p = pendingCaret.current;
+    pendingCaret.current = null;
+    ta.current.setSelectionRange(p, p);
+    setCaret(p);
+  }, [text]);
 
   // Hauteur automatique
   useEffect(() => {
@@ -51,7 +72,11 @@ export function Composer({ conv, model, params, ensureConv }: Props) {
     const f = () => ta.current?.focus();
     window.addEventListener('studio:focus-composer', f);
     const ins = (e: Event) => {
-      setText((x) => x + (e as CustomEvent).detail);
+      setText((x) => {
+        const v = x + (e as CustomEvent).detail;
+        setCaret(v.length);
+        return v;
+      });
       ta.current?.focus();
     };
     window.addEventListener('studio:insert', ins);
@@ -81,8 +106,44 @@ export function Composer({ conv, model, params, ensureConv }: Props) {
     setBusy(false);
   }
 
-  const slashOpen = text.startsWith('/') && !text.includes(' ') && !text.startsWith('/erreur');
-  const slashItems = slashOpen ? prompts.filter((p) => p.name.toLowerCase().includes(text.slice(1).toLowerCase()) || p.id.includes(text.slice(1).toLowerCase())) : [];
+  /*
+   * Menu « / » : s'ouvre quand le mot sous le curseur commence par « / » au début du message ou
+   * après un espace (jamais au milieu d'un mot, d'une adresse « http:// » ou d'un chemin « A/B »).
+   * Il liste les skills (filtrés en direct), puis, en début de message, la bibliothèque de prompts.
+   */
+  const slash = useMemo(() => {
+    const before = text.slice(0, caret);
+    const m = /(^|\s)\/([^\s/]*)$/.exec(before);
+    return m ? { start: before.length - m[2].length - 1, query: m[2] } : null;
+  }, [text, caret]);
+  // Clé du « / » courant : sa position et le texte qui le précède (un autre « / » rouvre le menu)
+  const slashKey = slash ? `${slash.start}|${text.slice(0, slash.start)}` : null;
+  const menuOpen = !!slash && slashDismissed !== slashKey;
+  const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const skillItems = useMemo(() => {
+    if (!menuOpen || !slash) return [];
+    const q = norm(slash.query);
+    return [...skills].filter((x) => !q || norm(x.name).includes(q) || norm(x.description).includes(q)).sort((a, b) => a.name.localeCompare(b.name));
+  }, [menuOpen, slash, skills]);
+  // Prompts (comportement existant) : seulement pour un « / » en tout début de message
+  const slashItems = menuOpen && slash?.start === 0 && !text.startsWith('/erreur') ? prompts.filter((p) => p.name.toLowerCase().includes(slash.query.toLowerCase()) || p.id.includes(slash.query.toLowerCase())) : [];
+  const menuCount = skillItems.length + slashItems.length;
+
+  /** Choisit un skill du menu « / » : retire « /recherche » du message et active le skill. */
+  function applySkill(i: number) {
+    const sk = skillItems[i];
+    if (!sk || !slash) return;
+    const next = text.slice(0, slash.start) + text.slice(caret).replace(/^ /, '');
+    setText(next);
+    pendingCaret.current = slash.start;
+    activateSkill(sk.id, ensureConv(), t);
+    ta.current?.focus();
+  }
+
+  function applyMenu(i: number) {
+    if (i < skillItems.length) applySkill(i);
+    else applyPrompt(i - skillItems.length);
+  }
 
   function applyPrompt(i: number) {
     const p = slashItems[i];
@@ -97,7 +158,11 @@ export function Composer({ conv, model, params, ensureConv }: Props) {
       });
       useStore.getState().toast(`${t('Persona appliquée')} : ${p.name}`, 'success');
       setText('');
-    } else setText(p.content);
+      setCaret(0);
+    } else {
+      setText(p.content);
+      setCaret(p.content.length);
+    }
     ta.current?.focus();
   }
 
@@ -107,6 +172,7 @@ export function Composer({ conv, model, params, ensureConv }: Props) {
     const id = ensureConv();
     const content = text.trim();
     setText('');
+    setCaret(0);
     setAtts([]);
     sendMessage(id, content, atts);
   }
@@ -119,20 +185,26 @@ export function Composer({ conv, model, params, ensureConv }: Props) {
   }
 
   function onKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
-    if (slashItems.length) {
+    if (menuOpen && e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      setSlashDismissed(slashKey);
+      return;
+    }
+    if (menuOpen && menuCount) {
       if (e.key === 'ArrowDown') {
         e.preventDefault();
-        setSlashIdx((i) => (i + 1) % slashItems.length);
+        setSlashIdx((i) => (i + 1) % menuCount);
         return;
       }
       if (e.key === 'ArrowUp') {
         e.preventDefault();
-        setSlashIdx((i) => (i - 1 + slashItems.length) % slashItems.length);
+        setSlashIdx((i) => (i - 1 + menuCount) % menuCount);
         return;
       }
-      if (e.key === 'Enter' || e.key === 'Tab') {
+      if ((e.key === 'Enter' && !e.nativeEvent.isComposing) || e.key === 'Tab') {
         e.preventDefault();
-        applyPrompt(slashIdx);
+        applyMenu(Math.min(slashIdx, menuCount - 1));
         return;
       }
     }
@@ -165,16 +237,46 @@ export function Composer({ conv, model, params, ensureConv }: Props) {
         }}
       >
         {drag && <div className="drop-overlay">{t('Déposez vos fichiers ici (images, PDF, texte…)')}</div>}
-        {slashItems.length > 0 && (
-          <div className="slash-menu" role="listbox">
-            <div className="menu-label">{t('Bibliothèque de prompts')}</div>
-            {slashItems.map((p, i) => (
-              <button key={p.id} className={`menu-item ${i === slashIdx ? 'focus' : ''}`} onMouseEnter={() => setSlashIdx(i)} onClick={() => applyPrompt(i)}>
-                <span>{p.icon}</span>
-                <span className="grow ellipsis">{p.name}</span>
-                <span className="badge">{p.kind === 'persona' ? t('persona') : t('prompt')}</span>
-              </button>
-            ))}
+        {menuOpen && (
+          <div className="slash-menu" role="listbox" aria-label={t('Skills et prompts')} data-slash-menu>
+            <div className="menu-label">{t('Skills')}</div>
+            {skillItems.length ? (
+              skillItems.map((sk, i) => (
+                <button
+                  key={sk.id}
+                  type="button"
+                  role="option"
+                  aria-selected={i === slashIdx}
+                  className={`menu-item slash-skill ${i === slashIdx ? 'focus' : ''}`}
+                  data-slash-skill={sk.name}
+                  onMouseEnter={() => setSlashIdx(i)}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => applySkill(i)}
+                >
+                  <Icon name="skill" size={16} />
+                  <span className="grow slash-skill-text">
+                    <span className="slash-skill-name">{sk.name}</span>
+                    {sk.description && <span className="slash-skill-desc">{sk.description}</span>}
+                  </span>
+                  {sk.domain && <span className="badge hide-mobile">{sk.domain}</span>}
+                </button>
+              ))
+            ) : (
+              <div className="slash-empty" data-slash-empty>
+                {t('Aucun skill trouvé')}
+              </div>
+            )}
+            {slashItems.length > 0 && <div className="menu-label">{t('Bibliothèque de prompts')}</div>}
+            {slashItems.map((p, j) => {
+              const i = skillItems.length + j;
+              return (
+                <button key={p.id} type="button" role="option" aria-selected={i === slashIdx} className={`menu-item ${i === slashIdx ? 'focus' : ''}`} onMouseEnter={() => setSlashIdx(i)} onMouseDown={(e) => e.preventDefault()} onClick={() => applyPrompt(j)}>
+                  <span>{p.icon}</span>
+                  <span className="grow ellipsis">{p.name}</span>
+                  <span className="badge">{p.kind === 'persona' ? t('persona') : t('prompt')}</span>
+                </button>
+              );
+            })}
           </div>
         )}
         {atts.length > 0 && (
@@ -201,11 +303,13 @@ export function Composer({ conv, model, params, ensureConv }: Props) {
           ref={ta}
           value={text}
           rows={1}
-          placeholder={model ? t('Écrivez à {name}… (tapez / pour les prompts)', { name: model.name }) : t('Choisissez un modèle puis écrivez votre message…')}
+          placeholder={model ? t('Écrivez à {name}… (tapez / pour les skills et les prompts)', { name: model.name }) : t('Choisissez un modèle puis écrivez votre message…')}
           onChange={(e) => {
             setText(e.target.value);
+            setCaret(e.target.selectionStart ?? e.target.value.length);
             setSlashIdx(0);
           }}
+          onSelect={(e) => setCaret((e.target as HTMLTextAreaElement).selectionStart ?? 0)}
           onKeyDown={onKeyDown}
           onPaste={(e) => {
             const files = Array.from(e.clipboardData.files);
@@ -226,7 +330,16 @@ export function Composer({ conv, model, params, ensureConv }: Props) {
               <Icon name="image" />
             </button>
           )}
-          <button className="icon-btn" title={t('Insérer un prompt de la bibliothèque')} onClick={() => setText('/')}>
+          <button
+            className="icon-btn"
+            title={t('Choisir un skill ou insérer un prompt de la bibliothèque')}
+            onClick={() => {
+              setText('/');
+              setCaret(1);
+              setSlashDismissed(null);
+              ta.current?.focus();
+            }}
+          >
             <Icon name="book" />
           </button>
           <button className={`icon-btn ${params.toolsEnabled ? 'active' : ''}`} title={t('Outils (function calling)') + (params.toolsEnabled ? ' ✓' : '')} onClick={() => useStore.getState().set({ paramsOpen: true })}>

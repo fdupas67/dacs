@@ -2,7 +2,7 @@
  * Rendu Markdown complet : GFM (tableaux, cases, barré), maths LaTeX (KaTeX),
  * blocs de code avec coloration syntaxique (highlight.js) et bouton copier.
  */
-import { memo, useState, type ReactNode } from 'react';
+import { memo, useEffect, useRef, useState, type ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import rehypeHighlight from 'rehype-highlight';
 import rehypeKatex from 'rehype-katex';
@@ -57,6 +57,41 @@ function CodeBlock({ children, className }: { children: ReactNode; className?: s
   );
 }
 
+/**
+ * Tableau dans un conteneur à défilement horizontal. Une ombre apparaît sur le bord gauche et/ou
+ * droit seulement quand le tableau déborde vraiment (écrans étroits) : sur grand écran, rien ne change.
+ */
+function ScrollTable({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ left: false, right: false });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      const left = max > 1 && el.scrollLeft > 1;
+      const right = max > 1 && el.scrollLeft < max - 1;
+      setEdges((e) => (e.left === left && e.right === right ? e : { left, right }));
+    };
+    update();
+    el.addEventListener('scroll', update, { passive: true });
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    ro?.observe(el);
+    if (el.firstElementChild) ro?.observe(el.firstElementChild);
+    return () => {
+      el.removeEventListener('scroll', update);
+      ro?.disconnect();
+    };
+  }, []);
+  return (
+    <div className={`table-outer ${edges.left ? 'shadow-left' : ''} ${edges.right ? 'shadow-right' : ''}`}>
+      <div className="table-wrap" ref={ref}>
+        <table>{children}</table>
+      </div>
+    </div>
+  );
+}
+
 /** Les modèles écrivent souvent \( \) et \[ \] : on convertit en $ et $$ pour remark-math. */
 function normalizeMath(s: string) {
   return s.replace(/\\\[([\s\S]+?)\\\]/g, (_, m) => `\n$$\n${m}\n$$\n`).replace(/\\\(([\s\S]+?)\\\)/g, (_, m) => `$${m}$`);
@@ -73,11 +108,7 @@ export const Markdown = memo(function Markdown({ text }: { text: string }) {
             const child: any = Array.isArray(children) ? children[0] : children;
             return <CodeBlock className={child?.props?.className}>{child?.props?.children}</CodeBlock>;
           },
-          table: ({ children }) => (
-            <div className="table-wrap">
-              <table>{children}</table>
-            </div>
-          ),
+          table: ({ children }) => <ScrollTable>{children}</ScrollTable>,
           a: ({ href, children }) => (
             <a href={href} target="_blank" rel="noreferrer noopener">
               {children}

@@ -9,10 +9,11 @@ import { presetOf } from '../providers/presets';
 import { chatAdapterOf, imageAdapterOf, providerFromPreset } from '../providers/registry';
 import type { Conversation, GalleryImage, GenParams, ModelInfo, ProviderConfig, RefImage } from '../providers/types';
 import { makeRef, parseRef } from '../providers/types';
-import { idb } from '../lib/db';
+import { idb, storageEstimate } from '../lib/db';
+import { collectGarbage, dehydrateConversation, dehydrateGalleryImage, hasInlineImages, hydrateConversation, hydrateGalleryImage } from '../lib/imageStore';
 import { log } from '../lib/logs';
 import { uid } from '../lib/util';
-import { defaultSettings, type Settings } from './defaults';
+import { clampChatWidth, defaultSettings, type Settings } from './defaults';
 
 const SETTINGS_KEY = 'dacs:settings';
 /** Ancienne clé (avant le renommage en DACS) : relue une fois pour ne rien perdre. */
@@ -169,7 +170,8 @@ export function mergeWithDefaults(s: any): Settings {
       // Anciennes sauvegardes sans « size » : on la déduit de la largeur/hauteur enregistrées
       size: s.imageDefaults?.size || (s.imageDefaults?.width ? sizeFromDims(s.imageDefaults.width, s.imageDefaults.height) : def.imageDefaults.size),
     },
-    appearance: { ...def.appearance, ...s.appearance },
+    // Largeur du fil : valeur enregistrée conservée (même au-delà de 1600 px), seulement ramenée dans les bornes
+    appearance: { ...def.appearance, ...s.appearance, chatWidth: clampChatWidth(s.appearance?.chatWidth ?? def.appearance.chatWidth) },
     behavior: { ...def.behavior, ...s.behavior },
     advanced: { ...def.advanced, ...s.advanced },
     modelOverrides: { ...(s.modelOverrides || {}) },
@@ -251,12 +253,77 @@ function scheduleSave() {
     for (const id of ids) {
       const c = conversations[id];
       try {
-        if (c) await idb.set('conversations', id, c);
+        // Images enregistrées à part (Blob) ; la conversation ne garde que leurs références
+        if (c) await idb.set('conversations', id, await dehydrateConversation(c, reportStorageError));
       } catch (e) {
         log('error', 'Sauvegarde IndexedDB impossible', String(e));
+        reportStorageError(e);
       }
     }
+    scheduleImageCleanup();
   }, 400);
+}
+
+/** Écriture refusée par le navigateur (stockage plein…) : message clair, au plus une fois toutes les 30 s. */
+let lastStorageWarning = 0;
+export function reportStorageError(e: unknown) {
+  log('error', 'Stockage du navigateur : écriture refusée', String((e as any)?.message || e));
+  if (Date.now() - lastStorageWarning < 30000) return;
+  lastStorageWarning = Date.now();
+  const full = /quota|space|full|plein/i.test(String((e as any)?.name || '') + String((e as any)?.message || ''));
+  useStore
+    .getState()
+    .toast(
+      full
+        ? "Stockage du navigateur plein : la dernière image ou conversation n'a pas pu être enregistrée. Elle reste affichée pour cette session ; exportez une sauvegarde puis libérez de la place (Réglages → Données)."
+        : "Le navigateur a refusé d'enregistrer des données (images ou conversation). Elles restent affichées pour cette session ; exportez une sauvegarde par précaution (Réglages → Données).",
+      'error',
+    );
+}
+
+/** Avertit (une fois par session) quand l'espace de stockage du site est presque plein. */
+let quotaChecked = 0;
+async function checkQuota() {
+  if (Date.now() - quotaChecked < 60000) return;
+  quotaChecked = Date.now();
+  const est = await storageEstimate();
+  if (est && est.quota && est.usage / est.quota > 0.9) {
+    useStore.getState().toast(`Stockage du navigateur presque plein (${Math.round((100 * est.usage) / est.quota)} %). Exportez une sauvegarde et supprimez des images ou conversations inutiles (Réglages → Données).`, 'error');
+  }
+}
+
+/**
+ * Nettoyage des fichiers d'images orphelins (image ou conversation supprimée). Jamais avant la fin
+ * du chargement initial, pour ne rien effacer qui ne serait pas encore relu.
+ */
+let hydrated = false;
+let cleanupTimer: ReturnType<typeof setTimeout> | undefined;
+export function scheduleImageCleanup(delay = 4000) {
+  if (!hydrated) return;
+  clearTimeout(cleanupTimer);
+  cleanupTimer = setTimeout(async () => {
+    const { conversations, gallery } = useStore.getState();
+    const inUse: string[] = [];
+    for (const c of Object.values(conversations)) for (const m of c.messages) if (m.images) inUse.push(...m.images);
+    for (const g of gallery) inUse.push(g.dataUrl);
+    try {
+      const n = await collectGarbage(inUse);
+      if (n) log('info', `${n} fichier(s) d'image orphelin(s) supprimé(s) du stockage`);
+    } catch (e) {
+      log('error', "Nettoyage des images impossible", String(e));
+    }
+  }, delay);
+}
+
+/** Enregistre une fiche de galerie (image stockée à part). */
+async function saveGalleryImage(g: GalleryImage) {
+  try {
+    await idb.set('gallery', g.id, await dehydrateGalleryImage(g, reportStorageError));
+    checkQuota();
+  } catch (e) {
+    log('error', 'Galerie : sauvegarde impossible', String(e));
+    reportStorageError(e);
+  }
 }
 
 export const useStore = create<State>((set, get) => ({
@@ -390,17 +457,20 @@ export const useStore = create<State>((set, get) => ({
       return { conversations: rest, activeId: st.activeId === id ? null : st.activeId };
     });
     await idb.del('conversations', id);
+    // Ses images disparaissent aussi du stockage (sauf celles encore dans la galerie ou ailleurs)
+    scheduleImageCleanup(500);
   },
 
   selectConversation: (id) => set((st) => ({ activeId: id, view: 'chat', sidebarOpen: window.innerWidth <= 900 ? false : st.sidebarOpen })),
 
   addImages: (imgs) => {
     set((s) => ({ gallery: [...imgs, ...s.gallery] }));
-    imgs.forEach((i) => idb.set('gallery', i.id, i).catch((e) => log('error', 'Galerie : sauvegarde impossible', String(e))));
+    imgs.forEach((i) => saveGalleryImage(i));
   },
   removeImage: (id) => {
     set((s) => ({ gallery: s.gallery.filter((g) => g.id !== id) }));
-    idb.del('gallery', id);
+    idb.del('gallery', id).catch(() => {});
+    scheduleImageCleanup(500);
   },
   /** Ajoute une image à la bibliothèque de références (IndexedDB) et renvoie son id. */
   addRefImage: (dataUrl, name) => {
@@ -428,7 +498,7 @@ export const useStore = create<State>((set, get) => ({
   updateImage: (id, patch) => {
     let updated: GalleryImage | undefined;
     set((s) => ({ gallery: s.gallery.map((g) => (g.id === id ? (updated = { ...g, ...patch }) : g)) }));
-    if (updated) idb.set('gallery', id, updated).catch((e) => log('error', 'Galerie : sauvegarde impossible', String(e)));
+    if (updated) saveGalleryImage(updated);
   },
 }));
 
@@ -441,7 +511,11 @@ export async function hydrate() {
     const refImages: Record<string, RefImage> = {};
     for (const r of refs) if (r?.id) refImages[r.id] = r;
     const map: Record<string, Conversation> = {};
-    for (const c of convs) {
+    const toMigrate: string[] = [];
+    for (const raw of convs) {
+      // Ancien format (images en ligne dans la conversation) : migré vers le stockage des fichiers
+      if (hasInlineImages(raw)) toMigrate.push(raw.id);
+      const c = await hydrateConversation(raw);
       // Conversation qui utilisait un fournisseur en double fusionné : on la rattache à celui conservé
       const pid = c.model ? c.model.split('::')[0] : '';
       if (pid && providerAliases[pid]) {
@@ -450,9 +524,22 @@ export async function hydrate() {
       }
       map[c.id] = c;
     }
-    gallery.sort((a, b) => b.createdAt - a.createdAt);
-    useStore.setState({ conversations: map, gallery, refImages, loaded: true });
+    const galleryOld = gallery.filter((g) => g?.dataUrl?.startsWith('data:'));
+    const galleryFull = await Promise.all(gallery.map(hydrateGalleryImage));
+    galleryFull.sort((a, b) => b.createdAt - a.createdAt);
+    useStore.setState({ conversations: map, gallery: galleryFull, refImages, loaded: true });
+    hydrated = true;
+    // Migration (premier lancement de la nouvelle version) : chaque image est réenregistrée comme
+    // fichier, puis la fiche ne garde que sa référence ; en cas d'échec, l'ancienne fiche reste intacte
+    if (toMigrate.length || galleryOld.length) {
+      log('info', `Migration des images : ${toMigrate.length} conversation(s), ${galleryOld.length} image(s) de galerie`);
+      toMigrate.forEach((id) => dirty.add(id));
+      for (const g of galleryOld) await saveGalleryImage(g);
+    }
     if (dirty.size) scheduleSave();
+    scheduleImageCleanup(8000);
+    // Demande au navigateur de ne pas effacer ces données en cas de manque de place (si possible)
+    navigator.storage?.persist?.().catch(() => {});
   } catch (e) {
     log('error', 'IndexedDB indisponible', String(e));
     useStore.setState({ loaded: true });
@@ -539,6 +626,13 @@ export function corsHint(p?: ProviderConfig): string {
   }
 }
 
+/** Conseil ajouté quand l'API refuse le nombre de tokens demandé (modèle plus limité que le plafond de son fournisseur). */
+function tokenLimitHint(raw: string): string {
+  return /max[_ ]?(completion_|output_)?tokens|maxOutputTokens|num_predict|too many tokens|maximum (number of )?(output )?tokens|tokens? (limit|exceed)/i.test(raw)
+    ? ' → Ce modèle accepte moins de tokens de réponse que le plafond de son fournisseur : baissez « Tokens max (réponse) » dans les paramètres de génération de la conversation (bouton en haut à droite du chat), puis renvoyez le message.'
+    : '';
+}
+
 /** Message d'erreur clair selon le type d'erreur et le fournisseur concerné (s'il est connu). */
 export function describeError(e: any, provider?: ProviderConfig): string {
   const kind = e?.kind;
@@ -561,14 +655,14 @@ export function describeError(e: any, provider?: ProviderConfig): string {
     case 'badrequest':
       // Message du fournisseur en premier : c'est lui qui dit quelle valeur (taille, qualité…) est refusée
       // Le conseil taille/qualité ne vaut que pour les API d'images en ligne (OpenAI, Imagen, Flux)
-      return `${provider ? provider.name : "L'API"} a refusé la requête : ${raw}${provider && ['openai-images', 'imagen', 'flux-bfl'].includes(provider.adapter) ? ' (vérifiez la taille, la qualité ou les autres paramètres choisis).' : ''}`;
+      return `${provider ? provider.name : "L'API"} a refusé la requête : ${raw}${provider && ['openai-images', 'imagen', 'flux-bfl'].includes(provider.adapter) ? ' (vérifiez la taille, la qualité ou les autres paramètres choisis).' : ''}${tokenLimitHint(raw)}`;
     case 'server':
       // Sans code HTTP, c'est une erreur rapportée par le fournisseur lui-même (ex. rendu ComfyUI) : on l'affiche telle quelle
       return e.status ? `Erreur du serveur du fournisseur (${e.status}). Réessayez plus tard. Détail : ${raw}` : `${who}${raw}`;
     case 'aborted':
       return 'Génération arrêtée.';
     default:
-      return raw;
+      return raw + tokenLimitHint(raw);
   }
 }
 

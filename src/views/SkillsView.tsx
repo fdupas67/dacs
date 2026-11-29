@@ -8,11 +8,33 @@ import { Icon } from '../components/Icon';
 import { Markdown } from '../components/Markdown';
 import { MenuButton, Modal, type MenuItem } from '../components/ui';
 import { useT } from '../i18n';
-import { parseSkillMd, skillToMd, splitPastedSkills, type ParsedSkill, type Skill } from '../lib/skills';
-import { download, slug, uid } from '../lib/util';
+import { exportSkillsZip, mergeImportedSkills, readSkillEntries, sameSkillName, unzipTextEntries, type ArchivedSkill, type ConflictChoice, type ImportItem } from '../lib/skillArchive';
+import { parseSkillMd, skillToMd, splitPastedSkills, type ParsedSkill, type Skill, type SkillReference } from '../lib/skills';
+import { download, formatBytes, slug, uid } from '../lib/util';
 import { allChatModels, useStore } from '../store/store';
 
 const NO_DOMAIN = '';
+
+/** Comparaison de noms de skills (casse, accents et espaces ignorés). */
+const sameName = sameSkillName;
+
+/** Export en archive .zip (tout, un domaine ou un skill) avec message de confirmation. */
+function exportZip(list: Skill[], portee: 'tout' | 'domaine' | 'skill', label: string, t: (s: string, v?: Record<string, string | number>) => string) {
+  const st = useStore.getState();
+  if (!list.length) {
+    st.toast(t('Aucun skill à exporter.'), 'info');
+    return;
+  }
+  try {
+    // Seuls les skills et les domaines sont lus : ni clé API, ni adresse, ni conversation
+    const { count, size } = exportSkillsZip(list, st.settings.skillDomains, portee, label);
+    st.toast(t('{n} skill(s) exporté(s) dans une archive .zip ({size}).', { n: count, size: formatBytes(size) }), 'success');
+  } catch (e) {
+    st.toast(t('Export impossible : ') + (e as Error).message, 'error');
+  }
+}
+
+const newRefId = () => 'ref-' + uid() + Math.random().toString(36).slice(2, 5);
 
 /** Ajoute un domaine s'il n'existe pas encore (renvoie son nom nettoyé). */
 function addDomain(name: string): string {
@@ -104,8 +126,132 @@ function exportSkill(sk: Pick<Skill, 'name' | 'description' | 'instructions' | '
 
 const blankSkill = (domain = ''): Skill => ({ id: 'skill-' + uid(), name: '', description: '', domain, instructions: '', updatedAt: 0 });
 
+/** Choix du skill parent pour transformer un skill en fichier de référence de ce parent. */
+function AttachModal({ skill, onClose, onDone }: { skill: Skill; onClose: () => void; onDone: (parentId: string) => void }) {
+  const t = useT();
+  const s = useStore();
+  const { skills, skillDomains } = s.settings;
+  const [parent, setParent] = useState('');
+  const others = skills.filter((x) => x.id !== skill.id);
+  const domains = [...skillDomains, ...new Set(others.map((x) => x.domain).filter((d) => d && !skillDomains.includes(d))), ''];
+  const attach = () => {
+    const p = skills.find((x) => x.id === parent);
+    if (!p) return;
+    const moved: SkillReference[] = [
+      { id: newRefId(), name: skill.name, content: skill.instructions, addedAt: Date.now() },
+      // Ses propres fichiers de référence suivent aussi
+      ...(skill.references || []).map((r) => ({ ...r, id: newRefId() })),
+    ];
+    s.updateSettings((st) => {
+      const target = st.skills.find((x) => x.id === parent);
+      if (!target) return;
+      target.references = [...(target.references || []), ...moved];
+      target.updatedAt = Date.now();
+      st.skills = st.skills.filter((x) => x.id !== skill.id);
+    });
+    s.toast(t('« {a} » est maintenant un fichier de référence de « {b} ».', { a: skill.name, b: p.name }), 'success');
+    onDone(parent);
+  };
+  return (
+    <Modal
+      title={t('Rattacher à un skill…')}
+      icon="skill"
+      onClose={onClose}
+      footer={
+        <>
+          <button className="btn" onClick={onClose}>
+            {t('Annuler')}
+          </button>
+          <button className="btn primary" disabled={!parent} onClick={attach} data-action="attach-confirm">
+            <Icon name="check" size={14} /> {t('Rattacher')}
+          </button>
+        </>
+      }
+    >
+      <p style={{ marginTop: 0 }}>
+        {t('« {name} » deviendra un fichier de référence du skill choisi : il ne sera plus listé comme skill, et son contenu sera envoyé au modèle seulement quand ce skill parent est actif.', { name: skill.name })}
+      </p>
+      <div className="field">
+        <label>{t('Skill parent')}</label>
+        <select className="select" value={parent} onChange={(e) => setParent(e.target.value)} data-field="attach-parent">
+          <option value="">{t('— Choisir le skill parent —')}</option>
+          {domains.map((d) => {
+            const list = others.filter((x) => (x.domain || '') === d).sort((a, b) => a.name.localeCompare(b.name));
+            return list.length ? (
+              <optgroup key={d || '__none'} label={d || t('Sans domaine')}>
+                {list.map((x) => (
+                  <option key={x.id} value={x.id}>
+                    {x.name}
+                  </option>
+                ))}
+              </optgroup>
+            ) : null;
+          })}
+        </select>
+      </div>
+      {!!skill.references?.length && <p className="hint">{t('Ses {n} fichier(s) de référence seront aussi rattachés au parent.', { n: skill.references.length })}</p>}
+    </Modal>
+  );
+}
+
+/** Fichiers de référence d'un skill (dans le brouillon de l'éditeur). */
+function ReferencesEditor({ refs, onChange }: { refs: SkillReference[]; onChange: (r: SkillReference[]) => void }) {
+  const t = useT();
+  const s = useStore();
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [open, setOpen] = useState<string | null>(null);
+  const add = async (files: FileList | null) => {
+    if (!files?.length) return;
+    const added: SkillReference[] = [];
+    for (const f of Array.from(files)) added.push({ id: newRefId(), name: f.name, content: await f.text(), addedAt: Date.now() });
+    onChange([...refs, ...added]);
+  };
+  return (
+    <div className="field skill-refs" data-skill-refs={refs.length}>
+      <label className="row" style={{ justifyContent: 'space-between' }}>
+        <span>{t('Fichiers de référence ({n})', { n: refs.length })}</span>
+        <button type="button" className="btn small" onClick={() => fileRef.current?.click()}>
+          <Icon name="plus" size={13} /> {t('Ajouter des fichiers…')}
+        </button>
+      </label>
+      <input ref={fileRef} type="file" multiple hidden accept=".md,.markdown,.txt,text/markdown,text/plain" onChange={(e) => (add(e.target.files), (e.target.value = ''))} />
+      {refs.length ? (
+        <div className="skill-ref-list">
+          {refs.map((r) => (
+            <div key={r.id} className="skill-ref">
+              <div className="row" style={{ gap: 6 }}>
+                <Icon name="file" size={15} />
+                <button type="button" className="skill-ref-name grow ellipsis" onClick={() => setOpen(open === r.id ? null : r.id)} title={t('Afficher / masquer')}>
+                  {r.name}
+                </button>
+                <span className="hint">{t('{n} car.', { n: r.content.length })}</span>
+                <button
+                  type="button"
+                  className="icon-btn sm"
+                  title={t('Retirer ce fichier')}
+                  onClick={async () => (await s.confirm(t('Retirer le fichier de référence « {name} » de ce skill ?', { name: r.name }), true)) && onChange(refs.filter((x) => x.id !== r.id))}
+                >
+                  <Icon name="x" size={13} />
+                </button>
+              </div>
+              {open === r.id && (
+                <div className="skill-preview" style={{ minHeight: 0, marginTop: 6 }}>
+                  <Markdown text={r.content || '_(vide)_'} />
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="hint">{t('Aucun fichier. Les fichiers de référence (guides, exemples, glossaires…) sont envoyés au modèle seulement quand ce skill est actif.')}</div>
+      )}
+      {refs.length > 0 && <div className="hint">{t('Envoyés au modèle avec les instructions, seulement quand ce skill est actif dans une conversation.')}</div>}
+    </div>
+  );
+}
+
 /** Éditeur d'un skill (brouillon local, enregistré sur demande). */
-function SkillEditor({ initial, isNew, onClose, onSaved }: { initial: Skill; isNew: boolean; onClose: () => void; onSaved: (id: string) => void }) {
+function SkillEditor({ initial, isNew, onClose, onSaved, onAttach }: { initial: Skill; isNew: boolean; onClose: () => void; onSaved: (id: string) => void; onAttach: (s: Skill) => void }) {
   const t = useT();
   const s = useStore();
   const [d, setD] = useState<Skill>(initial);
@@ -123,6 +269,7 @@ function SkillEditor({ initial, isNew, onClose, onSaved }: { initial: Skill; isN
     if (clean.temperature === undefined) delete clean.temperature;
     if (clean.maxTokens === undefined) delete clean.maxTokens;
     if (!clean.model) delete clean.model;
+    if (!clean.references?.length) delete clean.references;
     s.updateSettings((st) => {
       const i = st.skills.findIndex((x) => x.id === clean.id);
       if (i >= 0) st.skills[i] = clean;
@@ -173,8 +320,18 @@ function SkillEditor({ initial, isNew, onClose, onSaved }: { initial: Skill; isN
             <button className="btn small" onClick={duplicate}>
               <Icon name="copy" size={14} /> {t('Dupliquer')}
             </button>
-            <button className="btn small" onClick={() => exportSkill(d)} disabled={!d.name.trim()}>
-              <Icon name="download" size={14} /> {t('Exporter (SKILL.md)')}
+            <MenuButton
+              className="btn small"
+              title={t('Exporter ce skill')}
+              items={[
+                { label: t('Archive .zip (avec fichiers de référence)'), icon: 'download', onClick: () => exportZip([d], 'skill', d.name, t) },
+                { label: t('SKILL.md seul'), icon: 'file', onClick: () => exportSkill(d) },
+              ]}
+            >
+              <Icon name="download" size={14} /> {t('Exporter')}
+            </MenuButton>
+            <button className="btn small" onClick={() => onAttach(d)} title={t('Transformer ce skill en fichier de référence d’un autre skill')}>
+              <Icon name="file" size={14} /> {t('Rattacher à un skill…')}
             </button>
             <button className="btn small" onClick={startChat} disabled={!valid}>
               <Icon name="chat" size={14} /> {t('Utiliser dans une conversation')}
@@ -239,6 +396,7 @@ function SkillEditor({ initial, isNew, onClose, onSaved }: { initial: Skill; isN
           {t('{n} caractères', { n: d.instructions.length })} · {t("Quand ce skill est actif dans une conversation, ces instructions sont envoyées au modèle avant vos messages.")}
         </div>
       </div>
+      <ReferencesEditor refs={d.references || []} onChange={(r) => up({ references: r })} />
       {isNew && (
         <div className="row" style={{ justifyContent: 'flex-end' }}>
           <button className="btn" onClick={onClose}>
@@ -257,88 +415,179 @@ interface ImportRow extends ParsedSkill {
   key: string;
   include: boolean;
   chosenDomain: string;
+  references: { name: string; content: string }[];
+  suivants?: string[];
+  sourceId?: string;
+  /** Que faire si un skill du même nom existe déjà. */
+  choice?: ConflictChoice;
 }
 
-/** Import de fichiers SKILL.md (un ou plusieurs) ou de texte collé, avec choix du domaine. */
+/**
+ * Import de skills : fichiers SKILL.md (un ou plusieurs), texte collé, archive .zip exportée par
+ * DACS (complète ou d'un domaine) ou dossier choisi sur le disque. Les dossiers « references/ » sont
+ * rattachés à leur skill. Pour un skill du même nom déjà présent : remplacer, ignorer ou garder les deux.
+ */
 function SkillImportModal({ onClose }: { onClose: () => void }) {
   const t = useT();
   const s = useStore();
   const fileRef = useRef<HTMLInputElement>(null);
+  const dirRef = useRef<HTMLInputElement>(null);
   const [mode, setMode] = useState<'files' | 'paste'>('files');
   const [pasted, setPasted] = useState('');
   const [rows, setRows] = useState<ImportRow[]>([]);
   const [allDomain, setAllDomain] = useState('');
+  const [busy, setBusy] = useState(false);
   const domains = s.settings.skillDomains;
+  const library = s.settings.skills;
 
-  const toRows = (parsed: ParsedSkill[]) =>
-    parsed.map((p) => ({ ...p, key: uid(), include: true, chosenDomain: p.domain || allDomain }));
+  // Le dossier « webkitdirectory » n'est pas typé par React
+  useEffect(() => {
+    dirRef.current?.setAttribute('webkitdirectory', '');
+    dirRef.current?.setAttribute('directory', '');
+  }, []);
+
+  const fromParsed = (parsed: ParsedSkill[]): ImportRow[] => parsed.map((p) => ({ ...p, key: uid(), include: true, chosenDomain: p.domain || allDomain, references: [] }));
+  const fromArchive = (list: ArchivedSkill[]): ImportRow[] =>
+    list.map((a) => ({
+      name: a.name,
+      description: a.description,
+      instructions: a.instructions,
+      domain: a.domain,
+      model: a.model,
+      temperature: a.temperature,
+      maxTokens: a.maxTokens,
+      hasFrontmatter: a.hasFrontmatter,
+      fileName: a.path,
+      key: uid(),
+      include: true,
+      chosenDomain: a.domain || allDomain,
+      references: a.references,
+      suivants: a.suivants,
+      sourceId: a.sourceId,
+    }));
+
+  /** Entrées texte (chemin → contenu) : si elles contiennent des SKILL.md, c'est une archive de skills. */
+  const fromEntries = (entries: Record<string, string>): ImportRow[] => {
+    const arch = readSkillEntries(entries);
+    if (arch) return fromArchive(arch);
+    // Sinon : chaque fichier .md est un skill (comportement habituel)
+    return fromParsed(
+      Object.entries(entries)
+        .filter(([p]) => /\.(md|markdown|txt)$/i.test(p))
+        .map(([p, text]) => parseSkillMd(text, p.split('/').pop())),
+    );
+  };
 
   const readFiles = async (files: FileList | null) => {
     if (!files?.length) return;
-    const parsed: ParsedSkill[] = [];
-    for (const f of Array.from(files)) {
-      const text = await f.text();
-      parsed.push(parseSkillMd(text, f.name));
+    setBusy(true);
+    try {
+      const list = Array.from(files);
+      const added: ImportRow[] = [];
+      // Dossier choisi sur le disque : chemins relatifs conservés
+      const fromDir = list.some((f) => (f as any).webkitRelativePath);
+      if (fromDir) {
+        const entries: Record<string, string> = {};
+        for (const f of list) if (/\.(md|markdown|txt|json)$/i.test(f.name)) entries[(f as any).webkitRelativePath || f.name] = await f.text();
+        added.push(...fromEntries(entries));
+      } else {
+        const loose: ParsedSkill[] = [];
+        for (const f of list) {
+          if (/\.zip$/i.test(f.name) || f.type.includes('zip')) added.push(...fromEntries(unzipTextEntries(new Uint8Array(await f.arrayBuffer()))));
+          else loose.push(parseSkillMd(await f.text(), f.name));
+        }
+        added.push(...fromParsed(loose));
+      }
+      if (!added.length) s.toast(t('Aucun skill trouvé dans ces fichiers.'), 'info');
+      setRows((r) => [...r, ...added]);
+    } catch (e) {
+      s.toast(t('Import impossible : ') + (e as Error).message, 'error');
+    } finally {
+      setBusy(false);
     }
-    setRows((r) => [...r, ...toRows(parsed)]);
   };
 
   const analyse = () => {
     const parts = splitPastedSkills(pasted);
     if (!parts.length) return;
-    setRows((r) => [...r, ...toRows(parts.map((x) => parseSkillMd(x)))]);
+    setRows((r) => [...r, ...fromParsed(parts.map((x) => parseSkillMd(x)))]);
     setPasted('');
   };
 
   const upRow = (key: string, patch: Partial<ImportRow>) => setRows((r) => r.map((x) => (x.key === key ? { ...x, ...patch } : x)));
+  const conflictOf = (r: ImportRow) => library.find((x) => sameName(x.name, r.name.trim() || ''));
   const chosen = rows.filter((r) => r.include);
-  const missingDomain = chosen.some((r) => !r.chosenDomain);
+  const conflicts = chosen.filter((r) => conflictOf(r));
+  const undecided = conflicts.filter((r) => !r.choice);
+  const missingDomain = chosen.some((r) => !r.chosenDomain && !(conflictOf(r) && r.choice === 'skip'));
 
   const doImport = () => {
-    const now = Date.now();
-    const created: Skill[] = chosen.map((r) => ({
-      id: 'skill-' + uid() + Math.random().toString(36).slice(2, 5),
+    const items: ImportItem[] = chosen.map((r) => ({
       name: r.name.trim() || t('Skill importé'),
-      description: r.description.trim(),
-      domain: r.chosenDomain,
+      description: r.description,
       instructions: r.instructions,
-      ...(r.model ? { model: r.model } : {}),
-      ...(r.temperature !== undefined ? { temperature: r.temperature } : {}),
-      ...(r.maxTokens !== undefined ? { maxTokens: r.maxTokens } : {}),
-      updatedAt: now,
+      domain: r.chosenDomain,
+      model: r.model,
+      temperature: r.temperature,
+      maxTokens: r.maxTokens,
+      references: r.references,
+      suivants: r.suivants,
+      sourceId: r.sourceId,
+      choice: r.choice,
     }));
+    const res = mergeImportedSkills(library, domains, items);
     s.updateSettings((st) => {
-      for (const d of new Set(created.map((x) => x.domain))) if (d && !st.skillDomains.includes(d)) st.skillDomains.push(d);
-      st.skills.push(...created);
+      st.skills = res.skills;
+      st.skillDomains = res.domains;
     });
-    s.toast(t('{n} skill(s) importé(s)', { n: created.length }), 'success');
+    s.toast(t('Import terminé : {a} ajouté(s), {r} remplacé(s), {i} ignoré(s).', { a: res.added, r: res.replaced, i: res.skipped }), 'success');
     onClose();
   };
 
+  const choiceButtons = (value: ConflictChoice | undefined, set: (c: ConflictChoice) => void, field?: string) => (
+    <div className="segmented conflict-choice" role="radiogroup" data-field={field}>
+      {(
+        [
+          ['replace', t('Remplacer')],
+          ['skip', t('Ignorer')],
+          ['both', t('Garder les deux')],
+        ] as [ConflictChoice, string][]
+      ).map(([v, label]) => (
+        <button key={v} type="button" role="radio" aria-checked={value === v} className={value === v ? 'on' : ''} data-choice={v} onClick={() => set(v)}>
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+
   return (
     <Modal
-      title={t('Importer des skills (SKILL.md)')}
+      title={t('Importer des skills')}
       icon="upload"
       wide
       onClose={onClose}
       footer={
         <>
-          {missingDomain && <span className="hint grow" style={{ color: 'var(--warn)' }}>{t('Choisissez un domaine pour chaque skill.')}</span>}
+          {undecided.length > 0 ? (
+            <span className="hint grow" style={{ color: 'var(--warn)' }}>{t('{n} skill(s) existe(nt) déjà : choisissez Remplacer, Ignorer ou Garder les deux.', { n: undecided.length })}</span>
+          ) : (
+            missingDomain && <span className="hint grow" style={{ color: 'var(--warn)' }}>{t('Choisissez un domaine pour chaque skill.')}</span>
+          )}
           <button className="btn" onClick={onClose}>
             {t('Annuler')}
           </button>
-          <button className="btn primary" disabled={!chosen.length || missingDomain} onClick={doImport} data-action="skill-import-confirm">
+          <button className="btn primary" disabled={!chosen.length || missingDomain || undecided.length > 0} onClick={doImport} data-action="skill-import-confirm">
             <Icon name="check" size={14} /> {t('Importer {n} skill(s)', { n: chosen.length })}
           </button>
         </>
       }
     >
       <p className="hint" style={{ marginTop: 0 }}>
-        {t("Format SKILL.md : un en-tête YAML entre deux lignes « --- » (name: …, description: …) suivi des instructions en markdown. Le nom et la description sont repris de l'en-tête, tout le reste devient les instructions.")}
+        {t("Formats acceptés : fichiers SKILL.md (en-tête YAML name / description puis instructions), archive .zip exportée par DACS (complète ou d'un domaine), ou un dossier contenant des sous-dossiers <skill>/SKILL.md. Les dossiers references/ sont rattachés à leur skill.")}
       </p>
       <div className="segmented" role="radiogroup" style={{ marginBottom: 12 }}>
         <button type="button" role="radio" aria-checked={mode === 'files'} className={mode === 'files' ? 'on' : ''} onClick={() => setMode('files')}>
-          {t('Fichiers .md')}
+          {t('Fichiers, archive ou dossier')}
         </button>
         <button type="button" role="radio" aria-checked={mode === 'paste'} className={mode === 'paste' ? 'on' : ''} onClick={() => setMode('paste')}>
           {t('Coller le texte')}
@@ -353,15 +602,31 @@ function SkillImportModal({ onClose }: { onClose: () => void }) {
             readFiles(e.dataTransfer.files);
           }}
         >
-          <Icon name="upload" size={22} />
-          <div>{t('Déposez un ou plusieurs fichiers .md ici, ou')}</div>
-          <button className="btn small" onClick={() => fileRef.current?.click()}>
-            {t('Choisir des fichiers…')}
-          </button>
+          <Icon name={busy ? 'loader' : 'upload'} size={22} className={busy ? 'spin' : ''} />
+          <div>{t('Déposez des fichiers .md ou une archive .zip ici, ou')}</div>
+          <div className="row wrap" style={{ justifyContent: 'center' }}>
+            <button className="btn small" onClick={() => fileRef.current?.click()} disabled={busy}>
+              {t('Choisir des fichiers ou une archive…')}
+            </button>
+            <button className="btn small" onClick={() => dirRef.current?.click()} disabled={busy}>
+              {t('Choisir un dossier…')}
+            </button>
+          </div>
           <input
             ref={fileRef}
             type="file"
-            accept=".md,.markdown,.txt,text/markdown,text/plain"
+            accept=".md,.markdown,.txt,.zip,text/markdown,text/plain,application/zip"
+            multiple
+            hidden
+            data-field="skill-import-files"
+            onChange={(e) => {
+              readFiles(e.target.files);
+              e.target.value = '';
+            }}
+          />
+          <input
+            ref={dirRef}
+            type="file"
             multiple
             hidden
             onChange={(e) => {
@@ -399,28 +664,49 @@ function SkillImportModal({ onClose }: { onClose: () => void }) {
               />
             </div>
           </div>
+          {conflicts.length > 0 && (
+            <div className="conflict-banner" data-conflicts={conflicts.length}>
+              <Icon name="alert" size={16} />
+              <span className="grow">{t('{n} skill(s) portent le nom d’un skill déjà présent. Pour tous :', { n: conflicts.length })}</span>
+              {choiceButtons(
+                conflicts.every((r) => r.choice === conflicts[0].choice) ? conflicts[0].choice : undefined,
+                (c) => setRows((rs) => rs.map((x) => (conflictOf(x) ? { ...x, choice: c } : x))),
+                'conflict-all',
+              )}
+            </div>
+          )}
           <div className="skill-import-list">
-            {rows.map((r) => (
-              <div key={r.key} className={`skill-import-row ${r.include ? '' : 'off'}`}>
-                <input type="checkbox" style={{ accentColor: 'var(--accent)' }} checked={r.include} onChange={(e) => upRow(r.key, { include: e.target.checked })} aria-label={t('Importer ce skill')} />
-                <div className="grow" style={{ minWidth: 0 }}>
-                  <input className="input" value={r.name} onChange={(e) => upRow(r.key, { name: e.target.value })} aria-label={t('Nom')} />
-                  <input className="input" style={{ marginTop: 4 }} value={r.description} placeholder={t('Description')} onChange={(e) => upRow(r.key, { description: e.target.value })} aria-label={t('Description')} />
-                  <div className="hint">
-                    {r.fileName ? `${r.fileName} · ` : ''}
-                    {t('{n} caractères d’instructions', { n: r.instructions.length })}
-                    {!r.hasFrontmatter && <span style={{ color: 'var(--warn)' }}> · {t('pas d’en-tête YAML : nom déduit du titre ou du fichier')}</span>}
-                    {r.domain && !domains.includes(r.domain) && <span> · {t('nouveau domaine « {d} »', { d: r.domain })}</span>}
+            {rows.map((r) => {
+              const existing = conflictOf(r);
+              return (
+                <div key={r.key} className={`skill-import-row ${r.include ? '' : 'off'} ${existing ? 'has-conflict' : ''}`} data-import-row={r.name}>
+                  <input type="checkbox" style={{ accentColor: 'var(--accent)' }} checked={r.include} onChange={(e) => upRow(r.key, { include: e.target.checked })} aria-label={t('Importer ce skill')} />
+                  <div className="grow" style={{ minWidth: 0 }}>
+                    <input className="input" value={r.name} onChange={(e) => upRow(r.key, { name: e.target.value })} aria-label={t('Nom')} />
+                    <input className="input" style={{ marginTop: 4 }} value={r.description} placeholder={t('Description')} onChange={(e) => upRow(r.key, { description: e.target.value })} aria-label={t('Description')} />
+                    <div className="hint">
+                      {r.fileName ? `${r.fileName} · ` : ''}
+                      {t('{n} caractères d’instructions', { n: r.instructions.length })}
+                      {r.references.length > 0 && <span> · {t('{n} fichier(s) de référence', { n: r.references.length })}</span>}
+                      {!r.hasFrontmatter && <span style={{ color: 'var(--warn)' }}> · {t('pas d’en-tête YAML : nom déduit du titre ou du fichier')}</span>}
+                      {r.domain && !domains.includes(r.domain) && <span> · {t('nouveau domaine « {d} »', { d: r.domain })}</span>}
+                    </div>
+                    {existing && r.include && (
+                      <div className="conflict-row">
+                        <span className="small">{t('Un skill « {name} » existe déjà :', { name: existing.name })}</span>
+                        {choiceButtons(r.choice, (c) => upRow(r.key, { choice: c }))}
+                      </div>
+                    )}
                   </div>
+                  <div style={{ width: 200, flexShrink: 0 }}>
+                    <DomainSelect value={r.chosenDomain} allowEmpty={false} placeholder={t('— Domaine —')} onChange={(v) => upRow(r.key, { chosenDomain: v })} />
+                  </div>
+                  <button className="icon-btn sm" title={t('Retirer')} onClick={() => setRows((x) => x.filter((y) => y.key !== r.key))}>
+                    <Icon name="x" size={14} />
+                  </button>
                 </div>
-                <div style={{ width: 200, flexShrink: 0 }}>
-                  <DomainSelect value={r.chosenDomain} allowEmpty={false} placeholder={t('— Domaine —')} onChange={(v) => upRow(r.key, { chosenDomain: v })} />
-                </div>
-                <button className="icon-btn sm" title={t('Retirer')} onClick={() => setRows((x) => x.filter((y) => y.key !== r.key))}>
-                  <Icon name="x" size={14} />
-                </button>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </>
       )}
@@ -437,6 +723,7 @@ export function SkillsView() {
   const [draft, setDraft] = useState<Skill | null>(null);
   const [importing, setImporting] = useState(false);
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const [attachFor, setAttachFor] = useState<Skill | null>(null);
 
   // Ouverture directe depuis le chat (« Modifier ce skill »)
   useEffect(() => {
@@ -460,6 +747,7 @@ export function SkillsView() {
 
   const domainMenu = (d: string): MenuItem[] => [
     { label: t('Nouveau skill dans ce domaine'), icon: 'plus', onClick: () => (setSelected(null), setDraft(blankSkill(d))) },
+    { label: t('Exporter ce domaine (.zip)'), icon: 'download', onClick: () => exportZip(skills.filter((x) => x.domain === d), 'domaine', d, t) },
     {
       label: t('Renommer le domaine'),
       icon: 'edit',
@@ -499,8 +787,11 @@ export function SkillsView() {
         <span className="header-title">{t('Skills')}</span>
         <span className="badge hide-mobile">{skills.length}</span>
         <span className="header-spacer" />
+        <button className="btn small" onClick={() => exportZip(skills, 'tout', 'tout', t)} disabled={!skills.length} title={t('Exporter tous les skills dans une archive .zip')} data-action="skills-export-all">
+          <Icon name="download" size={14} /> <span className="hide-mobile">{t('Exporter tout')}</span>
+        </button>
         <button className="btn small" onClick={() => setImporting(true)} data-action="skill-import">
-          <Icon name="upload" size={14} /> <span className="hide-mobile">{t('Importer SKILL.md')}</span>
+          <Icon name="upload" size={14} /> <span className="hide-mobile">{t('Importer')}</span>
         </button>
         <button className="btn small primary" onClick={() => (setSelected(null), setDraft(blankSkill(skillDomains[0] || '')))} data-action="skill-new">
           <Icon name="plus" size={14} /> {t('Nouveau skill')}
@@ -535,15 +826,37 @@ export function SkillsView() {
                   {!collapsed[key] &&
                     (g.items.length ? (
                       g.items.map((x) => (
-                        <button key={x.id} className={`skill-item ${current?.id === x.id ? 'on' : ''}`} onClick={() => (setDraft(null), setSelected(x.id))} data-skill={x.name}>
-                          <span className="skill-item-name ellipsis">{x.name}</span>
-                          {x.description && <span className="skill-item-desc">{x.description}</span>}
-                          {x.model && (
-                            <span className="badge" style={{ alignSelf: 'flex-start', marginTop: 3 }}>
-                              <Icon name="cpu" size={11} /> {modelLabel(x.model)}
-                            </span>
-                          )}
-                        </button>
+                        <div key={x.id} className={`skill-item-row ${current?.id === x.id ? 'on' : ''}`}>
+                          <button className={`skill-item ${current?.id === x.id ? 'on' : ''}`} onClick={() => (setDraft(null), setSelected(x.id))} data-skill={x.name}>
+                            <span className="skill-item-name ellipsis">{x.name}</span>
+                            {x.description && <span className="skill-item-desc">{x.description}</span>}
+                            {(x.model || !!x.references?.length) && (
+                              <span className="row wrap" style={{ gap: 4, marginTop: 3 }}>
+                                {x.model && (
+                                  <span className="badge">
+                                    <Icon name="cpu" size={11} /> {modelLabel(x.model)}
+                                  </span>
+                                )}
+                                {!!x.references?.length && (
+                                  <span className="badge" title={t('Fichiers de référence ({n})', { n: x.references.length })}>
+                                    <Icon name="file" size={11} /> {x.references.length}
+                                  </span>
+                                )}
+                              </span>
+                            )}
+                          </button>
+                          <MenuButton
+                            className="icon-btn sm skill-item-menu"
+                            title={t('Options du skill')}
+                            align="right"
+                            items={() => [
+                              { label: t('Exporter ce skill (.zip)'), icon: 'download', onClick: () => exportZip([x], 'skill', x.name, t) },
+                              { label: t('Rattacher à un skill…'), icon: 'file', onClick: () => setAttachFor(x) },
+                            ]}
+                          >
+                            <Icon name="more" size={14} />
+                          </MenuButton>
+                        </div>
                       ))
                     ) : (
                       <div className="hint" style={{ padding: '2px 14px 8px 28px' }}>{t('Aucun skill.')}</div>
@@ -571,6 +884,7 @@ export function SkillsView() {
               isNew={!!draft}
               onClose={() => (setDraft(null), setSelected(null))}
               onSaved={(id) => (setDraft(null), setSelected(id))}
+              onAttach={(sk) => setAttachFor(sk)}
             />
           ) : (
             <div className="skills-empty">
@@ -592,6 +906,17 @@ export function SkillsView() {
         </section>
       </div>
       {importing && <SkillImportModal onClose={() => setImporting(false)} />}
+      {attachFor && (
+        <AttachModal
+          skill={attachFor}
+          onClose={() => setAttachFor(null)}
+          onDone={(pid) => {
+            setAttachFor(null);
+            setDraft(null);
+            setSelected(pid);
+          }}
+        />
+      )}
     </div>
   );
 }
