@@ -2,6 +2,10 @@
  * Réglages > Apparence, Comportement, Données, Avancé (debug, journaux, raccourcis).
  */
 import { useEffect, useRef, useState } from 'react';
+import type { GalleryImage } from '../../providers/types';
+import { StorageMeter } from '../../components/gallery/StorageMeter';
+import { fullDataUrl } from '../../lib/thumbs';
+import { useGalleryUi } from '../../lib/galleryUi';
 import { Icon } from '../../components/Icon';
 import { ThemePicker } from '../../components/ThemePicker';
 import { Segmented, SettingRow, Slider, Switch } from '../../components/ui';
@@ -212,7 +216,10 @@ export function DataTab() {
     try {
       s.toast(t('Préparation de l’archive…'), 'info');
       const st = useStore.getState();
-      const size = await exportBackupZip(Object.values(st.conversations), o.withGallery ? st.gallery : [], o.settings ? { settings: o.settings } : {}, o.withGallery ? 'sauvegarde' : 'conversations');
+      const extra: Record<string, unknown> = o.settings ? { settings: o.settings } : {};
+      // Les dossiers de la galerie accompagnent ses images (les vidéos : « Exporter la galerie »)
+      if (o.withGallery) extra.galleryFolders = st.folders;
+      const size = await exportBackupZip(Object.values(st.conversations), o.withGallery ? st.gallery : [], extra, o.withGallery ? 'sauvegarde' : 'conversations');
       s.toast(t('Archive exportée ({size}).', { size: formatBytes(size) }), 'success');
     } catch (err) {
       s.toast(t('Export impossible : ') + (err as Error).message, 'error');
@@ -297,6 +304,19 @@ export function DataTab() {
         >
           <span className="small">{usage ? `${formatBytes(usage.usage)} / ${formatBytes(usage.quota)}` : '—'}</span>
         </SettingRow>
+        <div style={{ padding: '4px 16px 12px' }} data-field="settings-storage">
+          <StorageMeter />
+        </div>
+        <SettingRow label={t('Galerie de projet (.zip)')} desc={t('Images et vidéos rangées par dossier, avec noms, tags, ordre et toutes leurs informations ; réimportable sans perte.')}>
+          <div className="row wrap">
+            <button className="btn small" disabled={!s.gallery.length} onClick={() => useGalleryUi.getState().openExport({ kind: 'all' })}>
+              <Icon name="download" size={14} /> {t('Exporter la galerie')}
+            </button>
+            <button className="btn small" onClick={() => useGalleryUi.getState().setImportOpen(true)}>
+              <Icon name="upload" size={14} /> {t('Importer une archive')}
+            </button>
+          </div>
+        </SettingRow>
         <SettingRow label={t('Exporter la conversation active')} desc={active ? active.title : t('Aucune conversation ouverte')}>
           <div className="row wrap">
             {(['pdf', 'docx', 'xlsx', 'md', 'txt', 'json'] as ExportFormat[]).map((f) => (
@@ -336,7 +356,16 @@ export function DataTab() {
           </div>
         </SettingRow>
         <SettingRow label={t('Exporter les images de la galerie')} desc={t('Fichier JSON contenant les images (base64) et leurs prompts.')}>
-          <button className="btn small" disabled={!s.gallery.length} onClick={() => download(`galerie-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(s.gallery), 'application/json')}>
+          <button
+            className="btn small"
+            disabled={!s.gallery.length}
+            onClick={async () => {
+              // Les images sont relues une à une (en mémoire, la galerie ne garde que des références)
+              const full: GalleryImage[] = [];
+              for (const g of useStore.getState().gallery) full.push({ ...g, dataUrl: (await fullDataUrl(g.dataUrl)) || g.dataUrl });
+              download(`galerie-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(full), 'application/json');
+            }}
+          >
             JSON
           </button>
         </SettingRow>
@@ -353,7 +382,7 @@ export function DataTab() {
                 e.target.value = '';
                 if (!f) return;
                 try {
-                  const { conversations, gallery, settings, images } = await parseBackupFile(f);
+                  const { conversations, gallery, settings, images, galleryFolders } = await parseBackupFile(f);
                   const map = { ...useStore.getState().conversations };
                   for (const c of conversations) {
                     const id = map[c.id] ? uid() : c.id;
@@ -363,7 +392,15 @@ export function DataTab() {
                   markAllDirty();
                   // Images de la galerie : ajoutées si elles n'y sont pas déjà (elles sont enregistrées comme fichiers)
                   const have = new Set(useStore.getState().gallery.map((g) => g.id));
-                  const newImgs = gallery.filter((g) => !have.has(g.id) && typeof g.dataUrl === 'string');
+                  // Dossiers de la galerie (sauvegarde récente) : ajoutés s'ils manquent
+                  const haveF = new Set(useStore.getState().folders.map((x) => x.id));
+                  const newFolders = (galleryFolders || []).filter((x) => x && x.id && !haveF.has(x.id));
+                  if (newFolders.length) {
+                    useStore.setState((st) => ({ folders: [...st.folders, ...newFolders] }));
+                    await idb.batch(newFolders.map((x) => ({ store: 'folders' as const, key: x.id, value: x })));
+                  }
+                  const folderOk = new Set(useStore.getState().folders.map((x) => x.id));
+                  const newImgs = gallery.filter((g) => !have.has(g.id) && typeof g.dataUrl === 'string').map((g) => (g.folderId && !folderOk.has(g.folderId) ? { ...g, folderId: null } : g));
                   if (newImgs.length) s.addImages(newImgs);
                   if (settings && (await s.confirm(t('Le fichier contient aussi des réglages. Les importer (remplace les réglages actuels) ?')))) {
                     const keys = Object.fromEntries(s.settings.providers.map((p) => [p.id, p.apiKey]));
@@ -395,9 +432,10 @@ export function DataTab() {
         </SettingRow>
         <SettingRow label={t('Vider la galerie d\'images')}>
           <button className="btn danger small" onClick={async () => {
-              if (!(await s.confirm(t('Supprimer toutes les images ?'), true))) return;
+              if (!(await s.confirm(t('Supprimer toutes les images de la galerie et leurs vidéos ? Les dossiers vides sont gardés.'), true))) return;
               await idb.clear('gallery');
-              useStore.setState({ gallery: [] });
+              await idb.clear('videos');
+              useStore.setState({ gallery: [], videos: [] });
               scheduleImageCleanup(300);
             }}>
             {t('Vider')}
@@ -408,6 +446,8 @@ export function DataTab() {
               if (!(await s.confirm(t('Tout effacer et réinitialiser l\'application ? Exportez d\'abord si besoin.'), true))) return;
               await idb.clear('conversations');
               await idb.clear('gallery');
+              await idb.clear('folders');
+              await idb.clear('videos');
               await clearImageStore();
               localStorage.clear();
               location.reload();

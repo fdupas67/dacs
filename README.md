@@ -67,6 +67,20 @@ DACS prend en charge plusieurs moteurs selon vos besoins :
 
 Connectez ComfyUI (local ou distant) depuis l'assistant de configuration en indiquant son adresse.
 
+### Galerie de projet (v0.7)
+
+La galerie sert d'outil de gestion de projet visuel, 100 % local (IndexedDB, sans serveur) :
+
+- **Dossiers et sous-dossiers** (6 niveaux) dans un panneau repliable, avec glisser-déposer, compteurs, « Toutes les images » et « Non classées ». Exemple : « Histoire A » › « Images » › « Scène 1 ».
+- **Nom** de l'image ou de la scène (double-clic sous la vignette ou menu « … »), **tags** avec auto-complétion, **ordre storyboard** par glisser-déposer (tri par date, nom ou modèle au choix, mémorisé par dossier).
+- **Recherche** dans tous les dossiers (nom, tags, prompt, modèle) et filtres combinables (tag, modèle, « avec vidéo »).
+- **Sélection multiple** (case, Ctrl/Cmd+clic, Maj+clic, tout sélectionner) et actions groupées : déplacer, taguer, exporter, supprimer.
+- **Vidéos rattachées** à leur image source (badge « ▶ n », lecteur intégré, vue « Vidéos ») ; elles suivent l'image quand on la déplace.
+- **Export / réimport .zip** de tout, d'un dossier ou de la sélection, avec toutes les métadonnées (sans aucune clé API) — format décrit dans [docs/format-export-galerie.md](docs/format-export-galerie.md).
+- **Indicateur de stockage** (galerie et Réglages → Données) avec alertes à 70 / 85 / 95 %.
+
+Les 7 actions sous chaque image (infos, référence, réutiliser, copier, chat, télécharger, supprimer) sont inchangées.
+
 ## 🧩 Skills — étendre l'assistant
 
 ![Bibliothèque de Skills](docs/screenshots/skills.png)

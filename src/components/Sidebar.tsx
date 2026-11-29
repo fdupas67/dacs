@@ -176,7 +176,7 @@ export function Sidebar() {
           <button className="nav-item" onClick={() => s.newConversation()}>
             <Icon name="plus" /> {t('Nouvelle conversation')} <span className="kbd hide-mobile">{modKey}+⇧+O</span>
           </button>
-          <button className={`nav-item ${view === 'image' ? 'on' : ''}`} onClick={() => s.setView('image')} title={hasImage ? '' : t('Aucun fournisseur d\'images actif')}>
+          <button className={`nav-item ${view === 'image' ? 'on' : ''}`} onClick={() => s.setView('image')} data-nav="image" title={hasImage ? '' : t('Aucun fournisseur d\'images actif')}>
             <Icon name="image" /> {t('Images')} {!hasImage && <span className="badge" style={{ marginLeft: 'auto' }}>{t('inactif')}</span>}
           </button>
           <button className={`nav-item ${view === 'studio' ? 'on' : ''}`} onClick={() => s.setView('studio')}>
@@ -219,7 +219,7 @@ export function Sidebar() {
         </nav>
         <div className="sidebar-foot">
           <OllamaStatus />
-          <button className={`nav-item ${view === 'settings' ? 'on' : ''}`} onClick={() => s.setView('settings')}>
+          <button className={`nav-item ${view === 'settings' ? 'on' : ''}`} onClick={() => s.setView('settings')} data-nav="settings">
             <Icon name="settings" /> {t('Réglages')} <span className="kbd hide-mobile">{modKey}+,</span>
           </button>
           <button

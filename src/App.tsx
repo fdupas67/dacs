@@ -17,6 +17,8 @@ import { CompareView } from './views/CompareView';
 import { ImageView } from './views/ImageView';
 import { PromptStudioView } from './views/PromptStudioView';
 import { SetupWizard } from './components/SetupWizard';
+import { GalleryTransferHost } from './components/gallery/GalleryTransfer';
+import { StorageGuard } from './components/gallery/StorageMeter';
 import { SkillsView } from './views/SkillsView';
 import { SettingsView } from './views/SettingsView';
 
@@ -189,6 +191,8 @@ export default function App() {
         {!loaded ? null : view === 'chat' ? <ChatView /> : view === 'image' ? <ImageView /> : view === 'studio' ? <PromptStudioView /> : view === 'skills' ? <SkillsView /> : view === 'compare' ? <CompareView /> : <SettingsView />}
       </main>
       {loaded && wizardOpen && <SetupWizard />}
+      <GalleryTransferHost />
+      <StorageGuard />
       <GlobalDialogs />
     </div>
   );

@@ -7,10 +7,12 @@ import { setHttpConfig } from '../providers/http';
 import { sizeFromDims } from '../providers/images/sizes';
 import { presetOf } from '../providers/presets';
 import { chatAdapterOf, imageAdapterOf, providerFromPreset } from '../providers/registry';
-import type { Conversation, GalleryImage, GenParams, ModelInfo, ProviderConfig, RefImage } from '../providers/types';
+import type { Conversation, GalleryFolder, GalleryImage, GalleryVideo, GenParams, ModelInfo, ProviderConfig, RefImage } from '../providers/types';
 import { makeRef, parseRef } from '../providers/types';
 import { idb, storageEstimate } from '../lib/db';
-import { collectGarbage, dehydrateConversation, dehydrateGalleryImage, hasInlineImages, hydrateConversation, hydrateGalleryImage } from '../lib/imageStore';
+import { collectGarbage, dehydrateConversation, dehydrateGalleryImage, forgetDataUrl, hasInlineImages, hydrateConversation, isImageRef } from '../lib/imageStore';
+import { endOrder, migrateGalleryRecords, startOrder, type FolderView } from '../lib/galleryModel';
+import { refreshStorage, setStorageSource } from '../lib/storageMeter';
 import { log } from '../lib/logs';
 import { uid } from '../lib/util';
 import { clampChatWidth, defaultSettings, type Settings } from './defaults';
@@ -49,7 +51,17 @@ interface State {
   sidebarOpen: boolean;
   paramsOpen: boolean;
   streaming: Record<string, AbortController>;
+  /**
+   * Galerie : fiches légères (l'image n'y est qu'une référence « dacs-img: », relue à la demande ;
+   * la grille affiche des miniatures).
+   */
   gallery: GalleryImage[];
+  /** Dossiers de la galerie. */
+  folders: GalleryFolder[];
+  /** Vidéos rattachées aux images (sans leur fichier, relu à la lecture). */
+  videos: GalleryVideo[];
+  /** Dossier ouvert dans la galerie (les nouvelles images y sont rangées). */
+  galleryView: FolderView;
   /** Bibliothèque d'images de référence (IndexedDB), par id. */
   refImages: Record<string, RefImage>;
   toasts: Toast[];
@@ -315,11 +327,20 @@ export function scheduleImageCleanup(delay = 4000) {
   }, delay);
 }
 
-/** Enregistre une fiche de galerie (image stockée à part). */
-async function saveGalleryImage(g: GalleryImage) {
+/**
+ * Enregistre une fiche de galerie (image stockée à part). Une fois le fichier enregistré, la fiche
+ * en mémoire ne garde que sa référence : l'image complète n'occupe plus la mémoire.
+ */
+export async function saveGalleryImage(g: GalleryImage) {
   try {
-    await idb.set('gallery', g.id, await dehydrateGalleryImage(g, reportStorageError));
+    const stored = await dehydrateGalleryImage(g, reportStorageError);
+    await idb.set('gallery', g.id, stored);
+    if (stored.dataUrl !== g.dataUrl && isImageRef(stored.dataUrl)) {
+      useStore.setState((s) => ({ gallery: s.gallery.map((x) => (x.id === g.id && x.dataUrl === g.dataUrl ? { ...x, dataUrl: stored.dataUrl } : x)) }));
+      forgetDataUrl(g.dataUrl);
+    }
     checkQuota();
+    refreshStorage();
   } catch (e) {
     log('error', 'Galerie : sauvegarde impossible', String(e));
     reportStorageError(e);
@@ -337,6 +358,9 @@ export const useStore = create<State>((set, get) => ({
   paramsOpen: false,
   streaming: {},
   gallery: [],
+  folders: [],
+  videos: [],
+  galleryView: 'all',
   refImages: {},
   toasts: [],
   confirmState: null,
@@ -464,13 +488,22 @@ export const useStore = create<State>((set, get) => ({
   selectConversation: (id) => set((st) => ({ activeId: id, view: 'chat', sidebarOpen: window.innerWidth <= 900 ? false : st.sidebarOpen })),
 
   addImages: (imgs) => {
-    set((s) => ({ gallery: [...imgs, ...s.gallery] }));
-    imgs.forEach((i) => saveGalleryImage(i));
+    // Champs de la galerie de projet : à la racine en tête (comme avant), ou à la fin du dossier
+    // précisé (ordre storyboard) ; sans tags ni vidéos
+    const cur = get().gallery;
+    const ready = imgs.map((g, i) => {
+      const folderId = g.folderId ?? null;
+      const order = typeof g.order === 'number' ? g.order : folderId ? endOrder(cur, folderId) + i : startOrder(cur, null) - (imgs.length - 1 - i);
+      return { ...g, folderId, order, tags: g.tags || [], videoIds: g.videoIds || [] };
+    });
+    set((s) => ({ gallery: [...ready, ...s.gallery] }));
+    ready.forEach((i) => saveGalleryImage(i));
   },
   removeImage: (id) => {
     set((s) => ({ gallery: s.gallery.filter((g) => g.id !== id) }));
     idb.del('gallery', id).catch(() => {});
     scheduleImageCleanup(500);
+    refreshStorage();
   },
   /** Ajoute une image à la bibliothèque de références (IndexedDB) et renvoie son id. */
   addRefImage: (dataUrl, name) => {
@@ -502,11 +535,20 @@ export const useStore = create<State>((set, get) => ({
   },
 }));
 
+// Indicateur de stockage : images de la galerie et vidéos (tailles)
+setStorageSource(() => {
+  const st = useStore.getState();
+  return { imageRefs: st.gallery.map((g) => g.dataUrl), videoBytes: st.videos.reduce((n, v) => n + (v.size || 0), 0) };
+});
+
 /** Chargement initial depuis IndexedDB. */
 export async function hydrate() {
   try {
     const convs = await idb.all<Conversation>('conversations');
-    const gallery = await idb.all<GalleryImage>('gallery');
+    const galleryRaw = (await idb.all<GalleryImage>('gallery')).filter((g) => g && g.id && typeof g.dataUrl === 'string');
+    const folders = (await idb.all<GalleryFolder>('folders').catch(() => [] as GalleryFolder[])).filter((f) => f && f.id);
+    // Vidéos : seules les informations restent en mémoire, le fichier est relu à la lecture
+    const videos = (await idb.all<GalleryVideo>('videos').catch(() => [] as GalleryVideo[])).filter((v) => v && v.id).map(({ blob, ...v }) => ({ ...v, size: v.size ?? blob?.size ?? 0 }));
     const refs = await idb.all<RefImage>('refimages').catch(() => [] as RefImage[]);
     const refImages: Record<string, RefImage> = {};
     for (const r of refs) if (r?.id) refImages[r.id] = r;
@@ -524,11 +566,26 @@ export async function hydrate() {
       }
       map[c.id] = c;
     }
-    const galleryOld = gallery.filter((g) => g?.dataUrl?.startsWith('data:'));
-    const galleryFull = await Promise.all(gallery.map(hydrateGalleryImage));
-    galleryFull.sort((a, b) => b.createdAt - a.createdAt);
-    useStore.setState({ conversations: map, gallery: galleryFull, refImages, loaded: true });
+    // Galerie de projet : champs ajoutés (dossier, ordre, tags, vidéos) sans toucher aux autres ; idempotent
+    const { records: gallery, changed } = migrateGalleryRecords(galleryRaw);
+    // Image rangée dans un dossier qui n'existe plus : elle revient dans « Non classées » (jamais invisible)
+    const folderIds = new Set(folders.map((f) => f.id));
+    gallery.forEach((g, i) => {
+      if (g.folderId && !folderIds.has(g.folderId)) {
+        gallery[i] = { ...g, folderId: null };
+        changed.add(g.id);
+      }
+    });
+    const galleryOld = gallery.filter((g) => g.dataUrl.startsWith('data:'));
+    gallery.sort((a, b) => b.createdAt - a.createdAt);
+    useStore.setState({ conversations: map, gallery, folders, videos, refImages, loaded: true });
     hydrated = true;
+    if (changed.size) {
+      log('info', `Galerie : ${changed.size} fiche(s) complétée(s) (dossier, ordre, tags)`);
+      // Écrit par lots ; une fiche encore en ancien format est réécrite par saveGalleryImage ci-dessous
+      const toWrite = gallery.filter((g) => changed.has(g.id) && !g.dataUrl.startsWith('data:'));
+      for (let i = 0; i < toWrite.length; i += 200) await idb.batch(toWrite.slice(i, i + 200).map((g) => ({ store: 'gallery' as const, key: g.id, value: g }))).catch((e) => log('error', 'Galerie : migration non enregistrée', String(e)));
+    }
     // Migration (premier lancement de la nouvelle version) : chaque image est réenregistrée comme
     // fichier, puis la fiche ne garde que sa référence ; en cas d'échec, l'ancienne fiche reste intacte
     if (toMigrate.length || galleryOld.length) {
@@ -538,6 +595,7 @@ export async function hydrate() {
     }
     if (dirty.size) scheduleSave();
     scheduleImageCleanup(8000);
+    refreshStorage(1500);
     // Demande au navigateur de ne pas effacer ces données en cas de manque de place (si possible)
     navigator.storage?.persist?.().catch(() => {});
   } catch (e) {

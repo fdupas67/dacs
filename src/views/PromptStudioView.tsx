@@ -13,6 +13,9 @@ import { RefImagesPicker } from '../components/RefImagesPicker';
 import { FidelitySelect } from '../components/FidelitySelect';
 import { CATEGORY_COLOR, ModelPicker } from '../components/ModelPicker';
 import { Lightbox, Slider, Switch } from '../components/ui';
+import { GalleryThumb } from '../components/gallery/GalleryThumb';
+import { fullDataUrl, fullObjectUrl } from '../lib/thumbs';
+import { guardStorage } from '../lib/storageMeter';
 import { useT } from '../i18n';
 import { detectStyle, parseStudioReply, REFINE_PRESETS, STYLE_LABELS, styleHasNegative, studioSystemPrompt, type PromptStyle } from '../lib/promptStudio';
 import { copyText, downloadDataUrl, uid } from '../lib/util';
@@ -121,6 +124,7 @@ export function PromptStudioView() {
     const cur = st.promptStudio.versions[st.promptStudio.versions.length - 1];
     if (!target || !cur?.prompt.trim()) return;
     setError('');
+    if (!(await guardStorage(t('générer de nouvelles images')))) return;
     setGenerating(true);
     ctrl.current = new AbortController();
     // Graine explicite pour pouvoir la retenir avec l'image (aléatoire ou fixe)
@@ -173,6 +177,12 @@ export function PromptStudioView() {
     } finally {
       setGenerating(false);
     }
+  }
+
+  /** Zoom sur l'image complète (relue à la demande). */
+  async function openZoom(ref: string) {
+    const u = await fullObjectUrl(ref);
+    if (u) setZoom(u);
   }
 
   /** Réutilise une paire sauvegardée : nouveau point de départ avec son prompt, son négatif et sa graine. */
@@ -468,7 +478,7 @@ export function PromptStudioView() {
                   <div className="gen-images" style={{ marginBottom: 16 }} data-field="studio-results">
                     {thumbs(current.imageIds).map((g) => (
                       <div key={g.id} className="gallery-item">
-                        <img src={g.dataUrl} alt={g.prompt} onClick={() => setZoom(g.dataUrl)} />
+                        <GalleryThumb src={g.dataUrl} alt={g.prompt} onClick={() => openZoom(g.dataUrl)} />
                         <div className="g-actions">
                           <span className="muted small ellipsis grow">
                             {t('graine')} {g.seed ?? '—'}
@@ -477,8 +487,10 @@ export function PromptStudioView() {
                             className="icon-btn sm"
                             data-field="studio-use-ref"
                             title={t('Utiliser comme image de référence (cohérence de personnage)')}
-                            onClick={() => {
-                              const id = s.addRefImage(g.dataUrl, `studio-${g.prompt.slice(0, 30)}`);
+                            onClick={async () => {
+                              const full = await fullDataUrl(g.dataUrl);
+                              if (!full) return s.toast(t('Fichier de cette image introuvable.'), 'error');
+                              const id = s.addRefImage(full, `studio-${g.prompt.slice(0, 30)}`);
                               s.updateSettings((st) => {
                                 if (workflow) {
                                   const w = st.comfyWorkflows.find((x) => x.id === workflow.id);
@@ -493,7 +505,10 @@ export function PromptStudioView() {
                           <button className={`btn small ${g.saved ? 'primary' : ''}`} data-field="studio-save" title={t('Sauvegarder la paire prompt + image')} onClick={() => s.updateImage(g.id, { saved: !g.saved })}>
                             {g.saved ? '★' : '☆'} {g.saved ? t('Sauvegardée') : t('Sauvegarder')}
                           </button>
-                          <button className="icon-btn sm" title={t('Télécharger')} onClick={() => downloadDataUrl(`studio-${g.id}.png`, g.dataUrl)}>
+                          <button className="icon-btn sm" title={t('Télécharger')} onClick={async () => {
+                              const full = await fullDataUrl(g.dataUrl);
+                              if (full) downloadDataUrl(`studio-${g.id}.png`, full);
+                            }}>
                             <Icon name="download" size={14} />
                           </button>
                         </div>
@@ -546,7 +561,7 @@ export function PromptStudioView() {
                         {v.imageIds.length > 0 && (
                           <div className="row wrap" style={{ marginTop: 6, gap: 6 }}>
                             {thumbs(v.imageIds).map((g) => (
-                              <img key={g.id} src={g.dataUrl} alt="" style={{ width: 64, height: 64, objectFit: 'cover', borderRadius: 6, cursor: 'zoom-in' }} onClick={() => setZoom(g.dataUrl)} />
+                              <GalleryThumb key={g.id} src={g.dataUrl} alt="" style={{ width: 64, height: 64, objectFit: 'cover', borderRadius: 6, cursor: 'zoom-in' }} onClick={() => openZoom(g.dataUrl)} />
                             ))}
                           </div>
                         )}
@@ -567,7 +582,7 @@ export function PromptStudioView() {
             <div className="gallery" data-field="studio-saved">
               {saved.map((g) => (
                 <div key={g.id} className="gallery-item">
-                  <img src={g.dataUrl} alt={g.prompt} loading="lazy" onClick={() => setZoom(g.dataUrl)} />
+                  <GalleryThumb src={g.dataUrl} alt={g.prompt} onClick={() => openZoom(g.dataUrl)} />
                   <div className="cap-text" title={g.prompt}>
                     {g.prompt}
                   </div>
@@ -594,7 +609,7 @@ export function PromptStudioView() {
         </div>
       </div>
       {picker && <ModelPicker value={chatRef} title={t('Modèle qui rédige les prompts')} onSelect={(r) => setPS({ chatModel: r })} onClose={() => setPicker(false)} />}
-      {zoom && <Lightbox src={zoom} onClose={() => setZoom(null)} />}
+      {zoom && <Lightbox src={zoom} onClose={() => (zoom.startsWith('blob:') && URL.revokeObjectURL(zoom), setZoom(null))} />}
     </div>
   );
 }

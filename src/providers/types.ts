@@ -279,6 +279,54 @@ export interface GalleryImage {
   saved?: boolean;
   /** Nom du workflow ComfyUI utilisé, s'il y en a un. */
   workflowName?: string;
+  // ---- Galerie de projet (v0.7) : ajoutés par la migration, sans toucher aux champs ci-dessus ----
+  /** Nom libre (scène, plan…) ; vide = la vignette affiche le prompt comme avant. */
+  name?: string;
+  /** Dossier ; null = racine (« Non classées »). */
+  folderId?: string | null;
+  /** Ordre dans son dossier (storyboard), croissant. */
+  order?: number;
+  tags?: string[];
+  /** Vidéos rattachées à cette image (ids du magasin « videos »). */
+  videoIds?: string[];
+}
+
+/** Dossier de la galerie (sous-dossiers sur plusieurs niveaux). */
+export interface GalleryFolder {
+  id: string;
+  name: string;
+  /** null = à la racine. */
+  parentId: string | null;
+  order: number;
+  createdAt: number;
+  /** Tri choisi pour ce dossier (l'ordre manuel reste mémorisé dans `order` de chaque image). */
+  sort?: GallerySort;
+}
+
+export type GallerySort = 'manual' | 'date' | 'name' | 'model';
+
+/**
+ * Vidéo rattachée à une image source. Schéma générique, prévu pour les futurs modèles vidéo :
+ * ils appelleront attachVideoToImage(imageId, blob, metadata).
+ * En mémoire, le fichier (`blob`) n'est pas gardé : il est relu d'IndexedDB à la lecture.
+ */
+export interface GalleryVideo {
+  id: string;
+  imageId: string;
+  blob?: Blob;
+  mimeType: string;
+  name: string;
+  model: string;
+  prompt: string;
+  settings: Record<string, unknown>;
+  /** Durée en secondes. */
+  duration: number;
+  width: number;
+  height: number;
+  seed: number | null;
+  createdAt: number;
+  /** Taille du fichier en octets (pour l'indicateur de stockage). */
+  size?: number;
 }
 
 /** Persona / prompt réutilisable. */

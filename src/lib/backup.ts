@@ -7,7 +7,7 @@
  */
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import { splitDataUrl } from '../providers/http';
-import type { Conversation, GalleryImage } from '../providers/types';
+import type { Conversation, GalleryFolder, GalleryImage } from '../providers/types';
 import { blobToDataUrl, imageIdOf, isImageRef, loadImage } from './imageStore';
 import { download } from './util';
 
@@ -26,6 +26,8 @@ export interface BackupContent {
   conversations: Conversation[];
   gallery: GalleryImage[];
   settings?: any;
+  /** Dossiers de la galerie (sauvegardes v0.7 et suivantes). */
+  galleryFolders?: GalleryFolder[];
   /** Nombre d'images restaurées depuis l'archive. */
   images: number;
 }
@@ -72,7 +74,7 @@ function fromJson(data: any): BackupContent {
   const conversations = list.filter((c) => c && Array.isArray(c.messages)) as Conversation[];
   const gallery = Array.isArray(data?.gallery) ? (data.gallery as any[]).filter(looksLikeGallery) : [];
   if (!conversations.length && !gallery.length && !data?.settings) throw new Error('Aucune conversation reconnue dans ce fichier');
-  return { conversations, gallery, settings: data?.settings, images: 0 };
+  return { conversations, gallery, settings: data?.settings, images: 0, galleryFolders: Array.isArray(data?.galleryFolders) ? data.galleryFolders : undefined };
 }
 
 /** Lit une sauvegarde : archive .zip (nouveau format) ou JSON (anciens exports, avec ou sans images). */

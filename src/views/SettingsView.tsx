@@ -44,7 +44,7 @@ export function SettingsView() {
       <div className="settings">
         <nav className="settings-nav" aria-label={t('Sections des réglages')}>
           {TABS.map((x) => (
-            <button key={x.id} className={`nav-item ${tab === x.id ? 'on' : ''}`} onClick={() => s.set({ settingsTab: x.id })}>
+            <button key={x.id} className={`nav-item ${tab === x.id ? 'on' : ''}`} onClick={() => s.set({ settingsTab: x.id })} data-tab={x.id}>
               <Icon name={x.icon} size={17} /> {t(x.label)}
             </button>
           ))}

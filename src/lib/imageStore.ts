@@ -45,6 +45,25 @@ function fingerprint(s: string): string {
   return `${s.length.toString(36)}-${(h2 >>> 0).toString(36)}${(h1 >>> 0).toString(36)}`;
 }
 
+/** Id qu'aurait cette image, sans la garder en mémoire (calcul seul). */
+export const fingerprintOf = (dataUrl: string) => urlToId.get(dataUrl) || fingerprint(dataUrl);
+
+/** Oublie la correspondance data URL → id (libère la mémoire quand seule la référence est gardée). */
+export function forgetDataUrl(dataUrl: string) {
+  urlToId.delete(dataUrl);
+}
+
+/** Le fichier d'image existe-t-il dans le stockage ? */
+export async function hasStoredImage(id: string): Promise<boolean> {
+  await ensureKnown();
+  return known.has(id);
+}
+
+/** Marque un fichier comme enregistré (après une écriture groupée). */
+export function markStored(id: string) {
+  known.add(id);
+}
+
 /** Id stable d'une image (data URL). */
 export function imageIdOf(dataUrl: string): string {
   let id = urlToId.get(dataUrl);
@@ -153,10 +172,7 @@ export async function collectGarbage(inUse: Iterable<string>): Promise<number> {
   const keep = new Set<string>();
   for (const u of inUse) {
     if (isImageRef(u)) keep.add(u.slice(IMG_REF.length));
-    else if (isDataUrl(u)) {
-      const id = urlToId.get(u);
-      if (id) keep.add(id);
-    }
+    else if (isDataUrl(u)) keep.add(fingerprintOf(u));
   }
   let removed = 0;
   for (const k of await idb.keys('blobs')) {
@@ -167,6 +183,12 @@ export async function collectGarbage(inUse: Iterable<string>): Promise<number> {
     removed++;
   }
   if (removed) for (const [u, id] of urlToId) if (!keep.has(id)) urlToId.delete(u);
+  // Miniatures dont l'image n'existe plus
+  try {
+    for (const k of await idb.keys('thumbs')) if (!keep.has(String(k))) await idb.del('thumbs', String(k));
+  } catch {
+    /* miniatures : sans gravité */
+  }
   return removed;
 }
 
@@ -182,6 +204,7 @@ export async function storedImageCount(): Promise<number> {
 /** Vide le magasin des images (effacement total). */
 export async function clearImageStore() {
   await idb.clear('blobs');
+  await idb.clear('thumbs').catch(() => {});
   known.clear();
   urlToId.clear();
 }

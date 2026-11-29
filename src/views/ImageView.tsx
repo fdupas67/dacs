@@ -5,8 +5,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/Icon';
 import { Lightbox, Slider } from '../components/ui';
+import { GalleryPanel } from '../components/gallery/GalleryPanel';
+import { guardStorage } from '../lib/storageMeter';
+import { ALL, UNFILED } from '../lib/galleryModel';
 import { useT } from '../i18n';
-import { copyText, downloadDataUrl, uid } from '../lib/util';
+import { uid } from '../lib/util';
 import { RefImagesPicker } from '../components/RefImagesPicker';
 import { FidelitySelect } from '../components/FidelitySelect';
 import { describeTargets, resolveImageMaps, resolveTargets } from '../providers/images/comfyWorkflow';
@@ -31,7 +34,6 @@ export function ImageView() {
   const [error, setError] = useState('');
   const [lastBatch, setLastBatch] = useState<string[]>([]);
   const [zoom, setZoom] = useState<string | null>(null);
-  const [filter, setFilter] = useState('');
   const ctrl = useRef<AbortController | null>(null);
 
   const set = <K extends keyof ImageParams>(k: K, v: ImageParams[K]) => s.updateSettings((st) => void (st.imageDefaults[k] = v));
@@ -127,6 +129,8 @@ export function ImageView() {
 
   async function generate() {
     if (!provider || !ip.prompt.trim()) return;
+    // Stockage presque plein (95 %) : confirmation avant d'ajouter des images
+    if (!(await guardStorage(t('générer de nouvelles images')))) return;
     setRunning(true);
     setError('');
     ctrl.current = new AbortController();
@@ -137,7 +141,10 @@ export function ImageView() {
       if (!imgs.length) throw new Error(t("Le fournisseur n'a renvoyé aucune image."));
       if ((imgs as string[] & { notice?: string }).notice) s.toast((imgs as string[] & { notice?: string }).notice!, 'info');
       setLastBatch(imgs);
-      s.addImages(imgs.map((d) => ({ id: uid(), dataUrl: d, prompt: ip.prompt, params: { ...params, workflow: undefined, refImages: undefined, mask: undefined }, providerId: provider.id, providerName: provider.name, createdAt: Date.now() })));
+      // Rangées dans le dossier ouvert dans la galerie (à la fin, ordre storyboard), sinon en tête des non classées
+      const gv = useStore.getState().galleryView;
+      const folderId = gv !== ALL && gv !== UNFILED ? gv : null;
+      s.addImages(imgs.map((d) => ({ id: uid(), dataUrl: d, prompt: ip.prompt, params: { ...params, workflow: undefined, refImages: undefined, mask: undefined }, providerId: provider.id, providerName: provider.name, createdAt: Date.now(), folderId })));
     } catch (e: any) {
       setError(describeError(e, provider));
     } finally {
@@ -153,17 +160,23 @@ export function ImageView() {
     s.toast(t('Prompt et réglages rechargés'), 'success');
   };
 
-  const sendToChat = (g: GalleryImage) => {
+  const sendToChat = (g: GalleryImage, dataUrl: string) => {
     const id = s.newConversation();
     s.updateConversation(id, (c) => (c.title = g.prompt.slice(0, 50) || 'Image'));
     window.setTimeout(() => {
       // Ajoute l'image comme pièce jointe d'un message prêt à être complété
-      s.updateConversation(id, (c) => c.messages.push({ id: uid(), role: 'user', content: t('Décris cette image.'), createdAt: Date.now(), attachments: [{ id: uid(), kind: 'image', name: 'image.png', mime: 'image/png', size: g.dataUrl.length, dataUrl: g.dataUrl }] }));
+      s.updateConversation(id, (c) => c.messages.push({ id: uid(), role: 'user', content: t('Décris cette image.'), createdAt: Date.now(), attachments: [{ id: uid(), kind: 'image', name: 'image.png', mime: 'image/png', size: dataUrl.length, dataUrl }] }));
     }, 0);
     s.toast(t('Image envoyée dans une nouvelle conversation (utilisez un modèle vision et "Régénérer")'), 'info');
   };
 
-  const gallery = s.gallery.filter((g) => !filter || g.prompt.toLowerCase().includes(filter.toLowerCase()) || g.providerName.toLowerCase().includes(filter.toLowerCase()));
+  /** 2) Utiliser comme image de référence (cohérence de personnage) — comportement inchangé. */
+  const asReference = (g: GalleryImage, dataUrl: string) => {
+    const cur = (currentWorkflow ? currentWorkflow.refImageIds : ip.refImageIds) || [];
+    setRefs([...cur, s.addRefImage(dataUrl, `galerie-${g.prompt.slice(0, 30)}`)]);
+    s.toast(t('Image ajoutée aux références'), 'success');
+  };
+  const targetFolder = s.galleryView !== ALL && s.galleryView !== UNFILED ? s.folders.find((f) => f.id === s.galleryView) : undefined;
 
   return (
     <div className="main-col">
@@ -415,6 +428,7 @@ export function ImageView() {
               <Icon name="reset" size={14} />
             </button>
           </div>
+          {targetFolder && <div className="hint" style={{ marginTop: 6 }} data-field="gen-target">{t('Les nouvelles images iront dans le dossier « {f} ».', { f: targetFolder.name })}</div>}
           {error && (
             <div className="error-box" style={{ marginTop: 12 }}>
               <Icon name="alert" size={18} />
@@ -440,70 +454,7 @@ export function ImageView() {
             </>
           )}
           <div className="section-title">{t('Galerie')}</div>
-          <div className="row" style={{ marginBottom: 12 }}>
-            <div className="search-box grow" style={{ margin: 0 }}>
-              <Icon name="search" size={15} />
-              <input className="input" placeholder={t('Filtrer par prompt ou fournisseur…')} value={filter} onChange={(e) => setFilter(e.target.value)} />
-            </div>
-            {s.gallery.length > 0 && (
-              <button
-                className="btn danger"
-                onClick={async () => {
-                  if (await s.confirm(t('Supprimer toutes les images de la galerie ?'), true)) s.gallery.forEach((g) => s.removeImage(g.id));
-                }}
-              >
-                <Icon name="trash" size={14} /> <span className="hide-mobile">{t('Tout effacer')}</span>
-              </button>
-            )}
-          </div>
-          {!gallery.length ? (
-            <div className="empty-state">
-              <div className="big">🖼️</div>
-              {t('Les images générées apparaîtront ici.')}
-            </div>
-          ) : (
-            <div className="gallery">
-              {gallery.map((g) => (
-                <div key={g.id} className="gallery-item">
-                  <img src={g.dataUrl} alt={g.prompt} loading="lazy" onClick={() => setZoom(g.dataUrl)} />
-                  <div className="cap-text" title={g.prompt}>
-                    {g.prompt}
-                  </div>
-                  <div className="g-actions">
-                    <span className="muted small ellipsis grow" title={`${g.providerName} · ${g.params.model} · ${g.params.width}×${g.params.height} · seed ${g.params.seed ?? '?'}`}>
-                      {g.providerName}
-                    </span>
-                    <button
-                      className="icon-btn sm"
-                      title={t('Utiliser comme image de référence (cohérence de personnage)')}
-                      onClick={() => {
-                        const cur = (currentWorkflow ? currentWorkflow.refImageIds : ip.refImageIds) || [];
-                        setRefs([...cur, s.addRefImage(g.dataUrl, `galerie-${g.prompt.slice(0, 30)}`)]);
-                        s.toast(t('Image ajoutée aux références'), 'success');
-                      }}
-                    >
-                      <Icon name="user" size={14} />
-                    </button>
-                    <button className="icon-btn sm" title={t('Réutiliser le prompt et les réglages')} onClick={() => reuse(g)}>
-                      <Icon name="refresh" size={14} />
-                    </button>
-                    <button className="icon-btn sm" title={t('Copier le prompt')} onClick={() => copyText(g.prompt).then(() => s.toast(t('Prompt copié'), 'success'))}>
-                      <Icon name="copy" size={14} />
-                    </button>
-                    <button className="icon-btn sm" title={t('Utiliser dans le chat')} onClick={() => sendToChat(g)}>
-                      <Icon name="chat" size={14} />
-                    </button>
-                    <button className="icon-btn sm" title={t('Télécharger')} onClick={() => downloadDataUrl(`image-${g.id}.png`, g.dataUrl)}>
-                      <Icon name="download" size={14} />
-                    </button>
-                    <button className="icon-btn sm" title={t('Supprimer')} onClick={() => s.removeImage(g.id)}>
-                      <Icon name="trash" size={14} />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+          <GalleryPanel actions={{ asReference, reuse, sendToChat }} />
         </div>
       </div>
       {zoom && <Lightbox src={zoom} onClose={() => setZoom(null)} />}
