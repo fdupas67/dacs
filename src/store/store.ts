@@ -14,6 +14,8 @@ import { collectGarbage, dehydrateConversation, dehydrateGalleryImage, forgetDat
 import { endOrder, migrateGalleryRecords, startOrder, type FolderView } from '../lib/galleryModel';
 import { refreshStorage, setStorageSource } from '../lib/storageMeter';
 import { log } from '../lib/logs';
+import { migrateSkillVersions } from '../lib/skills';
+import { APP_VERSION } from '../config/app-info';
 import { uid } from '../lib/util';
 import { clampChatWidth, defaultSettings, type Settings } from './defaults';
 
@@ -22,6 +24,8 @@ const SETTINGS_KEY = 'dacs:settings';
 const LEGACY_SETTINGS_KEY = 'studio-ia:settings';
 /** Copie dédiée de la bibliothèque de skills et des domaines (relue si la sauvegarde complète l'a perdue). */
 const SKILLS_KEY = 'dacs:skills';
+/** Copie de secours des skills prise avant la migration des versions (v0.8) ; supprimable après vérification. */
+export const SKILLS_BACKUP_KEY = 'dacs:skills-backup-v0.8';
 
 /** Premier lancement : aucune configuration enregistrée dans ce navigateur (ouvre l'assistant). */
 export const FIRST_LAUNCH = (() => {
@@ -33,7 +37,7 @@ export const FIRST_LAUNCH = (() => {
 })();
 
 export type View = 'chat' | 'image' | 'studio' | 'skills' | 'compare' | 'settings';
-export type SettingsTab = 'providers' | 'models' | 'prompts' | 'tools' | 'appearance' | 'behavior' | 'data' | 'advanced';
+export type SettingsTab = 'providers' | 'models' | 'prompts' | 'tools' | 'appearance' | 'behavior' | 'data' | 'advanced' | 'about';
 
 export interface Toast {
   id: string;
@@ -231,6 +235,17 @@ function loadSettings(): Settings {
     }
   } catch {
     /* copie illisible : on garde les réglages */
+  }
+  // Versions des skills (v0.8) : copie de secours d'abord, puis version 1.0, auteur et date pour les
+  // skills qui n'en ont pas encore (rien d'autre ne change ; sans copie possible, on attend)
+  try {
+    const mig = migrateSkillVersions(settings.skills);
+    if (mig.changed) {
+      if (!localStorage.getItem(SKILLS_BACKUP_KEY)) localStorage.setItem(SKILLS_BACKUP_KEY, JSON.stringify({ at: Date.now(), appVersion: APP_VERSION, skills: settings.skills, domains: settings.skillDomains }));
+      settings = { ...settings, skills: mig.skills };
+    }
+  } catch {
+    /* copie de secours impossible (stockage plein) : migration reportée, les skills restent tels quels */
   }
   // Les valeurs saisies pour chaque fournisseur priment toujours sur les valeurs par défaut
   try {

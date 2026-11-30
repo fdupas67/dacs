@@ -13,6 +13,7 @@
  * donc aucune clé API ni réglage de fournisseur dans l'export.
  */
 import { Zip, ZipDeflate, ZipPassThrough, strFromU8, strToU8, unzip } from 'fflate';
+import { exportIdentity } from '../config/app-info';
 import type { GalleryFolder, GalleryImage, GalleryVideo } from '../providers/types';
 import { idb, type BatchOp } from './db';
 import { EXT_MIME, MAX_FOLDER_DEPTH, MIME_EXT, childrenOf, descendantsOf, pathOf, safeFileName, uniqueNamer } from './galleryModel';
@@ -189,7 +190,7 @@ export async function buildGalleryZip(plan: ExportPlan, io: ExportIO, opts: Expo
       : plan.scope.kind === 'selection'
         ? { kind: 'selection' }
         : { kind: 'all' };
-  const manifest = { format: GALLERY_FORMAT, formatVersion: GALLERY_FORMAT_VERSION, exportedAt: new Date().toISOString(), dacsVersion: opts.dacsVersion, scope, counts };
+  const manifest = { format: GALLERY_FORMAT, formatVersion: GALLERY_FORMAT_VERSION, ...exportIdentity(), exportedAt: new Date().toISOString(), dacsVersion: opts.dacsVersion, scope, counts };
   add(`${ROOT}/manifest.json`, strToU8(JSON.stringify(manifest, null, 2)), true);
   add(`${ROOT}/folders.json`, strToU8(JSON.stringify({ formatVersion: GALLERY_FORMAT_VERSION, folders: plan.folders.map((f) => ({ ...f, path: dirOf.get(f.id)?.slice(ROOT.length + 1) })) }, null, 2)), true);
   add(`${ROOT}/items.json`, strToU8(JSON.stringify({ formatVersion: GALLERY_FORMAT_VERSION, items, orphanVideos: orphans }, null, 1)), true);

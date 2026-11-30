@@ -1,5 +1,7 @@
 # DACS — Digital AI Chat Studio
 
+© 2026 F. Dupas. Tous droits réservés. · Licence : Tous droits réservés (voir [LICENSE](LICENSE)) · Chaîne YouTube : [Franck D Digital AI]([URL_DE_MA_CHAINE])
+
 **Votre propre interface de chat IA multi-modèles, chez vous, sous votre contrôle.**
 
 DACS réunit dans une seule interface vos modèles locaux (Ollama) et vos fournisseurs cloud (OpenAI, Anthropic, Gemini...), ainsi que plusieurs moteurs de génération d'images (GPT-Image, ComfyUI, Qwen-Image, MiniMax). Aucune donnée ne transite par un serveur tiers : vos clés et votre configuration restent stockées localement, dans votre navigateur.
@@ -114,7 +116,7 @@ Ajoutez vos propres Skills dans la bibliothèque pour adapter DACS à votre faç
 
 ## 📄 Licence
 
-Ce projet est sous licence MIT — voir le fichier [LICENSE](LICENSE).
+© 2026 F. Dupas. Tous droits réservés. DACS est un logiciel propriétaire : aucune utilisation, copie, modification ou diffusion sans l'autorisation écrite de l'auteur — voir le fichier [LICENSE](LICENSE). Les bibliothèques tierces utilisées (liste dans Réglages → À propos) restent soumises à leurs propres licences.
 
 ## 🤝 Contribuer
 
@@ -135,4 +137,4 @@ npm install
 npm run dev
 ```
 
-MIT licensed.
+Copyright (c) 2026 F. Dupas. All rights reserved — proprietary software, see [LICENSE](LICENSE).

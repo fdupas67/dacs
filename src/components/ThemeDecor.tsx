@@ -37,6 +37,8 @@ function imageExists(url: string): Promise<boolean> {
   return probed.get(url)!;
 }
 
+const patternStyleOf = (bg: string | null) => (bg ? { backgroundImage: `url("${bg}")`, backgroundSize: 'auto' } : undefined);
+
 export const ThemeDecor = memo(function ThemeDecor() {
   const a = useStore((s) => s.settings.appearance);
   const mode = useResolvedMode();
@@ -49,7 +51,8 @@ export const ThemeDecor = memo(function ThemeDecor() {
   useEffect(() => {
     setBgImage(null);
     const root = document.documentElement;
-    if (!active) return;
+    // La grande collection est entièrement dessinée en SVG : aucune image à chercher
+    if (!active || th.grand) return;
     let alive = true;
     const base = `./themes/${th.id}/`;
     const bg = base + (th.images?.background || 'background.png');
@@ -69,7 +72,57 @@ export const ThemeDecor = memo(function ThemeDecor() {
     return { top: paint(d.cornerTop, p), bottom: paint(d.cornerBottom, p) };
   }, [d, th, mode]);
 
+  // Grande collection : scène en couches (dessinée une fois par thème et par mode, jamais redessinée ensuite)
+  const scene = useMemo(() => {
+    if (!th.grand) return null;
+    const p = th[mode];
+    return th.grand.scene[mode].map((l, i) => ({ ...l, html: uniqueIds(paint(l.svg, p), `${th.id}-${mode}-${i}`) }));
+  }, [th, mode]);
+
+  // Signaux pour les micro-animations : génération en cours (manomètre) et message envoyé (trajet, encre)
+  useEffect(() => {
+    if (!active || !th.grand) return;
+    const root = document.documentElement;
+    let count = Object.keys(useStore.getState().streaming).length;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const sync = (n: number) => {
+      if (n > 0) root.dataset.generating = '';
+      else delete root.dataset.generating;
+    };
+    sync(count);
+    const unsub = useStore.subscribe((st) => {
+      const n = Object.keys(st.streaming).length;
+      if (n === count) return;
+      if (n > count) {
+        root.dataset.grandSent = '';
+        clearTimeout(timer);
+        timer = setTimeout(() => delete root.dataset.grandSent, 1600);
+      }
+      count = n;
+      sync(n);
+    });
+    return () => {
+      unsub();
+      clearTimeout(timer);
+      delete root.dataset.generating;
+      delete root.dataset.grandSent;
+    };
+  }, [active, th.grand]);
+
   if (!active || !d || !corners) return null;
+  if (scene)
+    return (
+      <div className="decor-layer grand" aria-hidden="true" data-theme-decor={th.id}>
+        <div className="decor-pattern" style={patternStyleOf(bgImage)} />
+        {/* Scène en SVG dessinée dans lib/themesGrand.ts (aucun fichier externe) */}
+        <div className="decor-scene">
+          {scene.map((l, i) => (
+            <div key={i} className={`gs-layer gs-${l.slot} ${l.dense ? 'dense' : ''}`} style={{ opacity: Math.min(l.opacity ?? 0.1, 0.35) }} dangerouslySetInnerHTML={{ __html: l.html }} />
+          ))}
+          {scene.map((l, i) => (l.mirror ? <div key={`m${i}`} className={`gs-layer gs-${l.slot} mirror ${l.dense ? 'dense' : ''}`} style={{ opacity: Math.min(l.opacity ?? 0.1, 0.35) }} dangerouslySetInnerHTML={{ __html: uniqueIds(l.html, 'm') }} /> : null))}
+        </div>
+      </div>
+    );
   const patternStyle = bgImage ? { backgroundImage: `url("${bgImage}")`, backgroundSize: 'auto' } : undefined;
   return (
     <div className="decor-layer" aria-hidden="true" data-anim={d.animation?.name} data-anim-on={d.animation?.on} data-theme-decor={th.id}>

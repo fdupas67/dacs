@@ -6,6 +6,8 @@ import { useStore, type SettingsTab } from '../store/store';
 import { AdvancedTab, AppearanceTab, BehaviorTab, DataTab } from './settings/GeneralTabs';
 import { ModelsTab, PromptsTab, ToolsTab } from './settings/LibraryTabs';
 import { ProvidersTab } from './settings/ProvidersTab';
+import { AboutTab } from './settings/AboutTab';
+import { APP_NAME } from '../config/app-info';
 
 const TABS: { id: SettingsTab; label: string; icon: string }[] = [
   { id: 'providers', label: 'Fournisseurs', icon: 'plug' },
@@ -16,6 +18,7 @@ const TABS: { id: SettingsTab; label: string; icon: string }[] = [
   { id: 'behavior', label: 'Comportement', icon: 'keyboard' },
   { id: 'data', label: 'Données', icon: 'database' },
   { id: 'advanced', label: 'Avancé', icon: 'terminal' },
+  { id: 'about', label: 'À propos', icon: 'info' },
 ];
 
 export function SettingsView() {
@@ -32,7 +35,7 @@ export function SettingsView() {
         )}
         <Icon name="settings" />
         <span className="header-title">{t('Réglages')}</span>
-        <span className="badge" title={t('Version de DACS')}>DACS v{APP_VERSION}</span>
+        <span className="badge" title={t('Version de DACS')}>{APP_NAME} v{APP_VERSION}</span>
         <span className="header-spacer" />
         <button className="btn small" onClick={() => s.set({ wizardOpen: true })} data-action="open-wizard">
           <Icon name="wand" size={14} /> <span className="hide-mobile">{t('Assistant de configuration')}</span>
@@ -58,6 +61,7 @@ export function SettingsView() {
           {tab === 'behavior' && <BehaviorTab />}
           {tab === 'data' && <DataTab />}
           {tab === 'advanced' && <AdvancedTab />}
+          {tab === 'about' && <AboutTab />}
         </div>
       </div>
     </div>

@@ -4,6 +4,7 @@
  * (frontmatter YAML + corps markdown) et l'application d'un skill aux paramètres d'un appel.
  */
 import type { Conversation, GenParams, Message, ModelInfo, ProviderConfig } from '../providers/types';
+import { AUTHOR } from '../config/app-info';
 
 export interface Skill {
   id: string;
@@ -26,6 +27,64 @@ export interface Skill {
    * DACS ne les modifie pas : ils sont seulement conservés, exportés (chaines.json) et réimportés.
    */
   suivants?: string[];
+  /** Version « MAJEUR.MINEUR » (défaut « 1.0 »). */
+  version?: string;
+  /** Auteur du skill (vide pour les skills fournis avec DACS). */
+  author?: string;
+  /** Historique des changements (facultatif). */
+  changelog?: SkillChangelogEntry[];
+}
+
+/** Entrée de l'historique des changements d'un skill. */
+export interface SkillChangelogEntry {
+  version: string;
+  /** Date (horodatage). */
+  date: number;
+  note: string;
+}
+
+export const DEFAULT_SKILL_VERSION = '1.0';
+
+/** Version normalisée « MAJEUR.MINEUR » (« 2 » → « 2.0 », texte invalide → « 1.0 »). */
+export function normVersion(v: unknown): string {
+  const m = String(v ?? '').trim().replace(/^v/i, '').match(/^(\d+)(?:\.(\d+))?/);
+  return m ? `${Number(m[1])}.${Number(m[2] || 0)}` : DEFAULT_SKILL_VERSION;
+}
+
+/** Compare deux versions : négatif si a < b, 0 si égales, positif si a > b. */
+export function compareVersions(a: unknown, b: unknown): number {
+  const [a1, a2] = normVersion(a).split('.').map(Number);
+  const [b1, b2] = normVersion(b).split('.').map(Number);
+  return a1 - b1 || a2 - b2;
+}
+
+/** Numéro suivant : mineur +1 (1.3 → 1.4) ou majeur +1 (1.3 → 2.0). */
+export function nextVersion(v: unknown, kind: 'minor' | 'major' = 'minor'): string {
+  const [maj, min] = normVersion(v).split('.').map(Number);
+  return kind === 'major' ? `${maj + 1}.0` : `${maj}.${min + 1}`;
+}
+
+/** Skill fourni avec DACS (exemple) : il n'est pas signé par l'auteur de l'app. */
+export const isDefaultSkill = (id: string) => DEFAULT_SKILL_IDS.has(id);
+
+/**
+ * Migration (idempotente) : chaque skill sans version reçoit la version 1.0, un auteur
+ * (F. Dupas pour les vôtres, vide pour les exemples fournis avec DACS) et la date du jour.
+ * Rien d'autre ne change (nom, domaine, contenu, références, enchaînements).
+ */
+export function migrateSkillVersions(skills: Skill[], now = Date.now()): { skills: Skill[]; changed: number } {
+  let changed = 0;
+  const out = skills.map((x) => {
+    if (!x || typeof x !== 'object' || (typeof x.version === 'string' && x.version && typeof x.author === 'string')) return x;
+    changed++;
+    return {
+      ...x,
+      version: typeof x.version === 'string' && x.version ? normVersion(x.version) : DEFAULT_SKILL_VERSION,
+      author: typeof x.author === 'string' ? x.author : isDefaultSkill(x.id) ? '' : AUTHOR,
+      updatedAt: now,
+    };
+  });
+  return { skills: out, changed };
 }
 
 /** Fichier de référence (markdown ou texte) rattaché à un skill parent. */
@@ -55,7 +114,7 @@ export const DEFAULT_SKILL_DOMAINS = [
   'Éducation',
 ];
 
-const ex = (id: string, domain: string, name: string, description: string, instructions: string, temperature?: number): Skill => ({ id, domain, name, description, instructions, temperature, updatedAt: 0 });
+const ex = (id: string, domain: string, name: string, description: string, instructions: string, temperature?: number): Skill => ({ id, domain, name, description, instructions, temperature, updatedAt: 0, version: DEFAULT_SKILL_VERSION, author: '' });
 
 /** Skills d'exemple (un par domaine) : modifiables et supprimables comme les autres. */
 export const DEFAULT_SKILLS: Skill[] = [
@@ -203,6 +262,9 @@ Encourageant, clair, adapté au niveau de l'élève.`,
   ),
 ];
 
+/** Ids des skills fournis avec DACS. */
+const DEFAULT_SKILL_IDS = new Set(DEFAULT_SKILLS.map((x) => x.id));
+
 // ——— Application d'un skill ———
 
 /** Skill actif d'une conversation (null s'il a été supprimé de la bibliothèque). */
@@ -259,6 +321,9 @@ export interface ParsedSkill {
   model?: string;
   temperature?: number;
   maxTokens?: number;
+  /** Version et auteur lus dans le frontmatter (absents des anciens fichiers). */
+  version?: string;
+  author?: string;
   /** Le fichier avait-il un frontmatter YAML ? */
   hasFrontmatter: boolean;
   fileName?: string;
@@ -381,6 +446,8 @@ export function parseSkillMd(text: string, fileName?: string): ParsedSkill {
     model: String(md['recommended-model'] || md.model || meta.model || '').trim() || undefined,
     temperature: num(md.temperature ?? meta.temperature),
     maxTokens: num(md['max-tokens'] ?? meta['max-tokens'] ?? meta.max_tokens),
+    version: meta.version ?? md.version ? normVersion(meta.version ?? md.version) : undefined,
+    author: meta.author ?? md.author ? String(meta.author ?? md.author).trim() : undefined,
     hasFrontmatter: !!m,
     fileName,
   };
@@ -394,13 +461,14 @@ function yamlStr(s: string): string {
 }
 
 /** Écrit un skill au format SKILL.md (frontmatter name/description + métadonnées DACS, puis les instructions). */
-export function skillToMd(s: Pick<Skill, 'name' | 'description' | 'instructions' | 'domain' | 'model' | 'temperature' | 'maxTokens'>): string {
+export function skillToMd(s: Pick<Skill, 'name' | 'description' | 'instructions' | 'domain' | 'model' | 'temperature' | 'maxTokens' | 'version' | 'author'>): string {
   const meta: string[] = [];
   if (s.domain) meta.push(`  domain: ${yamlStr(s.domain)}`);
   if (s.model) meta.push(`  recommended-model: ${yamlStr(s.model)}`);
   if (s.temperature !== undefined) meta.push(`  temperature: ${s.temperature}`);
   if (s.maxTokens !== undefined) meta.push(`  max-tokens: ${s.maxTokens}`);
-  return ['---', `name: ${yamlStr(s.name)}`, `description: ${yamlStr(s.description)}`, ...(meta.length ? ['metadata:', ...meta] : []), '---', '', s.instructions.trim(), ''].join('\n');
+  // name et description d'abord (inchangés), puis version et auteur
+  return ['---', `name: ${yamlStr(s.name)}`, `description: ${yamlStr(s.description)}`, `version: ${yamlStr(normVersion(s.version))}`, `author: ${yamlStr(s.author || '')}`, ...(meta.length ? ['metadata:', ...meta] : []), '---', '', s.instructions.trim(), ''].join('\n');
 }
 
 /** Découpe un texte collé contenant plusieurs SKILL.md à la suite (chaque frontmatter commence un skill). */

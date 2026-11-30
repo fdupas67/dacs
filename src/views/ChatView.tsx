@@ -2,6 +2,8 @@
  * Vue Chat : en-tête (sélecteur de modèle par conversation, actions), fil de discussion avec
  * défilement automatique, écran d'accueil, zone de saisie et panneau des paramètres.
  */
+import { ThemeEmpty } from '../components/ThemeEmpty';
+import { APP_FULL_NAME, APP_NAME } from '../config/app-info';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Composer } from '../components/Composer';
 import { conversationExportItems } from '../components/exportItems';
@@ -162,9 +164,10 @@ export function ChatView() {
         >
           {!conv || conv.messages.length === 0 ? (
             <div className="welcome">
+              <ThemeEmpty />
               <img className="welcome-logo" src="./logo.png" srcSet="./logo.png 1x, ./logo@2x.png 2x" alt="DACS" width={87} height={64} draggable={false} />
-              <div className="welcome-brand">DACS</div>
-              <div className="welcome-sub">Digital AI Chat Studio</div>
+              <div className="welcome-brand">{APP_NAME}</div>
+              <div className="welcome-sub">{APP_FULL_NAME}</div>
               <h1>{t('Que puis-je faire pour vous ?')}</h1>
               <div className="muted">
                 {model ? t('Modèle : {m} · {p}', { m: model.name, p: provider?.name || '' }) : t('Aucun modèle sélectionné')}

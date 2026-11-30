@@ -36,12 +36,18 @@ DACS-galerie/
 {
   "format": "dacs-galerie",
   "formatVersion": 1,
+  "app": "DACS",
+  "appVersion": "0.8.0",
+  "author": "F. Dupas",
+  "copyright": "© 2026 F. Dupas. Tous droits réservés.",
   "exportedAt": "2026-11-29T14:47:48.000Z",
   "dacsVersion": "0.7.0",
   "scope": { "kind": "all" },
   "counts": { "images": 2, "videos": 1, "folders": 3 }
 }
 ```
+
+Les champs `app`, `appVersion`, `author` et `copyright` (depuis DACS 0.8.0) identifient l'application qui a fait l'export ; une archive plus ancienne sans ces champs reste acceptée, et les champs inconnus sont ignorés.
 
 `scope.kind` vaut `all`, `folder` ou `selection`. Avec `folder`, on trouve aussi `folderId`, `folderName` et `withSubfolders`.
 

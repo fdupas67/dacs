@@ -11,7 +11,8 @@
  * L'import accepte cette archive, une archive d'un seul domaine ou un dossier choisi sur le disque.
  */
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
-import { parseSkillMd, skillToMd, type Skill } from './skills';
+import { exportIdentity } from '../config/app-info';
+import { DEFAULT_SKILL_VERSION, normVersion, parseSkillMd, skillToMd, type Skill, type SkillChangelogEntry } from './skills';
 import { download } from './util';
 import { APP_VERSION } from './version';
 
@@ -47,12 +48,22 @@ interface ManifestSkill {
   dossier: string;
   description: string;
   references: { nom: string; fichier: string }[];
+  version?: string;
+  auteur?: string;
+  changelog?: SkillChangelogEntry[];
+  modifieLe?: number;
 }
 interface Manifest {
   format: 'dacs-skills';
   version: 1;
+  formatVersion?: 1;
   dacs: string;
+  app?: string;
+  appVersion?: string;
+  author?: string;
+  copyright?: string;
   exporteLe: string;
+  exportedAt?: string;
   portee: 'tout' | 'domaine' | 'skill';
   domaines: { nom: string; dossier: string; skills: ManifestSkill[] }[];
 }
@@ -64,7 +75,9 @@ export function buildSkillsZip(skills: Skill[], domainOrder: string[], portee: M
   const files: Record<string, Uint8Array> = {};
   const order = [...domainOrder, ...new Set(skills.map((s) => s.domain || '').filter((d) => !domainOrder.includes(d)))];
   const domainFolder = uniquer();
-  const manifest: Manifest = { format: 'dacs-skills', version: 1, dacs: APP_VERSION, exporteLe: new Date().toISOString(), portee, domaines: [] };
+  const at = new Date().toISOString();
+  // Champs historiques (version, dacs, exporteLe) conservés pour les anciennes versions de DACS
+  const manifest: Manifest = { format: 'dacs-skills', version: 1, formatVersion: 1, dacs: APP_VERSION, ...exportIdentity(), exporteLe: at, exportedAt: at, portee, domaines: [] };
   const chaines: { id: string; nom: string; domaine: string; suivants: string[]; suivantsNoms: string[] }[] = [];
   const byId = new Map(skills.map((s) => [s.id, s.name]));
   for (const d of order) {
@@ -83,7 +96,7 @@ export function buildSkillsZip(skills: Skill[], domainOrder: string[], portee: M
         files[base + 'references/' + f] = strToU8(r.content);
         return { nom: r.name, fichier: f };
       });
-      entry.skills.push({ id: s.id, nom: s.name, dossier: sDir, description: s.description, references: refs });
+      entry.skills.push({ id: s.id, nom: s.name, dossier: sDir, description: s.description, references: refs, version: normVersion(s.version), auteur: s.author || '', ...(s.changelog?.length ? { changelog: s.changelog } : {}), modifieLe: s.updatedAt });
       if (Array.isArray(s.suivants) && s.suivants.length) chaines.push({ id: s.id, nom: s.name, domaine: d, suivants: [...s.suivants], suivantsNoms: s.suivants.map((x) => byId.get(x) || x) });
     }
     manifest.domaines.push(entry);
@@ -111,6 +124,10 @@ export interface ArchivedSkill {
   maxTokens?: number;
   references: { name: string; content: string }[];
   suivants?: string[];
+  /** Version et auteur (anciens zips : « 1.0 » et vide), historique s'il existe. */
+  version: string;
+  author: string;
+  changelog?: SkillChangelogEntry[];
   /** Id d'origine (manifest), pour relier les « suivants ». */
   sourceId?: string;
   /** Chemin d'origine, affiché à l'import. */
@@ -199,6 +216,10 @@ export function readSkillEntries(entries: Record<string, string>): ArchivedSkill
       maxTokens: parsed.maxTokens,
       references,
       suivants: Array.isArray(chain?.suivants) ? [...chain!.suivants] : undefined,
+      // Anciens zips sans version : « 1.0 », auteur vide
+      version: normVersion(parsed.version ?? mSkill?.version ?? DEFAULT_SKILL_VERSION),
+      author: String(parsed.author ?? mSkill?.auteur ?? ''),
+      changelog: Array.isArray(mSkill?.changelog) ? mSkill!.changelog.filter((c) => c && typeof c.version === 'string').map((c) => ({ version: normVersion(c.version), date: Number(c.date) || 0, note: String(c.note || '') })) : undefined,
       sourceId: mSkill?.id,
       path: file,
       hasFrontmatter: parsed.hasFrontmatter,
@@ -228,6 +249,9 @@ export interface ImportItem {
   references: { name: string; content: string }[];
   suivants?: string[];
   sourceId?: string;
+  version?: string;
+  author?: string;
+  changelog?: SkillChangelogEntry[];
   /** Si un skill du même nom existe : remplacer, ignorer ou garder les deux (par défaut : garder les deux). */
   choice?: ConflictChoice;
 }
@@ -275,6 +299,9 @@ export function mergeImportedSkills(library: Skill[], domains: string[], items: 
       ...(it.maxTokens !== undefined ? { maxTokens: it.maxTokens } : {}),
       ...(refs.length ? { references: refs } : {}),
       ...(it.suivants ? { suivants: [...it.suivants] } : {}),
+      version: normVersion(it.version ?? DEFAULT_SKILL_VERSION),
+      author: it.author ?? '',
+      ...(it.changelog?.length ? { changelog: it.changelog.map((c) => ({ ...c })) } : {}),
     };
     if (existing && choice === 'replace') {
       const i = skills.indexOf(existing);

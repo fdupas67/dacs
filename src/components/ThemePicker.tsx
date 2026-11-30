@@ -45,10 +45,21 @@ export function ThemePicker() {
             data-theme-id={th.id}
             onClick={() => s.updateSettings((st) => void (st.appearance.decorTheme = th.id))}
           >
-            <div className="theme-preview" aria-hidden="true">
-              <PreviewHalf th={th} p={th.light} side="l" />
-              <PreviewHalf th={th} p={th.dark} side="d" />
-            </div>
+            {th.grand ? (
+              // Grande collection : mini-scène représentative (avec les teintes claire et sombre en pastilles)
+              <div className="theme-preview grand" aria-hidden="true">
+                <div className="tp-scene" dangerouslySetInnerHTML={{ __html: uniqueIds(th.grand.thumb, `th-${th.id}`) }} />
+                <span className="tp-swatches">
+                  <i style={{ background: th.light.bg, borderColor: th.light.accent }} />
+                  <i style={{ background: th.dark.bg, borderColor: th.dark.accent }} />
+                </span>
+              </div>
+            ) : (
+              <div className="theme-preview" aria-hidden="true">
+                <PreviewHalf th={th} p={th.light} side="l" />
+                <PreviewHalf th={th} p={th.dark} side="d" />
+              </div>
+            )}
             <span className="theme-card-name">
               <span aria-hidden="true">{th.icon}</span> {t(th.name)}
               {on && <Icon name="check" size={15} className="check" />}

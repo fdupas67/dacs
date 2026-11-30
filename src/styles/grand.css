@@ -1,0 +1,915 @@
+/* ==========================================================================
+   Grande collection de thèmes (lib/themesGrand.ts) : Roi-Soleil, Terres Anciennes,
+   Voyages Extraordinaires, Académie des Arcanes.
+   html[data-grand="<id>"]   : un thème de la collection est actif (+ data-grand-mode clair / sombre)
+   html[data-decor-on]       : décorations activées (interrupteur « Décorations »)
+   Les dessins viennent des variables --g-<nom> (SVG), les couleurs de --g-1/2/3 et --g-c-<nom>.
+   Lisibilité : décor sous le contenu, couches ≤ 12 % ; animations CSS pures (transform, opacité),
+   toutes coupées si l'appareil demande moins de mouvement.
+   ========================================================================== */
+
+/* ---------- Scène de fond en couches ---------- */
+.decor-layer.grand .decor-scene {
+  position: absolute;
+  inset: 0;
+}
+.gs-layer {
+  position: absolute;
+  line-height: 0;
+  pointer-events: none;
+}
+.gs-layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.gs-full {
+  inset: 0;
+}
+.gs-top {
+  top: -46px;
+  left: 50%;
+  width: min(460px, 44vw);
+  transform: translateX(-50%);
+}
+.gs-topwide {
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  height: 46%;
+}
+.gs-topl {
+  top: 0;
+  left: 9%;
+  width: clamp(90px, 10vw, 160px);
+}
+.gs-topl.mirror {
+  left: auto;
+  right: 9%;
+  transform: scaleX(-1);
+}
+.gs-moon {
+  top: calc(var(--header-h) + 16px);
+  right: 7%;
+  width: clamp(60px, 8vw, 120px);
+}
+:is(.gs-top, .gs-topl, .gs-moon) svg {
+  height: auto;
+}
+.gs-side {
+  top: var(--header-h);
+  bottom: 0;
+  left: 0;
+  width: clamp(36px, 4.2vw, 76px);
+}
+.gs-side.mirror {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+.gs-bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(80px, 20vh, 210px);
+}
+/* Cadre double rouge et or façon page de titre (Voyages, mode clair) */
+html[data-grand='voyages-extraordinaires'][data-grand-mode='light'] .decor-scene::before,
+html[data-grand='voyages-extraordinaires'][data-grand-mode='light'] .decor-scene::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+html[data-grand='voyages-extraordinaires'][data-grand-mode='light'] .decor-scene::before {
+  inset: calc(var(--header-h) + 10px) 10px 10px;
+  border: 1.5px solid var(--g-c-red);
+  opacity: 0.12;
+}
+html[data-grand='voyages-extraordinaires'][data-grand-mode='light'] .decor-scene::after {
+  inset: calc(var(--header-h) + 15px) 15px 15px;
+  border: 1px solid var(--g-c-brass);
+  opacity: 0.16;
+}
+
+/* La colonne des messages laisse deviner le décor (très atténué) ; le texte reste sur des bulles unies */
+html[data-grand][data-decor-on] .thread-inner {
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+}
+
+/* ---------- Typographie ---------- */
+html[data-themed='roi-soleil'] :is(.welcome-brand, .welcome h1, .brand-name, .header-title, .settings-inner h2, .skills-empty h2, .skill-editor-head h2, .wizard-h, .modal-head, .grand-empty-title) {
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+}
+html[data-themed='voyages-extraordinaires'] :is(.btn, .section-title, .field > label, .badge, .conv-group-title) {
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+/* Lettrine dorée du tout premier message (Roi-Soleil) */
+html[data-grand='roi-soleil'][data-decor-on] .thread-inner > .msg:first-of-type :is(.bubble, .md > p:first-child)::first-letter {
+  float: left;
+  font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+  font-size: 3.15em;
+  line-height: 0.82;
+  font-weight: 600;
+  padding: 0.06em 0.1em 0 0;
+  color: var(--g-1);
+}
+
+/* ---------- Bulles ---------- */
+/* Assistant */
+html[data-grand='roi-soleil'][data-decor-on] .msg.assistant .msg-content {
+  border: 3px double var(--g-1);
+}
+html[data-grand='terres-anciennes'][data-decor-on] .msg.assistant .msg-content {
+  border-color: color-mix(in srgb, var(--g-1) 60%, transparent);
+}
+html[data-grand='voyages-extraordinaires'][data-decor-on] .msg.assistant .msg-content {
+  border: 3px double var(--g-1);
+  border-radius: 22px;
+}
+html[data-grand='academie-arcanes'][data-decor-on] .msg.assistant .msg-content {
+  border: 3px double var(--g-c-ink);
+  border-top-right-radius: 0;
+  /* Coin corné de la page de grimoire */
+  background-image: linear-gradient(225deg, var(--bg) 0 11px, color-mix(in srgb, var(--g-c-ink) 50%, var(--assistant-bubble)) 11px 12px, color-mix(in srgb, var(--text) 9%, var(--assistant-bubble)) 12px 18px, transparent 18px);
+}
+
+/* Utilisateur */
+html[data-grand='roi-soleil'][data-decor-on] .msg.user .bubble {
+  background-image: none;
+  border: 1px solid var(--g-1);
+}
+html[data-grand='roi-soleil'][data-decor-on] .msg.user .bubble::after {
+  display: none;
+}
+/* Terres : panneau de bois cerclé de fer (sombre), note de marge à l'encre (clair) */
+html[data-grand='terres-anciennes'][data-grand-mode='dark'][data-decor-on] .msg.user .bubble {
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 9px), var(--user-bubble);
+  border: 2px solid color-mix(in srgb, var(--g-c-iron) 70%, transparent);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+html[data-grand='terres-anciennes'][data-grand-mode='light'][data-decor-on] .msg.user .bubble {
+  background: var(--user-bubble);
+  border: none;
+  border-left: 3px solid var(--g-c-ink);
+  border-radius: 2px 10px 10px 2px;
+  font-style: italic;
+}
+/* Sceau de cire au coin des bulles de l'utilisateur (Terres, Arcanes) */
+html[data-grand][data-decor-on] .msg.user .bubble::after {
+  background-image: var(--g-user-badge, var(--decor-bullet));
+}
+html:is([data-grand='terres-anciennes'], [data-grand='academie-arcanes'])[data-decor-on] .msg.user .bubble::after {
+  top: auto;
+  bottom: -9px;
+  right: -9px;
+  width: 21px;
+  height: 21px;
+}
+/* Voyages : billet de voyage (coin coupé, filet rouge, poinçon) */
+html[data-grand='voyages-extraordinaires'][data-decor-on] .msg.user .bubble {
+  border: 1px solid var(--g-c-red);
+  border-radius: 6px 0 6px 6px;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  background:
+    linear-gradient(225deg, transparent 0 8.5px, var(--g-c-red) 8.5px 9.6px, transparent 9.6px),
+    radial-gradient(circle at calc(100% - 14px) calc(100% - 12px), var(--bg) 0 2.6px, color-mix(in srgb, var(--g-c-red) 70%, transparent) 2.6px 3.4px, transparent 3.6px),
+    var(--user-bubble);
+  padding-right: 26px;
+}
+html[data-grand='voyages-extraordinaires'][data-decor-on] .msg.user .bubble::after {
+  display: none;
+}
+/* Arcanes : parchemin scellé ; à l'envoi, le message « s'encre » */
+html[data-grand='academie-arcanes'][data-decor-on] .msg.user .bubble {
+  border: 1px solid var(--border-strong);
+}
+html[data-grand='academie-arcanes'][data-decor-on][data-grand-sent] .msg.user:nth-last-child(-n + 3) .bubble {
+  animation: g-ink 0.2s ease-out;
+}
+
+/* ---------- Barre de saisie ---------- */
+html[data-grand='roi-soleil'][data-decor-on] .composer {
+  border: 3px double var(--g-1);
+}
+html[data-grand='terres-anciennes'][data-decor-on] .composer {
+  border: 2px solid var(--g-c-wood);
+  /* Ferrures d'angle de l'écritoire */
+  background-image:
+    linear-gradient(var(--g-c-iron), var(--g-c-iron)), linear-gradient(var(--g-c-iron), var(--g-c-iron)),
+    linear-gradient(var(--g-c-iron), var(--g-c-iron)), linear-gradient(var(--g-c-iron), var(--g-c-iron)),
+    linear-gradient(var(--g-c-iron), var(--g-c-iron)), linear-gradient(var(--g-c-iron), var(--g-c-iron)),
+    linear-gradient(var(--g-c-iron), var(--g-c-iron)), linear-gradient(var(--g-c-iron), var(--g-c-iron));
+  background-size: 16px 3px, 3px 16px, 16px 3px, 3px 16px, 16px 3px, 3px 16px, 16px 3px, 3px 16px;
+  background-position: top 3px left 3px, top 3px left 3px, top 3px right 3px, top 3px right 3px, bottom 3px left 3px, bottom 3px left 3px, bottom 3px right 3px, bottom 3px right 3px;
+  background-repeat: no-repeat;
+}
+html[data-grand='voyages-extraordinaires'][data-decor-on] .composer {
+  border: 2px solid var(--g-1);
+}
+html[data-grand='academie-arcanes'][data-decor-on] .composer {
+  border: 3px double var(--g-c-ink);
+}
+/* Manomètre décoratif (Voyages) : l'aiguille monte pendant la génération et retombe avec un rebond */
+html[data-grand='voyages-extraordinaires'][data-decor-on] .composer::before,
+html[data-grand='voyages-extraordinaires'][data-decor-on] .composer::after {
+  content: '';
+  position: absolute;
+  top: -16px;
+  right: 22px;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  background: center / contain no-repeat;
+}
+html[data-grand='voyages-extraordinaires'][data-decor-on] .composer::before {
+  background-image: var(--g-gauge-dial);
+}
+html[data-grand='voyages-extraordinaires'][data-decor-on] .composer::after {
+  background-image: var(--g-gauge-needle);
+  transform: rotate(-118deg);
+  transition: transform 1.2s cubic-bezier(0.34, 1.9, 0.55, 1);
+}
+html[data-grand='voyages-extraordinaires'][data-decor-on][data-generating] .composer::after {
+  transform: rotate(78deg);
+  transition: transform 2.6s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+/* Encrier de l'écritoire (Arcanes) */
+html[data-grand='academie-arcanes'][data-decor-on] .composer::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: 16px;
+  width: 26px;
+  height: 26px;
+  background: var(--g-inkwell) center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* ---------- Bouton d'envoi ---------- */
+html[data-grand][data-decor-on] .send-btn:not(.stop) {
+  position: relative;
+  overflow: visible;
+  background-image: var(--g-send-bg, none);
+  background-position: center;
+  background-size: 100%;
+  background-repeat: no-repeat;
+}
+html[data-grand][data-decor-on] .send-btn:not(.stop) > svg {
+  opacity: 0;
+}
+html[data-grand][data-decor-on] .send-btn:not(.stop)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--g-send) center / 100% no-repeat;
+  pointer-events: none;
+  transition: transform 0.5s ease;
+}
+html[data-grand][data-decor-on] .send-btn:not(.stop)::before {
+  content: '';
+  position: absolute;
+  inset: -11px;
+  background: var(--g-send-hover, none) center / contain no-repeat;
+  opacity: 0;
+  transform: scale(0.75);
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+/* Roi-Soleil : médaillon solaire ; au survol, ses rayons s'étendent brièvement */
+html[data-grand='roi-soleil'][data-decor-on] .send-btn:not(.stop) {
+  background-color: transparent;
+  border-radius: 50%;
+}
+html[data-grand='roi-soleil'][data-decor-on] .send-btn:not(.stop):not(:disabled):hover::before {
+  animation: g-burst 0.8s ease-out;
+}
+/* Terres : anneau en pointillé autour de la pointe de flèche */
+html[data-grand='terres-anciennes'][data-decor-on] .send-btn:not(.stop) {
+  border-radius: 50%;
+}
+html[data-grand='terres-anciennes'][data-decor-on] .send-btn:not(.stop):not(:disabled):hover::before {
+  opacity: 0.85;
+  transform: scale(1);
+}
+/* Voyages : boussole, l'aiguille frémit au survol */
+html[data-grand='voyages-extraordinaires'][data-decor-on] .send-btn:not(.stop) {
+  border-radius: 50%;
+}
+html[data-grand='voyages-extraordinaires'][data-decor-on] .send-btn:not(.stop):not(:disabled):hover::after {
+  animation: g-quiver 0.9s ease-in-out;
+}
+/* Arcanes : l'astrolabe fait un quart de tour et libère trois étincelles */
+html[data-grand='academie-arcanes'][data-decor-on] .send-btn:not(.stop) {
+  border-radius: 50%;
+}
+html[data-grand='academie-arcanes'][data-decor-on] .send-btn:not(.stop):not(:disabled):hover::after {
+  transform: rotate(90deg);
+}
+html[data-grand='academie-arcanes'][data-decor-on] .send-btn:not(.stop):not(:disabled):hover::before {
+  animation: g-burst 0.9s ease-out;
+}
+
+/* ---------- Barre latérale ---------- */
+/* Roi-Soleil : panneaux de boiserie à moulures */
+html[data-grand='roi-soleil'][data-decor-on] .sidebar {
+  background-image: var(--g-sidebar);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+/* Terres : petit losange runique devant les titres */
+html[data-grand='terres-anciennes'][data-decor-on] .conv-item .title::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  vertical-align: 0;
+  background: var(--g-sidebar-mark) center / contain no-repeat;
+}
+/* Voyages : dos de cartonnages rouge et or ; Arcanes : dos de grimoire à fermoir */
+html:is([data-grand='voyages-extraordinaires'], [data-grand='academie-arcanes'])[data-decor-on] .conv-item {
+  padding-left: 16px;
+}
+html:is([data-grand='voyages-extraordinaires'], [data-grand='academie-arcanes'])[data-decor-on] .conv-item::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 3px;
+  bottom: 3px;
+  width: 7px;
+  border-radius: 1px;
+  pointer-events: none;
+}
+html[data-grand='voyages-extraordinaires'][data-decor-on] .conv-item::before {
+  background:
+    linear-gradient(var(--g-1), var(--g-1)) 0 22% / 100% 1.5px no-repeat,
+    linear-gradient(var(--g-1), var(--g-1)) 0 78% / 100% 1.5px no-repeat,
+    var(--g-c-red);
+}
+html[data-grand='academie-arcanes'][data-decor-on] .conv-item::before {
+  background: var(--g-clasp) center / 7px 12px no-repeat, var(--g-c-ink);
+}
+
+/* ---------- Barre de défilement ---------- */
+@supports selector(::-webkit-scrollbar) {
+  html[data-grand][data-decor-on],
+  html[data-grand][data-decor-on] * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+}
+@supports not selector(::-webkit-scrollbar) {
+  html[data-grand][data-decor-on] * {
+    scrollbar-color: var(--g-1) transparent;
+  }
+}
+html[data-grand][data-decor-on] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+html[data-grand][data-decor-on] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+html[data-grand][data-decor-on] ::-webkit-scrollbar-thumb {
+  min-height: 42px;
+  background:
+    var(--g-scroll-cap, none) top center / 100% auto no-repeat,
+    var(--g-scroll-thumb) center / 100% 100% no-repeat;
+  border-radius: 2px;
+}
+html[data-grand][data-decor-on] ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+/* Terres : l'épée — le fourreau sert de piste */
+html[data-grand='terres-anciennes'][data-decor-on] ::-webkit-scrollbar-track {
+  background:
+    linear-gradient(var(--g-1), var(--g-1)) center bottom / 6px 10px no-repeat,
+    linear-gradient(var(--g-c-leather), var(--g-c-leather)) center / 4px 100% no-repeat;
+}
+/* Voyages : colonne de baromètre */
+html[data-grand='voyages-extraordinaires'][data-decor-on] ::-webkit-scrollbar-track {
+  background: linear-gradient(color-mix(in srgb, var(--g-1) 28%, transparent), color-mix(in srgb, var(--g-1) 28%, transparent)) center / 3px 100% no-repeat;
+}
+
+/* ---------- Séparateurs (frise) ---------- */
+html[data-grand][data-decor-on] .conv-group-title {
+  position: relative;
+  padding-bottom: 11px;
+}
+html[data-grand][data-decor-on] .conv-group-title::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 1px;
+  height: 8px;
+  background: var(--g-frieze) left center / auto 100% no-repeat;
+  opacity: 0.75;
+  pointer-events: none;
+}
+html[data-grand][data-decor-on] .md hr {
+  border: none;
+  height: 16px;
+  margin: 18px 0;
+  background: var(--g-frieze) center / auto 14px no-repeat;
+}
+
+/* ---------- En-tête : reflet de miroir (Roi-Soleil, toutes les ~30 s) ---------- */
+html[data-grand='roi-soleil'][data-decor-on] .main .header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.08) 50%, transparent 58%) no-repeat;
+  background-size: 300% 100%;
+  background-position: 130% 0;
+  animation: g-sweep 30s linear infinite;
+}
+
+/* ---------- Indicateur de frappe thématique ---------- */
+html[data-grand][data-decor-on] .typing {
+  gap: 5px;
+  align-items: center;
+  padding: 6px 0;
+}
+html[data-grand][data-decor-on] .typing span {
+  width: 16px;
+  height: 18px;
+  border-radius: 0;
+  background: var(--g-typing-1) center / contain no-repeat;
+  animation: g-type-glow 1.6s ease-in-out infinite;
+}
+html[data-grand][data-decor-on] .typing span:nth-child(2) {
+  background-image: var(--g-typing-2);
+  animation-delay: 0.27s;
+}
+html[data-grand][data-decor-on] .typing span:nth-child(3) {
+  background-image: var(--g-typing-3);
+  animation-delay: 0.54s;
+}
+/* Voyages : trois éclats en rythme de signal (court, court, long) */
+html[data-grand='voyages-extraordinaires'][data-decor-on] .typing span {
+  animation: g-morse-short 2.4s linear infinite;
+}
+html[data-grand='voyages-extraordinaires'][data-decor-on] .typing span:nth-child(2) {
+  animation-delay: 0.36s;
+}
+html[data-grand='voyages-extraordinaires'][data-decor-on] .typing span:nth-child(3) {
+  animation: g-morse-long 2.4s linear infinite 0.72s;
+}
+/* Terres et Arcanes : une plume trace les signes */
+html:is([data-grand='terres-anciennes'], [data-grand='academie-arcanes'])[data-decor-on] .typing::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  margin-right: -16px;
+  position: relative;
+  z-index: 1;
+  background: var(--g-typing-lead) center / contain no-repeat;
+  animation: g-quill 1.8s ease-in-out infinite;
+}
+html[data-grand='terres-anciennes'][data-decor-on] .typing span {
+  animation: g-rune 1.8s ease-in-out infinite;
+}
+html[data-grand='terres-anciennes'][data-decor-on] .typing span:nth-child(2) {
+  animation-delay: 0.3s;
+}
+html[data-grand='terres-anciennes'][data-decor-on] .typing span:nth-child(3) {
+  animation-delay: 0.6s;
+}
+html[data-grand='academie-arcanes'][data-decor-on] .typing span {
+  width: 14px;
+  animation: g-ink-dry 1.8s ease-out infinite;
+}
+html[data-grand='academie-arcanes'][data-decor-on] .typing span:nth-child(2) {
+  animation-delay: 0.3s;
+}
+html[data-grand='academie-arcanes'][data-decor-on] .typing span:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+/* ---------- Écran vide illustré ---------- */
+.grand-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 0 auto 10px;
+}
+.grand-empty-art {
+  width: min(230px, 62vw);
+  line-height: 0;
+}
+.grand-empty-art svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.grand-empty-title {
+  font-family: var(--font-accent);
+  font-size: 1.35em;
+  color: var(--text);
+  margin-top: 6px;
+}
+.grand-empty-sub {
+  font-family: var(--font-accent);
+  font-style: italic;
+  color: var(--text-2);
+}
+html[data-grand][data-decor-on] .welcome-logo {
+  display: none;
+}
+
+/* ---------- Vignette du sélecteur ---------- */
+.theme-preview.grand {
+  display: block;
+  position: relative;
+}
+.tp-scene,
+.tp-scene svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.tp-swatches {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  display: flex;
+  gap: 3px;
+}
+.tp-swatches i {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Micro-animations ---------- */
+.decor-scene :is(.g-rot, .g-tw, .g-drift, .g-breathe, .g-bub, .g-balloon, .g-flame, .g-shoot, .g-vapor, .g-jelly) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.decor-scene .g-beam {
+  transform-box: view-box;
+  animation: g-beam 45s ease-in-out infinite;
+}
+.decor-scene .g-rot {
+  animation: g-rot 240s linear infinite;
+}
+.decor-scene .g-tw {
+  animation: g-tw 7s ease-in-out infinite;
+}
+.decor-scene .g-drift {
+  animation: g-drift 15s ease-in-out infinite;
+}
+.decor-scene .g-breathe {
+  animation: g-breathe 12s ease-in-out infinite;
+}
+.decor-scene .g-bub {
+  animation: g-bub 22s linear infinite;
+}
+.decor-scene .g-balloon {
+  animation: g-balloon 90s ease-in-out infinite;
+}
+.decor-scene .g-flame {
+  transform-origin: bottom center;
+  animation: g-flame 2.6s ease-in-out infinite;
+}
+.decor-scene .g-shoot {
+  animation: g-shoot 75s linear infinite;
+}
+.decor-scene .g-vapor {
+  animation: g-vapor 7s ease-in-out infinite;
+}
+.decor-scene .g-jelly {
+  animation: g-jelly 11s ease-in-out infinite;
+}
+html[data-grand-sent] .decor-scene .g-route {
+  animation: g-route 1.5s ease-out;
+}
+@keyframes g-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes g-tw {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes g-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translate(10px, -14px);
+    opacity: 1;
+  }
+  65% {
+    transform: translate(-8px, -26px);
+    opacity: 0.35;
+  }
+}
+@keyframes g-breathe {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+@keyframes g-bub {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-1250px);
+    opacity: 0;
+  }
+}
+@keyframes g-balloon {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  35% {
+    transform: translate(-8px, 4px);
+  }
+  70% {
+    transform: translate(6px, -3px);
+  }
+}
+@keyframes g-beam {
+  0%,
+  80%,
+  100% {
+    transform: rotate(0);
+  }
+  88% {
+    transform: rotate(-12deg);
+  }
+  94% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes g-flame {
+  0%,
+  100% {
+    transform: scale(1, 1);
+    opacity: 1;
+  }
+  30% {
+    transform: scale(0.95, 1.05);
+    opacity: 0.92;
+  }
+  60% {
+    transform: scale(1.03, 0.96);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(0.98, 1.02);
+    opacity: 0.95;
+  }
+}
+@keyframes g-shoot {
+  0%,
+  96% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  96.6% {
+    opacity: 1;
+  }
+  99% {
+    transform: translate(1150px, 360px);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(1250px, 390px);
+    opacity: 0;
+  }
+}
+@keyframes g-vapor {
+  0% {
+    transform: translateY(4px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-18px);
+    opacity: 0;
+  }
+}
+@keyframes g-jelly {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-18px);
+  }
+}
+@keyframes g-route {
+  from {
+    stroke-dashoffset: 110;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes g-sweep {
+  0%,
+  93% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -30% 0;
+  }
+}
+@keyframes g-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  40% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+@keyframes g-quiver {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(9deg);
+  }
+  40% {
+    transform: rotate(-7deg);
+  }
+  60% {
+    transform: rotate(4deg);
+  }
+  80% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes g-ink {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+@keyframes g-type-glow {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: none;
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-1px);
+    filter: drop-shadow(0 0 4px var(--g-1));
+  }
+}
+@keyframes g-morse-short {
+  0%,
+  9% {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px var(--g-1));
+  }
+  10%,
+  100% {
+    opacity: 0.2;
+  }
+}
+@keyframes g-morse-long {
+  0%,
+  28% {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px var(--g-1));
+  }
+  29%,
+  100% {
+    opacity: 0.2;
+  }
+}
+@keyframes g-quill {
+  0% {
+    transform: translateX(0) rotate(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  80% {
+    transform: translateX(48px) rotate(-6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(52px) rotate(-6deg);
+    opacity: 0;
+  }
+}
+@keyframes g-rune {
+  0% {
+    opacity: 0;
+  }
+  20%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes g-ink-dry {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    filter: brightness(1.8) saturate(1.6) drop-shadow(0 0 2px var(--g-1));
+  }
+  60% {
+    opacity: 0.85;
+    filter: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Petits écrans : densité décorative réduite ---------- */
+@media (max-width: 760px) {
+  .gs-layer.dense {
+    display: none;
+  }
+  .gs-top {
+    width: 72vw;
+    top: -30px;
+  }
+  .gs-bottom {
+    height: 70px;
+  }
+  .gs-moon {
+    width: 56px;
+  }
+  html[data-grand][data-decor-on] .thread-inner {
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+  }
+}
+
+/* ---------- Moins de mouvement : tout s'immobilise ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .decor-scene *,
+  .decor-scene,
+  html[data-grand] .typing,
+  html[data-grand] .typing::before,
+  html[data-grand] .typing span,
+  html[data-grand] .send-btn::before,
+  html[data-grand] .send-btn::after,
+  html[data-grand] .composer::after,
+  html[data-grand] .main .header::before,
+  html[data-grand] .msg.user .bubble {
+    animation: none !important;
+    transition: none !important;
+  }
+  html[data-grand] .typing span {
+    opacity: 0.8;
+  }
+  html:is([data-grand='terres-anciennes'], [data-grand='academie-arcanes']) .typing::before {
+    opacity: 1;
+  }
+}

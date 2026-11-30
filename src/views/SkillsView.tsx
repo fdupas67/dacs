@@ -9,7 +9,9 @@ import { Markdown } from '../components/Markdown';
 import { MenuButton, Modal, type MenuItem } from '../components/ui';
 import { useT } from '../i18n';
 import { exportSkillsZip, mergeImportedSkills, readSkillEntries, sameSkillName, unzipTextEntries, type ArchivedSkill, type ConflictChoice, type ImportItem } from '../lib/skillArchive';
-import { parseSkillMd, skillToMd, splitPastedSkills, type ParsedSkill, type Skill, type SkillReference } from '../lib/skills';
+import { compareVersions, isDefaultSkill, normVersion, parseSkillMd, skillToMd, splitPastedSkills, type ParsedSkill, type Skill, type SkillChangelogEntry, type SkillReference } from '../lib/skills';
+import { AUTHOR } from '../config/app-info';
+import { ChangelogSection, versionLabel } from './SkillVersions';
 import { download, formatBytes, slug, uid } from '../lib/util';
 import { allChatModels, useStore } from '../store/store';
 
@@ -124,7 +126,7 @@ function exportSkill(sk: Pick<Skill, 'name' | 'description' | 'instructions' | '
   download(`${slug(sk.name) || 'skill'}.md`, skillToMd(sk), 'text/markdown');
 }
 
-const blankSkill = (domain = ''): Skill => ({ id: 'skill-' + uid(), name: '', description: '', domain, instructions: '', updatedAt: 0 });
+const blankSkill = (domain = ''): Skill => ({ id: 'skill-' + uid(), name: '', description: '', domain, instructions: '', updatedAt: 0, version: '1.0', author: AUTHOR });
 
 /** Choix du skill parent pour transformer un skill en fichier de référence de ce parent. */
 function AttachModal({ skill, onClose, onDone }: { skill: Skill; onClose: () => void; onDone: (parentId: string) => void }) {
@@ -265,7 +267,8 @@ function SkillEditor({ initial, isNew, onClose, onSaved, onAttach }: { initial: 
       s.toast(t('Donnez au moins un nom et des instructions au skill.'), 'error');
       return;
     }
-    const clean: Skill = { ...d, name: d.name.trim(), description: d.description.trim(), updatedAt: Date.now() };
+    const clean: Skill = { ...d, name: d.name.trim(), description: d.description.trim(), version: normVersion(d.version), author: (d.author || '').trim(), updatedAt: Date.now() };
+    if (!clean.changelog?.length) delete clean.changelog;
     if (clean.temperature === undefined) delete clean.temperature;
     if (clean.maxTokens === undefined) delete clean.maxTokens;
     if (!clean.model) delete clean.model;
@@ -282,8 +285,21 @@ function SkillEditor({ initial, isNew, onClose, onSaved, onAttach }: { initial: 
     onSaved(clean.id);
   };
 
+  /** « Nouvelle version » : enregistre le skill (avec ses modifications en cours) sous le numéro suivant. */
+  const saveVersion = (entry: SkillChangelogEntry) => {
+    if (!valid) return s.toast(t('Donnez au moins un nom et des instructions au skill.'), 'error');
+    const clean: Skill = { ...d, name: d.name.trim(), description: d.description.trim(), author: (d.author || '').trim(), version: entry.version, changelog: [...(d.changelog || []), entry], updatedAt: entry.date };
+    s.updateSettings((st) => {
+      const i = st.skills.findIndex((x) => x.id === clean.id);
+      if (i >= 0) st.skills[i] = clean;
+    });
+    s.toast(t('« {name} » passe en v{v}', { name: clean.name, v: entry.version }), 'success');
+    setD(clean);
+    onSaved(clean.id);
+  };
+
   const duplicate = () => {
-    const copy: Skill = { ...structuredClone(d), id: 'skill-' + uid(), name: `${d.name || t('Skill')} (${t('copie')})`, updatedAt: Date.now() };
+    const copy: Skill = { ...structuredClone(d), id: 'skill-' + uid(), name: `${d.name || t('Skill')} (${t('copie')})`, updatedAt: Date.now(), version: '1.0', author: AUTHOR, changelog: [] };
     s.updateSettings((st) => void st.skills.push(copy));
     s.toast(t('Skill dupliqué'), 'success');
     onSaved(copy.id);
@@ -309,6 +325,7 @@ function SkillEditor({ initial, isNew, onClose, onSaved, onAttach }: { initial: 
           <Icon name="chevronRight" size={14} style={{ transform: 'rotate(180deg)' }} /> {t('Bibliothèque')}
         </button>
         <h2 className="grow ellipsis">{isNew ? t('Nouveau skill') : d.name || t('Skill sans nom')}</h2>
+        <span className="badge skill-version" data-field="skill-version-badge" title={t('Version du skill')}>{versionLabel(initial)}</span>
         {dirty && !isNew && <span className="badge yellow">{t('modifications non enregistrées')}</span>}
       </div>
       <div className="row wrap skill-actions">
@@ -359,6 +376,18 @@ function SkillEditor({ initial, isNew, onClose, onSaved, onAttach }: { initial: 
       </div>
       <div className="grid-2">
         <div className="field">
+          <label>{t('Version')}</label>
+          <input className="input" data-field="skill-version" value={d.version ?? '1.0'} placeholder="1.0" onChange={(e) => up({ version: e.target.value })} onBlur={() => up({ version: normVersion(d.version) })} />
+          <div className="hint">{t('Format MAJEUR.MINEUR (ex. 1.0, 1.1, 2.0). « Nouvelle version » garde une trace du changement.')}</div>
+        </div>
+        <div className="field">
+          <label>{t('Auteur')}</label>
+          <input className="input" data-field="skill-author" value={d.author ?? ''} placeholder={isDefaultSkill(d.id) ? t('Fourni avec DACS') : AUTHOR} onChange={(e) => up({ author: e.target.value })} />
+          {!isNew && <div className="hint">{t('Dernière modification : {d}', { d: initial.updatedAt ? new Date(initial.updatedAt).toLocaleString() : '—' })}</div>}
+        </div>
+      </div>
+      <div className="grid-2">
+        <div className="field">
           <label>{t('Modèle recommandé (optionnel)')}</label>
           <ModelSelect value={d.model || ''} onChange={(v) => up({ model: v || undefined })} />
         </div>
@@ -397,6 +426,7 @@ function SkillEditor({ initial, isNew, onClose, onSaved, onAttach }: { initial: 
         </div>
       </div>
       <ReferencesEditor refs={d.references || []} onChange={(r) => up({ references: r })} />
+      {!isNew && <ChangelogSection skill={d} onNewVersion={saveVersion} />}
       {isNew && (
         <div className="row" style={{ justifyContent: 'flex-end' }}>
           <button className="btn" onClick={onClose}>
@@ -418,6 +448,7 @@ interface ImportRow extends ParsedSkill {
   references: { name: string; content: string }[];
   suivants?: string[];
   sourceId?: string;
+  changelog?: SkillChangelogEntry[];
   /** Que faire si un skill du même nom existe déjà. */
   choice?: ConflictChoice;
 }
@@ -464,6 +495,9 @@ function SkillImportModal({ onClose }: { onClose: () => void }) {
       references: a.references,
       suivants: a.suivants,
       sourceId: a.sourceId,
+      version: a.version,
+      author: a.author,
+      changelog: a.changelog,
     }));
 
   /** Entrées texte (chemin → contenu) : si elles contiennent des SKILL.md, c'est une archive de skills. */
@@ -521,7 +555,16 @@ function SkillImportModal({ onClose }: { onClose: () => void }) {
   const undecided = conflicts.filter((r) => !r.choice);
   const missingDomain = chosen.some((r) => !r.chosenDomain && !(conflictOf(r) && r.choice === 'skip'));
 
-  const doImport = () => {
+  /** Version importée plus ancienne que celle déjà présente ? */
+  const olderThanExisting = (r: ImportRow) => {
+    const e = conflictOf(r);
+    return !!e && compareVersions(r.version, e.version) < 0;
+  };
+
+  const doImport = async () => {
+    // Jamais de remplacement silencieux d'une version plus récente par une plus ancienne
+    const downgrades = chosen.filter((r) => r.choice === 'replace' && olderThanExisting(r));
+    if (downgrades.length && !(await s.confirm(t('{n} skill(s) seraient remplacés par une version PLUS ANCIENNE ({l}). Continuer ?', { n: downgrades.length, l: downgrades.map((r) => `${r.name} v${normVersion(conflictOf(r)!.version)} → v${normVersion(r.version)}`).join(', ') }), true))) return;
     const items: ImportItem[] = chosen.map((r) => ({
       name: r.name.trim() || t('Skill importé'),
       description: r.description,
@@ -533,6 +576,9 @@ function SkillImportModal({ onClose }: { onClose: () => void }) {
       references: r.references,
       suivants: r.suivants,
       sourceId: r.sourceId,
+      version: r.version,
+      author: r.author ?? '',
+      changelog: r.changelog,
       choice: r.choice,
     }));
     const res = mergeImportedSkills(library, domains, items);
@@ -693,7 +739,14 @@ function SkillImportModal({ onClose }: { onClose: () => void }) {
                     </div>
                     {existing && r.include && (
                       <div className="conflict-row">
-                        <span className="small">{t('Un skill « {name} » existe déjà :', { name: existing.name })}</span>
+                        <span className="small">
+                          {t('Un skill « {name} » existe déjà :', { name: existing.name })}{' '}
+                          <strong className="version-change" data-field="conflict-versions">
+                            v{normVersion(existing.version)} → v{normVersion(r.version)}
+                          </strong>
+                          {olderThanExisting(r) && <span style={{ color: 'var(--warn)' }}> · {t('la version importée est plus ancienne')}</span>}
+                          {compareVersions(r.version, existing.version) === 0 && <span className="hint"> · {t('même version')}</span>}
+                        </span>
                         {choiceButtons(r.choice, (c) => upRow(r.key, { choice: c }))}
                       </div>
                     )}
@@ -719,6 +772,16 @@ export function SkillsView() {
   const s = useStore();
   const { skills, skillDomains } = s.settings;
   const [q, setQ] = useState('');
+  // Tri dans chaque domaine : par nom (défaut) ou modifiés récemment
+  const [recent, setRecent] = useState(() => localStorage.getItem('dacs:skills-sort') === 'recent');
+  const setSort = (v: boolean) => {
+    setRecent(v);
+    try {
+      localStorage.setItem('dacs:skills-sort', v ? 'recent' : 'name');
+    } catch {
+      /* préférence d'affichage */
+    }
+  };
   const [selected, setSelected] = useState<string | null>(null);
   const [draft, setDraft] = useState<Skill | null>(null);
   const [importing, setImporting] = useState(false);
@@ -739,7 +802,7 @@ export function SkillsView() {
   const orphanDomains = [...new Set(skills.map((x) => x.domain).filter((d) => d && !skillDomains.includes(d)))];
   const groups = [...skillDomains, ...orphanDomains, NO_DOMAIN].map((d) => {
     const all = skills.filter((x) => (x.domain || NO_DOMAIN) === d);
-    return { domain: d, total: all.length, items: all.filter(match).sort((a, b) => a.name.localeCompare(b.name)) };
+    return { domain: d, total: all.length, items: all.filter(match).sort((a, b) => (recent ? (b.updatedAt || 0) - (a.updatedAt || 0) : 0) || a.name.localeCompare(b.name)) };
   });
   const found = groups.reduce((n, g) => n + g.items.length, 0);
   const current = draft || skills.find((x) => x.id === selected) || null;
@@ -803,6 +866,17 @@ export function SkillsView() {
             <Icon name="search" size={15} />
             <input className="input" placeholder={t('Rechercher un skill (nom, description)…')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('Rechercher un skill')} data-field="skill-search" />
           </div>
+          <div className="row" style={{ gap: 6, padding: '0 12px 6px' }}>
+            <span className="small muted">{t('Trier')}</span>
+            <div className="segmented" role="radiogroup" data-field="skill-sort">
+              <button type="button" role="radio" aria-checked={!recent} className={!recent ? 'on' : ''} onClick={() => setSort(false)}>
+                {t('Nom')}
+              </button>
+              <button type="button" role="radio" aria-checked={recent} className={recent ? 'on' : ''} onClick={() => setSort(true)} data-action="skill-sort-recent">
+                {t('Modifiés récemment')}
+              </button>
+            </div>
+          </div>
           {ql && <div className="hint" style={{ padding: '0 14px 6px' }}>{t('{n} résultat(s)', { n: found })}</div>}
           <div className="skills-groups">
             {groups.map((g) => {
@@ -828,7 +902,9 @@ export function SkillsView() {
                       g.items.map((x) => (
                         <div key={x.id} className={`skill-item-row ${current?.id === x.id ? 'on' : ''}`}>
                           <button className={`skill-item ${current?.id === x.id ? 'on' : ''}`} onClick={() => (setDraft(null), setSelected(x.id))} data-skill={x.name}>
-                            <span className="skill-item-name ellipsis">{x.name}</span>
+                            <span className="skill-item-name ellipsis">
+                              {x.name} <span className="skill-ver">{versionLabel(x)}</span>
+                            </span>
                             {x.description && <span className="skill-item-desc">{x.description}</span>}
                             {(x.model || !!x.references?.length) && (
                               <span className="row wrap" style={{ gap: 4, marginTop: 3 }}>

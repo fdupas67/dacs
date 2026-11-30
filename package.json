@@ -1,7 +1,9 @@
 {
   "name": "dacs",
   "private": true,
-  "version": "0.7.0",
+  "version": "0.9.0",
+  "author": "F. Dupas",
+  "license": "UNLICENSED",
   "type": "module",
   "description": "DACS — Digital AI Chat Studio : chat IA multi-modèles (local, cloud gratuit, API payantes) avec génération d'images",
   "scripts": {

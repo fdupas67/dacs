@@ -7,6 +7,7 @@ import './styles/skills-setup.css';
 import './styles/themes.css';
 import './styles/loading-tables.css';
 import './styles/gallery.css';
+import './styles/grand.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

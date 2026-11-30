@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useT } from '../i18n';
 import { modKey, uid } from '../lib/util';
-import { APP_VERSION } from '../lib/version';
+import { APP_FULL_NAME, APP_NAME, APP_VERSION } from '../config/app-info';
 import type { Conversation } from '../providers/types';
 import { useStore } from '../store/store';
 import { conversationExportItems } from './exportItems';
@@ -163,9 +163,9 @@ export function Sidebar() {
             <img className="brand-logo" src="./logo.png" srcSet="./logo.png 1x, ./logo@2x.png 2x" alt="" width={46} height={34} draggable={false} />
             <span className="brand-text">
               <span className="brand-name">
-                DACS <span className="app-version" title={t('Version de DACS')}>v{APP_VERSION}</span>
+                {APP_NAME} <span className="app-version" title={t('Version de DACS')}>v{APP_VERSION}</span>
               </span>
-              <span className="brand-sub">Digital AI Chat Studio</span>
+              <span className="brand-sub">{APP_FULL_NAME}</span>
             </span>
           </div>
           <button className="icon-btn" title={`${t('Masquer la barre latérale')} (${modKey}+B)`} onClick={() => s.set({ sidebarOpen: false })}>

@@ -76,6 +76,35 @@ export interface DecorTheme {
   decor?: ThemeDecor;
   /** Noms des images optionnelles dans public/themes/<id>/ (par défaut background.png et banner.png). */
   images?: { background?: string; banner?: string };
+  /** « Grande collection » : scène en couches, ornements des composants, vignette, écran vide (lib/themesGrand.ts). */
+  grand?: GrandDecor;
+}
+
+/** Emplacement d'une couche de la scène de fond (styles/grand.css). */
+export type GrandSlot = 'full' | 'top' | 'topwide' | 'topl' | 'side' | 'bottom' | 'moon';
+
+export interface GrandLayer {
+  slot: GrandSlot;
+  svg: string;
+  /** Opacité de la couche (motifs de fond : 12 % au plus). */
+  opacity?: number;
+  /** Aussi dessinée retournée de l'autre côté (lustres, pilastres, rayonnages). */
+  mirror?: boolean;
+  /** Masquée sur petit écran (densité décorative réduite). */
+  dense?: boolean;
+}
+
+export interface GrandDecor {
+  /** Scène de fond en plusieurs couches, propre à chaque mode. */
+  scene: { light: GrandLayer[]; dark: GrandLayer[] };
+  /** Vignette du sélecteur : mini-scène SVG 160×92. */
+  thumb: string;
+  /** Dessins posés sur les composants : nom → SVG, disponibles en CSS sous --g-<nom>. */
+  parts: Record<string, string>;
+  /** Couleurs supplémentaires par mode : nom → couleur, disponibles en CSS sous --g-c-<nom>. */
+  colors?: { light: Record<string, string>; dark: Record<string, string> };
+  /** Écran vide illustré (conversation sans message). */
+  empty?: { art: string; title?: string; subtitle?: string };
 }
 
 // ——— Petites formes réutilisées par les dessins (elles produisent du texte SVG) ———
@@ -179,6 +208,8 @@ function catFace(x: number, y: number, s: number, fill: string) {
 }
 
 const svg = (w: number, h: number, body: string, extra = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" ${extra}>${body}</svg>`;
+
+import { GRAND_THEMES } from './themesGrand';
 
 // ——— Classique (modes clair / sombre actuels, sans décoration) ———
 
@@ -505,7 +536,7 @@ const STEAMPUNK: DecorTheme = {
 };
 
 /** Tous les thèmes, dans l'ordre du sélecteur (« Classique » en premier : c'est le défaut). */
-export const THEMES: DecorTheme[] = [CLASSIC, HALLOWEEN, NOEL, KAWAII, ROSE_GLAM, TECH, FUTUR, VINCI, LOVE, BELLE_EPOQUE, GOTHIQUE, STEAMPUNK];
+export const THEMES: DecorTheme[] = [CLASSIC, HALLOWEEN, NOEL, KAWAII, ROSE_GLAM, TECH, FUTUR, VINCI, LOVE, BELLE_EPOQUE, GOTHIQUE, STEAMPUNK, ...GRAND_THEMES];
 
 export const themeById = (id: string | undefined): DecorTheme => THEMES.find((t) => t.id === id) || CLASSIC;
 
@@ -544,7 +575,13 @@ const THEME_VARS = [
   '--decor-pattern', '--decor-pattern-size', '--decor-pattern-opacity', '--decor-header', '--decor-header-h', '--decor-bullet', '--decor-gradient', '--decor-corner-opacity',
   '--decor-frame-tl', '--decor-frame-tr', '--decor-frame-bl', '--decor-frame-br', '--decor-rivet',
 ];
-const THEME_ATTRS = ['themed', 'decorOn', 'decorShape', 'decorBorder', 'decorGlow', 'decorFrame', 'decorRivets'] as const;
+const THEME_ATTRS = ['themed', 'decorOn', 'decorShape', 'decorBorder', 'decorGlow', 'decorFrame', 'decorRivets', 'grand', 'grandMode'] as const;
+/** Variables --g-* posées par le dernier thème de la grande collection (retirées au changement). */
+let grandVars: string[] = [];
+function clearGrandVars(st: CSSStyleDeclaration) {
+  for (const v of grandVars) st.removeProperty(v);
+  grandVars = [];
+}
 
 /** Charge les polices Google du thème (une seule balise <link>, remplacée au changement de thème). */
 function loadFonts(th: DecorTheme) {
@@ -576,6 +613,7 @@ export interface ApplyOptions {
 export function applyTheme(root: HTMLElement, o: ApplyOptions) {
   const th = themeById(o.themeId);
   const st = root.style;
+  clearGrandVars(st);
   if (th.id === 'classic') {
     for (const v of THEME_VARS) st.removeProperty(v);
     for (const a of THEME_ATTRS) delete root.dataset[a];
@@ -645,6 +683,20 @@ export function applyTheme(root: HTMLElement, o: ApplyOptions) {
   if (th.fonts?.code) st.setProperty('--font-code', th.fonts.code);
   if (th.glow) root.dataset.decorGlow = '';
   else delete root.dataset.decorGlow;
+  // Grande collection : dessins des composants et couleurs supplémentaires en variables CSS
+  if (th.grand) {
+    const g = th.grand;
+    const vars: Record<string, string> = { '--g-1': p.deco[0], '--g-2': p.deco[1], '--g-3': p.deco[2] };
+    for (const [k, v] of Object.entries(g.parts)) vars[`--g-${k}`] = svgUrl(paint(v, p));
+    for (const [k, v] of Object.entries(g.colors?.[o.mode] || {})) vars[`--g-c-${k}`] = v;
+    for (const [k, v] of Object.entries(vars)) st.setProperty(k, v);
+    grandVars = Object.keys(vars);
+    root.dataset.grand = th.id;
+    root.dataset.grandMode = o.mode;
+  } else {
+    delete root.dataset.grand;
+    delete root.dataset.grandMode;
+  }
   loadFonts(th);
 }
 
