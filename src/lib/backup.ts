@@ -1,13 +1,16 @@
 /**
- * Sauvegarde complète en archive .zip : « dacs.json » (conversations, galerie, réglages éventuels)
- * et un dossier « images/ » avec chaque image en fichier (plus léger que du base64 dans le JSON).
- * Dans le JSON, une image est remplacée par « zip:images/<id>.<ext> ».
+ * Sauvegarde complète en archive .zip : « dacs.json » (conversations, galerie, réglages éventuels),
+ * un dossier « images/ » avec chaque image en fichier (plus léger que du base64 dans le JSON) et un
+ * dossier « videos/ » avec les vidéos de la galerie (fiches complètes dans dacs.json, au même format
+ * que l'export « Galerie de projet »). Dans le JSON, une image est remplacée par « zip:images/<id>.<ext> ».
  * L'import accepte cette archive, les anciens exports JSON (avec ou sans images) et l'ancien export
  * JSON de la galerie.
  */
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import { splitDataUrl } from '../providers/http';
-import type { Conversation, GalleryFolder, GalleryImage } from '../providers/types';
+import type { Conversation, GalleryFolder, GalleryImage, GalleryVideo } from '../providers/types';
+import { archivedVideo, restoredVideo } from './galleryArchive';
+import { MIME_EXT as MEDIA_EXT } from './galleryModel';
 import { blobToDataUrl, imageIdOf, isImageRef, loadImage } from './imageStore';
 import { download } from './util';
 
@@ -30,10 +33,18 @@ export interface BackupContent {
   galleryFolders?: GalleryFolder[];
   /** Nombre d'images restaurées depuis l'archive. */
   images: number;
+  /** Vidéos de la galerie (sauvegardes v1.0 et suivantes), avec leur fichier. */
+  videos: { record: GalleryVideo; blob: Blob }[];
+}
+
+/** Vidéos à inclure dans une sauvegarde : leurs fiches et la lecture de leur fichier. */
+export interface BackupVideos {
+  list: GalleryVideo[];
+  blob: (id: string) => Promise<Blob | null>;
 }
 
 /** Construit l'archive .zip (images en fichiers, jamais en base64 dans le JSON). */
-export async function buildBackupZip(conversations: Conversation[], gallery: GalleryImage[], extra: Record<string, unknown> = {}): Promise<Blob> {
+export async function buildBackupZip(conversations: Conversation[], gallery: GalleryImage[], extra: Record<string, unknown> = {}, videos?: BackupVideos): Promise<Blob> {
   const files: Record<string, Uint8Array | [Uint8Array, { level: 0 }]> = {};
   const toRef = async (u: string): Promise<string> => {
     let url = u;
@@ -52,14 +63,23 @@ export async function buildBackupZip(conversations: Conversation[], gallery: Gal
     })),
   );
   const gal = await Promise.all(gallery.map(async (g) => ({ ...g, dataUrl: await toRef(g.dataUrl) })));
-  const json = { app: 'dacs', version: 2, kind: 'backup', exportedAt: Date.now(), conversations: convs, gallery: gal, ...extra };
+  // Vidéos : fichiers stockés tels quels (déjà compressés), fiches au format de l'archive de galerie
+  const vids: ReturnType<typeof archivedVideo>[] = [];
+  for (const v of videos?.list || []) {
+    const b = await videos!.blob(v.id);
+    if (!b) continue;
+    const name = `videos/${v.id}.${MEDIA_EXT[v.mimeType || b.type] || 'mp4'}`;
+    files[name] = [new Uint8Array(await b.arrayBuffer()), { level: 0 }];
+    vids.push(archivedVideo(v, b.size, name));
+  }
+  const json = { app: 'dacs', version: 2, kind: 'backup', exportedAt: Date.now(), conversations: convs, gallery: gal, ...(vids.length ? { videos: vids } : {}), ...extra };
   files['dacs.json'] = strToU8(JSON.stringify(json, null, 1));
   const zipped = zipSync(files as any, { level: 6 });
   return new Blob([zipped as Uint8Array<ArrayBuffer>], { type: 'application/zip' });
 }
 
-export async function exportBackupZip(conversations: Conversation[], gallery: GalleryImage[], extra: Record<string, unknown> = {}, label = 'sauvegarde') {
-  const blob = await buildBackupZip(conversations, gallery, extra);
+export async function exportBackupZip(conversations: Conversation[], gallery: GalleryImage[], extra: Record<string, unknown> = {}, label = 'sauvegarde', videos?: BackupVideos) {
+  const blob = await buildBackupZip(conversations, gallery, extra, videos);
   download(`dacs-${label}-${new Date().toISOString().slice(0, 10)}.zip`, blob, 'application/zip');
   return blob.size;
 }
@@ -69,12 +89,13 @@ const looksLikeGallery = (x: any) => x && typeof x.id === 'string' && typeof x.d
 
 function fromJson(data: any): BackupContent {
   // Ancien export de la galerie : un simple tableau d'images
-  if (Array.isArray(data) && data.length && data.every(looksLikeGallery)) return { conversations: [], gallery: data, images: data.length };
+  if (Array.isArray(data) && data.length && data.every(looksLikeGallery)) return { conversations: [], gallery: data, images: data.length, videos: [] };
   const list: any[] = Array.isArray(data) ? data : data?.conversations || [];
   const conversations = list.filter((c) => c && Array.isArray(c.messages)) as Conversation[];
   const gallery = Array.isArray(data?.gallery) ? (data.gallery as any[]).filter(looksLikeGallery) : [];
-  if (!conversations.length && !gallery.length && !data?.settings) throw new Error('Aucune conversation reconnue dans ce fichier');
-  return { conversations, gallery, settings: data?.settings, images: 0, galleryFolders: Array.isArray(data?.galleryFolders) ? data.galleryFolders : undefined };
+  const hasVideos = Array.isArray(data?.videos) && data.videos.length > 0;
+  if (!conversations.length && !gallery.length && !data?.settings && !hasVideos) throw new Error('Aucune conversation reconnue dans ce fichier');
+  return { conversations, gallery, settings: data?.settings, images: 0, galleryFolders: Array.isArray(data?.galleryFolders) ? data.galleryFolders : undefined, videos: [] };
 }
 
 /** Lit une sauvegarde : archive .zip (nouveau format) ou JSON (anciens exports, avec ou sans images). */
@@ -99,7 +120,16 @@ export async function parseBackupFile(file: File): Promise<BackupContent> {
   const jsonName = Object.keys(entries).find((n) => /(^|\/)dacs\.json$/.test(n));
   if (!jsonName) throw new Error("Cette archive ne contient pas de fichier dacs.json (ce n'est pas une sauvegarde DACS).");
   const base = jsonName.slice(0, jsonName.length - 'dacs.json'.length);
-  const content = fromJson(JSON.parse(strFromU8(entries[jsonName])));
+  const data = JSON.parse(strFromU8(entries[jsonName]));
+  const content = fromJson(data);
+  // Vidéos de la galerie : fichier relu dans l'archive, fiche restaurée comme à l'import de galerie
+  for (const v of Array.isArray(data?.videos) ? data.videos : []) {
+    if (!v || typeof v.id !== 'string' || typeof v.file !== 'string') continue;
+    const bytes = entries[base + v.file] || entries[v.file];
+    if (!bytes) continue;
+    const record = restoredVideo(v, bytes);
+    content.videos.push({ record, blob: new Blob([bytes as Uint8Array<ArrayBuffer>], { type: record.mimeType }) });
+  }
   // Une même image peut être demandée plusieurs fois en parallèle : on garde la lecture en cours
   const cache = new Map<string, Promise<string>>();
   let images = 0;

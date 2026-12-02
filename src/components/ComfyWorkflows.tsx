@@ -8,6 +8,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { useT } from '../i18n';
 import { uid } from '../lib/util';
+import { isVideoWorkflow } from '../providers/video/comfyVideo';
 import { type ComfyWorkflow, type EditableField, type FieldRef, type ImageMap, candidateFields, describeTargets, detectImageInputs, editableFields, parseWorkflowJson, resolveImageMaps, resolveTargets } from '../providers/images/comfyWorkflow';
 import { RefImagesPicker } from './RefImagesPicker';
 import { useStore } from '../store/store';
@@ -81,12 +82,16 @@ export function ComfyWorkflowsEditor() {
     // promptMode « auto » : les choix manuels sont désormais portés par promptMap / negativeMap / seedMap
     const wf: ComfyWorkflow = { ...rest, promptMode: 'auto', name: draft.name.trim(), graph: draft.graph };
     const tg = resolveTargets(wf);
-    if (!tg.positive && !tg.usesMarker) return setErr(t('Aucun champ de prompt détecté : choisissez « Prompt positif » dans la liste.'));
+    // Workflow vidéo (Wan, LTX, MiniMax…) : piloté par le panneau Vidéo (marqueurs, nœud vidéo principal)
+    const isVideo = isVideoWorkflow(wf.graph);
+    if (!isVideo && !tg.positive && !tg.usesMarker) return setErr(t('Aucun champ de prompt détecté : choisissez « Prompt positif » dans la liste.'));
     s.updateSettings((st) => {
       const i = st.comfyWorkflows.findIndex((w) => w.id === wf.id);
       if (i >= 0) st.comfyWorkflows[i] = wf;
       else st.comfyWorkflows.push(wf);
-      if (!st.imageDefaults.workflowId) st.imageDefaults.workflowId = wf.id;
+      if (isVideo) {
+        if (!st.videoDefaults.workflowId) st.videoDefaults.workflowId = wf.id;
+      } else if (!st.imageDefaults.workflowId) st.imageDefaults.workflowId = wf.id;
     });
     setDraft(null);
     s.toast(t('Workflow « {name} » enregistré', { name: wf.name }), 'success');

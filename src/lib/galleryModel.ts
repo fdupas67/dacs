@@ -45,6 +45,32 @@ export function migrateGalleryRecords(records: GalleryImage[]): { records: Galle
   return { records: out, changed };
 }
 
+/**
+ * Vidéos autonomes (v0.10), migration non destructive et idempotente : une vidéo sans dossier
+ * prend celui de son image d'origine (sinon la racine), des tags vides et un ordre à la fin de ce
+ * dossier (après les images et vidéos déjà ordonnées), dans l'ordre de création. Rien n'est supprimé.
+ */
+export function migrateVideoRecords(videos: GalleryVideo[], gallery: GalleryImage[]): { records: GalleryVideo[]; changed: Set<string> } {
+  const changed = new Set<string>();
+  const imgFolder = new Map(gallery.map((g) => [g.id, g.folderId ?? null]));
+  const out = videos.map((v) => {
+    if (!v || typeof v !== 'object') return v;
+    const patch: Partial<GalleryVideo> = {};
+    if (v.folderId === undefined) patch.folderId = (v.imageId && imgFolder.get(v.imageId)) ?? null;
+    if (!Array.isArray(v.tags)) patch.tags = [];
+    if (!Object.keys(patch).length) return v;
+    changed.add(v.id);
+    return { ...v, ...patch };
+  });
+  const pending = out.filter((v) => v && typeof v.order !== 'number').sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0) || String(a.id).localeCompare(String(b.id)));
+  for (const v of pending) {
+    const i = out.indexOf(v);
+    out[i] = { ...v, order: endOrderAll(gallery, out, v.folderId ?? null) };
+    changed.add(v.id);
+  }
+  return { records: out, changed };
+}
+
 // ---------------------------------------------------------------- arbre des dossiers
 
 export const childrenOf = (folders: GalleryFolder[], parentId: string | null) => folders.filter((f) => (f.parentId ?? null) === parentId).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
@@ -111,10 +137,10 @@ export function flattenTree(folders: GalleryFolder[], collapsed: Record<string, 
   return out;
 }
 
-/** Nombre d'images par dossier (sous-dossiers non compris) ; clé '' = racine. */
-export function countByFolder(gallery: GalleryImage[]): Map<string, number> {
+/** Nombre d'éléments (images, et vidéos si données) par dossier (sous-dossiers non compris) ; clé '' = racine. */
+export function countByFolder(gallery: GalleryImage[], videos: GalleryVideo[] = []): Map<string, number> {
   const m = new Map<string, number>();
-  for (const g of gallery) m.set(g.folderId || '', (m.get(g.folderId || '') || 0) + 1);
+  for (const g of [...gallery, ...videos]) m.set(g.folderId || '', (m.get(g.folderId || '') || 0) + 1);
   return m;
 }
 
@@ -126,9 +152,11 @@ export interface GalleryFilters {
   everywhere: boolean;
   tag: string;
   model: string;
-  withVideo: boolean;
+  /** Type de média affiché : tout (images + vidéos), images seules ou vidéos seules. */
+  mediaType: MediaType;
 }
-export const NO_FILTERS: GalleryFilters = { query: '', everywhere: false, tag: '', model: '', withVideo: false };
+export type MediaType = 'all' | 'images' | 'videos';
+export const NO_FILTERS: GalleryFilters = { query: '', everywhere: false, tag: '', model: '', mediaType: 'all' };
 
 export const modelOf = (g: GalleryImage) => g.params?.model || g.workflowName || '';
 const norm = (s: string) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -146,15 +174,62 @@ export function inView(gallery: GalleryImage[], view: FolderView): GalleryImage[
  */
 export function filterImages(gallery: GalleryImage[], view: FolderView, f: GalleryFilters): GalleryImage[] {
   const words = norm(f.query).split(/\s+/).filter(Boolean);
+  if (f.mediaType === 'videos') return [];
   const base = f.everywhere ? gallery : inView(gallery, view);
   return base.filter((g) => {
     if (f.tag && !(g.tags || []).includes(f.tag)) return false;
     if (f.model && modelOf(g) !== f.model) return false;
-    if (f.withVideo && !(g.videoIds || []).length) return false;
     if (!words.length) return true;
     const hay = norm([g.name, (g.tags || []).join(' '), g.prompt, modelOf(g), g.providerName].join(' \u0001 '));
     return words.every((w) => hay.includes(w));
   });
+}
+
+/** Vidéos du dossier courant (sans filtre). */
+export function inViewVideos(videos: GalleryVideo[], view: FolderView): GalleryVideo[] {
+  if (view === ALL) return videos;
+  if (view === UNFILED) return videos.filter((v) => !v.folderId);
+  return videos.filter((v) => v.folderId === view);
+}
+
+/** Mêmes recherche et filtres que filterImages, pour les vidéos autonomes. */
+export function filterVideos(videos: GalleryVideo[], view: FolderView, f: GalleryFilters): GalleryVideo[] {
+  if (f.mediaType === 'images') return [];
+  const words = norm(f.query).split(/\s+/).filter(Boolean);
+  const base = f.everywhere ? videos : inViewVideos(videos, view);
+  return base.filter((v) => {
+    if (f.tag && !(v.tags || []).includes(f.tag)) return false;
+    if (f.model && (v.model || '') !== f.model) return false;
+    if (!words.length) return true;
+    const hay = norm([v.name, (v.tags || []).join(' '), v.prompt, v.model].join(' \u0001 '));
+    return words.every((w) => hay.includes(w));
+  });
+}
+
+/** Élément de la grille : une image ou une vidéo autonome. */
+export type GalleryEntry = { kind: 'image'; id: string; image: GalleryImage } | { kind: 'video'; id: string; video: GalleryVideo };
+
+/**
+ * Images et vidéos triées ENSEMBLE (c'est cette liste que la grille affiche) : ordre manuel,
+ * date de création (createdAt, la plus récente d'abord), nom (nom, sinon prompt) ou modèle.
+ * sortImages reste pour les listes d'images seules (panneau Images, Studio…).
+ */
+export function sortEntries(images: GalleryImage[], videos: GalleryVideo[], sort: GallerySort): GalleryEntry[] {
+  const all: GalleryEntry[] = [...images.map((image) => ({ kind: 'image' as const, id: image.id, image })), ...videos.map((video) => ({ kind: 'video' as const, id: video.id, video }))];
+  const order = (e: GalleryEntry) => (e.kind === 'image' ? e.image.order : e.video.order) ?? 0;
+  const date = (e: GalleryEntry) => (e.kind === 'image' ? e.image.createdAt : e.video.createdAt) || 0;
+  const label = (e: GalleryEntry) => (e.kind === 'image' ? e.image.name || e.image.prompt : e.video.name || e.video.prompt) || '';
+  const model = (e: GalleryEntry) => (e.kind === 'image' ? modelOf(e.image) : e.video.model || '');
+  switch (sort) {
+    case 'manual':
+      return all.sort((a, b) => order(a) - order(b) || date(b) - date(a));
+    case 'name':
+      return all.sort((a, b) => label(a).localeCompare(label(b), 'fr', { sensitivity: 'base' }) || date(b) - date(a));
+    case 'model':
+      return all.sort((a, b) => model(a).localeCompare(model(b)) || date(b) - date(a));
+    default:
+      return all.sort((a, b) => date(b) - date(a));
+  }
 }
 
 export function sortImages(list: GalleryImage[], sort: GallerySort): GalleryImage[] {
@@ -176,6 +251,12 @@ export function sortImages(list: GalleryImage[], sort: GallerySort): GalleryImag
 export function endOrder(gallery: GalleryImage[], folderId: string | null): number {
   let max = -1;
   for (const g of gallery) if ((g.folderId || null) === folderId && typeof g.order === 'number' && g.order > max) max = g.order;
+  return max + 1;
+}
+/** Ordre à donner à un élément (image ou vidéo) ajouté à la fin d'un dossier. */
+export function endOrderAll(gallery: GalleryImage[], videos: GalleryVideo[], folderId: string | null): number {
+  let max = endOrder(gallery, folderId) - 1;
+  for (const v of videos) if (v && (v.folderId ?? null) === folderId && typeof v.order === 'number' && v.order > max) max = v.order;
   return max + 1;
 }
 /** Ordre à donner à une image ajoutée en tête d'un dossier. */
@@ -219,12 +300,12 @@ export const cleanTag = (t: string) => t.replace(/\s+/g, ' ').replace(/^#/, '').
 /** Vidéos des images d'une liste (dans l'ordre des images), plus les vidéos dont l'image a disparu si demandé. */
 export function videosOf(images: GalleryImage[], videos: GalleryVideo[], withOrphans = false, gallery: GalleryImage[] = []): GalleryVideo[] {
   const byImage = new Map<string, GalleryVideo[]>();
-  for (const v of videos) (byImage.get(v.imageId) || byImage.set(v.imageId, []).get(v.imageId)!).push(v);
+  for (const v of videos) if (v.imageId) (byImage.get(v.imageId) || byImage.set(v.imageId, []).get(v.imageId)!).push(v);
   const out: GalleryVideo[] = [];
   for (const g of images) out.push(...(byImage.get(g.id) || []).sort((a, b) => a.createdAt - b.createdAt));
   if (withOrphans) {
     const ids = new Set(gallery.map((g) => g.id));
-    out.push(...videos.filter((v) => !ids.has(v.imageId)));
+    out.push(...videos.filter((v) => !v.imageId || !ids.has(v.imageId)));
   }
   return out;
 }

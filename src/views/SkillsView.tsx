@@ -12,6 +12,7 @@ import { exportSkillsZip, mergeImportedSkills, readSkillEntries, sameSkillName, 
 import { compareVersions, isDefaultSkill, normVersion, parseSkillMd, skillToMd, splitPastedSkills, type ParsedSkill, type Skill, type SkillChangelogEntry, type SkillReference } from '../lib/skills';
 import { AUTHOR } from '../config/app-info';
 import { ChangelogSection, versionLabel } from './SkillVersions';
+import { HelpTip } from '../components/HelpTip';
 import { download, formatBytes, slug, uid } from '../lib/util';
 import { allChatModels, useStore } from '../store/store';
 
@@ -856,6 +857,7 @@ export function SkillsView() {
         <button className="btn small" onClick={() => setImporting(true)} data-action="skill-import">
           <Icon name="upload" size={14} /> <span className="hide-mobile">{t('Importer')}</span>
         </button>
+        <HelpTip fr="Importez des fichiers SKILL.md, une archive .zip exportée par DACS ou un dossier entier. Si un skill du même nom existe déjà, vous choisirez de le remplacer, de l’ignorer ou de garder les deux." article="skills" />
         <button className="btn small primary" onClick={() => (setSelected(null), setDraft(blankSkill(skillDomains[0] || '')))} data-action="skill-new">
           <Icon name="plus" size={14} /> {t('Nouveau skill')}
         </button>

@@ -8,6 +8,7 @@ import { Icon } from '../../components/Icon';
 import { CapBadges, CATEGORY_COLOR, CATEGORY_LABEL } from '../../components/ModelPicker';
 import { HeadersHelp, HelpButton, KeyHelp, providerStatus, StatusPill, STATUS_LABEL, UrlHelp } from '../../components/SetupHelp';
 import { Modal, Switch } from '../../components/ui';
+import { HelpTip } from '../../components/HelpTip';
 import { useT } from '../../i18n';
 import { formatPrice, formatTokens } from '../../lib/tokens';
 import { PRESETS, presetOf } from '../../providers/presets';
@@ -34,6 +35,7 @@ function ProviderCard({ p }: { p: ProviderConfig }) {
   const up = (patch: Partial<ProviderConfig>) => s.updateProvider(p.id, patch);
   const status = providerStatus(p);
   const isDefaultImage = s.settings.imageProvider === p.id;
+  const isDefaultVideo = p.kind === 'video' && s.settings.videoProvider === p.id;
   const models = p.models.filter((m) => !mq || m.id.toLowerCase().includes(mq.toLowerCase()));
 
   return (
@@ -45,7 +47,8 @@ function ProviderCard({ p }: { p: ProviderConfig }) {
           <span className="ellipsis">{p.name}</span>
           <span className="badge" style={{ color: CATEGORY_COLOR[p.category] }}>{t(CATEGORY_LABEL[p.category])}</span>
           {p.kind === 'image' && <span className="badge accent">{t('Images')}</span>}
-          {isDefaultImage && <span className="badge green">{t('par défaut')}</span>}
+          {p.kind === 'video' && <span className="badge accent">{t('Vidéo')}</span>}
+          {(isDefaultImage || isDefaultVideo) && <span className="badge green">{t('par défaut')}</span>}
           <span className="muted small hide-mobile">
             {p.models.length ? t('{n} modèle(s)', { n: p.models.length }) : ''}
           </span>
@@ -97,14 +100,19 @@ function ProviderCard({ p }: { p: ProviderConfig }) {
               </select>
             </div>
           </div>
-          {p.category !== 'demo' && (
+          {/* URL et clé : pour tout fournisseur hors démo, et dès qu'une clé est requise */}
+          {(p.category !== 'demo' || pr?.needsKey) && (
             <>
               <div className="field">
                 <label>
-                  {t('URL de base')}{' '}
-                  <HelpButton title={t('Aide — adresse de {name}', { name: p.name })}>
-                    <UrlHelp p={p} />
-                  </HelpButton>
+                  <span className="label-tips">
+                    {t('URL de base')}
+                    <HelpButton title={t('Aide — adresse de {name}', { name: p.name })}>
+                      <UrlHelp p={p} />
+                    </HelpButton>
+                    {p.preset === 'ollama' && <HelpTip fr="Adresse du serveur Ollama, par défaut http://localhost:11434. Si vous ouvrez DACS depuis un autre appareil, indiquez l’adresse de l’ordinateur où tourne Ollama." article="brancher" />}
+                    {p.preset === 'comfyui' && <HelpTip fr="Adresse de ComfyUI, par défaut http://127.0.0.1:8188. Lancez ComfyUI avant de tester : ses checkpoints et vos workflows importés apparaîtront dans le panneau Image." article="images" />}
+                  </span>
                 </label>
                 <div className="row">
                   <input className="input mono" value={p.baseUrl} onChange={(e) => up({ baseUrl: e.target.value.trim() })} />
@@ -117,10 +125,13 @@ function ProviderCard({ p }: { p: ProviderConfig }) {
               </div>
               <div className="field">
                 <label>
-                  {t('Clé API')}{' '}
-                  <HelpButton title={t('Aide — clé {name}', { name: p.name })}>
-                    <KeyHelp preset={p.preset} />
-                  </HelpButton>{' '}
+                  <span className="label-tips">
+                    {t('Clé API')}
+                    <HelpButton title={t('Aide — clé {name}', { name: p.name })}>
+                      <KeyHelp preset={p.preset} />
+                    </HelpButton>
+                    <HelpTip fr="Votre clé API reste enregistrée uniquement dans ce navigateur et n’est envoyée qu’au fournisseur concerné. Elle n’est jamais incluse dans les exports, sauf si vous le choisissez." article="brancher" />
+                  </span>{' '}
                   {pr?.needsKey ? <span className="badge red">{t('requise')}</span> : <span className="badge">{t('optionnelle')}</span>}
                   {pr?.keyUrl && (
                     <a href={pr.keyUrl} target="_blank" rel="noreferrer" className="small" style={{ fontWeight: 400 }}>
@@ -171,7 +182,14 @@ function ProviderCard({ p }: { p: ProviderConfig }) {
               </button>
             </div>
           )}
-          {p.preset === 'comfyui' && <ComfyWorkflowsEditor />}
+          {p.kind === 'video' && (
+            <div style={{ margin: '10px 0' }}>
+              <button className="btn small" disabled={isDefaultVideo} onClick={() => s.updateSettings((st) => void (st.videoProvider = p.id))}>
+                {t('Utiliser pour les vidéos par défaut')}
+              </button>
+            </div>
+          )}
+          {(p.preset === 'comfyui' || p.adapter === 'comfyui-video') && <ComfyWorkflowsEditor />}
 
           <div className="section-title" style={{ marginTop: 18 }}>
             {t('Modèles')}
@@ -349,7 +367,7 @@ export function ProvidersTab() {
   const t = useT();
   const s = useStore();
   const [adding, setAdding] = useState(false);
-  const [kind, setKind] = useState<'chat' | 'image'>('chat');
+  const [kind, setKind] = useState<'chat' | 'image' | 'video'>('chat');
   const providers = s.settings.providers;
 
   const add = (key: string) => {
@@ -365,11 +383,12 @@ export function ProvidersTab() {
     const p = providerFromPreset(pr);
     s.addProvider(p);
     if (pr.kind === 'image' && !s.settings.imageProvider) s.updateSettings((st) => void (st.imageProvider = p.id));
+    if (pr.kind === 'video' && !s.settings.videoProvider) s.updateSettings((st) => void (st.videoProvider = p.id));
     setAdding(false);
     s.toast(t('« {name} » ajouté. Renseignez la clé si nécessaire puis cliquez sur Tester.', { name: pr.name }), 'success');
   };
 
-  const section = (k: 'chat' | 'image') => (
+  const section = (k: 'chat' | 'image' | 'video') => (
     <>
       {CAT_ORDER.map((c) => {
         const list = providers.filter((p) => p.kind === k && p.category === c);
@@ -397,6 +416,9 @@ export function ProvidersTab() {
         <button className="btn" onClick={() => (setKind('image'), setAdding(true))}>
           <Icon name="image" size={16} /> {t('Ajouter un fournisseur d\'images')}
         </button>
+        <button className="btn" onClick={() => (setKind('video'), setAdding(true))} data-action="add-video-provider">
+          <Icon name="video" size={16} /> {t('Ajouter un fournisseur de vidéos')}
+        </button>
         <button
           className="btn"
           onClick={async () => {
@@ -410,6 +432,8 @@ export function ProvidersTab() {
       {section('chat')}
       <h3 style={{ marginBottom: 0, marginTop: 28 }}>{t('Images')}</h3>
       {providers.some((p) => p.kind === 'image') ? section('image') : <p className="hint">{t('Aucun fournisseur d\'images : le panneau Image est désactivé.')}</p>}
+      <h3 style={{ marginBottom: 0, marginTop: 28 }}>{t('Vidéo')}</h3>
+      {providers.some((p) => p.kind === 'video') ? section('video') : <p className="hint">{t('Aucun fournisseur de vidéos : le panneau Vidéo est désactivé.')}</p>}
 
       <div className="card" style={{ marginTop: 24, background: 'var(--info-bg)' }}>
         <div className="card-title">
@@ -423,7 +447,7 @@ export function ProvidersTab() {
       </div>
 
       {adding && (
-        <Modal title={kind === 'chat' ? t('Ajouter un fournisseur de chat') : t('Ajouter un fournisseur d\'images')} onClose={() => setAdding(false)} wide icon="plug">
+        <Modal title={kind === 'chat' ? t('Ajouter un fournisseur de chat') : kind === 'video' ? t('Ajouter un fournisseur de vidéos') : t('Ajouter un fournisseur d\'images')} onClose={() => setAdding(false)} wide icon="plug">
           {CAT_ORDER.map((c) => {
             const list = PRESETS.filter((p) => p.kind === kind && p.category === c);
             if (!list.length) return null;

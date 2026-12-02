@@ -13,6 +13,9 @@ export type ChatAdapterType = 'ollama' | 'openai-compat' | 'anthropic' | 'gemini
 /** Type technique d'adaptateur d'image. */
 export type ImageAdapterType = 'openai-images' | 'a1111' | 'comfyui' | 'flux-bfl' | 'imagen' | 'mock-image';
 
+/** Type technique d'adaptateur de vidéo. */
+export type VideoAdapterType = 'comfyui-video' | 'wan-api' | 'mock-video';
+
 /** Capacités d'un modèle. */
 export interface Capabilities {
   text: boolean;
@@ -42,8 +45,8 @@ export interface ModelInfo {
 export interface ProviderConfig {
   id: string;
   preset: string; // clé du préréglage (voir registry.ts)
-  kind: 'chat' | 'image';
-  adapter: ChatAdapterType | ImageAdapterType;
+  kind: 'chat' | 'image' | 'video';
+  adapter: ChatAdapterType | ImageAdapterType | VideoAdapterType;
   name: string;
   category: ProviderCategory;
   baseUrl: string;
@@ -255,6 +258,48 @@ export interface ImageAdapter {
   generate(p: ProviderConfig, params: ImageParams, signal: AbortSignal): Promise<string[]>;
 }
 
+/** Options de génération de vidéos. */
+export interface VideoParams {
+  prompt: string;
+  negativePrompt: string;
+  /** Image de la galerie à laquelle la vidéo sera rattachée (vide = aucune). */
+  sourceImageId: string;
+  /** Images de référence choisies (ids de la bibliothèque de références ; 10 au maximum). */
+  refImageIds: string[];
+  resolution: '480P' | '720P' | '1080P';
+  ratio: '16:9' | '9:16' | '4:3' | '3:4' | '1:1' | 'adaptive';
+  /** Durée en secondes (2 à 30). */
+  duration: number;
+  audio: boolean;
+  /** Laisser le fournisseur enrichir le prompt. */
+  promptExtend: boolean;
+  seed: number | null;
+  /** ComfyUI : workflow vidéo importé choisi. */
+  workflowId: string;
+  /** Format du fichier produit (ComfyUI : champ « format » du nœud SaveVideo). */
+  format: 'mp4' | 'webm';
+  /** Remplis au moment de la génération (non sauvegardés). */
+  refImages?: RefImage[];
+  sourceImage?: RefImage;
+  workflow?: import('./images/comfyWorkflow').ComfyWorkflow;
+}
+
+/** Vidéo produite par un adaptateur. */
+export interface VideoResult {
+  blob: Blob;
+  durationSec?: number;
+  width?: number;
+  height?: number;
+}
+
+/** Contrat d'un adaptateur de vidéo. */
+export interface VideoAdapter {
+  type: VideoAdapterType;
+  listModels(p: ProviderConfig): Promise<ModelInfo[]>;
+  test(p: ProviderConfig): Promise<string>;
+  generate(p: ProviderConfig, params: VideoParams, signal: AbortSignal): Promise<VideoResult>;
+}
+
 /** Image enregistrée dans la galerie. */
 /** Image de référence (personnage, décor, masque…), conservée dans IndexedDB. */
 export interface RefImage {
@@ -312,7 +357,19 @@ export type GallerySort = 'manual' | 'date' | 'name' | 'model';
  */
 export interface GalleryVideo {
   id: string;
-  imageId: string;
+  /**
+   * Image d'origine (anciennes vidéos rattachées) ; absent pour une vidéo autonome.
+   * Depuis la v0.10, une vidéo est un élément à part entière de la galerie : ce champ ne pilote plus l'affichage.
+   */
+  imageId?: string | null;
+  /** Classement dans la galerie, comme les images : dossier (null = racine), ordre, tags. */
+  folderId?: string | null;
+  order?: number;
+  tags?: string[];
+  /** Vignette : 1re image de la vidéo (data URL PNG), créée à la génération ou à la volée. */
+  poster?: string;
+  /** Nom du fournisseur qui l'a générée (vidéos générées depuis la v0.11). */
+  providerName?: string;
   blob?: Blob;
   mimeType: string;
   name: string;

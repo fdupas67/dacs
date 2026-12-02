@@ -1,8 +1,14 @@
 /** Miniature chargée seulement quand elle devient visible (grille légère, même avec des centaines d'images). */
 import { useEffect, useRef, useState, type ImgHTMLAttributes } from 'react';
 import { thumbUrl } from '../../lib/thumbs';
+import { GALLERY_IMAGE_MIME } from './dnd';
 
-export function GalleryThumb({ src, alt, ...rest }: { src: string } & Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'>) {
+/**
+ * `dragId` (optionnel) : la miniature devient glissable vers une zone de références ; elle écrit
+ * l'id de l'image sous le type dédié GALLERY_IMAGE_MIME. L'événement remonte ensuite tel quel à la
+ * carte de la galerie, dont le glisser-déposer de tri reste inchangé.
+ */
+export function GalleryThumb({ src, alt, dragId, onDragStart, ...rest }: { src: string; dragId?: string } & Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'>) {
   const ref = useRef<HTMLImageElement>(null);
   const [url, setUrl] = useState<string | null>(null);
   const [missing, setMissing] = useState(false);
@@ -23,5 +29,16 @@ export function GalleryThumb({ src, alt, ...rest }: { src: string } & Omit<ImgHT
     };
   }, [visible, src]);
   // Image transparente tant que la miniature n'est pas prête (garde la place dans la grille)
-  return <img ref={ref} src={url || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='} alt={alt} data-missing={missing || undefined} data-thumb-ready={url ? '1' : undefined} draggable={false} {...rest} />;
+  return (
+    <img
+      ref={ref}
+      src={url || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='} alt={alt} data-missing={missing || undefined} data-thumb-ready={url ? '1' : undefined}
+      draggable={!!dragId}
+      onDragStart={(e) => {
+        if (dragId) e.dataTransfer.setData(GALLERY_IMAGE_MIME, dragId);
+        onDragStart?.(e);
+      }}
+      {...rest}
+    />
+  );
 }

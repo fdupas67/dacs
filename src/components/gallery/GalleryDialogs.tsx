@@ -1,8 +1,11 @@
 /** Fenêtres de la galerie : déplacer vers…, tags, suppression (dossier, images), lecteur vidéo, ajout de vidéo. */
 import { useEffect, useRef, useState } from 'react';
 import { useT } from '../../i18n';
-import { allTags, cleanTag, flattenTree, pathOf } from '../../lib/galleryModel';
-import { addTags, attachVideoToImage, deleteFolder, deleteImages, deleteVideo, folderContents, removeTag, renameVideo, videoBlob } from '../../lib/galleryOps';
+import { allTags, cleanTag, flattenTree, modelOf, pathOf } from '../../lib/galleryModel';
+import { idb } from '../../lib/db';
+import { IMG_REF, isImageRef } from '../../lib/imageStore';
+import { addTags, addVideo, deleteFolder, deleteItems, deleteVideo, folderContents, removeTag, renameVideo, videoBlob } from '../../lib/galleryOps';
+import { firstFrame } from '../../lib/videoFrame';
 import { guardStorage } from '../../lib/storageMeter';
 import { download, formatBytes } from '../../lib/util';
 import type { GalleryVideo } from '../../providers/types';
@@ -33,7 +36,7 @@ export function MoveToModal({ count, initial, onMove, onClose }: { count: number
   const [target, setTarget] = useState<string | null>(initial);
   return (
     <Modal
-      title={t('Déplacer {n} image(s) vers…', { n: count })}
+      title={t('Déplacer {n} élément(s) vers…', { n: count })}
       icon="move"
       onClose={onClose}
       footer={
@@ -50,7 +53,7 @@ export function MoveToModal({ count, initial, onMove, onClose }: { count: number
       <div className="field">
         <label>{t('Dossier de destination')}</label>
         <FolderSelect value={target} onChange={setTarget} field="move-target" />
-        <div className="hint">{t('Les images gardent leurs métadonnées ; leurs vidéos les suivent.')}</div>
+        <div className="hint">{t('Images et vidéos gardent leurs métadonnées.')}</div>
       </div>
     </Modal>
   );
@@ -194,22 +197,27 @@ export function DeleteFolderModal({ folderId, onClose }: { folderId: string; onC
   );
 }
 
-/** Suppression d'images (une ou un lot), avec la question des vidéos rattachées. */
+/**
+ * Suppression d'éléments de la galerie (une image, une vidéo ou un lot mêlant les deux).
+ * Les vidéos sont autonomes : supprimer une image ne supprime aucune vidéo.
+ */
 export function DeleteImagesModal({ ids, onClose, onDone }: { ids: string[]; onClose: () => void; onDone?: () => void }) {
   const t = useT();
   const { gallery, videos } = useStore();
   const set = new Set(ids);
-  const nVideos = videos.filter((v) => set.has(v.imageId)).length;
-  const run = async (withVideos: boolean) => {
-    await deleteImages(ids, withVideos);
-    useStore.getState().toast(t('{n} image(s) supprimée(s)', { n: ids.length }) + (nVideos ? ' · ' + (withVideos ? t('vidéos supprimées') : t('vidéos conservées')) : ''), 'info');
+  const imgs = gallery.filter((g) => set.has(g.id));
+  const vids = videos.filter((v) => set.has(v.id));
+  const n = imgs.length + vids.length;
+  const run = async () => {
+    const r = await deleteItems(ids);
+    useStore.getState().toast(t('{i} image(s) et {v} vidéo(s) supprimée(s)', { i: r.images, v: r.videos }), 'info');
     onDone?.();
     onClose();
   };
-  const names = gallery.filter((g) => set.has(g.id)).slice(0, 3).map((g) => g.name || g.prompt.slice(0, 40));
+  const names = [...imgs.map((g) => g.name || g.prompt.slice(0, 40)), ...vids.map((v) => v.name || v.prompt.slice(0, 40) || t('Vidéo'))].slice(0, 3);
   return (
     <Modal
-      title={t('Supprimer {n} image(s) ?', { n: ids.length })}
+      title={t('Supprimer {n} élément(s) ?', { n })}
       icon="trash"
       onClose={onClose}
       footer={
@@ -217,28 +225,141 @@ export function DeleteImagesModal({ ids, onClose, onDone }: { ids: string[]; onC
           <button className="btn" onClick={onClose}>
             {t('Annuler')}
           </button>
-          {nVideos ? (
-            <>
-              <button className="btn" onClick={() => run(false)} data-action="delete-keep-videos">
-                {t('Supprimer, garder les vidéos')}
-              </button>
-              <button className="btn danger" onClick={() => run(true)} data-action="delete-with-videos">
-                {t('Supprimer avec les vidéos')}
-              </button>
-            </>
-          ) : (
-            <button className="btn danger" onClick={() => run(false)} data-action="delete-confirm">
-              <Icon name="trash" size={14} /> {t('Supprimer {n} image(s)', { n: ids.length })}
-            </button>
-          )}
+          <button className="btn danger" onClick={run} data-action="delete-confirm">
+            <Icon name="trash" size={14} /> {t('Supprimer {n} élément(s)', { n })}
+          </button>
         </>
       }
     >
       <p style={{ marginTop: 0 }}>
-        {t('Suppression définitive de {n} image(s)', { n: ids.length })}
-        {names.length ? ` : ${names.join(' · ')}${ids.length > 3 ? '…' : ''}` : ''}.
+        {t('Suppression définitive de {i} image(s) et {v} vidéo(s)', { i: imgs.length, v: vids.length })}
+        {names.length ? ` : ${names.join(' · ')}${n > 3 ? '…' : ''}` : ''}.
       </p>
-      {nVideos > 0 && <p className="warn-text">{t('{v} vidéo(s) sont rattachées à ces images. Les supprimer aussi ?', { v: nVideos })}</p>}
+    </Modal>
+  );
+}
+
+/** Élément dont on affiche les informations. */
+export type InfoTarget = { kind: 'image' | 'video'; id: string };
+
+/** Réglages d'image affichés (clé de params → libellé), dans cet ordre. */
+const IMAGE_PARAMS: [string, string][] = [
+  ['steps', 'Étapes (steps)'],
+  ['cfg', 'CFG / guidance'],
+  ['sampler', 'Échantillonneur'],
+  ['ratio', 'Ratio'],
+  ['size', 'Taille demandée'],
+  ['count', 'Nombre d’images'],
+  ['quality', 'Qualité'],
+  ['style', 'Style'],
+  ['background', 'Fond'],
+  ['inputFidelity', 'Fidélité à la référence'],
+];
+
+/**
+ * Panneau « Infos » : toutes les métadonnées d'une image ou d'une vidéo de la galerie
+ * (communes, puis propres au type), en lecture seule.
+ */
+export function InfoModal({ target, onClose }: { target: InfoTarget; onClose: () => void }) {
+  const t = useT();
+  const s = useStore();
+  const lang = s.settings.behavior.language;
+  const img = target.kind === 'image' ? s.gallery.find((g) => g.id === target.id) : undefined;
+  const vid = target.kind === 'video' ? s.videos.find((v) => v.id === target.id) : undefined;
+  // Taille et dimensions réelles du fichier image (relu une fois)
+  const [file, setFile] = useState<{ size: number; width: number; height: number } | null>(null);
+  useEffect(() => {
+    if (!img) return;
+    let live = true;
+    (async () => {
+      const blob = isImageRef(img.dataUrl) ? await idb.get<Blob>('blobs', img.dataUrl.slice(IMG_REF.length)).catch(() => undefined) : await fetch(img.dataUrl).then((r) => r.blob()).catch(() => undefined);
+      if (!blob || !live) return;
+      let width = 0;
+      let height = 0;
+      try {
+        const bmp = await createImageBitmap(blob);
+        width = bmp.width;
+        height = bmp.height;
+        bmp.close();
+      } catch {
+        /* dimensions lues dans les réglages */
+      }
+      if (live) setFile({ size: blob.size, width, height });
+    })();
+    return () => {
+      live = false;
+    };
+  }, [img?.dataUrl]);
+  useEffect(() => {
+    if (!img && !vid) onClose();
+  }, [img, vid, onClose]);
+  if (!img && !vid) return null;
+
+  const dash = '—';
+  const fmtDate = (ms: number) => (ms ? new Date(ms).toLocaleString(lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : dash);
+  const folderId = (img || vid)!.folderId;
+  const tags = (img || vid)!.tags || [];
+  const rows: [string, React.ReactNode][] = [];
+  const add = (label: string, value: unknown) => rows.push([t(label), value === undefined || value === null || value === '' ? dash : (value as React.ReactNode)]);
+
+  // ---- Commun
+  add('Nom', (img || vid)!.name || t('sans nom'));
+  add('Type', img ? t('Image') : t('Vidéo'));
+  add('Créé le', fmtDate((img || vid)!.createdAt));
+  add('Dossier', folderId ? folderPathLabel(folderId, s.folders) : t('Non classées'));
+  add('Tags', tags.length ? tags.map((x) => '#' + x).join(' ') : dash);
+  if (img) {
+    const p = (img.params || {}) as unknown as Record<string, unknown>;
+    const w = file?.width || Number(p.width) || 0;
+    const h = file?.height || Number(p.height) || 0;
+    add('Taille du fichier', file ? formatBytes(file.size) : t('lecture…'));
+    add('Dimensions', w && h ? `${w} × ${h}` : dash);
+    // ---- Image
+    add('Prompt', <span className="info-long">{img.prompt || dash}</span>);
+    add('Prompt négatif', <span className="info-long">{String(p.negativePrompt || '') || dash}</span>);
+    add('Modèle', modelOf(img));
+    add('Fournisseur', img.providerName);
+    add('Graine (seed)', img.seed ?? (p.seed as number | null | undefined));
+    if (img.workflowName) add('Workflow ComfyUI', img.workflowName);
+    for (const [k, label] of IMAGE_PARAMS) if (p[k] !== undefined && p[k] !== null && p[k] !== '') add(label, String(p[k]));
+    const refs = Array.isArray(p.refImageIds) ? p.refImageIds.length : 0;
+    if (refs) add('Images de référence', refs);
+  } else if (vid) {
+    const st = (vid.settings || {}) as Record<string, unknown>;
+    add('Taille du fichier', vid.size ? formatBytes(vid.size) : dash);
+    add('Dimensions', vid.width && vid.height ? `${vid.width} × ${vid.height}` : dash);
+    // ---- Vidéo
+    add('Prompt', <span className="info-long">{vid.prompt || dash}</span>);
+    add('Modèle', vid.model);
+    add('Fournisseur', vid.providerName || (vid.model.includes(' / ') ? vid.model.split(' / ')[0] : ''));
+    add('Graine (seed)', vid.seed);
+    add('Durée', vid.duration ? t('{n} s', { n: Math.round(vid.duration * 10) / 10 }) : dash);
+    add('Résolution', (st.resolution as string) || (vid.height ? `${vid.height}p` : ''));
+    add('Ratio', st.ratio === 'adaptive' ? t('Adaptatif') : (st.ratio as string));
+    add('Audio', st.audio === true ? t('activé') : st.audio === false ? t('désactivé') : dash);
+    add('Format', vid.mimeType);
+    if (Object.keys(st).length) add('Réglages', <span className="mono small info-long">{JSON.stringify(st, null, 1)}</span>);
+  }
+
+  return (
+    <Modal
+      title={(img || vid)!.name || t('Informations')}
+      icon="info"
+      onClose={onClose}
+      footer={
+        <button className="btn primary" onClick={onClose} data-action="info-close">
+          {t('Fermer')}
+        </button>
+      }
+    >
+      <dl className="video-meta info-meta" data-field="item-info" data-kind={target.kind}>
+        {rows.map(([label, value]) => (
+          <div key={label} className="info-row">
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
     </Modal>
   );
 }
@@ -252,6 +373,7 @@ export function VideoPlayerModal({ videoIds, start = 0, onClose, onAdd }: { vide
   const list = videoIds.map((id) => s.videos.find((v) => v.id === id)).filter(Boolean) as GalleryVideo[];
   const [idx, setIdx] = useState(Math.min(start, Math.max(0, list.length - 1)));
   const [url, setUrl] = useState<string | null>(null);
+  const [info, setInfo] = useState(false);
   const v = list[idx];
   useEffect(() => {
     if (!v) return;
@@ -272,7 +394,7 @@ export function VideoPlayerModal({ videoIds, start = 0, onClose, onAdd }: { vide
     if (!list.length) onClose();
   }, [list.length, onClose]);
   if (!v) return null;
-  const img = s.gallery.find((g) => g.id === v.imageId);
+  const img = v.imageId ? s.gallery.find((g) => g.id === v.imageId) : undefined;
   return (
     <Modal title={v.name || t('Vidéo')} icon="video" wide onClose={onClose}>
       {list.length > 1 && (
@@ -300,8 +422,12 @@ export function VideoPlayerModal({ videoIds, start = 0, onClose, onAdd }: { vide
         <dd>
           {v.mimeType} · {formatBytes(v.size || 0)} · {new Date(v.createdAt).toLocaleString()}
         </dd>
-        <dt>{t('Image source')}</dt>
-        <dd>{img ? img.name || img.prompt.slice(0, 80) : t('image supprimée')}</dd>
+        {v.imageId && (
+          <>
+            <dt>{t('Image d’origine')}</dt>
+            <dd>{img ? img.name || img.prompt.slice(0, 80) : t('image supprimée')}</dd>
+          </>
+        )}
         {Object.keys(v.settings || {}).length > 0 && (
           <>
             <dt>{t('Réglages')}</dt>
@@ -310,6 +436,9 @@ export function VideoPlayerModal({ videoIds, start = 0, onClose, onAdd }: { vide
         )}
       </dl>
       <div className="row wrap" style={{ marginTop: 10 }}>
+        <button className="btn small" onClick={() => setInfo(true)} data-action="player-info">
+          <Icon name="info" size={14} /> {t('Infos')}
+        </button>
         <button className="btn small" onClick={async () => (await videoBlob(v.id).then((b) => b && download(`${v.name || v.id}.${v.mimeType.includes('webm') ? 'webm' : 'mp4'}`, b, v.mimeType)))}>
           <Icon name="download" size={14} /> {t('Télécharger')}
         </button>
@@ -339,17 +468,19 @@ export function VideoPlayerModal({ videoIds, start = 0, onClose, onAdd }: { vide
           <Icon name="trash" size={14} /> {t('Supprimer la vidéo')}
         </button>
       </div>
+      {info && <InfoModal target={{ kind: 'video', id: v.id }} onClose={() => setInfo(false)} />}
     </Modal>
   );
 }
 
-/** Bouton caché « Ajouter une vidéo à cette image » (fichier mp4 / webm existant). */
+/** Bouton caché « Importer une vidéo » (fichier mp4 / webm existant), rangée comme vidéo autonome dans un dossier. */
 export function useAddVideo() {
   const t = useT();
   const input = useRef<HTMLInputElement>(null);
-  const target = useRef<string | null>(null);
-  const pick = (imageId: string) => {
-    target.current = imageId;
+  const target = useRef<string | null | undefined>(undefined);
+  /** `folderId` : dossier d'arrivée (null = racine). */
+  const pick = (folderId: string | null) => {
+    target.current = folderId;
     input.current?.click();
   };
   const element = (
@@ -362,12 +493,13 @@ export function useAddVideo() {
       onChange={async (e) => {
         const f = e.target.files?.[0];
         e.target.value = '';
-        const id = target.current;
-        if (!f || !id) return;
+        const folderId = target.current ?? null;
+        if (!f) return;
         if (!(await guardStorage(t('ajouter une vidéo')))) return;
         try {
-          await attachVideoToImage(id, f, { name: f.name.replace(/\.[^.]+$/, ''), mimeType: f.type || undefined, model: '', prompt: '', settings: { source: 'fichier importé' } });
-          useStore.getState().toast(t('Vidéo ajoutée à l’image'), 'success');
+          const poster = await firstFrame(f).then((x) => x.dataUrl).catch(() => undefined);
+          await addVideo(f, { name: f.name.replace(/\.[^.]+$/, ''), mimeType: f.type || undefined, model: '', prompt: '', settings: { source: 'fichier importé' }, poster }, folderId);
+          useStore.getState().toast(t('Vidéo importée dans la galerie'), 'success');
         } catch (err) {
           useStore.getState().toast(t('Ajout impossible : ') + (err as Error).message, 'error');
         }

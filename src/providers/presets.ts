@@ -2,13 +2,13 @@
  * Préréglages des fournisseurs connus. Ajouter un fournisseur compatible avec un adaptateur existant
  * = ajouter une entrée ici. Pour un protocole nouveau : écrire un adaptateur et l'enregistrer dans registry.ts.
  */
-import type { ChatAdapterType, ImageAdapterType, ParamKey, ProviderCategory } from './types';
+import type { ChatAdapterType, ImageAdapterType, ParamKey, ProviderCategory, VideoAdapterType } from './types';
 
 export interface Preset {
   key: string;
   name: string;
-  kind: 'chat' | 'image';
-  adapter: ChatAdapterType | ImageAdapterType;
+  kind: 'chat' | 'image' | 'video';
+  adapter: ChatAdapterType | ImageAdapterType | VideoAdapterType;
   category: ProviderCategory;
   baseUrl: string;
   needsKey: boolean;
@@ -34,6 +34,8 @@ export const PRESETS: Preset[] = [
   // ——— Démo ———
   { key: 'mock', name: 'Démo (sans clé)', kind: 'chat', adapter: 'mock', category: 'demo', baseUrl: 'mock://', needsKey: false, description: 'Modèles simulés pour tester toute l\'interface sans clé ni serveur.' },
   { key: 'mock-image', name: 'Images démo (sans clé)', kind: 'image', adapter: 'mock-image', category: 'demo', baseUrl: 'mock://', needsKey: false, description: 'Génère des images abstraites localement pour tester le panneau Image.' },
+  { key: 'comfyui-video', name: 'ComfyUI — Wan 3.0 (vidéo)', kind: 'video', adapter: 'comfyui-video', category: 'local', baseUrl: 'http://127.0.0.1:8188', needsKey: true, keyUrl: 'https://platform.comfy.org', description: 'Génération vidéo via un workflow ComfyUI (ex. Wan 3.0 Reference to Video). Lancer ComfyUI avec --enable-cors-header ; importez votre workflow au format API. Nécessite votre clé API Comfy (platform.comfy.org) pour les nœuds partenaires (Wan, etc.).' },
+  { key: 'mock-video', name: 'Vidéos démo (sans clé)', kind: 'video', adapter: 'mock-video', category: 'demo', baseUrl: 'mock://', needsKey: false, description: 'Génère une courte vidéo de test localement pour valider le panneau Vidéo sans clé ni serveur.' },
 
   // ——— Local / gratuit ———
   { key: 'ollama', name: 'Ollama', kind: 'chat', adapter: 'ollama', category: 'local', baseUrl: 'http://localhost:11434', needsKey: false, description: 'Modèles locaux via Ollama. Détection automatique des modèles installés (/api/tags).' },

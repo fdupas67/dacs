@@ -14,6 +14,7 @@ import { idb, storageEstimate } from '../../lib/db';
 import { applyConfigImport, exportConfig, parseConfigFile } from '../../lib/configIO';
 import { exportAll } from '../../lib/exporter';
 import { exportBackupZip, parseBackupFile } from '../../lib/backup';
+import { restoreGallery, videoBlob } from '../../lib/galleryOps';
 import { clearImageStore, storedImageCount } from '../../lib/imageStore';
 import { exportConversationAs, conversationHasTable, type ExportFormat } from '../../lib/docExport';
 import { useLogs } from '../../lib/logs';
@@ -217,9 +218,9 @@ export function DataTab() {
       s.toast(t('Préparation de l’archive…'), 'info');
       const st = useStore.getState();
       const extra: Record<string, unknown> = o.settings ? { settings: o.settings } : {};
-      // Les dossiers de la galerie accompagnent ses images (les vidéos : « Exporter la galerie »)
+      // Les dossiers de la galerie accompagnent ses images et ses vidéos (fichiers + fiches complètes)
       if (o.withGallery) extra.galleryFolders = st.folders;
-      const size = await exportBackupZip(Object.values(st.conversations), o.withGallery ? st.gallery : [], extra, o.withGallery ? 'sauvegarde' : 'conversations');
+      const size = await exportBackupZip(Object.values(st.conversations), o.withGallery ? st.gallery : [], extra, o.withGallery ? 'sauvegarde' : 'conversations', o.withGallery ? { list: st.videos, blob: videoBlob } : undefined);
       s.toast(t('Archive exportée ({size}).', { size: formatBytes(size) }), 'success');
     } catch (err) {
       s.toast(t('Export impossible : ') + (err as Error).message, 'error');
@@ -300,7 +301,7 @@ export function DataTab() {
       <div className="card">
         <SettingRow
           label={t('Stockage utilisé')}
-          desc={t('{c} conversation(s), {i} image(s) dans la galerie', { c: convs.length, i: s.gallery.length }) + (imgFiles !== null ? ` · ${t('{n} fichier(s) image enregistré(s)', { n: imgFiles })}` : '')}
+          desc={t('{c} conversation(s), {i} image(s) et {v} vidéo(s) dans la galerie', { c: convs.length, i: s.gallery.length, v: s.videos.length }) + (imgFiles !== null ? ` · ${t('{n} fichier(s) image enregistré(s)', { n: imgFiles })}` : '')}
         >
           <span className="small">{usage ? `${formatBytes(usage.usage)} / ${formatBytes(usage.quota)}` : '—'}</span>
         </SettingRow>
@@ -309,7 +310,7 @@ export function DataTab() {
         </div>
         <SettingRow label={t('Galerie de projet (.zip)')} desc={t('Images et vidéos rangées par dossier, avec noms, tags, ordre et toutes leurs informations ; réimportable sans perte.')}>
           <div className="row wrap">
-            <button className="btn small" disabled={!s.gallery.length} onClick={() => useGalleryUi.getState().openExport({ kind: 'all' })}>
+            <button className="btn small" disabled={!s.gallery.length && !s.videos.length} onClick={() => useGalleryUi.getState().openExport({ kind: 'all' })}>
               <Icon name="download" size={14} /> {t('Exporter la galerie')}
             </button>
             <button className="btn small" onClick={() => useGalleryUi.getState().setImportOpen(true)}>
@@ -345,7 +346,7 @@ export function DataTab() {
             </button>
           </div>
         </SettingRow>
-        <SettingRow label={t('Sauvegarde complète')} desc={t('Archive .zip : conversations, images de la galerie et du chat, réglages et bibliothèque (sans les clés API, sauf si vous le choisissez).')}>
+        <SettingRow label={t('Sauvegarde complète')} desc={t('Archive .zip : conversations, images et vidéos de la galerie (avec dossiers, tags et aperçus), images du chat, réglages et bibliothèque (sans les clés API, sauf si vous le choisissez).')}>
           <div className="row wrap">
             <button className="btn small" data-action="backup-zip" onClick={() => zipExport({ withGallery: true, settings: settingsForExport(false) })}>
               <Icon name="download" size={14} /> {t('Sans les clés')}
@@ -369,7 +370,7 @@ export function DataTab() {
             JSON
           </button>
         </SettingRow>
-        <SettingRow label={t('Importer')} desc={t('Sauvegarde .zip (conversations, images, réglages) ou fichier JSON exporté par cette application, y compris les anciens exports sans images.')}>
+        <SettingRow label={t('Importer')} desc={t('Sauvegarde .zip (conversations, images, vidéos, réglages) ou fichier JSON exporté par cette application, y compris les anciens exports sans images.')}>
           <>
             <input
               ref={fileRef}
@@ -382,7 +383,7 @@ export function DataTab() {
                 e.target.value = '';
                 if (!f) return;
                 try {
-                  const { conversations, gallery, settings, images, galleryFolders } = await parseBackupFile(f);
+                  const { conversations, gallery, settings, images, galleryFolders, videos } = await parseBackupFile(f);
                   const map = { ...useStore.getState().conversations };
                   for (const c of conversations) {
                     const id = map[c.id] ? uid() : c.id;
@@ -390,23 +391,13 @@ export function DataTab() {
                   }
                   useStore.setState({ conversations: map });
                   markAllDirty();
-                  // Images de la galerie : ajoutées si elles n'y sont pas déjà (elles sont enregistrées comme fichiers)
-                  const have = new Set(useStore.getState().gallery.map((g) => g.id));
-                  // Dossiers de la galerie (sauvegarde récente) : ajoutés s'ils manquent
-                  const haveF = new Set(useStore.getState().folders.map((x) => x.id));
-                  const newFolders = (galleryFolders || []).filter((x) => x && x.id && !haveF.has(x.id));
-                  if (newFolders.length) {
-                    useStore.setState((st) => ({ folders: [...st.folders, ...newFolders] }));
-                    await idb.batch(newFolders.map((x) => ({ store: 'folders' as const, key: x.id, value: x })));
-                  }
-                  const folderOk = new Set(useStore.getState().folders.map((x) => x.id));
-                  const newImgs = gallery.filter((g) => !have.has(g.id) && typeof g.dataUrl === 'string').map((g) => (g.folderId && !folderOk.has(g.folderId) ? { ...g, folderId: null } : g));
-                  if (newImgs.length) s.addImages(newImgs);
+                  // Galerie : dossiers manquants, images et vidéos absentes (avec toutes leurs métadonnées)
+                  const restored = await restoreGallery({ gallery, galleryFolders, videos });
                   if (settings && (await s.confirm(t('Le fichier contient aussi des réglages. Les importer (remplace les réglages actuels) ?')))) {
                     const keys = Object.fromEntries(s.settings.providers.map((p) => [p.id, p.apiKey]));
                     useStore.setState({ settings: mergeWithDefaults({ ...settings, providers: settings.providers.map((p: any) => ({ ...p, apiKey: p.apiKey || keys[p.id] || '' })) }) });
                   }
-                  s.toast(t('{n} conversation(s) et {g} image(s) de galerie importée(s)', { n: conversations.length, g: newImgs.length }) + (images ? ` · ${t('{i} fichier(s) image restauré(s)', { i: images })}` : ''), 'success');
+                  s.toast(t('{n} conversation(s), {g} image(s) et {v} vidéo(s) de galerie importée(s)', { n: conversations.length, g: restored.images, v: restored.videos }) + (images ? ` · ${t('{i} fichier(s) image restauré(s)', { i: images })}` : ''), 'success');
                 } catch (err) {
                   s.toast(t('Import impossible : ') + (err as Error).message, 'error');
                 }

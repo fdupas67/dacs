@@ -6,7 +6,7 @@
 import { useState } from 'react';
 import { useT } from '../../i18n';
 import { ALL, MAX_FOLDER_DEPTH, UNFILED, canCreateIn, canMoveFolder, countByFolder, descendantsOf, flattenTree, type FolderView } from '../../lib/galleryModel';
-import { createFolder, folderContents, moveFolder, moveImages, renameFolder } from '../../lib/galleryOps';
+import { createFolder, folderContents, moveFolder, moveItems, renameFolder } from '../../lib/galleryOps';
 import { useGalleryUi } from '../../lib/galleryUi';
 import { useStore } from '../../store/store';
 import { Icon } from '../Icon';
@@ -17,7 +17,7 @@ import { StorageMeter } from './StorageMeter';
 export function FolderTree({ view, onView, onDelete }: { view: FolderView; onView: (v: FolderView) => void; onDelete: (folderId: string) => void }) {
   const t = useT();
   const s = useStore();
-  const { folders, gallery } = s;
+  const { folders, gallery, videos } = s;
   const openExport = useGalleryUi((x) => x.openExport);
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>(() => {
     try {
@@ -27,7 +27,8 @@ export function FolderTree({ view, onView, onDelete }: { view: FolderView; onVie
     }
   });
   const [over, setOver] = useState<{ id: string; pos: 'before' | 'inside' } | null>(null);
-  const counts = countByFolder(gallery);
+  // Images et vidéos autonomes comptent ensemble
+  const counts = countByFolder(gallery, videos);
   const rows = flattenTree(folders, collapsed);
   const toggle = (id: string) =>
     setCollapsed((c) => {
@@ -79,8 +80,8 @@ export function FolderTree({ view, onView, onDelete }: { view: FolderView; onVie
     setOver(null);
     if (drag.kind === 'images') {
       const target = id === UNFILED ? null : id;
-      const n = await moveImages(drag.ids, target);
-      if (n) s.toast(t('{n} image(s) déplacée(s)', { n }), 'success');
+      const n = await moveItems(drag.ids, target);
+      if (n) s.toast(t('{n} élément(s) déplacé(s)', { n }), 'success');
     } else if (drag.kind === 'folder') {
       const target = id === UNFILED || id === ALL ? null : id;
       if (pos === 'before' && target) await moveFolder(drag.ids[0], folders.find((f) => f.id === target)?.parentId ?? null, target);
@@ -100,7 +101,7 @@ export function FolderTree({ view, onView, onDelete }: { view: FolderView; onVie
         <button className={`tree-row fixed ${view === ALL ? 'on' : ''}`} onClick={() => onView(ALL)} data-folder="all">
           <Icon name="image" size={15} />
           <span className="grow ellipsis">{t('Toutes les images')}</span>
-          <span className="tree-count">{gallery.length}</span>
+          <span className="tree-count">{gallery.length + videos.length}</span>
         </button>
         <button className={`tree-row fixed ${view === UNFILED ? 'on' : ''} ${over?.id === UNFILED ? 'drop-inside' : ''}`} onClick={() => onView(UNFILED)} data-folder="unfiled" {...dropProps(UNFILED)}>
           <Icon name="folder" size={15} />
@@ -144,7 +145,7 @@ export function FolderTree({ view, onView, onDelete }: { view: FolderView; onVie
             >
               <Icon name="folder" size={14} /> {f.name}
             </button>
-            <span className="tree-count" title={t('{n} image(s) dans ce dossier et ses sous-dossiers', { n: total(f.id) })}>
+            <span className="tree-count" title={t('{n} élément(s) dans ce dossier et ses sous-dossiers', { n: total(f.id) })}>
               {total(f.id)}
             </span>
             <MenuButton

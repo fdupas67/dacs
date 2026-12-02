@@ -198,7 +198,7 @@ export const comfyAdapter: ImageAdapter = {
  * Téléverse une image de référence dans le dossier « input » de ComfyUI (POST /upload/image)
  * et renvoie le nom à mettre dans le champ « image » du nœud LoadImage.
  */
-async function uploadToComfy(p: ProviderConfig, ref: RefImage, signal: AbortSignal): Promise<string> {
+export async function uploadToComfy(p: ProviderConfig, ref: RefImage, signal: AbortSignal): Promise<string> {
   const form = new FormData();
   form.append('image', dataUrlToBlob(ref.dataUrl), fileName(`dacs_${ref.id}`, extOf(ref.dataUrl)));
   form.append('type', 'input');
@@ -223,7 +223,7 @@ function nodeErrorsText(nodeErrors: Record<string, any>, graph: any): string {
  * Écoute le websocket /ws de ComfyUI pour être prévenu dès la fin du rendu (« executing » avec
  * node = null) ou d'une erreur. Si le websocket est indisponible, l'attente retombe sur un délai fixe.
  */
-function watchComfy(p: ProviderConfig, clientId: string) {
+export function watchComfy(p: ProviderConfig, clientId: string) {
   const state = {
     promptId: '',
     error: '',

@@ -531,3 +531,108 @@
 a.btn {
   text-decoration: none;
 }
+
+/* Panneau « Infos » d'un élément de la galerie */
+.info-meta {
+  margin-top: 0;
+  font-size: 0.9em;
+}
+.info-row {
+  display: contents;
+}
+.info-meta dt {
+  font-weight: 600;
+}
+.info-long {
+  white-space: pre-wrap;
+}
+/* Bouton « Infos » sur une image en grand, et son panneau au-dessus */
+.lightbox-info {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  cursor: pointer;
+}
+.lightbox ~ .modal-backdrop {
+  z-index: 160;
+}
+.gallery-media .segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Vidéo autonome dans la grille : poster, pastille ▶ au centre, durée en bas */
+.video-open {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  background: #111;
+  cursor: pointer;
+  overflow: hidden;
+}
+.gallery.selecting .video-open {
+  cursor: pointer;
+}
+.video-open img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  cursor: pointer;
+}
+.video-ph {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: #bbb;
+}
+.video-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  padding-left: 4px;
+  border-radius: 50%;
+  font-size: 18px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+  transition: transform 0.15s ease;
+  pointer-events: none;
+}
+.video-open:hover .video-play,
+.video-open:focus-visible .video-play {
+  transform: scale(1.08);
+  background: var(--accent);
+}
+.video-open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.video-duration {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 0.75em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-play {
+    transition: none;
+  }
+}

@@ -6,12 +6,12 @@ import { enrichModel } from '../providers/catalog';
 import { setHttpConfig } from '../providers/http';
 import { sizeFromDims } from '../providers/images/sizes';
 import { presetOf } from '../providers/presets';
-import { chatAdapterOf, imageAdapterOf, providerFromPreset } from '../providers/registry';
+import { chatAdapterOf, imageAdapterOf, providerFromPreset, videoAdapterOf } from '../providers/registry';
 import type { Conversation, GalleryFolder, GalleryImage, GalleryVideo, GenParams, ModelInfo, ProviderConfig, RefImage } from '../providers/types';
 import { makeRef, parseRef } from '../providers/types';
 import { idb, storageEstimate } from '../lib/db';
 import { collectGarbage, dehydrateConversation, dehydrateGalleryImage, forgetDataUrl, hasInlineImages, hydrateConversation, isImageRef } from '../lib/imageStore';
-import { endOrder, migrateGalleryRecords, startOrder, type FolderView } from '../lib/galleryModel';
+import { endOrder, migrateGalleryRecords, migrateVideoRecords, startOrder, type FolderView } from '../lib/galleryModel';
 import { refreshStorage, setStorageSource } from '../lib/storageMeter';
 import { log } from '../lib/logs';
 import { migrateSkillVersions } from '../lib/skills';
@@ -36,7 +36,7 @@ export const FIRST_LAUNCH = (() => {
   }
 })();
 
-export type View = 'chat' | 'image' | 'studio' | 'skills' | 'compare' | 'settings';
+export type View = 'chat' | 'image' | 'video' | 'studio' | 'skills' | 'compare' | 'settings' | 'help';
 export type SettingsTab = 'providers' | 'models' | 'prompts' | 'tools' | 'appearance' | 'behavior' | 'data' | 'advanced' | 'about';
 
 export interface Toast {
@@ -186,6 +186,9 @@ export function mergeWithDefaults(s: any): Settings {
       // Anciennes sauvegardes sans « size » : on la déduit de la largeur/hauteur enregistrées
       size: s.imageDefaults?.size || (s.imageDefaults?.width ? sizeFromDims(s.imageDefaults.width, s.imageDefaults.height) : def.imageDefaults.size),
     },
+    // Vidéo (v0.10) : fusion douce, les anciennes configurations sans ces champs restent valides
+    videoProvider: s.videoProvider ?? '',
+    videoDefaults: { ...def.videoDefaults, ...s.videoDefaults },
     // Largeur du fil : valeur enregistrée conservée (même au-delà de 1600 px), seulement ramenée dans les bornes
     appearance: { ...def.appearance, ...s.appearance, chatWidth: clampChatWidth(s.appearance?.chatWidth ?? def.appearance.chatWidth) },
     behavior: { ...def.behavior, ...s.behavior },
@@ -424,13 +427,14 @@ export const useStore = create<State>((set, get) => ({
     get().updateSettings((s) => {
       s.providers = s.providers.filter((p) => p.id !== id);
       if (s.imageProvider === id) s.imageProvider = '';
+      if (s.videoProvider === id) s.videoProvider = '';
     }),
 
   refreshModels: async (id, silent) => {
     const p = get().settings.providers.find((x) => x.id === id);
     if (!p) return;
     try {
-      const models = p.kind === 'chat' ? await chatAdapterOf(p).listModels(p) : await imageAdapterOf(p).listModels(p);
+      const models = p.kind === 'chat' ? await chatAdapterOf(p).listModels(p) : p.kind === 'video' ? await videoAdapterOf(p).listModels(p) : await imageAdapterOf(p).listModels(p);
       get().updateProvider(id, { models, lastRefresh: Date.now() });
       if (!silent) get().toast(`${p.name} : ${models.length} modèle(s) détecté(s)`, 'success');
     } catch (e: any) {
@@ -444,7 +448,7 @@ export const useStore = create<State>((set, get) => ({
     const p = get().settings.providers.find((x) => x.id === id);
     if (!p) return;
     try {
-      const msg = p.kind === 'chat' ? await chatAdapterOf(p).test(p) : await imageAdapterOf(p).test(p);
+      const msg = p.kind === 'chat' ? await chatAdapterOf(p).test(p) : p.kind === 'video' ? await videoAdapterOf(p).test(p) : await imageAdapterOf(p).test(p);
       get().updateProvider(id, { lastTest: { ok: true, message: msg, at: Date.now() } });
       get().toast(`${p.name} : ${msg}`, 'success');
       get().refreshModels(id, true).catch(() => {});
@@ -563,7 +567,7 @@ export async function hydrate() {
     const galleryRaw = (await idb.all<GalleryImage>('gallery')).filter((g) => g && g.id && typeof g.dataUrl === 'string');
     const folders = (await idb.all<GalleryFolder>('folders').catch(() => [] as GalleryFolder[])).filter((f) => f && f.id);
     // Vidéos : seules les informations restent en mémoire, le fichier est relu à la lecture
-    const videos = (await idb.all<GalleryVideo>('videos').catch(() => [] as GalleryVideo[])).filter((v) => v && v.id).map(({ blob, ...v }) => ({ ...v, size: v.size ?? blob?.size ?? 0 }));
+    const videosRaw = (await idb.all<GalleryVideo>('videos').catch(() => [] as GalleryVideo[])).filter((v) => v && v.id).map(({ blob, ...v }) => ({ ...v, size: v.size ?? blob?.size ?? 0 }));
     const refs = await idb.all<RefImage>('refimages').catch(() => [] as RefImage[]);
     const refImages: Record<string, RefImage> = {};
     for (const r of refs) if (r?.id) refImages[r.id] = r;
@@ -591,6 +595,15 @@ export async function hydrate() {
         changed.add(g.id);
       }
     });
+    // Vidéos autonomes (v0.10) : les anciennes vidéos rattachées prennent le dossier de leur image
+    // (sinon la racine) et un ordre ; aucune n'est supprimée. Dossier disparu : retour à la racine.
+    const { records: videos, changed: videosChanged } = migrateVideoRecords(videosRaw, gallery);
+    videos.forEach((v, i) => {
+      if (v.folderId && !folderIds.has(v.folderId)) {
+        videos[i] = { ...v, folderId: null };
+        videosChanged.add(v.id);
+      }
+    });
     const galleryOld = gallery.filter((g) => g.dataUrl.startsWith('data:'));
     gallery.sort((a, b) => b.createdAt - a.createdAt);
     useStore.setState({ conversations: map, gallery, folders, videos, refImages, loaded: true });
@@ -600,6 +613,15 @@ export async function hydrate() {
       // Écrit par lots ; une fiche encore en ancien format est réécrite par saveGalleryImage ci-dessous
       const toWrite = gallery.filter((g) => changed.has(g.id) && !g.dataUrl.startsWith('data:'));
       for (let i = 0; i < toWrite.length; i += 200) await idb.batch(toWrite.slice(i, i + 200).map((g) => ({ store: 'gallery' as const, key: g.id, value: g }))).catch((e) => log('error', 'Galerie : migration non enregistrée', String(e)));
+    }
+    if (videosChanged.size) {
+      log('info', `Galerie : ${videosChanged.size} vidéo(s) rangée(s) comme éléments autonomes`);
+      // Le fichier vidéo est relu et réécrit avec sa fiche complétée (rien d'autre ne change)
+      for (const v of videos) {
+        if (!videosChanged.has(v.id)) continue;
+        const rec = await idb.get<GalleryVideo>('videos', v.id).catch(() => undefined);
+        if (rec) await idb.set('videos', v.id, { ...rec, folderId: v.folderId, order: v.order, tags: v.tags }).catch((e) => log('error', 'Vidéos : migration non enregistrée', String(e)));
+      }
     }
     // Migration (premier lancement de la nouvelle version) : chaque image est réenregistrée comme
     // fichier, puis la fiche ne garde que sa référence ; en cas d'échec, l'ancienne fiche reste intacte

@@ -35,6 +35,7 @@ export function Sidebar() {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const searchRef = useRef<HTMLInputElement>(null);
   const hasImage = settings.providers.some((p) => p.kind === 'image' && p.enabled);
+  const hasVideo = settings.providers.some((p) => p.kind === 'video' && p.enabled);
 
   useEffect(() => {
     if (s.searchFocus) {
@@ -173,11 +174,14 @@ export function Sidebar() {
           </button>
         </div>
         <div className="sidebar-actions">
-          <button className="nav-item" onClick={() => s.newConversation()}>
+          <button className="nav-item" onClick={() => s.newConversation()} data-tour="new-chat">
             <Icon name="plus" /> {t('Nouvelle conversation')} <span className="kbd hide-mobile">{modKey}+⇧+O</span>
           </button>
           <button className={`nav-item ${view === 'image' ? 'on' : ''}`} onClick={() => s.setView('image')} data-nav="image" title={hasImage ? '' : t('Aucun fournisseur d\'images actif')}>
             <Icon name="image" /> {t('Images')} {!hasImage && <span className="badge" style={{ marginLeft: 'auto' }}>{t('inactif')}</span>}
+          </button>
+          <button className={`nav-item ${view === 'video' ? 'on' : ''}`} onClick={() => s.setView('video')} data-nav="video" title={hasVideo ? '' : t('Aucun fournisseur de vidéos actif')}>
+            <Icon name="video" /> {t('Vidéo')} {!hasVideo && <span className="badge" style={{ marginLeft: 'auto' }}>{t('inactif')}</span>}
           </button>
           <button className={`nav-item ${view === 'studio' ? 'on' : ''}`} onClick={() => s.setView('studio')}>
             <Icon name="wand" /> {t('Studio de prompts')}
@@ -187,6 +191,9 @@ export function Sidebar() {
           </button>
           <button className={`nav-item ${view === 'compare' ? 'on' : ''}`} onClick={() => s.setView('compare')}>
             <Icon name="columns" /> {t('Comparer des modèles')}
+          </button>
+          <button className={`nav-item ${view === 'help' ? 'on' : ''}`} onClick={() => s.setView('help')} data-nav="help">
+            <Icon name="help" /> {t('Aide')}
           </button>
         </div>
         <div className="search-box">
@@ -224,6 +231,7 @@ export function Sidebar() {
           </button>
           <button
             className="nav-item"
+            data-tour="theme"
             onClick={() =>
               s.updateSettings((st) => {
                 const order = ['light', 'dark', 'system'] as const;

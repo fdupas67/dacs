@@ -246,15 +246,31 @@ export function GlobalDialogs() {
 }
 
 /** Visionneuse d'image plein écran. */
-export function Lightbox({ src, onClose }: { src: string; onClose: () => void }) {
+/** Image en grand. `onInfo` (optionnel) ajoute un bouton « Infos » (métadonnées de l'image). */
+export function Lightbox({ src, onClose, onInfo }: { src: string; onClose: () => void; onInfo?: () => void }) {
+  const t = useT();
   useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    // Échap ferme la vue en grand, sauf si un panneau est ouvert par-dessus (il se ferme d'abord)
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && !document.querySelector('.modal-backdrop') && onClose();
     window.addEventListener('keydown', k);
     return () => window.removeEventListener('keydown', k);
   }, [onClose]);
   return createPortal(
     <div className="lightbox" onClick={onClose}>
       <img src={src} alt="" />
+      {onInfo && (
+        <button
+          type="button"
+          className="btn small lightbox-info"
+          onClick={(e) => {
+            e.stopPropagation();
+            onInfo();
+          }}
+          data-action="lightbox-info"
+        >
+          <Icon name="info" size={14} /> {t('Infos')}
+        </button>
+      )}
     </div>,
     document.body,
   );

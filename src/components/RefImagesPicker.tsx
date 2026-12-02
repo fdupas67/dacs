@@ -2,9 +2,16 @@
  * Sélecteur d'images de référence (panneau Image, Studio de prompts) : ajout par fichier ou
  * glisser-déposer, réutilisation d'une image de la bibliothèque, retrait, et masque optionnel
  * (inpainting). Les images sont stockées dans IndexedDB ; seuls leurs ids sont dans les réglages.
+ *
+ * Options du panneau Vidéo (absentes ailleurs, où rien ne change) :
+ * - `numbered` : chaque vignette affiche son nom d'insertion « @image1 », « @image2 »… et peut être
+ *   réordonnée par glisser-déposer ;
+ * - `galleryDrop` : la zone accepte aussi les images glissées depuis la galerie du même écran.
  */
 import { useRef, useState } from 'react';
 import { useT } from '../i18n';
+import { fullDataUrl } from '../lib/thumbs';
+import { GALLERY_IMAGE_MIME } from './gallery/dnd';
 import { useStore } from '../store/store';
 import { Icon } from './Icon';
 
@@ -16,7 +23,16 @@ interface Props {
   maskId?: string;
   onMaskChange?: (id: string) => void;
   hint?: string;
+  /** Affiche « @image1 », « @image2 »… sur les vignettes (ordre des ids) et permet de les réordonner. */
+  numbered?: boolean;
+  /** Accepte aussi les images glissées depuis la galerie (type « application/x-dacs-gallery-image »). */
+  galleryDrop?: boolean;
+  /** Appelé avec l'id de l'image de galerie d'origine quand une référence est déposée depuis la galerie. */
+  onGalleryAdd?: (galleryId: string) => void;
 }
+
+/** Type de glisser-déposer interne : réordonner les références entre elles. */
+const REF_MIME = 'application/x-dacs-ref-image';
 
 /** Lit un fichier image en data URL, réduit si très grand (côté max 2048 px). */
 async function readImage(file: File): Promise<string> {
@@ -43,7 +59,7 @@ async function readImage(file: File): Promise<string> {
   });
 }
 
-export function RefImagesPicker({ ids, onChange, max = 8, maskId, onMaskChange, hint }: Props) {
+export function RefImagesPicker({ ids, onChange, max = 8, maskId, onMaskChange, hint, numbered = false, galleryDrop = false, onGalleryAdd }: Props) {
   const t = useT();
   const refImages = useStore((s) => s.refImages);
   const addRefImage = useStore((s) => s.addRefImage);
@@ -67,6 +83,32 @@ export function RefImagesPicker({ ids, onChange, max = 8, maskId, onMaskChange, 
     onChange(out);
   }
 
+  /** Image de la galerie déposée : relue en entier (fichier stocké à part si besoin) puis ajoutée. */
+  async function addFromGallery(galleryId: string) {
+    const st = useStore.getState();
+    const g = st.gallery.find((x) => x.id === galleryId);
+    if (!g) return;
+    if (list.length >= max) return st.toast(t('Maximum {n} images de référence.', { n: max }), 'info');
+    const dataUrl = await fullDataUrl(g.dataUrl);
+    if (!dataUrl) return st.toast(t('Fichier de cette image introuvable.'), 'error');
+    onChange([...list, addRefImage(dataUrl, `galerie-${(g.name || g.prompt || g.id).slice(0, 30)}`)]);
+    onGalleryAdd?.(g.id);
+  }
+
+  /** Réordonne : la référence déplacée prend la place de `beforeId` (ou va à la fin). */
+  const move = (id: string, beforeId: string | null) => {
+    if (id === beforeId || !list.includes(id)) return;
+    const rest = list.filter((x) => x !== id);
+    const at = beforeId ? rest.indexOf(beforeId) : -1;
+    onChange(at < 0 ? [...rest, id] : [...rest.slice(0, at), id, ...rest.slice(at)]);
+  };
+
+  /** Le panneau Vidéo n'éclaire la zone que pour un élément qu'elle accepte. */
+  const accepts = (e: React.DragEvent) => {
+    const types = Array.from(e.dataTransfer.types);
+    return types.includes('Files') || types.includes(GALLERY_IMAGE_MIME) || (numbered && types.includes(REF_MIME));
+  };
+
   const remove = (id: string) => {
     onChange(list.filter((x) => x !== id));
     // Nettoyage de la bibliothèque si l'image n'est plus utilisée nulle part
@@ -79,24 +121,56 @@ export function RefImagesPicker({ ids, onChange, max = 8, maskId, onMaskChange, 
         {t('Images de référence')} {list.length > 0 && <span className="badge">{list.length}</span>}
       </label>
       <div
-        className="ref-images"
+        className={`ref-images ${galleryDrop && drag ? 'drop-ok' : ''}`}
         data-field="ref-images"
-        style={{ outline: drag ? '2px dashed var(--accent)' : undefined }}
+        style={{ outline: drag && !galleryDrop ? '2px dashed var(--accent)' : undefined }}
         onDragOver={(e) => {
+          if (galleryDrop && !accepts(e)) return;
           e.preventDefault();
           setDrag(true);
         }}
-        onDragLeave={() => setDrag(false)}
+        onDragLeave={(e) => {
+          // Quitter une vignette vers la zone elle-même ne compte pas comme une sortie
+          if (galleryDrop && e.currentTarget.contains(e.relatedTarget as Node)) return;
+          setDrag(false);
+        }}
         onDrop={(e) => {
           e.preventDefault();
           setDrag(false);
+          if (galleryDrop) {
+            const gid = e.dataTransfer.getData(GALLERY_IMAGE_MIME);
+            if (gid) return void addFromGallery(gid);
+          }
+          if (numbered) {
+            const rid = e.dataTransfer.getData(REF_MIME);
+            if (rid) return move(rid, null);
+          }
           if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
         }}
       >
         {list.map((id, i) => (
-          <div key={id} className="ref-thumb" title={refImages[id].name}>
-            <img src={refImages[id].dataUrl} alt={refImages[id].name} />
-            <span className="ref-index">{t('Réf. {n}', { n: i + 1 })}</span>
+          <div
+            key={id}
+            className="ref-thumb"
+            title={refImages[id].name}
+            data-ref={numbered ? `image${i + 1}` : undefined}
+            draggable={numbered || undefined}
+            onDragStart={numbered ? (e) => (e.dataTransfer.setData(REF_MIME, id), (e.dataTransfer.effectAllowed = 'move')) : undefined}
+            onDrop={
+              numbered
+                ? (e) => {
+                    const rid = e.dataTransfer.getData(REF_MIME);
+                    if (!rid) return; // fichier ou image de galerie : géré par la zone
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setDrag(false);
+                    move(rid, id);
+                  }
+                : undefined
+            }
+          >
+            <img src={refImages[id].dataUrl} alt={refImages[id].name} draggable={numbered ? false : undefined} />
+            {numbered ? <span className="ref-index ref-mention">@image{i + 1}</span> : <span className="ref-index">{t('Réf. {n}', { n: i + 1 })}</span>}
             <button className="remove-x" aria-label={t('Retirer')} onClick={() => remove(id)}>
               <Icon name="x" size={11} />
             </button>

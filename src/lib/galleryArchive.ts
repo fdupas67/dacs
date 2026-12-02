@@ -23,6 +23,38 @@ export const GALLERY_FORMAT = 'dacs-galerie';
 export const GALLERY_FORMAT_VERSION = 1;
 export const ROOT = 'DACS-galerie';
 
+/** Fiche d'une vidéo dans une archive (galerie ou sauvegarde complète) : métadonnées sans le fichier, sa taille et son chemin. */
+export function archivedVideo(v: GalleryVideo, size: number, file: string) {
+  const { blob: _b, ...meta } = v;
+  return { ...meta, size, file };
+}
+
+/**
+ * Fiche vidéo restaurée depuis une archive (galerie ou sauvegarde complète) : toutes les métadonnées
+ * (dossier, ordre, tags, poster, prompt, réglages, dates…) sont gardées et normalisées.
+ */
+export function restoredVideo(v: GalleryVideo & { file: string }, bytes: Uint8Array, over: { id?: string; imageId?: string | null; folderId?: string | null; now?: number } = {}): GalleryVideo {
+  const ext = v.file.split('.').pop()?.toLowerCase() || '';
+  const { file: _f, blob: _b, ...meta } = v as any;
+  return {
+    ...meta,
+    id: over.id ?? v.id,
+    imageId: over.imageId !== undefined ? over.imageId : (v.imageId ?? null),
+    ...(over.folderId !== undefined ? { folderId: over.folderId } : {}),
+    mimeType: v.mimeType || EXT_MIME[ext] || 'video/mp4',
+    name: v.name || '',
+    model: v.model || '',
+    prompt: v.prompt || '',
+    settings: isObj(v.settings) ? v.settings : {},
+    duration: Number(v.duration) || 0,
+    width: Number(v.width) || 0,
+    height: Number(v.height) || 0,
+    seed: v.seed ?? null,
+    createdAt: Number(v.createdAt) || over.now || Date.now(),
+    size: bytes.length,
+  };
+}
+
 export interface GalleryData {
   gallery: GalleryImage[];
   folders: GalleryFolder[];
@@ -36,7 +68,10 @@ export interface ExportPlan {
   images: GalleryImage[];
   folders: GalleryFolder[];
   videos: GalleryVideo[];
-  /** Vidéos dont l'image a été supprimée (export « tout » seulement). */
+  /**
+   * Vidéos sans image exportée avec elles : vidéos autonomes (v0.10) du périmètre et anciennes
+   * vidéos dont l'image a été supprimée.
+   */
   orphanVideos: GalleryVideo[];
 }
 
@@ -57,15 +92,22 @@ export function planExport(scope: ExportScope, data: GalleryData): ExportPlan {
     images = gallery.filter((g) => ids.has(g.id));
     folderIds = new Set(images.map((g) => g.folderId).filter(Boolean) as string[]);
   }
-  for (const id of [...folderIds]) for (const p of pathOf(folders, id)) folderIds.add(p.id);
   const imgIds = new Set(images.map((g) => g.id));
-  const all = new Set(gallery.map((g) => g.id));
+  // Rattachée à une image exportée : seulement les vidéos pas encore classées (anciennes fiches) ;
+  // une vidéo autonome suit son propre dossier
+  const linked = (v: GalleryVideo) => v.folderId === undefined && !!v.imageId && imgIds.has(v.imageId);
+  // Vidéos autonomes du périmètre (et anciennes vidéos sans image, pour l'export complet)
+  const inside = scope.kind === 'folder' ? new Set([scope.folderId, ...(scope.withSubfolders ? descendantsOf(folders, scope.folderId) : [])]) : null;
+  const selected = scope.kind === 'selection' ? new Set(scope.ids) : null;
+  const standalone = videos.filter((v) => !linked(v) && (scope.kind === 'all' || (inside ? !!v.folderId && inside.has(v.folderId) : selected!.has(v.id))));
+  for (const v of standalone) if (v.folderId) folderIds.add(v.folderId);
+  for (const id of [...folderIds]) for (const p of pathOf(folders, id)) folderIds.add(p.id);
   return {
     scope,
     images,
     folders: folders.filter((f) => folderIds.has(f.id)),
-    videos: videos.filter((v) => imgIds.has(v.imageId)),
-    orphanVideos: scope.kind === 'all' ? videos.filter((v) => !all.has(v.imageId)) : [],
+    videos: videos.filter(linked),
+    orphanVideos: standalone,
   };
 }
 
@@ -136,7 +178,7 @@ export async function buildGalleryZip(plan: ExportPlan, io: ExportIO, opts: Expo
     if (opts.signal?.aborted) throw abortErr();
   };
   const videosByImage = new Map<string, GalleryVideo[]>();
-  for (const v of plan.videos) (videosByImage.get(v.imageId) || videosByImage.set(v.imageId, []).get(v.imageId)!).push(v);
+  for (const v of plan.videos) if (v.imageId) (videosByImage.get(v.imageId) || videosByImage.set(v.imageId, []).get(v.imageId)!).push(v);
 
   const writeVideo = async (v: GalleryVideo, dir: string) => {
     const b = await io.videoBlob(v.id);
@@ -147,8 +189,7 @@ export async function buildGalleryZip(plan: ExportPlan, io: ExportIO, opts: Expo
     const ext = MIME_EXT[v.mimeType || b.type] || 'mp4';
     const path = fileName(dir, safeFileName(v.name || v.id, v.id), ext);
     add(path, new Uint8Array(await b.arrayBuffer()), false);
-    const { blob: _b, ...meta } = v;
-    return { ...meta, size: b.size, file: path.slice(ROOT.length + 1) };
+    return archivedVideo(v, b.size, path.slice(ROOT.length + 1));
   };
 
   const items: any[] = [];
@@ -179,7 +220,8 @@ export async function buildGalleryZip(plan: ExportPlan, io: ExportIO, opts: Expo
   }
   const orphans: any[] = [];
   for (const v of plan.orphanVideos) {
-    const r = await writeVideo(v, `${ROOT}/videos-sans-image`);
+    // Vidéo autonome : rangée dans le dossier de son classement ; sinon dans « videos-sans-image »
+    const r = await writeVideo(v, (v.folderId && dirOf.get(v.folderId) ? `${dirOf.get(v.folderId)}/videos` : `${ROOT}/videos-sans-image`));
     if (r) (orphans.push(r), nVideos++);
     await tick();
   }
@@ -377,7 +419,7 @@ export function planImport(parsed: ParsedGallery, current: GalleryData, opts: Im
   };
 
   const fileOf = (p: string) => parsed.files[parsed.base + p] || parsed.files[p];
-  const takeVideo = (v: GalleryVideo & { file: string }, imageId: string): GalleryVideo | null => {
+  const takeVideo = (v: GalleryVideo & { file: string }, imageId: string | null | undefined): GalleryVideo | null => {
     const bytes = fileOf(v.file);
     if (!bytes) {
       report.errors.push(`Vidéo « ${v.name || v.id} » : fichier ${v.file} absent de l'archive.`);
@@ -385,24 +427,13 @@ export function planImport(parsed: ParsedGallery, current: GalleryData, opts: Im
     }
     const id = usedVideoIds.has(v.id) ? genId('vid') : v.id;
     usedVideoIds.add(id);
-    const ext = v.file.split('.').pop()?.toLowerCase() || '';
-    const { file: _f, blob: _b, ...meta } = v as any;
-    const record: GalleryVideo = {
-      ...meta,
+    const record = restoredVideo(v, bytes, {
       id,
-      imageId,
-      mimeType: v.mimeType || EXT_MIME[ext] || 'video/mp4',
-      name: v.name || '',
-      model: v.model || '',
-      prompt: v.prompt || '',
-      settings: isObj(v.settings) ? v.settings : {},
-      duration: Number(v.duration) || 0,
-      width: Number(v.width) || 0,
-      height: Number(v.height) || 0,
-      seed: v.seed ?? null,
-      createdAt: Number(v.createdAt) || now,
-      size: bytes.length,
-    };
+      imageId: imageId ?? null,
+      // Classement (v0.10) : dossier converti vers celui créé ou fusionné à l'import
+      ...(v.folderId !== undefined ? { folderId: v.folderId && folderMap.has(v.folderId) ? folderMap.get(v.folderId)! : baseParent } : {}),
+      now,
+    });
     videos.push({ record, bytes });
     report.videos++;
     return record;
@@ -483,9 +514,9 @@ export async function applyImport(plan: ImportPlan, onProgress?: (done: number, 
   let done = 0;
   const writtenBlobs = new Set<string>();
   const videosByImage = new Map<string, ImportPlan['videos']>();
-  for (const v of plan.videos) (videosByImage.get(v.record.imageId) || videosByImage.set(v.record.imageId, []).get(v.record.imageId)!).push(v);
+  for (const v of plan.videos) if (v.record.imageId) (videosByImage.get(v.record.imageId) || videosByImage.set(v.record.imageId, []).get(v.record.imageId)!).push(v);
   const imageIds = new Set(plan.images.map((i) => i.record.id));
-  const orphanVideos = plan.videos.filter((v) => !imageIds.has(v.record.imageId));
+  const orphanVideos = plan.videos.filter((v) => !v.record.imageId || !imageIds.has(v.record.imageId));
   try {
     // 1er lot : dossiers et suppression des vidéos des images remplacées (gardées pour l'annulation)
     const first: BatchOp[] = plan.newFolders.map((f) => ({ store: 'folders' as const, key: f.id, value: f }));

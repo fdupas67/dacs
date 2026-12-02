@@ -8,6 +8,7 @@ import './styles/themes.css';
 import './styles/loading-tables.css';
 import './styles/gallery.css';
 import './styles/grand.css';
+import './styles/help.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

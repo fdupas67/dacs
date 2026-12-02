@@ -8,7 +8,8 @@ import { mockAdapter } from './mock';
 import { ollamaAdapter } from './ollama';
 import { openaiCompatAdapter } from './openaiCompat';
 import { presetOf, type Preset } from './presets';
-import type { ChatAdapter, ChatAdapterType, ImageAdapter, ImageAdapterType, ProviderConfig } from './types';
+import { videoAdapters } from './video';
+import { ProviderError, type ChatAdapter, type ChatAdapterType, type ImageAdapter, type ImageAdapterType, type ProviderConfig, type VideoAdapterType } from './types';
 
 export const CHAT_ADAPTERS: Record<ChatAdapterType, ChatAdapter> = {
   ollama: ollamaAdapter,
@@ -22,6 +23,13 @@ export const IMAGE_ADAPTERS: Record<ImageAdapterType, ImageAdapter> = cloudImage
 
 export const chatAdapterOf = (p: ProviderConfig) => CHAT_ADAPTERS[p.adapter as ChatAdapterType];
 export const imageAdapterOf = (p: ProviderConfig) => IMAGE_ADAPTERS[p.adapter as ImageAdapterType];
+
+export const VIDEO_ADAPTERS = videoAdapters;
+export const videoAdapterOf = (p: ProviderConfig) => {
+  const a = VIDEO_ADAPTERS[p.adapter as VideoAdapterType];
+  if (!a) throw new ProviderError('badrequest', `Adaptateur vidéo « ${p.adapter} » pas encore disponible.`);
+  return a;
+};
 
 let n = 0;
 /** Crée la configuration d'un fournisseur à partir d'un préréglage. */

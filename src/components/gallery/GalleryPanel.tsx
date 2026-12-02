@@ -1,24 +1,27 @@
 /**
  * Galerie de projet : dossiers (panneau latéral), fil d'Ariane, recherche et filtres, tri,
  * sélection multiple (case, Ctrl/Cmd+clic, Maj+clic, tout), glisser-déposer (déplacer, réordonner),
- * actions groupées, vidéos rattachées. Les 7 actions sous chaque image sont inchangées ; les
- * nouvelles sont dans le menu « … » de la vignette, la barre d'actions groupées ou le panneau.
+ * actions groupées. Depuis la v0.10, les vidéos sont des éléments AUTONOMES : elles s'affichent
+ * comme des vignettes à part entière (poster, ▶, durée), mêlées aux images dans les mêmes dossiers.
+ * Les 7 actions sous chaque image sont inchangées ; les autres sont dans le menu « … » de la vignette.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useT } from '../../i18n';
-import { ALL, NO_FILTERS, UNFILED, allTags, filterImages, modelOf, pathOf, rangeBetween, sortImages, videosOf, type FolderView, type GalleryFilters } from '../../lib/galleryModel';
-import { moveImages, renameImage, reorderImages, setSortOf, sortOf, videoBlob } from '../../lib/galleryOps';
+import { ALL, NO_FILTERS, UNFILED, allTags, filterImages, filterVideos, modelOf, pathOf, rangeBetween, sortEntries, type FolderView, type GalleryFilters, type MediaType } from '../../lib/galleryModel';
+import { moveItems, renameImage, renameVideo, reorderItems, setSortOf, setVideoPoster, sortOf, videoBlob } from '../../lib/galleryOps';
 import { useGalleryUi } from '../../lib/galleryUi';
 import { fullDataUrl, fullObjectUrl } from '../../lib/thumbs';
-import { copyText, downloadDataUrl } from '../../lib/util';
+import { copyText, download, downloadDataUrl } from '../../lib/util';
+import { firstFrame } from '../../lib/videoFrame';
 import type { GalleryImage, GallerySort, GalleryVideo } from '../../providers/types';
 import { useStore } from '../../store/store';
 import { Icon } from '../Icon';
-import { Lightbox, MenuButton } from '../ui';
+import { Lightbox, MenuButton, Segmented, type MenuItem } from '../ui';
 import { drag } from './dnd';
 import { FolderTree } from './FolderTree';
-import { DeleteFolderModal, DeleteImagesModal, MoveToModal, TagsModal, VideoPlayerModal, folderPathLabel, useAddVideo } from './GalleryDialogs';
+import { DeleteFolderModal, DeleteImagesModal, InfoModal, MoveToModal, TagsModal, VideoPlayerModal, folderPathLabel, useAddVideo, type InfoTarget } from './GalleryDialogs';
 import { GalleryThumb } from './GalleryThumb';
+import { HelpTip } from '../HelpTip';
 
 export interface GalleryActions {
   /** 2) utiliser comme image de référence (reçoit l'image complète). */
@@ -29,22 +32,28 @@ export interface GalleryActions {
   sendToChat: (g: GalleryImage, dataUrl: string) => void;
 }
 
-export function GalleryPanel({ actions }: { actions: GalleryActions }) {
+/** Durée lisible d'une vidéo (« 0:05 »). */
+export const fmtClock = (s: number) => `${Math.floor((s || 0) / 60)}:${String(Math.round((s || 0) % 60)).padStart(2, '0')}`;
+
+/** `dragToRefs` : les miniatures peuvent aussi être glissées vers les images de référence (panneau Vidéo). */
+export function GalleryPanel({ actions, dragToRefs = false }: { actions: GalleryActions; dragToRefs?: boolean }) {
   const t = useT();
   const s = useStore();
   const { gallery, folders, videos, galleryView: view } = s;
   const openExport = useGalleryUi((x) => x.openExport);
   const setImportOpen = useGalleryUi((x) => x.setImportOpen);
   const [filters, setFilters] = useState<GalleryFilters>(NO_FILTERS);
-  const [mode, setMode] = useState<'images' | 'videos'>('images');
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const anchor = useRef<string | null>(null);
   const [zoom, setZoom] = useState<string | null>(null);
+  /** Image affichée en grand (pour son bouton « Infos »). */
+  const [zoomId, setZoomId] = useState<string | null>(null);
+  const [info, setInfo] = useState<InfoTarget | null>(null);
   const [moveIds, setMoveIds] = useState<string[] | null>(null);
   const [tagIds, setTagIds] = useState<string[] | null>(null);
   const [delIds, setDelIds] = useState<string[] | null>(null);
   const [delFolder, setDelFolder] = useState<string | null>(null);
-  const [player, setPlayer] = useState<{ ids: string[]; start: number; imageId?: string } | null>(null);
+  const [player, setPlayer] = useState<{ ids: string[]; start: number } | null>(null);
   const [renaming, setRenaming] = useState<string | null>(null);
   const [dropAt, setDropAt] = useState<{ id: string; after: boolean } | null>(null);
   const [treeOpen, setTreeOpen] = useState(() => {
@@ -77,36 +86,62 @@ export function GalleryPanel({ actions }: { actions: GalleryActions }) {
   }, [treeOpen]);
 
   const sort = sortOf(view);
-  const filtering = !!(filters.query.trim() || filters.tag || filters.model || filters.withVideo || filters.everywhere);
-  const list = useMemo(() => sortImages(filterImages(gallery, view, filters), filters.everywhere && sort === 'manual' ? 'date' : sort), [gallery, view, filters, sort]);
-  const ids = list.map((g) => g.id);
+  const filtering = !!(filters.query.trim() || filters.tag || filters.model || filters.mediaType !== 'all' || filters.everywhere);
+  const effSort: GallerySort = filters.everywhere && sort === 'manual' ? 'date' : sort;
+  // Images filtrées (comme avant) et vidéos autonomes du même dossier, triées ensemble
+  const images = useMemo(() => filterImages(gallery, view, filters), [gallery, view, filters]);
+  const vids = useMemo(() => filterVideos(videos, view, filters), [videos, view, filters]);
+  const entries = useMemo(() => sortEntries(images, vids, effSort), [images, vids, effSort]);
+  const ids = entries.map((e) => e.id);
+  const videoIdsShown = entries.filter((e) => e.kind === 'video').map((e) => e.id);
   const canReorder = sort === 'manual' && view !== ALL && !filtering;
   const tags = useMemo(() => allTags(gallery), [gallery]);
-  const models = useMemo(() => [...new Set(gallery.map(modelOf).filter(Boolean))].sort(), [gallery]);
+  const models = useMemo(() => [...new Set([...gallery.map(modelOf), ...videos.map((v) => v.model)].filter(Boolean))].sort(), [gallery, videos]);
   const selIds = ids.filter((id) => selected.has(id));
-  const viewVideos = useMemo(() => videosOf(list, videos, view === ALL && !filtering, gallery), [list, videos, view, filtering, gallery]);
+  const hasItems = gallery.length + videos.length > 0;
 
   // ------------------------------------------------------------ sélection
-  const toggle = (id: string) => setSelected((cur) => {
-    const n = new Set(cur);
-    n.has(id) ? n.delete(id) : n.add(id);
-    return n;
-  });
-  const clickImage = async (e: React.MouseEvent, g: GalleryImage) => {
+  const toggle = (id: string) =>
+    setSelected((cur) => {
+      const n = new Set(cur);
+      n.has(id) ? n.delete(id) : n.add(id);
+      return n;
+    });
+  /** Clic sur une vignette : Maj = plage, Ctrl/Cmd (ou sélection en cours) = cocher, sinon ouvrir. */
+  const clickItem = (e: React.MouseEvent, id: string, open: () => void) => {
     if (e.shiftKey && anchor.current) {
-      const range = rangeBetween(ids, anchor.current, g.id);
+      const range = rangeBetween(ids, anchor.current, id);
       setSelected((cur) => new Set([...cur, ...range]));
       return;
     }
     if (e.ctrlKey || e.metaKey || selected.size) {
-      toggle(g.id);
-      anchor.current = g.id;
+      toggle(id);
+      anchor.current = id;
       return;
     }
+    open();
+  };
+  const openImage = async (g: GalleryImage) => {
     const u = await fullObjectUrl(g.dataUrl);
-    if (u) setZoom(u);
+    if (u) (setZoom(u), setZoomId(g.id));
     else s.toast(t('Fichier de cette image introuvable.'), 'error');
   };
+  const openVideo = (v: GalleryVideo) => setPlayer({ ids: videoIdsShown, start: Math.max(0, videoIdsShown.indexOf(v.id)) });
+  const checkbox = (id: string, label: string) => (
+    <label className="g-check" title={t('Sélectionner')} onClick={(e) => e.stopPropagation()}>
+      <input
+        type="checkbox"
+        checked={selected.has(id)}
+        onChange={(e) => {
+          const ne = e.nativeEvent as MouseEvent;
+          if (ne.shiftKey && anchor.current) setSelected((cur) => new Set([...cur, ...rangeBetween(ids, anchor.current!, id)]));
+          else toggle(id);
+          anchor.current = id;
+        }}
+        aria-label={label}
+      />
+    </label>
+  );
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === 'Escape' && selected.size && !document.querySelector('.modal') && setSelected(new Set());
     window.addEventListener('keydown', k);
@@ -119,63 +154,117 @@ export function GalleryPanel({ actions }: { actions: GalleryActions }) {
     if (d) fn(d);
     else s.toast(t('Fichier de cette image introuvable.'), 'error');
   };
-  const trash = (g: GalleryImage) => {
-    // Sans vidéo : suppression immédiate, comme avant ; avec vidéos : on demande quoi en faire
-    if ((g.videoIds || []).length && videos.some((v) => v.imageId === g.id)) setDelIds([g.id]);
-    else s.removeImage(g.id);
+  // Les vidéos sont autonomes : supprimer une image ne touche à aucune vidéo
+  const trash = (g: GalleryImage) => s.removeImage(g.id);
+  const downloadVideo = async (v: GalleryVideo) => {
+    const b = await videoBlob(v.id);
+    if (b) download(`${v.name || v.id}.${v.mimeType.includes('webm') ? 'webm' : 'mp4'}`, b, v.mimeType);
+    else s.toast(t('Fichier de cette vidéo introuvable.'), 'error');
   };
 
-  // ------------------------------------------------------------ glisser-déposer
-  const dragStartImage = (e: React.DragEvent, g: GalleryImage) => {
+  // ------------------------------------------------------------ glisser-déposer (images et vidéos)
+  const dragStart = (e: React.DragEvent, id: string) => {
     drag.kind = 'images';
-    drag.ids = selected.has(g.id) ? selIds : [g.id];
+    drag.ids = selected.has(id) ? selIds : [id];
     e.dataTransfer.effectAllowed = 'move';
     e.dataTransfer.setData('text/plain', drag.ids.join(','));
   };
-  const dragOverImage = (e: React.DragEvent, g: GalleryImage) => {
+  const dragOver = (e: React.DragEvent, id: string) => {
     if (drag.kind !== 'images' || !canReorder) return;
     e.preventDefault();
     const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
-    setDropAt({ id: g.id, after: e.clientX > r.left + r.width / 2 });
+    setDropAt({ id, after: e.clientX > r.left + r.width / 2 });
   };
-  const dropOnImage = async (e: React.DragEvent, g: GalleryImage) => {
+  const dropOn = async (e: React.DragEvent, id: string) => {
     e.preventDefault();
     const after = dropAt?.after;
     setDropAt(null);
     if (drag.kind !== 'images' || !canReorder) return;
-    const moving = drag.ids.filter((id) => id !== g.id || drag.ids.length > 1);
+    const moving = drag.ids.filter((x) => x !== id || drag.ids.length > 1);
     const folderId = view === UNFILED ? null : view;
-    const outside = moving.filter((id) => !ids.includes(id));
-    if (outside.length) await moveImages(outside, folderId);
-    const order = useStore.getState().gallery.filter((x) => (x.folderId || null) === folderId);
-    const ordered = sortImages(order, 'manual').map((x) => x.id);
-    const before = after ? ordered[ordered.indexOf(g.id) + 1] ?? null : g.id;
-    await reorderImages(ordered, moving, before === g.id && moving.includes(g.id) ? null : before);
+    const outside = moving.filter((x) => !ids.includes(x));
+    if (outside.length) await moveItems(outside, folderId);
+    const cur = useStore.getState();
+    const ordered = sortEntries(
+      cur.gallery.filter((x) => (x.folderId || null) === folderId),
+      cur.videos.filter((x) => (x.folderId || null) === folderId),
+      'manual',
+    ).map((x) => x.id);
+    const before = after ? ordered[ordered.indexOf(id) + 1] ?? null : id;
+    await reorderItems(ordered, moving, before === id && moving.includes(id) ? null : before);
     drag.kind = null;
   };
-  const nudge = async (g: GalleryImage, dir: -1 | 1) => {
-    const i = ids.indexOf(g.id);
+  const dragProps = (id: string) => ({
+    draggable: true,
+    onDragStart: (e: React.DragEvent) => dragStart(e, id),
+    onDragEnd: () => ((drag.kind = null), setDropAt(null)),
+    onDragOver: (e: React.DragEvent) => dragOver(e, id),
+    onDragLeave: () => setDropAt(null),
+    onDrop: (e: React.DragEvent) => dropOn(e, id),
+  });
+  const dropClass = (id: string) => (dropAt?.id === id ? (dropAt.after ? 'drop-after' : 'drop-before') : '');
+  const nudge = async (id: string, dir: -1 | 1) => {
+    const i = ids.indexOf(id);
     const j = i + dir;
     if (j < 0 || j >= ids.length) return;
-    await reorderImages(ids, [g.id], dir < 0 ? ids[j] : ids[j + 1] ?? null);
+    await reorderItems(ids, [id], dir < 0 ? ids[j] : ids[j + 1] ?? null);
   };
+  const orderItems = (id: string): MenuItem[] =>
+    canReorder
+      ? [
+          { label: t('Avancer dans l’ordre'), icon: 'chevronRight', onClick: () => nudge(id, -1), disabled: ids[0] === id },
+          { label: t('Reculer dans l’ordre'), icon: 'chevronDown', onClick: () => nudge(id, 1), disabled: ids[ids.length - 1] === id },
+        ]
+      : [];
 
-  const tileMenu = (g: GalleryImage) => [
+  const tileMenu = (g: GalleryImage): MenuItem[] => [
     { label: t('Renommer'), icon: 'edit', onClick: () => setRenaming(g.id) },
     { label: t('Déplacer vers…'), icon: 'move', onClick: () => setMoveIds([g.id]) },
     { label: t('Tags…'), icon: 'tag', onClick: () => setTagIds([g.id]) },
-    { label: t('Ajouter une vidéo à cette image'), icon: 'video', onClick: () => addVideo.pick(g.id) },
-    ...((g.videoIds || []).length ? [{ label: t('Voir les vidéos ({n})', { n: g.videoIds!.length }), icon: 'play', onClick: () => setPlayer({ ids: g.videoIds!, start: 0, imageId: g.id }) }] : []),
-    ...(canReorder
-      ? [
-          { label: t('Avancer dans l’ordre'), icon: 'chevronRight', onClick: () => nudge(g, -1), disabled: ids[0] === g.id },
-          { label: t('Reculer dans l’ordre'), icon: 'chevronDown', onClick: () => nudge(g, 1), disabled: ids[ids.length - 1] === g.id },
-        ]
-      : []),
+    ...orderItems(g.id),
     { label: t('Exporter cette image (.zip)'), icon: 'download', onClick: () => openExport({ kind: 'selection', ids: [g.id] }) },
   ];
+  const videoMenu = (v: GalleryVideo): MenuItem[] => [
+    { label: t('Lire la vidéo'), icon: 'play', onClick: () => openVideo(v) },
+    { label: t('Infos'), icon: 'info', onClick: () => setInfo({ kind: 'video', id: v.id }) },
+    { label: t('Renommer'), icon: 'edit', onClick: () => setRenaming(v.id) },
+    { label: t('Déplacer vers…'), icon: 'move', onClick: () => setMoveIds([v.id]) },
+    ...orderItems(v.id),
+    { label: t('Télécharger'), icon: 'download', onClick: () => downloadVideo(v) },
+    { label: t('Exporter cette vidéo (.zip)'), icon: 'download', onClick: () => openExport({ kind: 'selection', ids: [v.id] }) },
+    { label: t('Supprimer'), icon: 'trash', onClick: () => setDelIds([v.id]) },
+  ];
+
+  /** Nom modifiable (double-clic ou menu « Renommer »), commun aux images et aux vidéos. */
+  const caption = (id: string, name: string | undefined, text: string, onSave: (v: string) => void, placeholder: string, field: string) =>
+    renaming === id ? (
+      <input
+        className="input g-rename"
+        autoFocus
+        defaultValue={name || ''}
+        placeholder={placeholder}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
+          if (e.key === 'Escape') setRenaming(null);
+        }}
+        onBlur={(e) => {
+          if (renaming === id) onSave(e.target.value);
+          setRenaming(null);
+        }}
+        data-field={field}
+      />
+    ) : name ? (
+      <div className="cap-name" title={`${name}\n${text}`} onDoubleClick={() => setRenaming(id)}>
+        {name}
+      </div>
+    ) : (
+      <div className="cap-text" title={text} onDoubleClick={() => setRenaming(id)}>
+        {text}
+      </div>
+    );
 
   const crumbs = view !== ALL && view !== UNFILED ? pathOf(folders, view) : [];
+  const currentFolder = view !== ALL && view !== UNFILED ? view : null;
 
   return (
     <div className={`gallery-panel ${treeOpen ? 'tree-open' : ''}`} data-gallery-view={view}>
@@ -196,9 +285,13 @@ export function GalleryPanel({ actions }: { actions: GalleryActions }) {
           <button className="btn small" onClick={() => setImportOpen(true)} data-action="gallery-import" title={t('Importer une archive .zip de la galerie')}>
             <Icon name="upload" size={14} /> <span className="hide-mobile">{t('Importer')}</span>
           </button>
-          <button className="btn small" onClick={() => openExport(selIds.length ? { kind: 'selection', ids: selIds } : view !== ALL && view !== UNFILED ? { kind: 'folder', folderId: view, withSubfolders: true } : { kind: 'all' })} data-action="gallery-export" disabled={!gallery.length}>
+          <button className="btn small" onClick={() => addVideo.pick(currentFolder)} data-action="gallery-import-video" title={t('Importer une vidéo (mp4, webm) dans ce dossier')} aria-label={t('Importer une vidéo (mp4, webm) dans ce dossier')}>
+            <Icon name="video" size={14} />
+          </button>
+          <button className="btn small" onClick={() => openExport(selIds.length ? { kind: 'selection', ids: selIds } : currentFolder ? { kind: 'folder', folderId: currentFolder, withSubfolders: true } : { kind: 'all' })} data-action="gallery-export" disabled={!hasItems}>
             <Icon name="download" size={14} /> <span className="hide-mobile">{t('Exporter')}</span>
           </button>
+          <HelpTip fr="« Exporter » crée un fichier .zip avec vos images, vidéos, dossiers, noms, tags et réglages ; « Importer » le restaure sans perte. Aucune clé API n’y est incluse." article="galerie" />
         </div>
         <div className="gallery-filters row wrap">
           <select className="select compact" value={filters.tag} onChange={(e) => setFilters((f) => ({ ...f, tag: e.target.value }))} aria-label={t('Filtrer par tag')} data-field="gallery-tag">
@@ -217,10 +310,18 @@ export function GalleryPanel({ actions }: { actions: GalleryActions }) {
               </option>
             ))}
           </select>
-          <label className="row small" style={{ gap: 5 }}>
-            <input type="checkbox" style={{ accentColor: 'var(--accent)' }} checked={filters.withVideo} onChange={(e) => setFilters((f) => ({ ...f, withVideo: e.target.checked }))} data-field="gallery-with-video" />
-            {t('Avec vidéo')}
-          </label>
+          {/* Type de média : tout, images seules ou vidéos seules */}
+          <div className="gallery-media" data-field="gallery-media" aria-label={t('Type de média')}>
+            <Segmented<MediaType>
+              value={filters.mediaType}
+              onChange={(v) => setFilters((f) => ({ ...f, mediaType: v }))}
+              options={[
+                { value: 'all', label: t('Tout') },
+                { value: 'images', label: <><Icon name="image" size={13} /> {t('Images')}</> },
+                { value: 'videos', label: <><Icon name="video" size={13} /> {t('Vidéos')}</> },
+              ]}
+            />
+          </div>
           {filtering && (
             <button className="btn small ghost" onClick={() => setFilters(NO_FILTERS)}>
               <Icon name="x" size={13} /> {t('Effacer les filtres')}
@@ -229,21 +330,13 @@ export function GalleryPanel({ actions }: { actions: GalleryActions }) {
           <span className="grow" />
           <label className="row small" style={{ gap: 5 }}>
             {t('Trier')}
-            <select className="select compact" value={filters.everywhere && sort === 'manual' ? 'date' : sort} onChange={(e) => setSortOf(view, e.target.value as GallerySort)} data-field="gallery-sort" aria-label={t('Trier')}>
+            <select className="select compact" value={effSort} onChange={(e) => setSortOf(view, e.target.value as GallerySort)} data-field="gallery-sort" aria-label={t('Trier')}>
               {view !== ALL && <option value="manual">{t('Ordre manuel')}</option>}
               <option value="date">{t('Date')}</option>
               <option value="name">{t('Nom')}</option>
               <option value="model">{t('Modèle')}</option>
             </select>
           </label>
-          <div className="segmented" role="radiogroup">
-            <button className={mode === 'images' ? 'on' : ''} onClick={() => setMode('images')} data-action="mode-images">
-              <Icon name="image" size={13} /> {t('Images')}
-            </button>
-            <button className={mode === 'videos' ? 'on' : ''} onClick={() => setMode('videos')} data-action="mode-videos">
-              <Icon name="video" size={13} /> {t('Vidéos')} ({viewVideos.length})
-            </button>
-          </div>
         </div>
         <nav className="gallery-crumbs row wrap" aria-label={t('Chemin du dossier')}>
           <button className="crumb" onClick={() => setView(ALL)}>
@@ -267,102 +360,80 @@ export function GalleryPanel({ actions }: { actions: GalleryActions }) {
               )}
             </span>
           ))}
-          <span className="hint" style={{ marginLeft: 8 }}>
-            {filters.everywhere ? t('{n} résultat(s) dans tous les dossiers', { n: list.length }) : t('{n} image(s)', { n: list.length })}
-            {canReorder && list.length > 1 ? ' · ' + t('glissez les images pour changer l’ordre') : ''}
+          <span className="hint" style={{ marginLeft: 8 }} data-field="gallery-count">
+            {filters.everywhere ? t('{n} résultat(s) dans tous les dossiers', { n: entries.length }) : t('{i} image(s) · {v} vidéo(s)', { i: images.length, v: vids.length })}
+            {canReorder && entries.length > 1 ? ' · ' + t('glissez les vignettes pour changer l’ordre') : ''}
           </span>
           <span className="grow" />
-          {mode === 'images' && list.length > 0 && (
+          {entries.length > 0 && (
             <button className="btn small ghost" onClick={() => setSelected(selIds.length === ids.length ? new Set() : new Set(ids))} data-action="select-all">
               <Icon name="checkSquare" size={14} /> {selIds.length === ids.length ? t('Tout désélectionner') : t('Tout sélectionner')}
             </button>
           )}
         </nav>
 
-        {mode === 'videos' ? (
-          viewVideos.length ? (
-            <div className="gallery">
-              {viewVideos.map((v, i) => (
-                <VideoTile key={v.id} v={v} image={gallery.find((g) => g.id === v.imageId)} onOpen={() => setPlayer({ ids: viewVideos.map((x) => x.id), start: i })} />
-              ))}
-            </div>
-          ) : (
-            <div className="empty-state">
-              <div className="big">🎬</div>
-              {t('Aucune vidéo ici. Ajoutez-en une depuis le menu « … » d’une image.')}
-            </div>
-          )
-        ) : !list.length ? (
+        {!entries.length ? (
           <div className="empty-state">
-            <div className="big">🖼️</div>
-            {gallery.length ? (filtering ? t('Aucune image ne correspond à cette recherche.') : t('Ce dossier est vide. Glissez des images sur un dossier, ou utilisez « Déplacer vers… ».')) : t('Les images générées apparaîtront ici.')}
+            <div className="big">{filters.mediaType === 'videos' ? '🎬' : '🖼️'}</div>
+            {filters.mediaType === 'videos'
+              ? t('Aucune vidéo ici. Générez-en une dans le panneau Vidéo, ou importez un fichier vidéo.')
+              : hasItems
+                ? filtering
+                  ? t('Aucune image ne correspond à cette recherche.')
+                  : t('Ce dossier est vide. Glissez des images sur un dossier, ou utilisez « Déplacer vers… ».')
+                : t('Les images générées apparaîtront ici.')}
           </div>
         ) : (
-          <div className={`gallery ${selected.size ? 'selecting' : ''}`} data-count={list.length}>
-            {list.map((g) => {
-              const on = selected.has(g.id);
-              const nv = (g.videoIds || []).filter((id) => videos.some((v) => v.id === id)).length;
+          <div className={`gallery ${selected.size ? 'selecting' : ''}`} data-count={entries.length}>
+            {entries.map((entry) => {
+              const on = selected.has(entry.id);
+              if (entry.kind === 'video') {
+                const v = entry.video;
+                return (
+                  <VideoTile
+                    key={v.id}
+                    v={v}
+                    className={`${on ? 'selected' : ''} ${dropClass(v.id)}`}
+                    dragProps={dragProps(v.id)}
+                    onClick={(e) => clickItem(e, v.id, () => openVideo(v))}
+                    check={checkbox(v.id, t('Sélectionner cette vidéo'))}
+                    menu={
+                      <MenuButton className="icon-btn sm g-menu" title={t('Plus d’actions')} align="right" items={() => videoMenu(v)}>
+                        <Icon name="more" size={15} />
+                      </MenuButton>
+                    }
+                    caption={caption(v.id, v.name, v.prompt || t('Vidéo'), (x) => renameVideo(v.id, x), t('Nom de la vidéo ou du plan'), 'video-name')}
+                    path={filters.everywhere && v.folderId ? folderPathLabel(v.folderId, folders) : ''}
+                    actions={
+                      <>
+                        <button className="icon-btn sm" title={t('Infos')} aria-label={t('Infos')} onClick={() => setInfo({ kind: 'video', id: v.id })} data-action="item-info">
+                          <Icon name="info" size={14} />
+                        </button>
+                        <button className="icon-btn sm" title={t('Copier le prompt')} onClick={() => copyText(v.prompt || '').then(() => s.toast(t('Prompt copié'), 'success'))} disabled={!v.prompt}>
+                          <Icon name="copy" size={14} />
+                        </button>
+                        <button className="icon-btn sm" title={t('Télécharger')} onClick={() => downloadVideo(v)}>
+                          <Icon name="download" size={14} />
+                        </button>
+                        <button className="icon-btn sm" title={t('Supprimer')} onClick={() => setDelIds([v.id])} data-action="video-delete">
+                          <Icon name="trash" size={14} />
+                        </button>
+                      </>
+                    }
+                  />
+                );
+              }
+              const g = entry.image;
               return (
-                <div
-                  key={g.id}
-                  className={`gallery-item ${on ? 'selected' : ''} ${dropAt?.id === g.id ? (dropAt.after ? 'drop-after' : 'drop-before') : ''}`}
-                  data-image={g.id}
-                  draggable
-                  onDragStart={(e) => dragStartImage(e, g)}
-                  onDragEnd={() => ((drag.kind = null), setDropAt(null))}
-                  onDragOver={(e) => dragOverImage(e, g)}
-                  onDragLeave={() => setDropAt(null)}
-                  onDrop={(e) => dropOnImage(e, g)}
-                >
+                <div key={g.id} className={`gallery-item ${on ? 'selected' : ''} ${dropClass(g.id)}`} data-image={g.id} {...dragProps(g.id)}>
                   <div className="g-thumb">
-                    <GalleryThumb src={g.dataUrl} alt={g.name || g.prompt} onClick={(e) => clickImage(e, g)} style={{ aspectRatio: '1' }} />
-                    <label className="g-check" title={t('Sélectionner')} onClick={(e) => e.stopPropagation()}>
-                      <input
-                        type="checkbox"
-                        checked={on}
-                        onChange={(e) => {
-                          const ne = e.nativeEvent as MouseEvent;
-                          if (ne.shiftKey && anchor.current) setSelected((cur) => new Set([...cur, ...rangeBetween(ids, anchor.current!, g.id)]));
-                          else toggle(g.id);
-                          anchor.current = g.id;
-                        }}
-                        aria-label={t('Sélectionner cette image')}
-                      />
-                    </label>
+                    <GalleryThumb src={g.dataUrl} alt={g.name || g.prompt} dragId={dragToRefs ? g.id : undefined} onClick={(e) => clickItem(e, g.id, () => openImage(g))} style={{ aspectRatio: '1' }} />
+                    {checkbox(g.id, t('Sélectionner cette image'))}
                     <MenuButton className="icon-btn sm g-menu" title={t('Plus d’actions')} align="right" items={() => tileMenu(g)}>
                       <Icon name="more" size={15} />
                     </MenuButton>
-                    {nv > 0 && (
-                      <button className="g-video-badge" onClick={() => setPlayer({ ids: g.videoIds!.filter((id) => videos.some((v) => v.id === id)), start: 0, imageId: g.id })} title={t('Lire la vidéo')} data-action="video-badge">
-                        ▶ {nv}
-                      </button>
-                    )}
                   </div>
-                  {renaming === g.id ? (
-                    <input
-                      className="input g-rename"
-                      autoFocus
-                      defaultValue={g.name || ''}
-                      placeholder={t('Nom de l’image ou de la scène')}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
-                        if (e.key === 'Escape') setRenaming(null);
-                      }}
-                      onBlur={(e) => {
-                        if (renaming === g.id) renameImage(g.id, e.target.value);
-                        setRenaming(null);
-                      }}
-                      data-field="image-name"
-                    />
-                  ) : g.name ? (
-                    <div className="cap-name" title={`${g.name}\n${g.prompt}`} onDoubleClick={() => setRenaming(g.id)}>
-                      {g.name}
-                    </div>
-                  ) : (
-                    <div className="cap-text" title={g.prompt} onDoubleClick={() => setRenaming(g.id)}>
-                      {g.prompt}
-                    </div>
-                  )}
+                  {caption(g.id, g.name, g.prompt, (x) => renameImage(g.id, x), t('Nom de l’image ou de la scène'), 'image-name')}
                   {(!!g.tags?.length || (filters.everywhere && g.folderId)) && (
                     <div className="g-tags">
                       {filters.everywhere && g.folderId && <span className="g-path">{folderPathLabel(g.folderId, folders)}</span>}
@@ -383,6 +454,9 @@ export function GalleryPanel({ actions }: { actions: GalleryActions }) {
                     <button className="icon-btn sm" title={t('Réutiliser le prompt et les réglages')} onClick={() => actions.reuse(g)}>
                       <Icon name="refresh" size={14} />
                     </button>
+                    <button className="icon-btn sm" title={t('Infos')} aria-label={t('Infos')} onClick={() => setInfo({ kind: 'image', id: g.id })} data-action="item-info">
+                      <Icon name="info" size={14} />
+                    </button>
                     <button className="icon-btn sm" title={t('Copier le prompt')} onClick={() => copyText(g.prompt).then(() => s.toast(t('Prompt copié'), 'success'))}>
                       <Icon name="copy" size={14} />
                     </button>
@@ -402,13 +476,13 @@ export function GalleryPanel({ actions }: { actions: GalleryActions }) {
           </div>
         )}
 
-        {selIds.length > 0 && mode === 'images' && (
+        {selIds.length > 0 && (
           <div className="bulk-bar" role="toolbar" aria-label={t('Actions sur la sélection')} data-selected={selIds.length}>
             <strong>{t('{n} sélectionnée(s)', { n: selIds.length })}</strong>
             <button className="btn small" onClick={() => setMoveIds(selIds)} data-action="bulk-move">
               <Icon name="move" size={14} /> {t('Déplacer')}
             </button>
-            <button className="btn small" onClick={() => setTagIds(selIds)} data-action="bulk-tag">
+            <button className="btn small" onClick={() => setTagIds(selIds.filter((id) => gallery.some((g) => g.id === id)))} data-action="bulk-tag" disabled={!selIds.some((id) => gallery.some((g) => g.id === id))}>
               <Icon name="tag" size={14} /> {t('Taguer')}
             </button>
             <button className="btn small" onClick={() => openExport({ kind: 'selection', ids: selIds })} data-action="bulk-export">
@@ -426,15 +500,16 @@ export function GalleryPanel({ actions }: { actions: GalleryActions }) {
       </div>
 
       {addVideo.element}
-      {zoom && <Lightbox src={zoom} onClose={() => setZoom(null)} />}
+      {zoom && <Lightbox src={zoom} onClose={() => (setZoom(null), setZoomId(null))} onInfo={zoomId ? () => setInfo({ kind: 'image', id: zoomId }) : undefined} />}
+      {info && <InfoModal target={info} onClose={() => setInfo(null)} />}
       {moveIds && (
         <MoveToModal
           count={moveIds.length}
-          initial={view !== ALL && view !== UNFILED ? view : null}
+          initial={currentFolder}
           onClose={() => setMoveIds(null)}
           onMove={async (target) => {
-            const n = await moveImages(moveIds, target);
-            s.toast(n ? t('{n} image(s) déplacée(s) vers « {f} »', { n, f: target ? folders.find((f) => f.id === target)?.name || '' : t('Non classées') }) : t('Ces images sont déjà dans ce dossier.'), n ? 'success' : 'info');
+            const n = await moveItems(moveIds, target);
+            s.toast(n ? t('{n} élément(s) déplacé(s) vers « {f} »', { n, f: target ? folders.find((f) => f.id === target)?.name || '' : t('Non classées') }) : t('Ces éléments sont déjà dans ce dossier.'), n ? 'success' : 'info');
             setMoveIds(null);
             setSelected(new Set());
           }}
@@ -443,49 +518,85 @@ export function GalleryPanel({ actions }: { actions: GalleryActions }) {
       {tagIds && <TagsModal ids={tagIds} onClose={() => setTagIds(null)} />}
       {delIds && <DeleteImagesModal ids={delIds} onClose={() => setDelIds(null)} onDone={() => setSelected(new Set())} />}
       {delFolder && <DeleteFolderModal folderId={delFolder} onClose={() => setDelFolder(null)} />}
-      {player && <VideoPlayerModal videoIds={player.ids} start={player.start} onClose={() => setPlayer(null)} onAdd={player.imageId ? () => addVideo.pick(player.imageId!) : undefined} />}
+      {player && <VideoPlayerModal videoIds={player.ids} start={player.start} onClose={() => setPlayer(null)} />}
     </div>
   );
 }
 
-/** Vignette de vidéo (fichier relu seulement quand elle devient visible). */
-function VideoTile({ v, image, onOpen }: { v: GalleryVideo; image?: GalleryImage; onOpen: () => void }) {
+/** Posters en cours de création (une seule fois par vidéo, même si plusieurs vignettes la montrent). */
+const posterJobs = new Set<string>();
+
+/**
+ * Vignette d'une vidéo autonome : poster (1re image), pastille ▶ au centre, durée en bas.
+ * Une vidéo sans poster (anciennes vidéos) le reçoit à la volée, quand la vignette devient visible.
+ */
+function VideoTile({
+  v,
+  className,
+  dragProps,
+  onClick,
+  check,
+  menu,
+  caption,
+  path,
+  actions,
+}: {
+  v: GalleryVideo;
+  className: string;
+  dragProps: Record<string, unknown>;
+  onClick: (e: React.MouseEvent) => void;
+  check: React.ReactNode;
+  menu: React.ReactNode;
+  caption: React.ReactNode;
+  path: string;
+  actions: React.ReactNode;
+}) {
   const t = useT();
   const ref = useRef<HTMLDivElement>(null);
-  const [url, setUrl] = useState<string | null>(null);
   useEffect(() => {
-    let u: string | null = null;
-    let live = true;
+    if (v.poster || posterJobs.has(v.id)) return;
     const el = ref.current;
-    const load = () =>
-      videoBlob(v.id).then((b) => {
-        if (live && b) setUrl((u = URL.createObjectURL(b)));
-      });
-    if (!el || typeof IntersectionObserver === 'undefined') load();
-    else {
-      const io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && (io.disconnect(), load()), { rootMargin: '200px' });
-      io.observe(el);
-      return () => {
-        live = false;
-        io.disconnect();
-        if (u) URL.revokeObjectURL(u);
-      };
-    }
-    return () => {
-      live = false;
-      if (u) URL.revokeObjectURL(u);
+    let io: IntersectionObserver | null = null;
+    const make = () => {
+      if (posterJobs.has(v.id)) return;
+      posterJobs.add(v.id);
+      videoBlob(v.id)
+        .then((b) => (b ? firstFrame(b) : null))
+        .then((f) => f && setVideoPoster(v.id, f.dataUrl))
+        .catch(() => {})
+        .finally(() => posterJobs.delete(v.id));
     };
-  }, [v.id]);
+    if (!el || typeof IntersectionObserver === 'undefined') make();
+    else {
+      io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && (io?.disconnect(), make()), { rootMargin: '200px' });
+      io.observe(el);
+    }
+    return () => io?.disconnect();
+  }, [v.id, v.poster]);
   return (
-    <div className="gallery-item video-item" ref={ref} data-video={v.id}>
-      <button className="g-thumb video-thumb" onClick={onOpen} title={t('Lire la vidéo')}>
-        {url ? <video src={url + '#t=0.1'} muted preload="metadata" playsInline /> : <Icon name="video" size={28} />}
-        <span className="g-video-badge">▶ {v.duration ? `${Math.round(v.duration)} s` : ''}</span>
-      </button>
-      <div className="cap-name">{v.name || t('Vidéo')}</div>
-      <div className="cap-text">{image ? image.name || image.prompt : t('image supprimée')}</div>
+    <div ref={ref} className={`gallery-item video-item ${className}`} data-video={v.id} {...dragProps}>
+      <div className="g-thumb">
+        <button type="button" className="video-open" onClick={onClick} title={t('Lire la vidéo')} aria-label={t('Lire la vidéo « {n} »', { n: v.name || v.prompt.slice(0, 40) || t('sans nom') })}>
+          {v.poster ? <img src={v.poster} alt="" draggable={false} /> : <span className="video-ph"><Icon name="video" size={28} /></span>}
+          <span className="video-play" aria-hidden="true">
+            ▶
+          </span>
+          <span className="video-duration">{fmtClock(v.duration)}</span>
+        </button>
+        {check}
+        {menu}
+      </div>
+      {caption}
+      {path && (
+        <div className="g-tags">
+          <span className="g-path">{path}</span>
+        </div>
+      )}
       <div className="g-actions">
-        <span className="muted small ellipsis grow">{v.model || '—'}</span>
+        <span className="muted small ellipsis grow" title={`${v.model || '—'} · ${v.width}×${v.height}`}>
+          <Icon name="video" size={12} /> {v.model || t('Vidéo')}
+        </span>
+        {actions}
       </div>
     </div>
   );

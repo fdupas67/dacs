@@ -3,6 +3,7 @@
  * compteur de tokens en direct + estimation du coût avant envoi, prompts rapides ("/"),
  * génération d'image depuis le chat, arrêt de la génération.
  */
+import { HelpTip } from './HelpTip';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useT } from '../i18n';
 import { readAttachment } from '../lib/files';
@@ -371,7 +372,10 @@ export function Composer({ conv, model, params, ensureConv }: Props) {
           )}
         </div>
       </div>
-      <div className="composer-foot">{sendHint}</div>
+      <div className="composer-foot">
+        {sendHint}
+        <HelpTip fr="Tapez « / » dans la saisie pour ouvrir le menu des skills et des prompts enregistrés ; choisissez avec les flèches puis Entrée." article="skills" />
+      </div>
     </div>
   );
 }

@@ -15,12 +15,15 @@ import { FIRST_LAUNCH, hydrate, useStore } from './store/store';
 import { ChatView } from './views/ChatView';
 import { CompareView } from './views/CompareView';
 import { ImageView } from './views/ImageView';
+import { VideoView } from './views/VideoView';
 import { PromptStudioView } from './views/PromptStudioView';
 import { SetupWizard } from './components/SetupWizard';
 import { GalleryTransferHost } from './components/gallery/GalleryTransfer';
 import { StorageGuard } from './components/gallery/StorageMeter';
 import { SkillsView } from './views/SkillsView';
+import { HelpView } from './views/HelpView';
 import { SettingsView } from './views/SettingsView';
+import { OnboardingTour } from './help/OnboardingTour';
 
 /** Applique thème et variables d'apparence sur <html>. */
 function useAppearance() {
@@ -119,15 +122,19 @@ function useResponsiveSidebar() {
 }
 
 /**
- * Synchronise la vue avec l'adresse (#/chat, #/image, #/compare, #/settings/<onglet>) :
+ * Synchronise la vue avec l'adresse (#/chat, #/image, #/video, #/compare, #/settings/<onglet>) :
  * liens directs et bouton « Précédent » du navigateur.
  */
-const VIEWS = ['chat', 'image', 'studio', 'skills', 'compare', 'settings'] as const;
+const VIEWS = ['chat', 'image', 'video', 'studio', 'skills', 'compare', 'settings', 'help'] as const;
+/** Adresses en français pour certaines vues (#/aide → aide). */
+const HASH_ALIAS: Record<string, (typeof VIEWS)[number]> = { aide: 'help' };
+const HASH_OF: Partial<Record<(typeof VIEWS)[number], string>> = { help: 'aide' };
 const TABS = ['providers', 'models', 'prompts', 'tools', 'appearance', 'behavior', 'data', 'advanced'] as const;
 function useHashRoute() {
   useEffect(() => {
     const read = () => {
-      const [v, tab] = location.hash.replace(/^#\/?/, '').split('/');
+      const [raw, tab] = location.hash.replace(/^#\/?/, '').split('/');
+      const v = HASH_ALIAS[raw] || raw;
       if ((VIEWS as readonly string[]).includes(v)) {
         const st = useStore.getState();
         const settingsTab = (TABS as readonly string[]).includes(tab) ? (tab as (typeof TABS)[number]) : st.settingsTab;
@@ -138,7 +145,9 @@ function useHashRoute() {
     window.addEventListener('hashchange', read);
     const unsub = useStore.subscribe((s, prev) => {
       if (s.view === prev.view && s.settingsTab === prev.settingsTab) return;
-      const h = s.view === 'settings' ? `#/settings/${s.settingsTab}` : `#/${s.view}`;
+      // #/aide/<article> : on garde l'article demandé dans l'adresse
+      if (s.view === 'help' && /^#\/aide(\/|$)/.test(location.hash)) return;
+      const h = s.view === 'settings' ? `#/settings/${s.settingsTab}` : `#/${HASH_OF[s.view as (typeof VIEWS)[number]] || s.view}`;
       if (location.hash !== h) history.pushState(null, '', h);
     });
     return () => {
@@ -188,9 +197,10 @@ export default function App() {
       <Sidebar />
       <main className="main">
         <ThemeDecor />
-        {!loaded ? null : view === 'chat' ? <ChatView /> : view === 'image' ? <ImageView /> : view === 'studio' ? <PromptStudioView /> : view === 'skills' ? <SkillsView /> : view === 'compare' ? <CompareView /> : <SettingsView />}
+        {!loaded ? null : view === 'chat' ? <ChatView /> : view === 'image' ? <ImageView /> : view === 'video' ? <VideoView /> : view === 'studio' ? <PromptStudioView /> : view === 'skills' ? <SkillsView /> : view === 'compare' ? <CompareView /> : view === 'help' ? <HelpView /> : <SettingsView />}
       </main>
       {loaded && wizardOpen && <SetupWizard />}
+      <OnboardingTour />
       <GalleryTransferHost />
       <StorageGuard />
       <GlobalDialogs />

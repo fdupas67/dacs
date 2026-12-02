@@ -1,7 +1,7 @@
 /** Valeurs par défaut sensées pour tous les réglages (utilisées aussi par les boutons "Réinitialiser"). */
 import { providerFromPreset } from '../providers/registry';
 import type { ComfyWorkflow } from '../providers/images/comfyWorkflow';
-import type { GenParams, ImageParams, PromptItem, ProviderConfig, ToolDef } from '../providers/types';
+import type { GenParams, ImageParams, PromptItem, ProviderConfig, ToolDef, VideoParams } from '../providers/types';
 import { DEFAULT_SKILL_DOMAINS, DEFAULT_SKILLS, type Skill } from '../lib/skills';
 
 export const DEFAULT_PARAMS: GenParams = {
@@ -58,6 +58,21 @@ export const DEFAULT_IMAGE: ImageParams = {
   refImageIds: [],
   inputFidelity: 'low',
   maskId: '',
+};
+
+export const DEFAULT_VIDEO: VideoParams = {
+  prompt: '',
+  negativePrompt: '',
+  sourceImageId: '',
+  refImageIds: [],
+  resolution: '720P',
+  ratio: '16:9',
+  duration: 5,
+  audio: true,
+  promptExtend: true,
+  seed: null,
+  workflowId: '',
+  format: 'mp4',
 };
 
 /** Bornes du réglage « Largeur du fil de discussion » (petits portables → écrans 4K/5K/ultrawide). */
@@ -175,6 +190,9 @@ export interface Settings {
   imageProvider: string;
   defaultParams: GenParams;
   imageDefaults: ImageParams;
+  /** Fournisseur vidéo choisi (vide = aucun) et réglages vidéo par défaut. */
+  videoProvider: string;
+  videoDefaults: VideoParams;
   modelOverrides: Record<string, { contextLength?: number; pricing?: { input: number; output: number }; capabilities?: Record<string, boolean>; alias?: string }>;
   prompts: PromptItem[];
   customTools: ToolDef[];
@@ -244,6 +262,8 @@ export function defaultSettings(): Settings {
     imageProvider: 'demo-images',
     defaultParams: structuredClone(DEFAULT_PARAMS),
     imageDefaults: structuredClone(DEFAULT_IMAGE),
+    videoProvider: '',
+    videoDefaults: structuredClone(DEFAULT_VIDEO),
     modelOverrides: {},
     prompts: structuredClone(DEFAULT_PROMPTS),
     customTools: [
