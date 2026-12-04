@@ -1,0 +1,540 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="valrond-day-art" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="valrond-day-title valrond-day-desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="valrond-day-title">Val Rond — Matin sous la treille</title>
+  <desc id="valrond-day-desc">Un soleil couleur de miel éclaire trois petites maisons aux portes et aux fenêtres rondes, nichées dans des collines vertes. Une treille de bois fleurie encadre un ciel bleu et crème dégagé. Des papillons, du pollen, des pétales et des feuilles dérivent près des bords.</desc>
+  <style>
+    .valrond-day-drift { animation: valrond-day-pollen-drift 34s ease-in-out infinite alternate; }
+    .valrond-day-drift-late { animation-duration: 47s; animation-delay: -17s; animation-direction: alternate-reverse; }
+    .valrond-day-wings {
+      transform-box: view-box;
+      transform-origin: 0 0;
+      animation: valrond-day-wing-sway 9s ease-in-out infinite;
+    }
+    .valrond-day-sunlight { animation: valrond-day-warmth 28s ease-in-out infinite alternate; }
+    .valrond-day-windowlight { animation: valrond-day-warmth 24s ease-in-out -7s infinite alternate-reverse; }
+    .valrond-day-vine {
+      transform-box: view-box;
+      transform-origin: 0 0;
+      animation: valrond-day-vine-sway 38s ease-in-out infinite alternate;
+    }
+    .valrond-day-vine-late { animation-duration: 49s; animation-delay: -19s; }
+    .valrond-day-smoke {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: valrond-day-smoke-rise 26s linear infinite;
+    }
+    .valrond-day-smoke-late { animation-delay: -13s; }
+    .valrond-day-fall { animation: valrond-day-fall-edge 264s linear -63s infinite; }
+    .valrond-day-fall-late { animation-duration: 306s; animation-delay: -141s; }
+    @keyframes valrond-day-warmth {
+      0%, 16% { opacity: .71; }
+      59% { opacity: .94; }
+      100% { opacity: .83; }
+    }
+    @keyframes valrond-day-pollen-drift {
+      0% { transform: translate(-3px, 3px); opacity: .45; }
+      38% { transform: translate(5px, -5px); opacity: .79; }
+      73% { transform: translate(9px, -4px); opacity: .57; }
+      100% { transform: translate(6px, -11px); opacity: .83; }
+    }
+    @keyframes valrond-day-wing-sway {
+      0%, 100% { transform: scaleX(1); }
+      46% { transform: scaleX(.84); }
+      69% { transform: scaleX(.95); }
+    }
+    @keyframes valrond-day-vine-sway {
+      from { transform: rotate(-.65deg); }
+      to { transform: rotate(.65deg); }
+    }
+    @keyframes valrond-day-smoke-rise {
+      0% { transform: translateY(4px) scale(.94, .92); opacity: 0; }
+      27% { opacity: .56; }
+      63% { opacity: .42; }
+      100% { transform: translate(9px, -27px) scale(1.2, 1.11); opacity: 0; }
+    }
+    @keyframes valrond-day-fall-edge {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(9px, 225px); }
+      50% { transform: translate(0, 450px); }
+      75% { transform: translate(-9px, 675px); }
+      100% { transform: translate(0, 900px); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <defs>
+    <linearGradient id="valrond-day-sky" x1=".13" y1="0" x2=".29" y2="1">
+      <stop stop-color="#bcd6dd"/>
+      <stop offset=".39" stop-color="#d9e6dc"/>
+      <stop offset=".78" stop-color="#f5efe0"/>
+      <stop offset="1" stop-color="#fbf4e4"/>
+    </linearGradient>
+    <radialGradient id="valrond-day-sky-vignette" cx=".51" cy=".45" r=".71">
+      <stop offset=".55" stop-color="#bcd6dd" stop-opacity="0"/>
+      <stop offset="1" stop-color="#a5c3cc" stop-opacity=".21"/>
+    </radialGradient>
+    <radialGradient id="valrond-day-sun-halo">
+      <stop stop-color="#fff0cf" stop-opacity=".88"/>
+      <stop offset=".25" stop-color="#fff0cf" stop-opacity=".54"/>
+      <stop offset=".59" stop-color="#ffd98a" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#fff0cf" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="valrond-day-sun-face" cx=".34" cy=".27" r=".84">
+      <stop stop-color="#fff8dc"/>
+      <stop offset=".39" stop-color="#ffeab4"/>
+      <stop offset=".77" stop-color="#ffd98a"/>
+      <stop offset="1" stop-color="#f0c674"/>
+    </radialGradient>
+    <linearGradient id="valrond-day-cloud-ink" x1="0" y1="0" x2=".18" y2="1">
+      <stop stop-color="#fbf4e4" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#fbf4e4" stop-opacity=".83"/>
+      <stop offset=".72" stop-color="#f5efe0" stop-opacity=".74"/>
+      <stop offset="1" stop-color="#f5efe0" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="valrond-day-window-halo">
+      <stop stop-color="#fff0cf" stop-opacity=".38"/>
+      <stop offset=".29" stop-color="#ffd98a" stop-opacity=".23"/>
+      <stop offset=".65" stop-color="#f0c674" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#f0c674" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="valrond-day-horizon-haze">
+      <stop stop-color="#fbf4e4" stop-opacity=".69"/>
+      <stop offset=".52" stop-color="#f5efe0" stop-opacity=".33"/>
+      <stop offset="1" stop-color="#f5efe0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="valrond-day-pollen-halo">
+      <stop stop-color="#fff0cf" stop-opacity=".84"/>
+      <stop offset=".24" stop-color="#ffd98a" stop-opacity=".46"/>
+      <stop offset=".6" stop-color="#f0c674" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#f0c674" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="valrond-day-distant-hills" x1=".1" y1="0" x2=".71" y2="1">
+      <stop stop-color="#b1bf82"/>
+      <stop offset=".53" stop-color="#9daa72"/>
+      <stop offset="1" stop-color="#8e9d69"/>
+    </linearGradient>
+    <linearGradient id="valrond-day-middle-hills" x1=".2" y1="0" x2=".8" y2="1">
+      <stop stop-color="#a9be73"/>
+      <stop offset=".34" stop-color="#8fae55"/>
+      <stop offset=".77" stop-color="#7a9440"/>
+      <stop offset="1" stop-color="#637e3e"/>
+    </linearGradient>
+    <linearGradient id="valrond-day-near-hills" x1=".09" y1="0" x2=".8" y2="1">
+      <stop stop-color="#bbce7c"/>
+      <stop offset=".27" stop-color="#8fae55"/>
+      <stop offset=".55" stop-color="#7a9440"/>
+      <stop offset="1" stop-color="#59743a"/>
+    </linearGradient>
+    <linearGradient id="valrond-day-foreground" x1=".14" y1="0" x2=".75" y2="1">
+      <stop stop-color="#92a962"/>
+      <stop offset=".46" stop-color="#7a9440"/>
+      <stop offset="1" stop-color="#5b7139"/>
+    </linearGradient>
+    <linearGradient id="valrond-day-path" x1=".13" y1="0" x2=".8" y2="1">
+      <stop stop-color="#e6c79c" stop-opacity=".9"/>
+      <stop offset=".47" stop-color="#d1b287" stop-opacity=".84"/>
+      <stop offset="1" stop-color="#af986d" stop-opacity=".66"/>
+    </linearGradient>
+    <linearGradient id="valrond-day-wood" x1=".1" y1="0" x2=".85" y2="1">
+      <stop stop-color="#8b6341"/>
+      <stop offset=".23" stop-color="#bc9566"/>
+      <stop offset=".43" stop-color="#d3ac7f"/>
+      <stop offset=".62" stop-color="#a67e56"/>
+      <stop offset="1" stop-color="#785838"/>
+    </linearGradient>
+    <linearGradient id="valrond-day-brass" x1=".12" y1="0" x2=".84" y2="1">
+      <stop stop-color="#82704c"/>
+      <stop offset=".25" stop-color="#b59460"/>
+      <stop offset=".48" stop-color="#eed398"/>
+      <stop offset=".71" stop-color="#ac8954"/>
+      <stop offset="1" stop-color="#765b3b"/>
+    </linearGradient>
+    <linearGradient id="valrond-day-glass" x1=".14" y1="0" x2=".92" y2="1">
+      <stop stop-color="#fff0cf"/>
+      <stop offset=".46" stop-color="#f2d39c"/>
+      <stop offset=".81" stop-color="#d9bb83"/>
+      <stop offset="1" stop-color="#c29f68"/>
+    </linearGradient>
+    <linearGradient id="valrond-day-lantern-glass" x1=".14" y1="0" x2=".92" y2="1">
+      <stop stop-color="#fff7df"/>
+      <stop offset=".46" stop-color="#eae6c9"/>
+      <stop offset=".81" stop-color="#d3d8bd"/>
+      <stop offset="1" stop-color="#b6c2a5"/>
+    </linearGradient>
+    <linearGradient id="valrond-day-leaf" x1=".1" y1="0" x2=".85" y2="1">
+      <stop stop-color="#c0cc85"/>
+      <stop offset=".37" stop-color="#8fae55"/>
+      <stop offset=".75" stop-color="#709147"/>
+      <stop offset="1" stop-color="#52703c"/>
+    </linearGradient>
+    <linearGradient id="valrond-day-leaf-shade" x1=".08" y1="0" x2=".81" y2="1">
+      <stop stop-color="#96ac64"/>
+      <stop offset=".57" stop-color="#6a8a49"/>
+      <stop offset="1" stop-color="#52703e"/>
+    </linearGradient>
+    <linearGradient id="valrond-day-petal-cream" x1=".16" y1="0" x2=".86" y2="1">
+      <stop stop-color="#fff8e6"/>
+      <stop offset=".54" stop-color="#f8e8cb"/>
+      <stop offset="1" stop-color="#dbc299"/>
+    </linearGradient>
+    <linearGradient id="valrond-day-petal-pink" x1=".16" y1="0" x2=".85" y2="1">
+      <stop stop-color="#ffe1d8"/>
+      <stop offset=".56" stop-color="#edb5ad"/>
+      <stop offset="1" stop-color="#cf948e"/>
+    </linearGradient>
+    <linearGradient id="valrond-day-plaster" x1=".12" y1="0" x2=".86" y2="1">
+      <stop stop-color="#f5e3be"/>
+      <stop offset=".37" stop-color="#e4cba2"/>
+      <stop offset=".74" stop-color="#c3a582"/>
+      <stop offset="1" stop-color="#a88b67"/>
+    </linearGradient>
+    <linearGradient id="valrond-day-roof" x1=".11" y1="0" x2=".84" y2="1">
+      <stop stop-color="#e9b17d"/>
+      <stop offset=".29" stop-color="#c0794a"/>
+      <stop offset=".62" stop-color="#a5683f"/>
+      <stop offset="1" stop-color="#8d583e"/>
+    </linearGradient>
+    <linearGradient id="valrond-day-door" x1="0" y1="0" x2=".91" y2=".83">
+      <stop stop-color="#d6bd82"/>
+      <stop offset=".3" stop-color="#a3b36c"/>
+      <stop offset=".7" stop-color="#7c995a"/>
+      <stop offset="1" stop-color="#597747"/>
+    </linearGradient>
+    <linearGradient id="valrond-day-smoke-ink" x1="0" y1="1" x2=".28" y2="0">
+      <stop stop-color="#ad9e87" stop-opacity=".13"/>
+      <stop offset=".24" stop-color="#9d9f96" stop-opacity=".49"/>
+      <stop offset=".57" stop-color="#aab3a7" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#aab3a7" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="valrond-day-wood-grain" width="116" height="27" patternUnits="userSpaceOnUse">
+      <path d="M-7 4c19-5 32 4 53 2s36-5 74-1M-6 12c18-4 31 4 57 1s38-4 67 .5M-5 22c24-5 39 2 57 1s39-6 67-1" fill="none" stroke="#745337" stroke-width=".72" opacity=".54"/>
+      <path d="M2 8c22-2 32 5 54 1s29-2 55 0M9 20c13-3 28 2 44 0m19-2q16-2 35-1" fill="none" stroke="#f4d5a7" stroke-width=".61" opacity=".53"/>
+    </pattern>
+    <pattern id="valrond-day-tiles" width="23" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)">
+      <path d="M-11 1q5.7 7 11.5 0 5.7 7 11.5 0 5.7 7 11.5 0M.5 7.5q5.7 7 11.5 0 5.7 7 11.5 0" fill="none" stroke="#8a5238" stroke-width=".79" opacity=".81"/>
+      <path d="M2 2.7q4 3.7 8 0m3 6.5q4 3.7 8 0" fill="none" stroke="#f3c294" stroke-width=".57" opacity=".73"/>
+    </pattern>
+    <pattern id="valrond-day-stone-speckle" width="37" height="26" patternUnits="userSpaceOnUse">
+      <path d="M3 5h2m11 2h1m11 8h2m-21 7h1m9-10h1m13 11h1" fill="none" stroke="#96785a" stroke-width=".7" stroke-linecap="round" opacity=".43"/>
+      <path d="M9 8h2m12 9h2m-12 2h2" fill="none" stroke="#fff0cf" stroke-width=".64" stroke-linecap="round" opacity=".64"/>
+    </pattern>
+
+    <path id="valrond-day-arch" d="M-21 182C38 103 133 42 264 27 399 11 579 30 800 27c221 3 401-16 536 0 131 15 226 76 285 155l-17 19c-60-80-150-137-270-151C1201 35 1027 53 800 50 573 53 399 35 266 50 146 64 56 121-4 201z"/>
+    <clipPath id="valrond-day-arch-clip"><use href="#valrond-day-arch"/></clipPath>
+    <g id="valrond-day-wood-peg">
+      <circle cy=".9" r="4.9" fill="#795938"/>
+      <circle r="3.72" fill="#c59a6b" stroke="#795838" stroke-width=".78"/>
+      <path d="M-2-1q1.1-1.8 3.2-1.3" fill="none" stroke="#f3d2a4" stroke-width=".71" stroke-linecap="round"/>
+    </g>
+
+    <g id="valrond-day-vine-leaf">
+      <path d="M0 0C8-9 8-21 5-32l11 6c1-11 7-20 17-26l2 15c8-10 18-14 28-15l-4 11c12-3 21 1 30 7-10 5-21 10-29 17l9 2c-9 9-23 12-33 10l5 7C26 5 13 2 0 0z" fill="url(#valrond-day-leaf)" stroke="#688447" stroke-width="1.04" stroke-linejoin="round"/>
+      <path d="M0 0c25-12 48-22 83-32M14-8q7-12 6-22m7 17q12-13 11-24m5 18q9-10 12-18m-36 27 17 3m-4-8q12 2 24 1m-9-8q12 1 24-4" fill="none" stroke="#e0df9a" stroke-width=".76" stroke-linecap="round" opacity=".81"/>
+      <path d="M21-7c21-12 40-16 54-22C63-12 38-1 21-7z" fill="url(#valrond-day-leaf-shade)" opacity=".32"/>
+    </g>
+    <path id="valrond-day-flower-petal" d="M0 2c-4-1-8-6-7-11 1-5 5-7 7-7s7 2 7 7C8-4 4 1 0 2z"/>
+    <g id="valrond-day-blossom">
+      <g stroke="#c99d82" stroke-width=".55">
+        <use href="#valrond-day-flower-petal"/>
+        <use href="#valrond-day-flower-petal" transform="rotate(72)"/>
+        <use href="#valrond-day-flower-petal" transform="rotate(144)"/>
+        <use href="#valrond-day-flower-petal" transform="rotate(216)"/>
+        <use href="#valrond-day-flower-petal" transform="rotate(288)"/>
+      </g>
+      <circle r="4.25" fill="#d7ab5e" stroke="#ac8549" stroke-width=".55"/>
+      <circle cx="-.9" cy="-1.12" r="1.18" fill="#fff0cf"/>
+      <circle cx="1.22" cy=".81" r=".62" fill="#f0c674"/>
+    </g>
+    <g id="valrond-day-hanging-vine">
+      <path d="M-4 0c29 10 45 32 73 31 30-1 51-25 79-19 24 5 32 27 57 31 23 4 44-11 62-19 18-8 39-3 51 11m-260-7c7 21 22 38 37 38 11 0 17-12 11-19-4-4-11-2-12 3m83-18c11 17 22 40 8 53-8 7-22 1-21-9 .7-5 8-8 12-4m109-5c8 6 18 16 17 27-2 15-17 21-22 13-4-6 4-13 8-9" fill="none" stroke="#7c9852" stroke-width="2.03" stroke-linecap="round"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(25 16) rotate(147) scale(.67)"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(40 24) rotate(42) scale(.74)"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(78 27) rotate(-8) scale(.83)"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(106 20) rotate(70) scale(.64)"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(142 12) rotate(-33) scale(.77)"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(169 21) rotate(46) scale(.79)"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(187 39) rotate(104) scale(.59)"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(214 44) rotate(-10) scale(.75)"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(245 33) rotate(43) scale(.68)"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(274 21) rotate(-20) scale(.62)"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(292 24) rotate(62) scale(.61)"/>
+      <use href="#valrond-day-blossom" transform="translate(47 38) rotate(-14) scale(.64)" fill="url(#valrond-day-petal-cream)"/>
+      <use href="#valrond-day-blossom" transform="translate(92 42) rotate(16) scale(.53)" fill="url(#valrond-day-petal-pink)"/>
+      <use href="#valrond-day-blossom" transform="translate(132 22) scale(.58)" fill="url(#valrond-day-petal-cream)"/>
+      <use href="#valrond-day-blossom" transform="translate(182 56) rotate(19) scale(.73)" fill="url(#valrond-day-petal-pink)"/>
+      <use href="#valrond-day-blossom" transform="translate(224 49) rotate(-15) scale(.48)" fill="url(#valrond-day-petal-cream)"/>
+      <use href="#valrond-day-blossom" transform="translate(264 44) scale(.68)" fill="url(#valrond-day-petal-pink)"/>
+      <use href="#valrond-day-blossom" transform="translate(303 35) rotate(29) scale(.49)" fill="url(#valrond-day-petal-cream)"/>
+    </g>
+
+    <g id="valrond-day-lantern">
+      <g opacity=".17">
+        <ellipse cy="29" rx="82" ry="89" fill="url(#valrond-day-window-halo)"/>
+        <ellipse cy="29" rx="39" ry="47" fill="url(#valrond-day-window-halo)" opacity=".34"/>
+      </g>
+      <path d="M0-26v20m-3-15c-5-1-5-8 0-8 3 0 4 3 4 6" fill="none" stroke="#9a784d" stroke-width="1.28" stroke-linecap="round"/>
+      <path d="M-5-6h10l6 9 9 9h-40l9-9z" fill="url(#valrond-day-brass)" stroke="#7f6546" stroke-width="1.13"/>
+      <path d="M-15 11h30l-3 34-7 7h-10l-7-7z" fill="url(#valrond-day-lantern-glass)" stroke="#92754e" stroke-width="1.4"/>
+      <path d="M-12 13l3 31h7l2-32m12 1-3 31H2" fill="none" stroke="#a58b58" stroke-width="1.18"/>
+      <path d="M-17 12h34M-13 44h26m-21 5h16" fill="none" stroke="#806747" stroke-width="2.35" stroke-linecap="round"/>
+      <path d="M-15 11h30m-25 33h20m-17-22 1 12m9-17 1 20" fill="none" stroke="#fff0cf" stroke-width=".95" stroke-linecap="round" opacity=".88"/>
+      <path d="M0 41c-3 0-4-3-3-5 1-2 2-3 3-6 1 2 3 4 3 6 0 3-1 5-3 5z" fill="#9b8057" opacity=".4"/>
+      <circle cy="53" r="1.7" fill="#a38656"/>
+    </g>
+
+    <g id="valrond-day-pollen">
+      <circle r="11" fill="url(#valrond-day-pollen-halo)" opacity=".49"/>
+      <circle r="1.3" fill="#d9aa5e"/>
+      <circle cx="-.23" cy="-.32" r=".54" fill="#fff0cf"/>
+    </g>
+    <g id="valrond-day-butterfly">
+      <g class="valrond-day-wings">
+        <path d="M-1 1c-6-1-14-4-16-11-1-5 1-8 6-6 5 2 8 7 10 12 2-5 5-10 10-12 5-2 7 1 6 6C14-4 6 0-1 1z" fill="currentColor" stroke="#987e67" stroke-width=".79" stroke-linejoin="round"/>
+        <path d="M-1 0c-6 1-12 3-11 9 1 5 5 5 9 1l2-5 2 5c4 4 8 4 9-1C11 3 5 1-1 0z" fill="currentColor" fill-opacity=".78" stroke="#987e67" stroke-width=".74" stroke-linejoin="round"/>
+        <path d="M-13-12q5 2 9 8m15-8q-5 2-9 8m-11 9q2-2 4-2m13 2q-2-2-4-2" fill="none" stroke="#fff0cf" stroke-width="1.1" stroke-linecap="round" opacity=".86"/>
+      </g>
+      <path d="M-1-5v11m0-9q-1-5-4-5m4 5q1-5 4-5" fill="none" stroke="#856b52" stroke-width=".97" stroke-linecap="round"/>
+    </g>
+    <g id="valrond-day-grass">
+      <path d="M0 0q-4-11-10-16m11 16q1-15 6-22m-5 22q4-7 11-10m-15 10q-6-4-12-5" fill="none" stroke="currentColor" stroke-width="1.18" stroke-linecap="round"/>
+    </g>
+    <g id="valrond-day-wildflowers">
+      <path d="M0 4c-9-27-20-59-39-83M0 4c3-32 5-61 2-102M1 4c13-34 25-47 47-67M-1 3c-22-29-44-37-65-39m65 41c19-20 45-29 65-31" fill="none" stroke="#779754" stroke-width="1.54" stroke-linecap="round"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(-9 -25) rotate(185) scale(.49)"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(2 -29) rotate(-20) scale(.5)"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(-20 -49) rotate(203) scale(.42)"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(3 -57) rotate(-18) scale(.42)"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(12 -28) rotate(18) scale(.43)"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(29 -46) rotate(-31) scale(.37)"/>
+      <use href="#valrond-day-blossom" transform="translate(-39 -81) rotate(11) scale(.67)" fill="url(#valrond-day-petal-cream)"/>
+      <use href="#valrond-day-blossom" transform="translate(2 -99) rotate(-13) scale(.85)" fill="url(#valrond-day-petal-pink)"/>
+      <use href="#valrond-day-blossom" transform="translate(47 -64) rotate(27) scale(.71)" fill="url(#valrond-day-petal-cream)"/>
+      <use href="#valrond-day-blossom" transform="translate(-67 -36) rotate(-28) scale(.52)" fill="url(#valrond-day-petal-pink)"/>
+      <use href="#valrond-day-blossom" transform="translate(65 -27) rotate(4) scale(.51)" fill="url(#valrond-day-petal-pink)"/>
+      <use href="#valrond-day-grass" transform="translate(-16 5) scale(.8 1.18)" color="#c0cc83" opacity=".8"/>
+      <use href="#valrond-day-grass" transform="translate(20 6) scale(.94 1.32)" color="#9bb76a" opacity=".81"/>
+    </g>
+
+    <path id="valrond-day-cottage-face" d="M-89-72c12-18 40-29 83-30 43-1 76 11 89 30l5 62c-31 12-56 16-90 16-35 0-64-5-89-15z"/>
+    <path id="valrond-day-cottage-roof" d="M-102-72c13-14 26-32 46-43 16-9 34-13 52-13 36-1 64 8 83 29 9 10 17 20 24 30-15 6-31 3-42-2-18-7-42-11-65-10-26 1-53 6-72 11-11 3-19 2-26-2z"/>
+    <g id="valrond-day-round-window">
+      <circle r="34" fill="url(#valrond-day-window-halo)" opacity=".39"/>
+      <circle r="14.3" fill="#8a6b4b" stroke="#edcd9e" stroke-width="1.86"/>
+      <circle r="10.9" fill="url(#valrond-day-glass)" stroke="#a37e4d" stroke-width="1.07"/>
+      <path d="M-10.5 0h21M0-10.5v21" stroke="#937044" stroke-width="1.42"/>
+      <path d="M-7.9-4.2a8.6 8.6 0 0 1 5.2-3.9m4.5 13.8 3.2-1.8" fill="none" stroke="#fff6de" stroke-width="1.03" stroke-linecap="round" opacity=".9"/>
+      <path d="M-14 10h28l-2 4h-24z" fill="#a38258" stroke="#826447" stroke-width=".61"/>
+    </g>
+    <g id="valrond-day-cottage">
+      <path d="M-101-8c15-16 75-19 111-17 42 2 83 6 93 21 5 10-17 17-44 23C16 27-61 24-91 14c-12-4-16-13-10-22z" fill="#58653c" opacity=".43"/>
+      <ellipse cx="-4" cy="-27" rx="116" ry="83" fill="url(#valrond-day-horizon-haze)" opacity=".24"/>
+      <path d="M42-144h21v45H42z" fill="url(#valrond-day-roof)" stroke="#8b5c41" stroke-width="1.18"/>
+      <path d="M40-150h25v8H40z" fill="#c0794a" stroke="#8b593c" stroke-width="1"/>
+      <path d="M44-137h17m-17 8h17m-17 8h17m-11-16v7m6 1v7" fill="none" stroke="#975c3e" stroke-width=".86" opacity=".84"/>
+      <path d="M42-148h21" stroke="#f0c18b" stroke-width=".91" opacity=".89"/>
+      <use href="#valrond-day-cottage-face" fill="url(#valrond-day-plaster)" stroke="#8a7958" stroke-width="1.42"/>
+      <use href="#valrond-day-cottage-face" fill="url(#valrond-day-stone-speckle)" opacity=".57"/>
+      <path d="M-87-22c15 6 30 7 44 5m89 0c14 2 27 0 41-6M-87-13c15 5 30 5 44 4m86 0c15 0 29-1 43-5m-160-2v7m11-6v7m126-7v5m14-8v5" fill="none" stroke="#9c805e" stroke-width=".9" stroke-linecap="round" opacity=".81"/>
+      <path d="M-82-73c26-8 51-9 80-10 32 0 56 4 81 13" fill="none" stroke="#936e50" stroke-width="5" opacity=".39"/>
+      <use href="#valrond-day-cottage-roof" fill="url(#valrond-day-roof)" stroke="#905a3d" stroke-width="1.45"/>
+      <use href="#valrond-day-cottage-roof" fill="url(#valrond-day-tiles)" opacity=".81"/>
+      <path d="M-96-74c14 4 41-10 91-10 44-1 71 10 100 13" fill="none" stroke="#f0bb85" stroke-width="2" stroke-linecap="round" opacity=".87"/>
+      <path d="M-55-115c30-14 66-15 94-6" fill="none" stroke="#f6cb9b" stroke-width="1.22" stroke-linecap="round" opacity=".84"/>
+      <use href="#valrond-day-round-window" x="-57" y="-50"/>
+      <use href="#valrond-day-round-window" x="54" y="-49"/>
+      <g class="valrond-day-windowlight" opacity=".83">
+        <ellipse cx="-57" cy="-50" rx="15" ry="13" fill="url(#valrond-day-window-halo)" opacity=".46"/>
+        <ellipse cx="54" cy="-49" rx="15" ry="13" fill="url(#valrond-day-window-halo)" opacity=".46"/>
+        <ellipse cy="-12" rx="53" ry="40" fill="url(#valrond-day-window-halo)" opacity=".27"/>
+      </g>
+      <circle cy="-30" r="32" fill="#90774f" stroke="#dfba85" stroke-width="2.3"/>
+      <circle cy="-30" r="27.7" fill="url(#valrond-day-door)" stroke="#637b46" stroke-width="1.12"/>
+      <path d="M-17-49v38m9-45V-4M1-57v54m9-52v50m9-44v38" fill="none" stroke="#5a7547" stroke-width="1" opacity=".74"/>
+      <path d="M-19-47q17-15 36-2" fill="none" stroke="#e1d496" stroke-width="1.08" stroke-linecap="round" opacity=".84"/>
+      <circle cy="-38" r="10.3" fill="#a5804e" stroke="#edce8e" stroke-width="1.1"/>
+      <circle cy="-38" r="7.7" fill="url(#valrond-day-glass)"/>
+      <path d="M-7.5-38h15M0-45.5v15" stroke="#a07b47" stroke-width="1.05"/>
+      <circle cx="15" cy="-25" r="2.45" fill="url(#valrond-day-brass)" stroke="#8b714a" stroke-width=".67"/>
+      <path d="M-26-4q26-3 52 0l5 6h-62zm-7 7h66l6 6q-39 5-78 0z" fill="#beab89" stroke="#937c5e" stroke-width=".85"/>
+      <path d="M-30 5h60" stroke="#eed1a6" stroke-width=".74" opacity=".84"/>
+    </g>
+    <g id="valrond-day-chimney-smoke">
+      <path d="M-1 2c-2-15 19-17 22-32 4-18-18-22-16-41 1-12 16-21 15-38 5 18-9 27-8 39 1 14 25 19 24 37C35-15 8-12 5 2z" fill="url(#valrond-day-smoke-ink)"/>
+      <path d="M2-2c1-15 25-19 26-31 2-15-19-22-18-38 0-11 10-20 11-29" fill="none" stroke="url(#valrond-day-smoke-ink)" stroke-width=".92" stroke-linecap="round" opacity=".83"/>
+    </g>
+    <g id="valrond-day-smoking-cottage">
+      <g transform="translate(53 -150)">
+        <g class="valrond-day-smoke" opacity=".46"><use href="#valrond-day-chimney-smoke"/></g>
+        <g class="valrond-day-smoke valrond-day-smoke-late" opacity=".22">
+          <use href="#valrond-day-chimney-smoke" transform="scale(.79 .86)"/>
+        </g>
+      </g>
+      <use href="#valrond-day-cottage"/>
+    </g>
+
+    <g id="valrond-day-falling-column">
+      <use href="#valrond-day-vine-leaf" transform="translate(67 51) rotate(10) scale(.21)" opacity=".64"/>
+      <use href="#valrond-day-flower-petal" transform="translate(219 124) rotate(44) scale(.47)" fill="url(#valrond-day-petal-cream)" opacity=".62"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(105 198) rotate(84) scale(.2)" opacity=".6"/>
+      <use href="#valrond-day-flower-petal" transform="translate(273 275) rotate(58) scale(.56)" fill="url(#valrond-day-petal-pink)" opacity=".71"/>
+      <use href="#valrond-day-flower-petal" transform="translate(88 348) rotate(-31) scale(.63)" fill="url(#valrond-day-petal-cream)" opacity=".67"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(172 409) rotate(-17) scale(.19)" opacity=".64"/>
+      <use href="#valrond-day-flower-petal" transform="translate(232 485) rotate(23) scale(.47)" fill="url(#valrond-day-petal-pink)" opacity=".7"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(69 550) rotate(137) scale(.21)" opacity=".64"/>
+      <use href="#valrond-day-flower-petal" transform="translate(138 617) rotate(-44) scale(.48)" fill="url(#valrond-day-petal-cream)" opacity=".64"/>
+      <use href="#valrond-day-vine-leaf" transform="translate(285 687) rotate(46) scale(.18)" opacity=".58"/>
+      <use href="#valrond-day-flower-petal" transform="translate(222 756) rotate(7) scale(.57)" fill="url(#valrond-day-petal-pink)" opacity=".68"/>
+      <use href="#valrond-day-flower-petal" transform="translate(99 828) rotate(-24) scale(.4)" fill="url(#valrond-day-petal-cream)" opacity=".63"/>
+    </g>
+  </defs>
+
+  <!-- Ciel bleu tendre, nuages crème et soleil de miel -->
+  <rect width="1600" height="900" fill="url(#valrond-day-sky)"/>
+  <rect width="1600" height="900" fill="url(#valrond-day-sky-vignette)"/>
+  <ellipse cx="779" cy="687" rx="626" ry="155" fill="url(#valrond-day-horizon-haze)" opacity=".57"/>
+  <g fill="url(#valrond-day-cloud-ink)">
+    <path d="M170 236c20-11 42-10 62-12 8-10 26-13 43-9 5-12 25-20 45-16 16 3 24 11 25 18 31-2 56 3 77 13-36 10-84 8-127 9-45 1-86 6-125-3z" opacity=".48"/>
+    <path d="M461 181c34-7 60-8 87-10 9-10 27-13 45-11 11-7 28-9 44-4 7 3 12 8 12 12 40 0 74 1 112 10-49 8-95 6-142 7-55 1-101 3-158-4z" opacity=".29"/>
+    <path d="M923 160c26-7 52-6 79-8 9-9 28-14 44-11 13-8 28-8 42-4 8 3 12 8 13 11 30 0 55 4 79 11-43 5-81 4-119 5-43 2-80 2-138-4z" opacity=".32"/>
+    <path d="M1237 338c21-8 43-10 63-10 8-10 26-13 42-8 12-12 33-13 52-8 10 3 16 9 18 15 24-2 54 3 77 11-44 9-90 6-135 7-42 1-78 1-117-7z" opacity=".47"/>
+  </g>
+  <g transform="translate(1327 231)">
+    <g class="valrond-day-sunlight" opacity=".84">
+      <circle r="187" fill="url(#valrond-day-sun-halo)" opacity=".89"/>
+      <circle r="107" fill="url(#valrond-day-sun-halo)" opacity=".49"/>
+      <path d="M0-97v-21m0 215v21m-97-118h-21m215 0h21M-69-69l-15-15M69 69l15 15m-153-15-15 15M69-69l15-15m-47-6 5-13m-79 13-5-13m132 66 13-5m-193 5-13-5" fill="none" stroke="#fff0cf" stroke-width="1.42" stroke-linecap="round" opacity=".71"/>
+    </g>
+    <circle r="68" fill="url(#valrond-day-sun-face)"/>
+    <circle r="67.3" fill="none" stroke="#fff0cf" stroke-width=".95" opacity=".84"/>
+  </g>
+
+  <!-- Collines superposées et chemins -->
+  <path d="M0 656c61-42 158-65 251-51 72 11 109 42 168 62 65 22 147 24 228 31 68 6 108 19 170 21 83 3 154-20 233-35 66-13 107-19 153-45 52-30 132-46 199-35 70 12 125 39 198 39v257H0z" fill="url(#valrond-day-distant-hills)" opacity=".87"/>
+  <path d="M0 715c102-62 211-76 314-36 64 25 99 60 194 65 80 5 152-5 216 8 70 14 158 17 237 0 68-15 112-45 187-56 100-14 164-58 267-52 70 4 131 32 185 59v197H0z" fill="url(#valrond-day-middle-hills)" opacity=".9"/>
+  <path d="M0 754c100-60 197-57 286-29 66 21 119 50 192 55 74 5 135-9 220 0 105 12 177 34 267 14 77-17 117-57 197-76 74-17 159-29 237-10 71 17 138 53 201 47v145H0z" fill="url(#valrond-day-near-hills)"/>
+  <path d="M0 833c102-23 191-3 280 2 86 5 168-16 267-16 101 0 158 22 248 22 94 0 170-22 256-21 98 0 172 16 265 13 86-2 171-27 284-15v82H0z" fill="url(#valrond-day-foreground)"/>
+  <path d="M1 743c91-47 174-47 240-29m14 3c67 19 124 47 192 55m552 11c56-15 102-45 163-62m36-10c74-16 147-13 193-4m38 11c58 17 111 39 170 35" fill="none" stroke="#e3e3a7" stroke-width="1" stroke-linecap="round" opacity=".57"/>
+  <path d="M35 766c74-25 126-30 179-16 56 15 105 44 181 46m-348-13c61-23 117-22 174-7m943-9c73-28 150-33 218-19 56 12 106 34 168 39m-480 6c40-16 70-27 102-35m-820 60c54 1 112-11 161-11m386 9c63-10 121-9 178-8" fill="none" stroke="#d8dfa0" stroke-width=".78" stroke-linecap="round" opacity=".4"/>
+  <path d="M180 753c-11 16 17 23 60 36 47 14 51 30 22 46-29 15-68 24-77 41-4 8-1 17 5 24h55c-13-7-18-16-10-23 15-14 47-22 68-39 23-18 16-39-51-54-41-9-65-17-63-31zm1156-15c18 15 1 27-48 39-50 12-84 25-79 43 3 13 23 24 70 34 40 9 52 24 48 46h48c8-25-18-41-64-51-50-10-72-18-75-31-5-12 18-23 62-36 51-15 69-28 46-44z" fill="url(#valrond-day-path)" opacity=".84"/>
+
+  <!-- Trois maisons dans les pentes -->
+  <g transform="translate(1102 770) rotate(2) scale(.49)">
+    <use href="#valrond-day-cottage"/>
+  </g>
+  <use href="#valrond-day-smoking-cottage" transform="translate(184 754) rotate(-3) scale(.94)"/>
+  <use href="#valrond-day-smoking-cottage" transform="translate(1342 741) rotate(3) scale(.85)"/>
+  <g fill="none" stroke="#ab8458" stroke-linejoin="round" stroke-linecap="round" opacity=".82">
+    <path d="M65 753v24m17-27v23m18-25v23m17-24v21m-52-7 52-8m-52 16 52-8" stroke-width="1.48"/>
+    <path d="M1439 750v23m18-19v24m19-20v25m18-23v24m-55-25 55 11m-55-4 55 11" stroke-width="1.44"/>
+    <path d="M1039 771v12m12-14v12m12-14v13m-24-5 24-5m-24 9 24-5" stroke-width=".95"/>
+  </g>
+  <g color="#c0cb80" opacity=".76">
+    <use href="#valrond-day-grass" transform="translate(64 813) scale(.75)"/>
+    <use href="#valrond-day-grass" transform="translate(109 799) scale(.65)"/>
+    <use href="#valrond-day-grass" transform="translate(241 809) scale(.64)"/>
+    <use href="#valrond-day-grass" transform="translate(302 764) scale(.63)"/>
+    <use href="#valrond-day-grass" transform="translate(368 792) scale(.51)"/>
+    <use href="#valrond-day-grass" transform="translate(459 785) scale(.48)"/>
+    <use href="#valrond-day-grass" transform="translate(557 829) scale(.44)"/>
+    <use href="#valrond-day-grass" transform="translate(998 805) scale(.49)"/>
+    <use href="#valrond-day-grass" transform="translate(1148 797) scale(.6)"/>
+    <use href="#valrond-day-grass" transform="translate(1209 754) scale(.61)"/>
+    <use href="#valrond-day-grass" transform="translate(1386 798) scale(.7)"/>
+    <use href="#valrond-day-grass" transform="translate(1499 813) scale(.73)"/>
+  </g>
+
+  <!-- Montants et traverse de la pergola -->
+  <path d="M25 121q-6 114-3 259c3 156 1 319-6 479l15 13 13-16c4-149 7-314 3-476-3-131-2-207 2-276zm1550 0q6 114 3 259c-3 156-1 319 6 479l-15 13-13-16c-4-149-7-314-3-476 3-131 2-207-2-276z" fill="url(#valrond-day-wood)" stroke="#876342" stroke-width="1.54"/>
+  <path d="M31 146c-3 116-3 211-1 308 2 110-2 249-6 389m1545-697c3 116 3 211 1 308-2 110 2 249 6 389" fill="none" stroke="#e1bb8b" stroke-width=".96" stroke-linecap="round" opacity=".73"/>
+  <path d="M38 156c9 55-17 100-8 167 7 49 14 73 5 117-8 45-13 89-5 137 8 48 16 80 1 131m1531-552c-9 55 17 100 8 167-7 49-14 73-5 117 8 45 13 89 5 137-8 48-16 80-1 131" fill="none" stroke="#79944e" stroke-width="1.23" opacity=".77"/>
+  <path d="M31 313q27 9 10 27c-9 9-23 3-20-7m12 239q-22 12-8 26c7 7 19 5 21-4m1523-281q-27 9-10 27c9 9 23 3 20-7m-12 239q22 12 8 26c-7 7-19 5-21-4" fill="none" stroke="#83a05a" stroke-width="1.08" stroke-linecap="round" opacity=".76"/>
+  <use href="#valrond-day-arch" fill="#887863" opacity=".21" transform="translate(0 6)"/>
+  <use href="#valrond-day-arch" fill="url(#valrond-day-wood)" stroke="#99734e" stroke-width="1.6"/>
+  <g clip-path="url(#valrond-day-arch-clip)">
+    <rect width="1600" height="205" fill="url(#valrond-day-wood-grain)" opacity=".73"/>
+  </g>
+  <path d="M-11 185C48 109 138 50 265 35 399 20 579 37 800 35c221 2 401-15 535 0 127 15 217 74 276 150" fill="none" stroke="#e2ba8a" stroke-width="1.16" opacity=".75"/>
+  <path d="M-6 195C52 116 145 61 270 47 405 32 577 49 800 46c223 3 395-14 530 1 125 14 218 69 276 148" fill="none" stroke="#e3b887" stroke-width=".78" opacity=".63"/>
+  <use href="#valrond-day-wood-peg" x="40" y="133"/>
+  <use href="#valrond-day-wood-peg" x="1560" y="133"/>
+  <use href="#valrond-day-wood-peg" x="268" y="39"/>
+  <use href="#valrond-day-wood-peg" x="1332" y="39"/>
+  <use href="#valrond-day-wood-peg" x="800" y="38"/>
+
+  <!-- Treille fleurie et lanternes au jour -->
+  <g transform="translate(18 102) rotate(-15) scale(1.12)">
+    <g class="valrond-day-vine"><use href="#valrond-day-hanging-vine"/></g>
+  </g>
+  <g transform="translate(314 36) rotate(-1) scale(.94)">
+    <g class="valrond-day-vine valrond-day-vine-late"><use href="#valrond-day-hanging-vine"/></g>
+  </g>
+  <g transform="translate(1585 104) rotate(15) scale(-1.1 1.1)">
+    <g class="valrond-day-vine valrond-day-vine-late"><use href="#valrond-day-hanging-vine"/></g>
+  </g>
+  <g transform="translate(1287 32) rotate(1) scale(-.91 .91)">
+    <g class="valrond-day-vine"><use href="#valrond-day-hanging-vine"/></g>
+  </g>
+  <g transform="translate(679 29) rotate(3) scale(.77 .68)">
+    <g class="valrond-day-vine valrond-day-vine-late"><use href="#valrond-day-hanging-vine"/></g>
+  </g>
+  <path d="M181 64v55m314-71v32m542-32v34m470 40v47" fill="none" stroke="#987b51" stroke-width="1.07" opacity=".79"/>
+  <use href="#valrond-day-lantern" transform="translate(181 143) rotate(-3) scale(.96)"/>
+  <use href="#valrond-day-lantern" transform="translate(495 98) rotate(2) scale(.72)"/>
+  <use href="#valrond-day-lantern" transform="translate(1037 101) rotate(-2) scale(.74)"/>
+  <use href="#valrond-day-lantern" transform="translate(1507 192) rotate(3) scale(.88)"/>
+
+  <!-- Filet de bois et fleurs des quatre angles -->
+  <path d="M36 852q144 17 292 15c168-2 305-11 472-8 167-3 304 6 472 8 148 2 244-4 292-15v12c-103 20-239 18-294 17-181-3-302-10-470-8-168-2-289 5-470 8-140 1-240-5-294-17z" fill="url(#valrond-day-wood)" stroke="#96704b" stroke-width="1.15"/>
+  <path d="M40 857q146 17 288 14c169-2 304-10 472-8 168-2 303 6 472 8q142 3 288-14" fill="none" stroke="#edd0a1" stroke-width=".83" opacity=".75"/>
+  <path d="M78 861c57-28 91 4 135-4 37-7 61-16 106 1m961 0c45-17 69-8 106-1 44 8 78-24 135 4" fill="none" stroke="#8ca858" stroke-width="1.34" stroke-linecap="round" opacity=".83"/>
+  <use href="#valrond-day-wildflowers" transform="translate(72 205) rotate(152) scale(.58)" opacity=".9"/>
+  <use href="#valrond-day-wildflowers" transform="translate(1525 205) rotate(-150) scale(-.57 .57)" opacity=".89"/>
+  <use href="#valrond-day-wildflowers" transform="translate(68 873) rotate(-18) scale(1.27)" opacity=".94"/>
+  <use href="#valrond-day-wildflowers" transform="translate(147 886) rotate(17) scale(.88)" opacity=".88"/>
+  <use href="#valrond-day-wildflowers" transform="translate(1531 877) rotate(18) scale(-1.3 1.3)" opacity=".94"/>
+  <use href="#valrond-day-wildflowers" transform="translate(1443 889) rotate(-13) scale(-.9 .9)" opacity=".91"/>
+  <use href="#valrond-day-vine-leaf" transform="translate(163 851) rotate(-8) scale(.67)" opacity=".89"/>
+  <use href="#valrond-day-vine-leaf" transform="translate(1435 851) rotate(8) scale(-.71 .71)" opacity=".89"/>
+
+  <!-- Pétales et feuilles en chute lente -->
+  <g class="valrond-day-fall">
+    <use href="#valrond-day-falling-column"/>
+    <use href="#valrond-day-falling-column" y="-900"/>
+  </g>
+  <g transform="translate(1600 0) scale(-1 1)">
+    <g class="valrond-day-fall valrond-day-fall-late" opacity=".9">
+      <use href="#valrond-day-falling-column"/>
+      <use href="#valrond-day-falling-column" y="-900"/>
+    </g>
+  </g>
+
+  <!-- Papillons et pollen à la lisière du décor -->
+  <g class="valrond-day-drift" opacity=".68">
+    <use href="#valrond-day-butterfly" transform="translate(74 278) rotate(-16) scale(.81)" color="#f0c674"/>
+    <use href="#valrond-day-pollen" transform="translate(239 244) scale(.65)"/>
+    <use href="#valrond-day-pollen" transform="translate(153 392) scale(.55)"/>
+    <use href="#valrond-day-butterfly" transform="translate(108 638) rotate(11) scale(.91)" color="#edb5ad"/>
+    <use href="#valrond-day-pollen" transform="translate(244 686) scale(.64)"/>
+    <use href="#valrond-day-butterfly" transform="translate(327 743) rotate(-19) scale(.77)" color="#ffd98a"/>
+    <use href="#valrond-day-pollen" transform="translate(404 816) scale(.6)"/>
+    <use href="#valrond-day-pollen" transform="translate(1194 765) scale(.68)"/>
+    <use href="#valrond-day-butterfly" transform="translate(1409 687) rotate(17) scale(.88)" color="#efb6b0"/>
+    <use href="#valrond-day-pollen" transform="translate(1519 638) scale(.76)"/>
+    <use href="#valrond-day-pollen" transform="translate(1467 436) scale(.56)"/>
+    <use href="#valrond-day-butterfly" transform="translate(1543 321) rotate(-13) scale(.68)" color="#f6d7a1"/>
+    <use href="#valrond-day-pollen" transform="translate(1111 107) scale(.52)"/>
+  </g>
+  <g class="valrond-day-drift valrond-day-drift-late" opacity=".62">
+    <use href="#valrond-day-pollen" transform="translate(289 185) scale(.53)"/>
+    <use href="#valrond-day-butterfly" transform="translate(97 495) rotate(13) scale(.67)" color="#f6d7a1"/>
+    <use href="#valrond-day-pollen" transform="translate(200 595) scale(.55)"/>
+    <use href="#valrond-day-pollen" transform="translate(75 728) scale(.73)"/>
+    <use href="#valrond-day-butterfly" transform="translate(272 815) rotate(-7) scale(.89)" color="#efb6b0"/>
+    <use href="#valrond-day-pollen" transform="translate(367 785) scale(.53)"/>
+    <use href="#valrond-day-pollen" transform="translate(1253 818) scale(.7)"/>
+    <use href="#valrond-day-butterfly" transform="translate(1458 793) rotate(-19) scale(.84)" color="#ffd98a"/>
+    <use href="#valrond-day-pollen" transform="translate(1291 673) scale(.64)"/>
+    <use href="#valrond-day-pollen" transform="translate(1526 542) scale(.59)"/>
+    <use href="#valrond-day-pollen" transform="translate(1442 362) scale(.54)"/>
+    <use href="#valrond-day-pollen" transform="translate(538 116) scale(.52)"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplMzQzZjRjZS1hNWI5LTQyOWYtYjdiMy0xOTQxZmZkNmI1NjMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBhXArHTCnAMFc93ssjfRCwAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0Yjg1NjNkZC0xMDRiLTQ4YjctOTkwNS01NTg2NTQ3MmU5OTJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoIUu79MhwLEb+uZsGr8OhCgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggLzg3+ApMD37GBYPBF65l19bR2rHH2XDrW2V/XP3XDZKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaGCcQUCqXmxLBC+cZVPyv4QAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYID0XyRy5Au7Gp39rsFkZmgQJ+C9EioEJE6l7nak+b7EWZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GZfoZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmUzNDNmNGNlLWE1YjktNDI5Zi1iN2IzLTE5NDFmZmQ2YjU2My9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjJlNDM3NjA2LTYxOGUtNGYyMC05ZGE2LTcwN2MxNTcxN2U3YnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAvODf4CkwPfsYFg8EXrmXX1tHascfZcOtbZX9c/dcNkqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggdDYj16fTVC+N1jEO9v/wC3iXYs38Z11w7yAT4xSyx8eiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggu9/rGH9q3TnCTTLeuEeVN+N1+BAEjSHA2eoZeVWEkuF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLFv96NW8456AesiQI2MnRr71GCXHPrUt66FtEl1UwVbqVF53YWFZbhovKZs2Yll10fUJWwbUOCP96EyblM6t8U=</c2pa:manifest></metadata></svg>

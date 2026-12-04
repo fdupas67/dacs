@@ -1,0 +1,427 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="futur-day-art" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="futur-day-title futur-day-desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="futur-day-title">Futur — Cité orbitale de jour</title>
+  <desc id="futur-day-desc">Une cité de verre bleuté, de chrome et de façades blanches borde un ciel clair. Une planète à anneau pâle et de petits vaisseaux surplombent l’horizon. Des cadrans holographiques cyan et bleus encadrent le ciel dégagé, au-dessus d’une fine grille en perspective.</desc>
+  <style>
+    .futur-day-rotor, .futur-day-rotor-back {
+      transform-box: view-box;
+      transform-origin: 0 0;
+    }
+    .futur-day-rotor { animation: futur-day-turn 134s linear infinite; }
+    .futur-day-rotor-back { animation: futur-day-turn 191s linear infinite reverse; }
+    .futur-day-light { animation: futur-day-pulse 24s ease-in-out infinite alternate; }
+    .futur-day-light-late { animation-duration: 33s; animation-delay: -14s; }
+    .futur-day-grid-breathe { animation: futur-day-grid-light 46s ease-in-out infinite alternate; }
+    .futur-day-scan { animation: futur-day-scan-slide 43s linear infinite; }
+    .futur-day-drift { animation: futur-day-particle-drift 71s ease-in-out infinite alternate; }
+    .futur-day-drift-late { animation-duration: 89s; animation-delay: -38s; animation-direction: alternate-reverse; }
+    .futur-day-flight { animation: futur-day-glide 84s ease-in-out infinite alternate; }
+    .futur-day-flight-late { animation-duration: 109s; animation-delay: -44s; animation-direction: alternate-reverse; }
+    @keyframes futur-day-turn {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes futur-day-pulse {
+      0%, 19% { opacity: .57; }
+      58% { opacity: .89; }
+      100% { opacity: .72; }
+    }
+    @keyframes futur-day-grid-light {
+      from { opacity: .62; }
+      to { opacity: .83; }
+    }
+    @keyframes futur-day-scan-slide {
+      from { transform: translateY(0); }
+      to { transform: translateY(-64px); }
+    }
+    @keyframes futur-day-particle-drift {
+      from { transform: translate(-7px, 6px); opacity: .47; }
+      to { transform: translate(9px, -12px); opacity: .73; }
+    }
+    @keyframes futur-day-glide {
+      from { transform: translate(-13px, 3px); }
+      to { transform: translate(17px, -4px); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <defs>
+    <linearGradient id="futur-day-sky" x1=".14" y1="0" x2=".31" y2="1">
+      <stop stop-color="#cfe4f5"/>
+      <stop offset=".43" stop-color="#e1edf8"/>
+      <stop offset=".74" stop-color="#f2f6fb"/>
+      <stop offset="1" stop-color="#f7f9fc"/>
+    </linearGradient>
+    <radialGradient id="futur-day-vignette" cx=".5" cy=".43" r=".72">
+      <stop offset=".58" stop-color="#83aacf" stop-opacity="0"/>
+      <stop offset="1" stop-color="#83aacf" stop-opacity=".23"/>
+    </radialGradient>
+    <radialGradient id="futur-day-cyan-haze">
+      <stop stop-color="#f4fcff" stop-opacity=".8"/>
+      <stop offset=".38" stop-color="#8fd6ed" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#00a8d6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="futur-day-violet-haze">
+      <stop stop-color="#edf1ff" stop-opacity=".73"/>
+      <stop offset=".44" stop-color="#aab9ef" stop-opacity=".21"/>
+      <stop offset="1" stop-color="#3b5bdb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="futur-day-atmosphere" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f2f6fb" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#fbfdff" stop-opacity=".68"/>
+      <stop offset=".72" stop-color="#f2f6fb" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#f2f6fb" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="futur-day-floor" gradientUnits="userSpaceOnUse" x1="800" y1="697" x2="800" y2="900">
+      <stop stop-color="#f2f6fb" stop-opacity=".24"/>
+      <stop offset=".43" stop-color="#e3edf7" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#cfe4f5"/>
+    </linearGradient>
+    <linearGradient id="futur-day-grid-ink" gradientUnits="userSpaceOnUse" x1="800" y1="697" x2="800" y2="900">
+      <stop stop-color="#3b5bdb" stop-opacity="0"/>
+      <stop offset=".24" stop-color="#3b5bdb" stop-opacity=".12"/>
+      <stop offset=".69" stop-color="#00a8d6" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#00a8d6" stop-opacity=".58"/>
+    </linearGradient>
+    <linearGradient id="futur-day-horizon-ink" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#00a8d6" stop-opacity=".43"/>
+      <stop offset=".28" stop-color="#3b5bdb" stop-opacity=".18"/>
+      <stop offset=".5" stop-color="#3b5bdb" stop-opacity=".055"/>
+      <stop offset=".77" stop-color="#3b5bdb" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#00a8d6" stop-opacity=".43"/>
+    </linearGradient>
+    <radialGradient id="futur-day-planet-surface" cx=".18" cy=".25" r=".82">
+      <stop stop-color="#fcfdff"/>
+      <stop offset=".24" stop-color="#f2f6fb"/>
+      <stop offset=".53" stop-color="#d5e6f7"/>
+      <stop offset=".78" stop-color="#b7cde7"/>
+      <stop offset="1" stop-color="#a6bcdb"/>
+    </radialGradient>
+    <linearGradient id="futur-day-planet-limb" x1="0" y1="0" x2=".92" y2=".8">
+      <stop stop-color="#ffffff" stop-opacity=".96"/>
+      <stop offset=".33" stop-color="#eaf5ff" stop-opacity=".87"/>
+      <stop offset=".69" stop-color="#7393c5" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#7393c5" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="futur-day-planet-ring" x1="0" y1="0" x2="1" y2=".39">
+      <stop stop-color="#7896d6" stop-opacity=".29"/>
+      <stop offset=".25" stop-color="#8ca5d3" stop-opacity=".78"/>
+      <stop offset=".57" stop-color="#fbfdff" stop-opacity=".78"/>
+      <stop offset=".79" stop-color="#62b9d8" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#93a9d6" stop-opacity=".23"/>
+    </linearGradient>
+    <linearGradient id="futur-day-tower" x1=".15" y1="0" x2=".79" y2="1">
+      <stop stop-color="#fbfdff"/>
+      <stop offset=".31" stop-color="#f2f6fb"/>
+      <stop offset=".7" stop-color="#d5e3ee"/>
+      <stop offset="1" stop-color="#a8bed0"/>
+    </linearGradient>
+    <linearGradient id="futur-day-tower-side" x1="0" y1="0" x2=".78" y2="1">
+      <stop stop-color="#eaf2fa"/>
+      <stop offset=".36" stop-color="#afcbe4"/>
+      <stop offset=".62" stop-color="#829fbe"/>
+      <stop offset="1" stop-color="#c3d6e6"/>
+    </linearGradient>
+    <linearGradient id="futur-day-spire-light" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffffff" stop-opacity=".99"/>
+      <stop offset=".22" stop-color="#e8f8ff" stop-opacity=".94"/>
+      <stop offset=".67" stop-color="#00a8d6" stop-opacity=".37"/>
+      <stop offset="1" stop-color="#3b5bdb" stop-opacity=".09"/>
+    </linearGradient>
+    <linearGradient id="futur-day-panel" x1=".1" y1="0" x2=".89" y2="1">
+      <stop stop-color="#f8fcff" stop-opacity=".91"/>
+      <stop offset=".53" stop-color="#e8f2fa" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#d2e5f4" stop-opacity=".92"/>
+    </linearGradient>
+    <linearGradient id="futur-day-frame-ink" x1=".1" y1="0" x2=".89" y2="1">
+      <stop stop-color="#00a8d6" stop-opacity=".78"/>
+      <stop offset=".3" stop-color="#3b5bdb" stop-opacity=".42"/>
+      <stop offset=".57" stop-color="#00a8d6" stop-opacity=".25"/>
+      <stop offset=".83" stop-color="#3b5bdb" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#00a8d6" stop-opacity=".75"/>
+    </linearGradient>
+    <linearGradient id="futur-day-scan-ink" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#00a8d6" stop-opacity="0"/>
+      <stop offset=".29" stop-color="#00a8d6" stop-opacity=".57"/>
+      <stop offset=".62" stop-color="#3b5bdb" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#3b5bdb" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="futur-day-data-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".16" stop-color="white" stop-opacity=".96"/>
+      <stop offset=".78" stop-color="white" stop-opacity=".96"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="futur-day-data-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="144" height="64">
+      <rect width="144" height="64" fill="url(#futur-day-data-fade)"/>
+    </mask>
+    <pattern id="futur-day-windows" width="14" height="13" patternUnits="userSpaceOnUse">
+      <path d="M2 3h2.8v4.2H2z" fill="#397baf" opacity=".68"/>
+      <path d="M8.7 3h2.4v4.2H8.7z" fill="#3b5bdb" opacity=".43"/>
+      <path d="M2 9h9" stroke="#f6fbff" stroke-width=".46" opacity=".92"/>
+    </pattern>
+    <pattern id="futur-day-microdots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="1" height="1" fill="#3b5bdb" opacity=".19"/>
+    </pattern>
+    <pattern id="futur-day-stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+      <path d="M1 0v9" stroke="#00a8d6" stroke-width="2.15" opacity=".56"/>
+    </pattern>
+    <clipPath id="futur-day-planet-clip"><circle r="78"/></clipPath>
+    <clipPath id="futur-day-field-clip">
+      <path d="M43 23h1514l20 20v814l-20 20H43l-20-20V43z"/>
+    </clipPath>
+
+    <g id="futur-day-particle">
+      <circle r="9" fill="url(#futur-day-cyan-haze)"/>
+      <path d="M0-2.2 2.2 0 0 2.2-2.2 0z" fill="currentColor" opacity=".79"/>
+      <circle r=".62" fill="#f8fcff"/>
+    </g>
+    <g id="futur-day-drone">
+      <path d="M-88 .5h66m-41 2.7h38m-19-6h22" fill="none" stroke="url(#futur-day-scan-ink)" stroke-width=".82" stroke-linecap="round" opacity=".59"/>
+      <path d="m-22 1 9-4 9-6 11 2 7 5 12 3-15 4-22 1z" fill="#d5e3f0" stroke="#52749d" stroke-width=".8"/>
+      <path d="m-5-6 9 1 4 3-14 1z" fill="#0b1830" opacity=".68"/>
+      <path d="M-20 2h8m24 1 7-2" stroke="#00a8d6" stroke-width="1.17" stroke-linecap="round"/>
+      <circle cx="-20" cy="1.4" r="7" fill="url(#futur-day-cyan-haze)"/>
+    </g>
+
+    <g id="futur-day-outer-reticle">
+      <circle r="93" fill="none" stroke="#00a8d6" stroke-width=".84" stroke-dasharray="1 4.84" opacity=".73"/>
+      <path d="M-60-80A100 100 0 0 1 27-96m53 36a100 100 0 0 1 19 54m-13 57a100 100 0 0 1-69 48m-57-8a100 100 0 0 1-56-64m-2-46a100 100 0 0 1 18-41" fill="none" stroke="#00a8d6" stroke-width="2.15" opacity=".87"/>
+      <path d="M0-104v9m104 95h-9M0 104v-9m-104-95h9" fill="none" stroke="#0b1830" stroke-width=".95" opacity=".61"/>
+      <path d="M-72-72l6 6m138-6-6 6m6 138-6-6m-138 6 6-6" fill="none" stroke="#3b5bdb" stroke-width="1.15"/>
+      <path d="m30-101 4.3-2.3 2.3 4.3-4.3 2.3zm-101 174 4.3-2.3 2.3 4.3-4.3 2.3z" fill="#00a8d6" opacity=".88"/>
+    </g>
+    <g id="futur-day-inner-reticle">
+      <circle r="70" fill="none" stroke="#3b5bdb" stroke-width="1.4" stroke-dasharray="28 14 3 10" opacity=".68"/>
+      <circle r="63" fill="none" stroke="#00a8d6" stroke-width=".78" stroke-dasharray="1 5.59" opacity=".78"/>
+      <path d="M-37-57A68 68 0 0 1 29-61m23 105a68 68 0 0 1-62 23" fill="none" stroke="#4c7bc0" stroke-width="1.32" opacity=".75"/>
+      <path d="m-57 6 5-3v6zm80-55 6 1-4 4z" fill="#3b5bdb" opacity=".84"/>
+    </g>
+    <g id="futur-day-hud">
+      <circle r="128" fill="url(#futur-day-cyan-haze)" opacity=".43"/>
+      <circle r="110" fill="none" stroke="#3b5bdb" stroke-width=".76" opacity=".38"/>
+      <circle r="83" fill="none" stroke="#3b5bdb" stroke-width=".68" opacity=".45"/>
+      <path d="M-113-71v-29h29m168 0h29v29m0 142v29H84m-168 0h-29V71" fill="none" stroke="#3b5bdb" stroke-width="1.07" opacity=".65"/>
+      <g class="futur-day-rotor"><use href="#futur-day-outer-reticle"/></g>
+      <g class="futur-day-rotor-back"><use href="#futur-day-inner-reticle"/></g>
+      <path d="M-42-19-21-36h42l21 17v38L21 36h-42l-21-17z" fill="url(#futur-day-panel)" stroke="#3b5bdb" stroke-width=".83" stroke-opacity=".66"/>
+      <circle r="25" fill="none" stroke="#00a8d6" stroke-width=".9" stroke-opacity=".68"/>
+      <path d="M-48 0h33m30 0h33M0-42v27m0 30v27" fill="none" stroke="#00a8d6" stroke-width="1.03" stroke-opacity=".76"/>
+      <path d="M-9-5v-4h4m10 0h4v4m0 10v4H5m-10 0h-4V5" fill="none" stroke="#0b1830" stroke-width="1" opacity=".71"/>
+      <g class="futur-day-light" opacity=".77">
+        <path d="M0-3 3 0 0 3-3 0z" fill="#3b5bdb"/>
+        <circle r="14" fill="url(#futur-day-cyan-haze)" opacity=".48"/>
+      </g>
+    </g>
+    <g id="futur-day-hex">
+      <path d="M-24-13 0-26l24 13v26L0 26l-24-13z" fill="url(#futur-day-panel)" stroke="#00a8d6" stroke-width=".98" stroke-opacity=".77"/>
+      <path d="M-19-11 0-21l19 10v22L0 21l-19-10z" fill="none" stroke="#3b5bdb" stroke-width=".73" stroke-opacity=".57"/>
+      <path d="M-10 1h5l4-8 4 13 4-5h3" fill="none" stroke="#0b1830" stroke-width="1.03" stroke-linecap="square" opacity=".65"/>
+      <path d="M-24-13 0-26l5 2m19 37L0 26l-5-2" fill="none" stroke="#00a8d6" stroke-width="2" opacity=".73"/>
+    </g>
+
+    <g id="futur-day-data-tile">
+      <g fill="#00a8d6">
+        <path d="M8 7h29v2H8zm35 0h13v2H43zm20 0h36v2H63zm45 0h16v2h-16z" opacity=".7"/>
+        <path d="M18 22h13v2H18zm19 0h56v2H37zm63 0h9v2h-9z" opacity=".57"/>
+        <path d="M9 40h40v2H9zm46 0h28v2H55zm34 0h40v2H89z" opacity=".69"/>
+        <path d="M19 56h28v2H19zm34 0h9v2h-9zm17 0h32v2H70z" opacity=".61"/>
+      </g>
+      <g fill="#3b5bdb">
+        <path d="M17 14h17v2H17zm23 0h33v2H40zm40 0h11v2H80zm17 0h23v2H97z" opacity=".68"/>
+        <path d="M9 30h23v2H9zm30 0h51v2H39zm58 0h24v2H97z" opacity=".63"/>
+        <path d="M18 48h21v2H18zm27 0h15v2H45zm21 0h34v2H66zm41 0h20v2h-20z" opacity=".71"/>
+      </g>
+      <path d="M-4 42h153" stroke="url(#futur-day-scan-ink)" stroke-width="1.1" opacity=".61"/>
+      <path d="M-4 45h153" stroke="url(#futur-day-scan-ink)" stroke-width=".5" opacity=".29"/>
+    </g>
+    <g id="futur-day-data-panel">
+      <path d="M0 14 14 0h162l15 15v76l-12 12H14L0 89z" fill="url(#futur-day-panel)" stroke="#00a8d6" stroke-width=".88" stroke-opacity=".64"/>
+      <path d="M7 18 18 7h154l12 12v67l-10 10H18L7 85z" fill="url(#futur-day-microdots)" stroke="#3b5bdb" stroke-width=".69" stroke-opacity=".42"/>
+      <path d="M0 24V14L14 0h22m126 0h14l15 15v11m0 50v15l-12 12h-18M29 103H14L0 89V77" fill="none" stroke="#00a8d6" stroke-width="1.54" opacity=".78"/>
+      <path d="M18 17h82m57 0h14m-6 8h7m-3 0v52m-4 0h7" fill="none" stroke="#3b5bdb" stroke-width=".81" opacity=".69"/>
+      <g transform="translate(16 25)" mask="url(#futur-day-data-mask)">
+        <g class="futur-day-scan">
+          <use href="#futur-day-data-tile"/>
+          <use href="#futur-day-data-tile" y="64"/>
+        </g>
+      </g>
+      <path d="M17 89h21m5 0h8m50 0h44m9 0h15" fill="none" stroke="#00a8d6" stroke-width="1.2" opacity=".66"/>
+    </g>
+    <g id="futur-day-meter">
+      <path d="M0 7 7 0h110l7 7v28l-7 7H7l-7-7z" fill="url(#futur-day-panel)" stroke="#3b5bdb" stroke-width=".87" stroke-opacity=".67"/>
+      <path d="M11 31h102M13 13v13m8-8v8m8-10v10m8-14v14m8-7v7m8-17v17m8-14v14m8-20v20m8-15v15m8-11v11m8-14v14m8-9v9m8-13v13" fill="none" stroke="#00a8d6" stroke-width="2.25" opacity=".71"/>
+      <path d="M13 35h23m49 0h27" stroke="#0b1830" stroke-width=".81" opacity=".48"/>
+    </g>
+
+    <path id="futur-day-distant-city" d="M-10 711V619h24v-29h27v34h23V523h24v-27h18v130h19V573h28v-45h21v12h13v94h15v-41h27v-38h35v47h28v34h16v-78h18v-23h16v46h17v-17h26v67h23v-19h30v41h16v-25h38v16h23v-9h20v22h24v-11h19v20h35v35z"/>
+    <g id="futur-day-needle-tower">
+      <path d="M-48 0v-191l22-21h9v-51l17-20 14 20v22h18v68l18 16V0z" fill="url(#futur-day-tower)" stroke="#8aa9c5" stroke-width="1.1"/>
+      <path d="M0-283 14-263v22h18v68l18 16V0H24v-150L8-171v-88z" fill="url(#futur-day-tower-side)"/>
+      <path d="M-38-187h32V-8h-32zm12-14h12v10h-12zm48 56h19V-9H22z" fill="url(#futur-day-windows)" opacity=".76"/>
+      <path d="M0-283v-36m-5 21h10" fill="none" stroke="#567baa" stroke-width="1" opacity=".86"/>
+      <circle cy="-319" r="8.1" fill="url(#futur-day-cyan-haze)" class="futur-day-light"/>
+      <rect x="-1.3" y="-320.3" width="2.6" height="2.6" fill="#00a8d6" opacity=".84"/>
+      <path d="M-17-262 0-283l14 20m18 22h-18m-62 50 22-21h9v-45M50-157l-18-16v-65" fill="none" stroke="url(#futur-day-spire-light)" stroke-width="1.38"/>
+      <path d="M-10-189V-16m19-174v62m0 13v70M-49-143h27m-27 5h27m54 37h18m-18 5h18" fill="none" stroke="#7194b4" stroke-width=".85" opacity=".74"/>
+      <path d="M-33-117h25m-25 13h18m-18 13h25m-25 13h15m43 9h15m-15 13h10m-10 13h15" fill="none" stroke="#00a8d6" stroke-width="1.08" opacity=".66"/>
+    </g>
+    <g id="futur-day-stepped-tower">
+      <path d="M-54 0v-134l17-15v-36l23-21h35l19 18v31l15 16V0z" fill="url(#futur-day-tower)" stroke="#829fbe" stroke-width="1.05"/>
+      <path d="M21-206l19 18v31l15 16V0H27v-130L14-149v-40z" fill="url(#futur-day-tower-side)"/>
+      <path d="M-44-125h57V-7h-57zm11-52h36v29h-36zm68 53h12v115H35z" fill="url(#futur-day-windows)" opacity=".71"/>
+      <path d="M-55-134l18-15v-36l23-21h35m-58 57h51l13 17h28m-92-53h77" fill="none" stroke="#8ca9d4" stroke-width="1.33" opacity=".83"/>
+      <path d="M-50-119h68m-68 8h68M-17-201h32m-29-7v-17m29 17v-17m-24 11h18" fill="none" stroke="#00a8d6" stroke-width=".97" opacity=".65"/>
+      <path d="M22-129v107m-44-118h25m-36-22h24" fill="none" stroke="url(#futur-day-spire-light)" stroke-width="1.14"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#futur-day-sky)"/>
+  <g clip-path="url(#futur-day-field-clip)">
+    <!-- Ciel clair et brume d’horizon -->
+    <ellipse cx="796" cy="477" rx="630" ry="350" fill="url(#futur-day-violet-haze)" opacity=".19"/>
+    <ellipse cx="154" cy="276" rx="252" ry="213" fill="url(#futur-day-cyan-haze)" opacity=".47"/>
+    <ellipse cx="1379" cy="236" rx="257" ry="229" fill="url(#futur-day-violet-haze)" opacity=".43"/>
+    <ellipse cx="154" cy="669" rx="380" ry="155" fill="url(#futur-day-violet-haze)" opacity=".66"/>
+    <ellipse cx="1456" cy="660" rx="398" ry="173" fill="url(#futur-day-cyan-haze)" opacity=".58"/>
+    <path d="M24 610c253-18 515 34 775 28 247-6 526-48 778-28v121H24z" fill="url(#futur-day-atmosphere)" opacity=".48"/>
+    <rect width="1600" height="900" fill="url(#futur-day-vignette)"/>
+    <g fill="#5e85b8" opacity=".18">
+      <circle cx="335" cy="97" r="1.03"/><circle cx="414" cy="174" r=".89"/>
+      <circle cx="536" cy="120" r=".94"/><circle cx="659" cy="153" r=".85"/>
+      <circle cx="778" cy="94" r=".94"/><circle cx="896" cy="176" r=".76"/>
+      <circle cx="1009" cy="123" r="1.09"/><circle cx="1092" cy="196" r=".85"/>
+      <circle cx="1199" cy="105" r=".96"/><circle cx="1507" cy="122" r="1.02"/>
+      <circle cx="471" cy="305" r=".76"/><circle cx="601" cy="254" r=".84"/>
+      <circle cx="738" cy="359" r=".73"/><circle cx="883" cy="297" r=".86"/>
+      <circle cx="1011" cy="418" r=".77"/><circle cx="1158" cy="339" r=".82"/>
+      <circle cx="541" cy="498" r=".69"/><circle cx="839" cy="536" r=".69"/>
+    </g>
+    <g fill="#3b5bdb" opacity=".33">
+      <circle cx="310" cy="265" r="1.14"/><circle cx="326" cy="391" r=".82"/>
+      <circle cx="77" cy="391" r="1.07"/><circle cx="139" cy="373" r=".83"/>
+      <circle cx="292" cy="452" r=".8"/><circle cx="1200" cy="261" r=".82"/>
+      <circle cx="1257" cy="318" r="1.08"/><circle cx="1493" cy="318" r=".96"/>
+      <circle cx="1519" cy="274" r=".88"/><circle cx="1234" cy="471" r=".87"/>
+    </g>
+
+    <!-- Planète pâle et anneau -->
+    <g transform="translate(1329 199)">
+      <circle r="178" fill="url(#futur-day-violet-haze)" opacity=".51"/>
+      <circle r="115" fill="url(#futur-day-cyan-haze)" opacity=".36"/>
+      <g transform="rotate(-24)">
+        <ellipse rx="151" ry="32" fill="none" stroke="#8aa5d4" stroke-width="3.4" opacity=".21"/>
+        <ellipse rx="144" ry="27" fill="none" stroke="url(#futur-day-planet-ring)" stroke-width="1.8"/>
+        <ellipse rx="134" ry="23" fill="none" stroke="#819dca" stroke-width="1" opacity=".4"/>
+      </g>
+      <circle r="78" fill="url(#futur-day-planet-surface)"/>
+      <g clip-path="url(#futur-day-planet-clip)">
+        <path d="M-88-34c36 4 62-15 102-19 28-3 50 4 72 11v12c-24-6-49-10-74-6-35 5-66 23-100 15zm4 27c47 7 78-20 116-18 19 1 36 5 54 10v8C65-11 46-14 28-12-7-9-40 13-85 6zm0 32c35 10 77-14 109-13 21 0 40 3 62 12v9c-26-9-46-11-66-8-35 6-73 24-105 13z" fill="#88a6ce" opacity=".22"/>
+        <path d="M-82 44c34 6 61-15 103-14 26 0 49 6 65 13v10c-20-7-40-10-65-8-34 3-68 22-106 13zM-76-47c27 1 46-14 68-17 32-6 61-2 84 7" fill="#f2f6fb" opacity=".61"/>
+        <path d="M-77-24c43 7 64-17 104-17 18 0 34 1 47 6m-152 46C-33 18-3-8 26-5c19 1 32 5 48 9m-141 39c36 3 54-11 82-11 24 0 40 4 56 10" fill="none" stroke="#fcfdff" stroke-width=".75" opacity=".64"/>
+      </g>
+      <circle r="77.5" fill="none" stroke="url(#futur-day-planet-limb)" stroke-width="1.22"/>
+      <g transform="rotate(-24)" fill="none" stroke-linecap="round">
+        <path d="M-151 0a151 32 0 0 0 302 0" stroke="#8aa5d4" stroke-width="3.4" opacity=".24"/>
+        <path d="M-144 0a144 27 0 0 0 288 0" stroke="url(#futur-day-planet-ring)" stroke-width="1.92"/>
+        <path d="M-134 0a134 23 0 0 0 268 0" stroke="#819dca" stroke-width=".92" opacity=".55"/>
+        <path d="M-126 11c24 9 57 14 102 15m50-1c38-2 75-7 96-14" stroke="#fcfdff" stroke-width=".68" opacity=".78"/>
+      </g>
+    </g>
+    <g class="futur-day-flight" opacity=".7">
+      <use href="#futur-day-drone" transform="translate(366 322) rotate(-8) scale(.59)"/>
+      <use href="#futur-day-drone" transform="translate(1189 374) rotate(-5) scale(.68)"/>
+    </g>
+    <g class="futur-day-flight futur-day-flight-late" opacity=".56">
+      <use href="#futur-day-drone" transform="translate(282 412) rotate(-6) scale(.43)"/>
+      <use href="#futur-day-drone" transform="translate(1491 349) rotate(8) scale(-.51 .51)"/>
+    </g>
+
+    <!-- Ville de verre et de chrome -->
+    <use href="#futur-day-distant-city" fill="#bfd1e5" stroke="#7697c0" stroke-width=".76" stroke-opacity=".38" opacity=".69"/>
+    <use href="#futur-day-distant-city" transform="translate(1600 9) scale(-1.01 .986)" fill="#b8cfe2" stroke="#6da2c1" stroke-width=".73" stroke-opacity=".34" opacity=".66"/>
+    <use href="#futur-day-stepped-tower" transform="translate(70 711) scale(.83 .98)"/>
+    <use href="#futur-day-needle-tower" transform="translate(121 713) scale(.95 1.02)"/>
+    <use href="#futur-day-stepped-tower" transform="translate(217 722) scale(.86 .84)"/>
+    <use href="#futur-day-needle-tower" transform="translate(289 721) scale(.62 .61)" opacity=".88"/>
+    <use href="#futur-day-stepped-tower" transform="translate(374 724) scale(.6 .52)" opacity=".69"/>
+    <use href="#futur-day-stepped-tower" transform="translate(1518 718) scale(-.94 1.15)"/>
+    <use href="#futur-day-needle-tower" transform="translate(1450 717) scale(-.91 1.09)"/>
+    <use href="#futur-day-stepped-tower" transform="translate(1359 725) scale(-.88 .83)"/>
+    <use href="#futur-day-needle-tower" transform="translate(1289 722) scale(-.65 .62)" opacity=".9"/>
+    <use href="#futur-day-stepped-tower" transform="translate(1208 725) scale(-.56 .47)" opacity=".65"/>
+    <path d="M40 648h238l17 10h62v14h-72l-16-9H40zm1520-16h-210l-17 11h-73v13h86l16-9h198z" fill="#dfebf5" stroke="#7c9cbc" stroke-width=".92" stroke-opacity=".74"/>
+    <path d="M43 651h233l16 9h61m1205-25h-207l-17 11h-71" fill="none" stroke="#00a8d6" stroke-width="1.01" opacity=".66"/>
+    <path d="M46 658h221m-15 31h79m51-5h44m737 5h59m50-3h71m52 1h153" fill="none" stroke="#3b5bdb" stroke-width="2.02" stroke-dasharray="4 5.8" opacity=".44"/>
+    <g class="futur-day-light futur-day-light-late" opacity=".71" fill="#00a8d6">
+      <rect x="107" y="480" width="5" height="2"/><rect x="130" y="518" width="2" height="12"/>
+      <rect x="207" y="580" width="3" height="9"/><rect x="303" y="633" width="4" height="2"/>
+      <rect x="1471" y="452" width="4" height="2"/><rect x="1432" y="515" width="2" height="13"/>
+      <rect x="1361" y="589" width="4" height="2"/><rect x="1301" y="642" width="4" height="2"/>
+    </g>
+    <path d="M24 706H1576V900H24z" fill="url(#futur-day-floor)"/>
+    <path d="M24 709c326-2 487-8 776-8s450 6 776 8" fill="none" stroke="url(#futur-day-horizon-ink)" stroke-width="1.18"/>
+    <ellipse cx="802" cy="735" rx="684" ry="57" fill="url(#futur-day-violet-haze)" opacity=".21"/>
+
+    <!-- Grille holographique en perspective -->
+    <g class="futur-day-grid-breathe" opacity=".73" fill="none" stroke="url(#futur-day-grid-ink)" stroke-width=".94">
+      <path d="M800 691-730 900m1530-209L-340 900m1140-209L-42 900m842-209L178 900m622-209L337 900m463-209L455 900m345-209L548 900m252-209L626 900m174-209L691 900m109-209L749 900m51-209v209m0-209 51 209m-51-209 109 209m-109-209 174 209m-174-209 252 209m-252-209 345 209m-345-209 463 209m-463-209 622 209m-622-209 842 209m-842-209 1140 209m-1140-209 1530 209"/>
+      <path d="M22 712h1556M22 719h1556M22 728h1556M22 740h1556M22 756h1556M22 778h1556M22 807h1556M22 845h1556M22 896h1556"/>
+    </g>
+    <path d="M37 778h136m38 29h150m-123 38h131m932-67h194m-235 29h114m-57 38h164" fill="none" stroke="#00a8d6" stroke-width="1.06" opacity=".47"/>
+
+    <!-- Cadrans, hexagones et panneaux de données -->
+    <use href="#futur-day-hud" transform="translate(169 196)"/>
+    <path d="M61 254H40v74h62l12 12h87l20 20h76m-39-207 27-27h55m-54 53h51l20 20h38" fill="none" stroke="#00a8d6" stroke-width=".85" opacity=".52"/>
+    <use href="#futur-day-hex" transform="translate(303 159) scale(.78)" opacity=".87"/>
+    <use href="#futur-day-hex" transform="translate(349 193) scale(.54)" opacity=".65"/>
+    <use href="#futur-day-hex" transform="translate(314 359) scale(.65)" opacity=".7"/>
+    <use href="#futur-day-meter" transform="translate(82 335) scale(.94)" opacity=".76"/>
+
+    <use href="#futur-day-hud" transform="translate(1438 449) scale(.66)" opacity=".81"/>
+    <path d="M1513 403h47v106h-61l-27 27h-89m-22-104h-36l-21-21h-50m115 76-23 23h-58" fill="none" stroke="#3b5bdb" stroke-width=".86" opacity=".56"/>
+    <use href="#futur-day-hex" transform="translate(1321 387) scale(.79)" opacity=".86"/>
+    <use href="#futur-day-hex" transform="translate(1270 402) scale(.59)" opacity=".7"/>
+    <use href="#futur-day-meter" transform="translate(1360 532) scale(.87)" opacity=".74"/>
+
+    <use href="#futur-day-data-panel" transform="translate(49 716)"/>
+    <use href="#futur-day-data-panel" transform="translate(1354 717)"/>
+    <path d="M241 782h54l15-15h52m991 16h-58l-15-15h-44" fill="none" stroke="#00a8d6" stroke-width=".87" opacity=".53"/>
+    <use href="#futur-day-meter" transform="translate(304 800) scale(.74)" opacity=".7"/>
+    <use href="#futur-day-meter" transform="translate(1204 801) scale(.74)" opacity=".7"/>
+
+    <g class="futur-day-drift" color="#00a8d6" opacity=".62">
+      <use href="#futur-day-particle" transform="translate(64 112) scale(.79)"/>
+      <use href="#futur-day-particle" transform="translate(281 82) scale(.61)"/>
+      <use href="#futur-day-particle" transform="translate(274 290) scale(.72)"/>
+      <use href="#futur-day-particle" transform="translate(109 402) scale(.65)"/>
+      <use href="#futur-day-particle" transform="translate(331 495) scale(.63)"/>
+      <use href="#futur-day-particle" transform="translate(265 744) scale(.78)"/>
+      <use href="#futur-day-particle" transform="translate(1238 121) scale(.79)"/>
+      <use href="#futur-day-particle" transform="translate(1496 243) scale(.72)"/>
+      <use href="#futur-day-particle" transform="translate(1265 349) scale(.64)"/>
+      <use href="#futur-day-particle" transform="translate(1526 489) scale(.83)"/>
+      <use href="#futur-day-particle" transform="translate(1231 745) scale(.74)"/>
+    </g>
+    <g class="futur-day-drift futur-day-drift-late" color="#3b5bdb" opacity=".63">
+      <use href="#futur-day-particle" transform="translate(104 83) scale(.55)"/>
+      <use href="#futur-day-particle" transform="translate(359 145) scale(.69)"/>
+      <use href="#futur-day-particle" transform="translate(56 279) scale(.71)"/>
+      <use href="#futur-day-particle" transform="translate(240 432) scale(.55)"/>
+      <use href="#futur-day-particle" transform="translate(150 680) scale(.8)"/>
+      <use href="#futur-day-particle" transform="translate(446 752) scale(.57)"/>
+      <use href="#futur-day-particle" transform="translate(1456 102) scale(.7)"/>
+      <use href="#futur-day-particle" transform="translate(1421 296) scale(.65)"/>
+      <use href="#futur-day-particle" transform="translate(1530 575) scale(.68)"/>
+      <use href="#futur-day-particle" transform="translate(1188 636) scale(.56)"/>
+      <use href="#futur-day-particle" transform="translate(1330 825) scale(.82)"/>
+    </g>
+  </g>
+
+  <!-- Liseré à coins biseautés -->
+  <path d="M43 23h1514l20 20v814l-20 20H43l-20-20V43z" fill="none" stroke="url(#futur-day-frame-ink)" stroke-width="1.39"/>
+  <path d="M46 32h266l12 12h154m644 0h154l12-12h266l14 14v101m0 606v101l-14 14h-266l-12-12h-154m-644 0H324l-12 12H46l-14-14V753m0-606V46z" fill="none" stroke="#3b5bdb" stroke-width=".83" opacity=".44"/>
+  <path d="M23 93V43l20-20h76m1362 0h76l20 20v50M23 807v50l20 20h76m1362 0h76l20-20v-50" fill="none" stroke="#00a8d6" stroke-width="2.28" opacity=".75"/>
+  <path d="M14 348v204m1572-204v204M673 24h254m-254 852h254" fill="none" stroke="#3b5bdb" stroke-width="1.53" stroke-dasharray="1 6.7" opacity=".49"/>
+  <path d="M46 43h58l8 8H46zm1508 0h-58l-8 8h66zM46 857h58l8-8H46zm1508 0h-58l-8-8h66z" fill="url(#futur-day-stripes)" opacity=".72"/>
+  <path d="M762 23h26l5 5h14l5-5h26m-76 854h26l5-5h14l5 5h26" fill="none" stroke="#00a8d6" stroke-width="1.11" opacity=".72"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphMzFiZjQ0YS0wNjRmLTQ3YWUtOTUyMi1iZjIyYWY5OWRhZDIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaN4WFCJ6hT9HFIsXBDy1XC4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphMTkwMGY5Mi05ZjA2LTQ1NDMtYWU1MC05ZmVhNjJjMzEwNjBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoCsRvVpVpnhwjsvK2o7s2uQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgguvoBBOs6pLCklkuL9cqibGJnrQe1LAmz034g1iOBQdSkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPJ8ZnkzUjpR7b4/ASs4MnwAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYID362KuchF8MwosxzmoEQ/xrdvvLlEb6Ywtk6yZ7UqV2ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GXTpZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmEzMWJmNDRhLTA2NGYtNDdhZS05NTIyLWJmMjJhZjk5ZGFkMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjkzYmFjZjU5LTBlOWEtNDliMy1hNDRjLWI3MDAwNmM5MDYyOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC6+gEE6zqksKSWS4v1yqJsYmetB7UsCbPTfiDWI4FB1KJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgggDug7Z09IIevC7uxCkmemEy42ZDDkPVdBV6RfK/rR4KiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggSUp75l0R/YsuYp0e+BJDor16LNfp5FdMdOKuc1GCElx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOdQzvy7n3ztHUuV71V6O9EVvKdisvqWjS6PamfZt4J9iTy2YA9MSObsbqf7crKQJVBF79rFr3/Se6LZkMSHIY4=</c2pa:manifest></metadata></svg>

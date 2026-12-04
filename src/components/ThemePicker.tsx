@@ -48,7 +48,18 @@ export function ThemePicker() {
             {th.grand ? (
               // Grande collection : mini-scène représentative (avec les teintes claire et sombre en pastilles)
               <div className="theme-preview grand" aria-hidden="true">
-                <div className="tp-scene" dangerouslySetInnerHTML={{ __html: uniqueIds(th.grand.thumb, `th-${th.id}`) }} />
+                <div
+                  className="tp-scene"
+                  dangerouslySetInnerHTML={{
+                    // Si le thème a une illustration de fond, on l'utilise comme vignette (telle quelle, sans uniqueIds
+                    // qui casserait ses <use href>) ; sinon la mini-scène dessinée.
+                    __html: th.grand.sceneArt?.dark
+                      ? th.grand.sceneArt.dark.replace(/<svg\b[^>]*>/, (tag) =>
+                          tag.replace(/\s(?:width|height|preserveAspectRatio)="[^"]*"/g, '').replace(/<svg\b/, '<svg preserveAspectRatio="xMidYMid slice"'),
+                        )
+                      : uniqueIds(th.grand.thumb, `th-${th.id}`),
+                  }}
+                />
                 <span className="tp-swatches">
                   <i style={{ background: th.light.bg, borderColor: th.light.accent }} />
                   <i style={{ background: th.dark.bg, borderColor: th.dark.accent }} />

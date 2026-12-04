@@ -8,6 +8,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Composer } from '../components/Composer';
 import { conversationExportItems } from '../components/exportItems';
 import { Icon } from '../components/Icon';
+import { MusicButton } from '../components/MusicButton';
 import { MessageItem } from '../components/MessageItem';
 import { OllamaStatus } from '../components/OllamaStatus';
 import { CATEGORY_COLOR, ModelPicker } from '../components/ModelPicker';
@@ -144,6 +145,7 @@ export function ChatView() {
               <Icon name="download" />
             </MenuButton>
           )}
+          <MusicButton />
           <button className={`icon-btn ${s.paramsOpen ? 'active' : ''}`} title={`${t('Paramètres de génération')} (${modKey}+⇧+P)`} onClick={() => s.set({ paramsOpen: !s.paramsOpen })}>
             <Icon name="sliders" />
           </button>

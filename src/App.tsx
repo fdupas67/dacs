@@ -9,6 +9,7 @@ import { tr } from './i18n';
 import { applyTheme } from './lib/themes';
 import { copyText } from './lib/util';
 import { ThemeDecor } from './components/ThemeDecor';
+import { ThemeMusic } from './components/ThemeMusic';
 import { clampChatWidth } from './store/defaults';
 import { stopGeneration } from './store/engine';
 import { FIRST_LAUNCH, hydrate, useStore } from './store/store';
@@ -197,6 +198,7 @@ export default function App() {
       <Sidebar />
       <main className="main">
         <ThemeDecor />
+        <ThemeMusic />
         {!loaded ? null : view === 'chat' ? <ChatView /> : view === 'image' ? <ImageView /> : view === 'video' ? <VideoView /> : view === 'studio' ? <PromptStudioView /> : view === 'skills' ? <SkillsView /> : view === 'compare' ? <CompareView /> : view === 'help' ? <HelpView /> : <SettingsView />}
       </main>
       {loaded && wizardOpen && <SetupWizard />}

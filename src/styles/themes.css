@@ -320,6 +320,12 @@ html[data-decor-on][data-decor-rivets] :is(.composer, .card, .msg.assistant .msg
   text-align: left;
   color: var(--text);
   font: inherit;
+  /* Perf : le navigateur saute le rendu (layout + paint) des cartes hors écran
+     tant qu'on n'y défile pas. Allège fortement le panneau quand il y a beaucoup
+     de thèmes, sans rien changer aux thèmes eux-memes. La taille réservée evite
+     tout saut de scroll. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 140px;
 }
 .theme-card:hover {
   border-color: var(--border-strong);

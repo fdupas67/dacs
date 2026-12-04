@@ -1,0 +1,289 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="elv-title elv-desc">
+  <title id="elv-title">Forêt elfique au clair de lune</title>
+  <desc id="elv-desc">Des branches en arche et des arbres élancés encadrent une clairière nocturne. Un croissant argenté et quelques étoiles dominent une brume vert sauge.</desc>
+  <style>
+    #elv-mist-near { animation: elv-drift-near 30s ease-in-out infinite alternate; }
+    #elv-mist-far { animation: elv-drift-far 36s ease-in-out infinite alternate; }
+    .elv-twinkle { animation: elv-twinkle 8s ease-in-out infinite alternate; }
+    .elv-twinkle-delayed { animation-delay: -4s; }
+    @keyframes elv-drift-near { from { transform: translateX(-10px); } to { transform: translateX(13px); } }
+    @keyframes elv-drift-far { from { transform: translateX(16px); } to { transform: translateX(-16px); } }
+    @keyframes elv-twinkle { from { opacity: .45; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      #elv-mist-near, #elv-mist-far, .elv-twinkle { animation: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="elv-sky" x2="0" y2="1">
+      <stop stop-color="#0a191e"/>
+      <stop offset=".55" stop-color="#071518"/>
+      <stop offset="1" stop-color="#122b27"/>
+    </linearGradient>
+    <radialGradient id="elv-edge" cx=".5" cy=".39" r=".69">
+      <stop offset=".26" stop-color="#050d14" stop-opacity=".32"/>
+      <stop offset=".68" stop-color="#0d1e22" stop-opacity="0"/>
+      <stop offset="1" stop-color="#03080e" stop-opacity=".55"/>
+    </radialGradient>
+    <radialGradient id="elv-halo">
+      <stop stop-color="#aabdb0" stop-opacity=".17"/>
+      <stop offset=".44" stop-color="#849f9c" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#74948f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="elv-moonlight" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#eef1d7"/>
+      <stop offset="1" stop-color="#b5cdbb"/>
+    </linearGradient>
+    <linearGradient id="elv-wood" x1="0" y1="0" x2="1" y2=".16">
+      <stop stop-color="#142e2b"/>
+      <stop offset=".65" stop-color="#23433a"/>
+      <stop offset="1" stop-color="#35554a"/>
+    </linearGradient>
+    <linearGradient id="elv-fog-far" x2="0" y2="1">
+      <stop stop-color="#a2baab" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#a2baab" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#8fa89a" stop-opacity=".02"/>
+    </linearGradient>
+    <linearGradient id="elv-fog-near" x2="0" y2="1">
+      <stop stop-color="#b7cbba" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#b7cbba" stop-opacity=".26"/>
+      <stop offset=".72" stop-color="#90ad9b" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#6e9785" stop-opacity=".06"/>
+    </linearGradient>
+    <radialGradient id="elv-fog-glow">
+      <stop stop-color="#b5cdbb" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#b5cdbb" stop-opacity="0"/>
+    </radialGradient>
+    <g id="elv-leaf">
+      <path d="M0 0C12-11 25-11 40 0 25 9 11 9 0 0Z"/>
+      <path d="M1 0Q15 -1 31 0" fill="none" stroke="#d2dac0" stroke-opacity=".3" stroke-width="1"/>
+    </g>
+    <path id="elv-star" d="M0-8Q1-1 7 0 1 1 0 8-1 1-7 0-1-1 0-8Z"/>
+    <g id="elv-distant-trees">
+      <path d="M29 856Q51 493 39 44L51 47Q61 444 47 856Z M76 852Q96 499 102 10L115 5Q114 488 95 856Z M149 857Q170 517 171 0L180 0Q191 451 166 857Z M207 862Q216 654 219 9L226 9Q222 662 222 859Z M251 842Q261 604 259 86L266 69Q272 437 265 842Z M299 824Q317 567 305 175L312 167Q326 486 312 823Z M345 827Q345 573 353 267L359 250Q355 570 357 828Z" fill="#41635a" opacity=".37"/>
+      <path d="M107 414Q133 342 153 298 M175 482Q150 410 127 380 M220 388Q243 322 257 289 M265 475Q287 424 302 410 M313 651Q335 582 354 557" fill="none" stroke="#486b5e" stroke-width="2.7" opacity=".33"/>
+    </g>
+    <g id="elv-frame-side">
+      <path d="M0 0H300Q233 31 178 83 78 125 36 214L0 310Z" fill="#112923" opacity=".84"/>
+      <path d="M13 902Q32 759 36 602 36 471 44 367 51 210 19 0H41Q78 126 73 247 64 400 65 577 64 766 88 902Z" fill="#112a25"/>
+      <path d="M42 900Q87 740 91 603 98 483 97 420 97 313 107 206 108 131 81 0H113Q135 87 135 175 130 308 120 420 120 528 113 652 111 790 146 900Z" fill="url(#elv-wood)"/>
+      <path d="M148 900Q155 767 154 661 164 544 174 424 179 320 175 226L187 198Q194 375 186 447 171 632 179 761L191 900Z" fill="#223c34"/>
+      <path d="M76 900Q104 757 103 623 109 523 111 439 107 333 123 234" fill="none" stroke="#5d7966" stroke-width="2" opacity=".43"/>
+      <path d="M166 852Q158 716 169 608 180 500 183 412" fill="none" stroke="#668675" stroke-width="1.4" opacity=".36"/>
+      <path d="M98 485C143 374 183 289 271 213 371 129 524 55 695 29 735 22 779 17 817 9 774 24 740 32 696 38 541 68 393 138 285 224 218 279 153 368 112 478Z" fill="#405d4d"/>
+      <path d="M98 371Q79 291 64 226 52 170 25 119 M117 246Q148 195 202 145 228 121 275 103 M177 516Q211 415 226 395 246 367 277 343" fill="none" stroke="#375548" stroke-width="5" stroke-linecap="round"/>
+      <path d="M115 443Q148 363 199 302 260 230 359 165 478 89 605 55" fill="none" stroke="#a1b697" stroke-width="1.4" opacity=".52"/>
+      <path d="M50 0Q94 64 116 169 M94 146Q161 68 243 50 315 29 388 10 M229 153Q331 80 407 60 508 29 568 12" fill="none" stroke="#344f42" stroke-width="4.5" stroke-linecap="round"/>
+      <g>
+        <path d="M114 426 Q170 372 248 338" fill="none" stroke="#729180" stroke-width="1.8" opacity=".75"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(156 384) rotate(-80) scale(0.78)" fill="#66816d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(172 374) rotate(15) scale(0.78)" fill="#4c6d5d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(190 363) rotate(-83) scale(0.78)" fill="#adbc9c"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(209 353) rotate(13) scale(0.70)" fill="#789681"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(230 345) rotate(-66) scale(0.68)" fill="#95ab8a"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(248 338) rotate(-27) scale(0.57)" fill="#819c7c"/>
+      </g>
+      <g>
+        <path d="M142 363 Q160 282 215 234" fill="none" stroke="#729180" stroke-width="1.8" opacity=".75"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(159 306) rotate(-125) scale(0.82)" fill="#819c7c"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(169 286) rotate(-19) scale(0.85)" fill="#5e806b"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(183 268) rotate(-118) scale(0.85)" fill="#66816d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(199 250) rotate(1) scale(0.75)" fill="#4c6d5d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(215 234) rotate(-42) scale(0.65)" fill="#adbc9c"/>
+      </g>
+      <g>
+        <path d="M177 321 Q235 262 284 260 Q325 261 350 239" fill="none" stroke="#729180" stroke-width="1.8" opacity=".75"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(228 273) rotate(-84) scale(0.85)" fill="#789681"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(246 266) rotate(26) scale(0.85)" fill="#95ab8a"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(265 262) rotate(-72) scale(0.95)" fill="#819c7c"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(287 260) rotate(26) scale(0.80)" fill="#5e806b"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(306 258) rotate(-69) scale(0.72)" fill="#66816d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(328 251) rotate(16) scale(0.68)" fill="#4c6d5d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(350 239) rotate(-22) scale(0.57)" fill="#adbc9c"/>
+      </g>
+      <g>
+        <path d="M232 258 Q244 177 310 136" fill="none" stroke="#729180" stroke-width="1.8" opacity=".75"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(247 206) rotate(-143) scale(0.80)" fill="#4c6d5d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(258 187) rotate(-32) scale(0.82)" fill="#adbc9c"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(274 165) rotate(-108) scale(0.88)" fill="#789681"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(291 151) rotate(-15) scale(0.80)" fill="#95ab8a"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(310 136) rotate(-36) scale(0.70)" fill="#819c7c"/>
+      </g>
+      <g>
+        <path d="M293 207 Q350 190 400 174 Q437 158 468 127" fill="none" stroke="#729180" stroke-width="1.8" opacity=".75"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(332 196) rotate(-77) scale(0.82)" fill="#5e806b"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(348 191) rotate(28) scale(0.90)" fill="#66816d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(371 184) rotate(-76) scale(0.85)" fill="#4c6d5d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(390 177) rotate(25) scale(0.85)" fill="#adbc9c"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(413 169) rotate(-77) scale(0.85)" fill="#789681"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(435 153) rotate(5) scale(0.72)" fill="#95ab8a"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(450 143) rotate(-71) scale(0.65)" fill="#819c7c"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(468 127) rotate(-37) scale(0.63)" fill="#5e806b"/>
+      </g>
+      <g>
+        <path d="M358 154 Q375 98 445 70" fill="none" stroke="#729180" stroke-width="1.8" opacity=".75"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(375 111) rotate(-135) scale(0.88)" fill="#95ab8a"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(391 96) rotate(-30) scale(0.82)" fill="#819c7c"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(407 85) rotate(-104) scale(0.80)" fill="#5e806b"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(424 78) rotate(-9) scale(0.68)" fill="#66816d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(444 70) rotate(-27) scale(0.63)" fill="#4c6d5d"/>
+      </g>
+      <g>
+        <path d="M419 123 Q478 125 530 102 Q563 92 593 66" fill="none" stroke="#729180" stroke-width="1.8" opacity=".75"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(451 122) rotate(-56) scale(0.78)" fill="#adbc9c"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(473 119) rotate(29) scale(0.78)" fill="#789681"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(492 114) rotate(-69) scale(0.90)" fill="#95ab8a"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(511 109) rotate(19) scale(0.72)" fill="#819c7c"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(533 101) rotate(-66) scale(0.85)" fill="#5e806b"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(552 93) rotate(20) scale(0.72)" fill="#66816d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(574 80) rotate(-66) scale(0.68)" fill="#4c6d5d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(593 66) rotate(-39) scale(0.65)" fill="#adbc9c"/>
+      </g>
+      <g>
+        <path d="M488 91 Q522 41 586 35" fill="none" stroke="#729180" stroke-width="1.8" opacity=".75"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(519 55) rotate(-108) scale(0.82)" fill="#66816d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(534 47) rotate(-27) scale(0.78)" fill="#4c6d5d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(553 41) rotate(-84) scale(0.75)" fill="#adbc9c"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(570 38) rotate(18) scale(0.68)" fill="#789681"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(585 35) rotate(-25) scale(0.60)" fill="#95ab8a"/>
+      </g>
+      <g>
+        <path d="M555 66 Q611 69 671 52 Q708 42 742 21" fill="none" stroke="#729180" stroke-width="1.8" opacity=".75"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(585 66) rotate(-56) scale(0.78)" fill="#819c7c"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(607 64) rotate(22) scale(0.75)" fill="#5e806b"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(626 61) rotate(-64) scale(0.82)" fill="#66816d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(651 57) rotate(23) scale(0.70)" fill="#4c6d5d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(673 51) rotate(-67) scale(0.78)" fill="#adbc9c"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(693 45) rotate(6) scale(0.70)" fill="#789681"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(717 34) rotate(-59) scale(0.65)" fill="#95ab8a"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(742 21) rotate(-33) scale(0.60)" fill="#819c7c"/>
+      </g>
+      <g>
+        <path d="M630 45 Q659 19 697 8" fill="none" stroke="#729180" stroke-width="1.8" opacity=".75"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(654 28) rotate(-97) scale(0.65)" fill="#789681"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(673 17) rotate(-20) scale(0.65)" fill="#95ab8a"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(696 8) rotate(-36) scale(0.60)" fill="#819c7c"/>
+      </g>
+      <g>
+        <path d="M75 350 Q54 263 24 212" fill="none" stroke="#729180" stroke-width="1.8" opacity=".75"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(59 296) rotate(-149) scale(0.75)" fill="#4c6d5d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(48 268) rotate(-60) scale(0.75)" fill="#adbc9c"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(39 244) rotate(-154) scale(0.68)" fill="#789681"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(24 212) rotate(-119) scale(0.65)" fill="#95ab8a"/>
+      </g>
+      <g>
+        <path d="M104 284 Q123 229 120 178 Q119 151 139 112" fill="none" stroke="#729180" stroke-width="1.8" opacity=".75"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(121 225) rotate(-20) scale(0.72)" fill="#5e806b"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(121 206) rotate(-144) scale(0.78)" fill="#66816d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(120 177) rotate(-25) scale(0.82)" fill="#4c6d5d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(123 154) rotate(-140) scale(0.72)" fill="#adbc9c"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(130 133) rotate(-34) scale(0.65)" fill="#789681"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(139 112) rotate(-53) scale(0.60)" fill="#95ab8a"/>
+      </g>
+      <g>
+        <path d="M64 224 Q63 166 36 121" fill="none" stroke="#729180" stroke-width="1.8" opacity=".75"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(61 186) rotate(-153) scale(0.72)" fill="#95ab8a"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(56 166) rotate(-51) scale(0.70)" fill="#819c7c"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(45 142) rotate(-151) scale(0.68)" fill="#5e806b"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(36 121) rotate(-111) scale(0.60)" fill="#66816d"/>
+      </g>
+      <g>
+        <path d="M102 183 Q142 155 170 105 Q183 84 209 66" fill="none" stroke="#729180" stroke-width="1.8" opacity=".75"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(143 145) rotate(-86) scale(0.80)" fill="#adbc9c"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(155 127) rotate(2) scale(0.80)" fill="#789681"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(170 106) rotate(-95) scale(0.75)" fill="#95ab8a"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(184 85) rotate(-8) scale(0.75)" fill="#819c7c"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(209 66) rotate(-34) scale(0.68)" fill="#5e806b"/>
+      </g>
+      <g>
+        <path d="M202 196 Q195 136 213 104 Q232 71 273 51" fill="none" stroke="#729180" stroke-width="1.8" opacity=".75"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(204 148) rotate(-145) scale(0.75)" fill="#66816d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(213 105) rotate(-21) scale(0.75)" fill="#4c6d5d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(223 88) rotate(-113) scale(0.78)" fill="#adbc9c"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(241 72) rotate(-13) scale(0.72)" fill="#789681"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(256 60) rotate(-78) scale(0.70)" fill="#95ab8a"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(273 51) rotate(-25) scale(0.68)" fill="#819c7c"/>
+      </g>
+      <g>
+        <path d="M274 126 Q293 70 355 42" fill="none" stroke="#729180" stroke-width="1.8" opacity=".75"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(298 83) rotate(-125) scale(0.85)" fill="#819c7c"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(314 68) rotate(0) scale(0.78)" fill="#5e806b"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(334 53) rotate(-86) scale(0.80)" fill="#66816d"/>
+        <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(354 42) rotate(-30) scale(0.63)" fill="#4c6d5d"/>
+      </g>
+    </g>
+    <g id="elv-fern">
+      <path d="M0 0Q16-55 67-111" fill="none" stroke="#6f9380" stroke-width="2"/>
+      <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(6 -20) rotate(-135) scale(.69)" fill="#527660"/>
+      <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(11 -28) rotate(6) scale(.62)" fill="#6b8c73"/>
+      <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(20 -45) rotate(-135) scale(.72)" fill="#65846d"/>
+      <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(24 -51) rotate(-7) scale(.62)" fill="#4f7566"/>
+      <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(32 -64) rotate(-118) scale(.64)" fill="#78957c"/>
+      <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(37 -72) rotate(-12) scale(.56)" fill="#638671"/>
+      <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(46 -85) rotate(-113) scale(.51)" fill="#78977e"/>
+      <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(51 -92) rotate(-16) scale(.48)" fill="#809d84"/>
+      <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(60 -103) rotate(-60) scale(.53)" fill="#a2b298"/>
+    </g>
+    <g id="elv-ground-side">
+      <path d="M0 759Q67 776 112 806 220 829 306 868 386 877 450 900H0Z" fill="#152c28"/>
+      <path d="M0 823Q84 797 165 850 224 841 323 887L382 900H0Z" fill="#0b1c1b"/>
+      <path d="M9 898Q34 853 54 810 M47 900Q48 836 30 813 M95 891Q119 851 140 842 M207 898Q190 861 172 851 M294 900Q318 866 338 865" fill="none" stroke="#3b6050" stroke-width="2.3" stroke-linecap="round"/>
+      <use href="#elv-fern" xlink:href="#elv-fern" transform="translate(37 860) rotate(-27) scale(.88)"/>
+      <use href="#elv-fern" xlink:href="#elv-fern" transform="translate(84 884) rotate(15) scale(.82)"/>
+      <use href="#elv-fern" xlink:href="#elv-fern" transform="translate(164 900) rotate(-14) scale(.64)"/>
+      <use href="#elv-fern" xlink:href="#elv-fern" transform="translate(234 900) rotate(27) scale(.48)"/>
+      <use href="#elv-fern" xlink:href="#elv-fern" transform="translate(309 900) rotate(-23) scale(.35)" opacity=".73"/>
+    </g>
+  </defs>
+
+  <g id="elv-background">
+    <rect width="1600" height="900" fill="url(#elv-sky)"/>
+    <rect width="1600" height="900" fill="url(#elv-edge)"/>
+  </g>
+
+  <g id="elv-distant-forest">
+    <use href="#elv-distant-trees" xlink:href="#elv-distant-trees"/>
+    <use href="#elv-distant-trees" xlink:href="#elv-distant-trees" transform="translate(1600 15) scale(-1 1)"/>
+  </g>
+
+  <g id="elv-moon" transform="translate(-102 23)">
+    <ellipse cx="1218" cy="174" rx="135" ry="128" fill="url(#elv-halo)"/>
+    <path d="M1219 125A42 42 0 1 0 1256 182 38 38 0 0 1 1219 125Z" fill="url(#elv-moonlight)"/>
+    <path d="M1181 167a38 38 0 0 0 53 32" fill="none" stroke="#f0efd5" stroke-opacity=".48" stroke-width="1.1" stroke-linecap="round"/>
+  </g>
+
+  <g id="elv-stars" transform="translate(-102 23)" fill="#d3c18e">
+    <use href="#elv-star" xlink:href="#elv-star" transform="translate(1280 152) scale(.84)" class="elv-twinkle"/>
+    <use href="#elv-star" xlink:href="#elv-star" transform="translate(1159 122) scale(.53)" class="elv-twinkle elv-twinkle-delayed"/>
+    <use href="#elv-star" xlink:href="#elv-star" transform="translate(1270 220) scale(.48)" opacity=".72"/>
+    <circle cx="1236" cy="116" r="1.6" opacity=".65"/>
+    <circle cx="1153" cy="185" r="1.7" opacity=".7"/>
+    <circle cx="1299" cy="189" r="1.5" opacity=".55"/>
+    <circle cx="1190" cy="108" r="1.3" opacity=".5"/>
+  </g>
+
+  <g id="elv-canopy">
+    <use href="#elv-frame-side" xlink:href="#elv-frame-side"/>
+    <use href="#elv-frame-side" xlink:href="#elv-frame-side" transform="translate(1600 0) scale(-1 1)"/>
+    <path d="M721 31Q760 15 799 21 827 16 869 26" fill="none" stroke="#496655" stroke-width="2" opacity=".73"/>
+    <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(765 20) rotate(18) scale(.47)" fill="#749074"/>
+    <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(794 21) rotate(-29) scale(.53)" fill="#879e7f"/>
+    <use href="#elv-leaf" xlink:href="#elv-leaf" transform="translate(826 20) rotate(141) scale(.46)" fill="#66886f"/>
+  </g>
+
+  <g id="elv-mist">
+    <ellipse cx="800" cy="829" rx="710" ry="113" fill="url(#elv-fog-glow)"/>
+    <g id="elv-mist-far">
+      <path d="M-46 786C129 717 275 765 453 769 617 773 722 728 891 747 1098 768 1227 730 1427 747 1516 754 1602 767 1646 794L1646 880C1397 852 1265 879 1094 860 931 842 775 885 585 863 366 842 216 877-46 865Z" fill="url(#elv-fog-far)"/>
+      <path d="M-45 796C157 774 248 814 434 802 591 791 719 779 814 797 960 824 1107 782 1268 792 1419 802 1552 776 1646 811L1646 899H-45Z" fill="url(#elv-fog-far)" opacity=".65"/>
+    </g>
+    <g id="elv-mist-near">
+      <path d="M-48 834C106 805 241 846 397 828 587 806 693 835 852 817 1024 799 1154 833 1324 815 1436 803 1577 818 1648 844L1648 902H-48Z" fill="url(#elv-fog-near)"/>
+      <path d="M-48 868C122 840 232 879 380 865 499 854 599 857 694 866 813 877 884 844 1020 857 1121 869 1235 878 1345 863 1494 842 1540 864 1648 863L1648 903H-48Z" fill="url(#elv-fog-near)" opacity=".73"/>
+    </g>
+  </g>
+
+  <g id="elv-foreground">
+    <use href="#elv-ground-side" xlink:href="#elv-ground-side"/>
+    <use href="#elv-ground-side" xlink:href="#elv-ground-side" transform="translate(1600 0) scale(-1 1)"/>
+  </g>
+</svg>

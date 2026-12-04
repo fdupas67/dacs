@@ -7,6 +7,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/Icon';
+import { MusicButton } from '../components/MusicButton';
 import { Slider, Switch } from '../components/ui';
 import { GalleryPanel } from '../components/gallery/GalleryPanel';
 import { RefImagesPicker } from '../components/RefImagesPicker';
@@ -82,12 +83,9 @@ export function VideoView() {
       )}
       <Icon name="video" />
       <span className="header-title">{t('Génération de vidéos')}</span>
-      {providers.length > 0 && (
-        <>
-          <span className="header-spacer" />
-          <span className="muted small">{t('{n} vidéo(s) dans la galerie', { n: s.videos.length })}</span>
-        </>
-      )}
+      <span className="header-spacer" />
+      {providers.length > 0 && <span className="muted small">{t('{n} vidéo(s) dans la galerie', { n: s.videos.length })}</span>}
+      <MusicButton />
     </header>
   );
 

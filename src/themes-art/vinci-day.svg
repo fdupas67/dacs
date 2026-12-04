@@ -1,0 +1,600 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="vin-day-title vin-day-desc" overflow="hidden" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="vin-day-title">Feuillet d’études de la Renaissance, à la lumière du jour</title>
+  <desc id="vin-day-desc">Des études originales à la sanguine et à l’encre sépia bordent un parchemin clair. Une aile articulée, des rouages, un rameau, une main et une figure en appui décalé entourent une large réserve centrale.</desc>
+
+  <style>
+    .vin-day-warm-light { animation: vin-day-light-breathe 49s ease-in-out infinite alternate; }
+    .vin-day-dust-near { animation: vin-day-dust-drift 57s ease-in-out infinite alternate; }
+    .vin-day-dust-far { animation: vin-day-dust-drift 78s ease-in-out -19s infinite alternate-reverse; }
+
+    @keyframes vin-day-light-breathe {
+      from { opacity: .70; }
+      to { opacity: .89; }
+    }
+    @keyframes vin-day-dust-drift {
+      from { transform: translate(-7px, -4px); opacity: .32; }
+      to { transform: translate(13px, 8px); opacity: .48; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vin-day-motion { animation: none !important; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="vin-day-backing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a88a60"/>
+      <stop offset=".38" stop-color="#d8c49c"/>
+      <stop offset="1" stop-color="#a98b62"/>
+    </linearGradient>
+
+    <linearGradient id="vin-day-parchment" x1="0" y1="0" x2=".94" y2="1">
+      <stop offset="0" stop-color="#ecdfc2"/>
+      <stop offset=".26" stop-color="#f3e9d2"/>
+      <stop offset=".58" stop-color="#f8f0dc"/>
+      <stop offset="1" stop-color="#ecdfc2"/>
+    </linearGradient>
+
+    <radialGradient id="vin-day-central-reserve" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f8f0dc" stop-opacity=".92"/>
+      <stop offset=".64" stop-color="#f8f0dc" stop-opacity=".73"/>
+      <stop offset="1" stop-color="#f8f0dc" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="vin-day-edge-toning" cx=".51" cy=".49" r=".70">
+      <stop offset=".49" stop-color="#d8c49c" stop-opacity="0"/>
+      <stop offset=".81" stop-color="#d8c49c" stop-opacity=".18"/>
+      <stop offset=".95" stop-color="#c4a874" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#c4a874" stop-opacity=".69"/>
+    </radialGradient>
+
+    <radialGradient id="vin-day-age-wash">
+      <stop offset="0" stop-color="#c4a874" stop-opacity=".37"/>
+      <stop offset=".51" stop-color="#d8c49c" stop-opacity=".24"/>
+      <stop offset=".79" stop-color="#d8c49c" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#d8c49c" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="vin-day-fold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8f0dc"/>
+      <stop offset=".39" stop-color="#ecdfc2"/>
+      <stop offset=".73" stop-color="#d8c49c"/>
+      <stop offset="1" stop-color="#c4a874"/>
+    </linearGradient>
+
+    <linearGradient id="vin-day-fold-shadow" x1="0" y1="0" x2=".82" y2="1">
+      <stop offset="0" stop-color="#6b4a2b" stop-opacity="0"/>
+      <stop offset=".68" stop-color="#6b4a2b" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#6b4a2b" stop-opacity=".04"/>
+    </linearGradient>
+
+    <radialGradient id="vin-day-window-light">
+      <stop offset="0" stop-color="#fff6dc" stop-opacity=".48"/>
+      <stop offset=".55" stop-color="#f8f0dc" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#f8f0dc" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="vin-day-sanguine-wash" x1="0" y1="0" x2=".77" y2="1">
+      <stop offset="0" stop-color="#a0442a" stop-opacity=".025"/>
+      <stop offset=".56" stop-color="#a0442a" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#933720" stop-opacity=".18"/>
+    </linearGradient>
+
+    <linearGradient id="vin-day-sepia-wash" x1="0" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#f8f0dc" stop-opacity=".07"/>
+      <stop offset=".6" stop-color="#d8c49c" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#6b4a2b" stop-opacity=".15"/>
+    </linearGradient>
+
+    <pattern id="vin-day-paper-fibres" width="89" height="67" patternUnits="userSpaceOnUse">
+      <path d="M4 7q4-2 9-1m14 7 5 1m9-9 8 1m21 7 8-2M8 28l7 2m12-5q5 2 11 2
+               m15 3 5-2m17 4 9 1M2 49l7-2m12 10q5-2 10-1m16 5 6-1m15-11 9 1m5 11 4-2"
+            fill="none" stroke="#c4a874" stroke-width=".54" opacity=".30" stroke-linecap="round"/>
+      <path d="M7 14l7 1m3 23 6-2m16 5 8 1m11-23 7-1m-5 23 9-1m9-18 8 2m-64 36 7-1m32 3 8-1"
+            fill="none" stroke="#fff9e8" stroke-width=".78" opacity=".76" stroke-linecap="round"/>
+      <circle cx="12" cy="24" r=".65" fill="#d8c49c" opacity=".55"/>
+      <circle cx="46" cy="17" r=".7" fill="#c4a874" opacity=".26"/>
+      <circle cx="83" cy="47" r=".65" fill="#d8c49c" opacity=".57"/>
+      <circle cx="35" cy="55" r=".65" fill="#c4a874" opacity=".25"/>
+    </pattern>
+
+    <pattern id="vin-day-sepia-hatching" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path d="M1 0V6M4.2 0V6" fill="none" stroke="#6b4a2b" stroke-width=".64" stroke-opacity=".48"/>
+    </pattern>
+
+    <pattern id="vin-day-sanguine-hatching" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(37)">
+      <path d="M1.1 0V7M4.9 0V7" fill="none" stroke="#a0442a" stroke-width=".65" stroke-opacity=".52"/>
+    </pattern>
+
+    <path id="vin-day-page-shape" d="M9 11Q98 13 171 8 303 7 427 10 603 4 718 8
+      876 11 1019 7 1190 12 1328 8 1468 7 1587 12L1592 87 1589 141 1593 196
+      1589 293 1594 371 1590 465 1594 549 1590 641 1593 727 1588 791
+      Q1588 820 1567 850L1539 886Q1501 891 1462 888 1326 893 1186 888
+      1020 894 884 889 733 893 588 887 426 892 303 888 162 892 13 885
+      L8 822 11 750 7 690 11 586 7 514 10 420 7 337 11 262 8 182 11 107 7 69Z"/>
+
+    <clipPath id="vin-day-page-clip">
+      <use href="#vin-day-page-shape" xlink:href="#vin-day-page-shape"/>
+    </clipPath>
+
+    <g id="vin-day-cursive-a" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 4q6 4 11-1t9-2q3 4 7 2 7-3 10-11 3-7 0-5-5 4-7 13-2 8 6 5
+               8-4 12-2 4 3 9 0m8 2q5-5 10-4 3 1 1 4-2 3 2 2 10-5 13-13 2-5 5-3
+               3 3-2 10-2 4 1 5 5 0 10-4 3-3 6 0 1 3 7 1m8 0q6-5 11-3 3 2 0 5-3 2 1 3
+               9-2 15-15 3-5 6-2 1 3-5 9-3 5 3 5 6-2 12-5 4-1 8 2
+               m10 1q5-6 10-4 4 2 1 5-3 3 3 2 7-1 11-9 4-6 7-4 2 2-2 6-4 5 0 6 5 1 13-4
+               m9 1q6 3 11-3 4-5 7-1 2 3 6 2 8-4 14-3 5 2 11-2" stroke-width="1.08"/>
+      <path d="M32 5q-3 7 1 9 5 2 12-3m49-7q-1 6 5 7 8 0 14-4m41-3q-2 8 7 7 6-1 13-6
+               m43 0q-2 6 6 6 7 0 12-4m16-5q11 1 24-5" stroke-width=".60" opacity=".76"/>
+      <path d="M62-5l2 1m64-8 3 1m56 1 3 1m65-9 4 1" stroke-width=".8" opacity=".67"/>
+    </g>
+
+    <g id="vin-day-cursive-b" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 2q8 3 15-2 3-2 6 1 1 4 6 3 10-2 14-11 4-7 7-5 2 3-3 8-5 6 0 8 7 2 14-4
+               m8 1q3-3 7-2 5 2 2 6-2 4 4 3 7-3 16-12 5-6 8-6 5 0 1 7-5 7 0 8 6 1 13-4
+               m12 0q7-3 12 0 3 3 7 1 9-3 12-11 2-4 4-2 3 4-3 10-2 4 4 5 8 0 16-7
+               m9 3q4 3 11-3 5-4 7-2 3 2 0 6-2 4 3 4 7-3 14-10 5-5 7-3 3 3-2 7-2 3 3 3 8-1 14-6"
+            stroke-width="1.06"/>
+      <path d="M20 3q-1 7 6 8 5 1 15-3m37-4q-3 7 3 9 6 0 13-5m48-8q-2 6 1 8 5 4 18 0
+               m44-5q-6 12 8 10 7-1 15-5m9-17 4 1" stroke-width=".58" opacity=".72"/>
+    </g>
+
+    <g id="vin-day-register-ticks">
+      <path d="M0 0H151M0-4V4M30-3V3M60-4V4M90-3V3M120-3V3M150-4V4"
+            fill="none" stroke="#6b4a2b" stroke-width=".75" opacity=".57"/>
+      <path d="M2-2-2 2M62-2 58 2M152-2 148 2" fill="none" stroke="#a0442a" stroke-width=".83" opacity=".64"/>
+    </g>
+
+    <path id="vin-day-wing-outline" d="M22 164C47 112 115 52 201 29 272 10 355 23 429 69
+      387 65 348 73 322 93 305 86 270 100 250 120 229 107 201 124 187 147
+      168 130 135 148 124 171 107 158 76 163 57 181Z"/>
+
+    <g id="vin-day-wing">
+      <use href="#vin-day-wing-outline" xlink:href="#vin-day-wing-outline" fill="url(#vin-day-sanguine-wash)" stroke="#933720" stroke-width="1.45"/>
+      <path d="M22 164C79 110 161 69 237 53 306 38 369 41 429 69M24 165C80 142 176 104 244 88
+               319 71 379 63 427 70"
+            fill="none" stroke="#6b4a2b" stroke-width="1.24" stroke-linecap="round"/>
+      <path d="M57 181Q87 128 129 67M124 171Q151 111 181 36M187 147Q215 90 230 23
+               M250 120Q270 81 280 20M322 93Q324 62 339 31M372 72Q373 53 386 47"
+            fill="none" stroke="#a0442a" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M52 174Q88 132 119 80M120 165Q156 100 174 46M185 139Q209 97 224 33
+               M245 115Q263 87 276 28M315 90Q323 58 333 33"
+            fill="none" stroke="#6b4a2b" stroke-width=".58" opacity=".65"/>
+      <path d="M61 153Q88 146 108 138L101 152Q81 153 62 167Z
+               M131 147Q154 135 176 128L169 141Q155 138 144 150Z
+               M193 127Q212 117 234 114L225 121Q208 119 198 131Z
+               M257 104Q277 98 302 92L293 100Q275 100 263 110Z"
+            fill="url(#vin-day-sepia-hatching)" opacity=".83"/>
+      <path d="M36 160L118 85 92 130 169 71 159 113 230 54 224 93 291 47 284 79 346 50 351 68 396 58"
+            fill="none" stroke="#6b4a2b" stroke-width=".72" opacity=".75" stroke-linejoin="round"/>
+      <path d="M36 155Q98 98 165 68M238 48Q315 31 388 52M30 168Q85 166 122 171"
+            fill="none" stroke="#933720" stroke-width=".7" opacity=".59" stroke-dasharray="1 3.2" stroke-linecap="round"/>
+      <path d="M15 159 60 179 51 192 11 175 6 166ZM14 159 53 151 71 155 60 161 26 171Z"
+            fill="#ecdfc2" stroke="#6b4a2b" stroke-width="1.09" stroke-linejoin="round"/>
+      <path d="M17 173L51 186M18 166l36-11M29 173 27 182M39 177 37 186M48 181 46 189"
+            fill="none" stroke="#a0442a" stroke-width=".74"/>
+      <g fill="#f3e9d2" stroke="#6b4a2b" stroke-width=".85">
+        <circle cx="34" cy="164" r="2.7"/><circle cx="91" cy="111" r="2.15"/>
+        <circle cx="152" cy="79" r="2.2"/><circle cx="214" cy="57" r="2.1"/>
+        <circle cx="281" cy="45" r="2.0"/><circle cx="348" cy="49" r="1.85"/>
+      </g>
+      <path d="M18 148Q84 62 199 24 324-14 433 59M198 24l-4-10m236 52 8-5M16 150l-6-3"
+            fill="none" stroke="#a0442a" stroke-width=".67" opacity=".52" stroke-dasharray="5 4"/>
+      <path d="M89 107l-14-27-28-5M260 24l11-16h35M357 73l26 27 17 4"
+            fill="none" stroke="#6b4a2b" stroke-width=".62" opacity=".64"/>
+    </g>
+
+    <g id="vin-day-gear-tooth">
+      <path d="M-7-53-6-62-4-65H4L6-62 7-53Z" fill="#ecdfc2" stroke="#6b4a2b" stroke-width="1.22" stroke-linejoin="round"/>
+      <path d="M-4-61H4M3-63 5-58" fill="none" stroke="#a0442a" stroke-width=".62" opacity=".74" stroke-linecap="round"/>
+    </g>
+
+    <g id="vin-day-gear-quarter">
+      <use href="#vin-day-gear-tooth" xlink:href="#vin-day-gear-tooth"/>
+      <use href="#vin-day-gear-tooth" xlink:href="#vin-day-gear-tooth" transform="rotate(30)"/>
+      <use href="#vin-day-gear-tooth" xlink:href="#vin-day-gear-tooth" transform="rotate(60)"/>
+    </g>
+
+    <g id="vin-day-gear">
+      <use href="#vin-day-gear-quarter" xlink:href="#vin-day-gear-quarter"/>
+      <use href="#vin-day-gear-quarter" xlink:href="#vin-day-gear-quarter" transform="rotate(90)"/>
+      <use href="#vin-day-gear-quarter" xlink:href="#vin-day-gear-quarter" transform="rotate(180)"/>
+      <use href="#vin-day-gear-quarter" xlink:href="#vin-day-gear-quarter" transform="rotate(270)"/>
+      <circle r="54" fill="url(#vin-day-sepia-wash)" stroke="#6b4a2b" stroke-width="1.38"/>
+      <circle r="49" fill="none" stroke="#a0442a" stroke-width=".86"/>
+      <circle r="44" fill="none" stroke="#6b4a2b" stroke-width=".8"/>
+      <path d="M-5-44H5L5-13 13-5H44V5H13L5 13V44H-5V13L-13 5H-44V-5H-13L-5-13Z"
+            fill="url(#vin-day-sepia-hatching)" stroke="#6b4a2b" stroke-width="1.05"/>
+      <path d="M-41-2H-15L-4-12V-40M41 2H15L4 12V40" fill="none" stroke="#a0442a" stroke-width=".67" opacity=".7"/>
+      <circle r="13" fill="#ecdfc2" stroke="#6b4a2b" stroke-width="1.1"/>
+      <circle r="5.5" fill="none" stroke="#933720" stroke-width="1"/>
+      <path d="M-4 0H4M0-4V4" fill="none" stroke="#6b4a2b" stroke-width=".68"/>
+      <path d="M-40-25A47 47 0 0 1 6-46M20 42A47 47 0 0 0 44 17" fill="none" stroke="#933720" stroke-width=".72" opacity=".59"/>
+    </g>
+
+    <g id="vin-day-pulley">
+      <circle r="19" fill="#ecdfc2" stroke="#6b4a2b" stroke-width="1.12"/>
+      <circle r="15" fill="url(#vin-day-sepia-wash)" stroke="#a0442a" stroke-width=".86"/>
+      <path d="M-14 0H14M0-14V14M-10-10 10 10M-10 10 10-10" fill="none" stroke="#6b4a2b" stroke-width=".64" opacity=".81"/>
+      <circle r="5" fill="#ecdfc2" stroke="#6b4a2b" stroke-width=".95"/>
+      <circle r="1.5" fill="#6b4a2b"/>
+    </g>
+
+    <g id="vin-day-worm-turn">
+      <path d="M-7-11C-16-8-11 1-3 8 3 13 9 12 12 9 17 4 6-9-1-12"
+            fill="none" stroke="#a0442a" stroke-width="1.11" stroke-linecap="round"/>
+      <path d="M-8-10C-11-4-6 4 1 8 5 11 9 11 12 9" fill="none" stroke="#6b4a2b" stroke-width=".65" opacity=".75"/>
+    </g>
+
+    <g id="vin-day-mechanism">
+      <g fill="none" stroke="#a0442a" stroke-width=".68" opacity=".45">
+        <circle cx="202" cy="102" r="77" stroke-dasharray="4 4"/>
+        <circle cx="305" cy="75" r="48" stroke-dasharray="3 4"/>
+        <path d="M44 102H355M202 14V216M305 22V130M176 109 349 62M43 190H354" stroke-dasharray="4 4"/>
+      </g>
+      <path d="M61 53 86 46 91 175 69 182ZM61 53 45 63 51 177 69 182M69 182l22-7 251-1 11 11-271 9-31-17Z"
+            fill="url(#vin-day-sepia-wash)" stroke="#6b4a2b" stroke-width="1.07" stroke-linejoin="round"/>
+      <path d="M60 63l5 106m8-108 6 106m-22 14 21 9 260-7M87 174l-4 17"
+            fill="none" stroke="#a0442a" stroke-width=".74" opacity=".71"/>
+      <path d="M44 63 51 177 66 181 60 57Z" fill="url(#vin-day-sepia-hatching)" opacity=".62"/>
+      <path d="M37 67C28 71 27 91 30 117L38 160Q42 173 53 168L62 157 56 77Q55 61 44 61Z"
+            fill="none" stroke="#6b4a2b" stroke-width="1.23"/>
+      <path d="M27 81 24 139Q24 157 37 161M33 73Q44 57 53 65" fill="none" stroke="#a0442a" stroke-width=".74"/>
+      <use href="#vin-day-pulley" xlink:href="#vin-day-pulley" transform="translate(42 81) scale(.82)"/>
+      <use href="#vin-day-pulley" xlink:href="#vin-day-pulley" transform="translate(46 151) scale(.63)"/>
+      <path d="M61 96 114 89 126 94 74 107Z" fill="url(#vin-day-sepia-wash)" stroke="#6b4a2b" stroke-width="1.15"/>
+      <path d="M202 102l-67-8-7 4 67 12Z" fill="#ecdfc2" stroke="#6b4a2b" stroke-width=".95"/>
+      <use href="#vin-day-gear" xlink:href="#vin-day-gear" transform="translate(202 102) rotate(8)"/>
+      <use href="#vin-day-gear" xlink:href="#vin-day-gear" transform="translate(305 75) rotate(16) scale(.62)"/>
+      <path d="M289 83 323 58 348 58 334 69 314 73" fill="none" stroke="#6b4a2b" stroke-width="1.04"/>
+      <path d="M100 179Q92 177 92 184V208L106 212 114 206V184ZM309 181Q300 179 300 187V208L313 213 323 206V188Z"
+            fill="url(#vin-day-sepia-wash)" stroke="#6b4a2b" stroke-width="1.03"/>
+      <path d="M97 195H319M97 200H319M100 194l-20 1v6l20-1m219-5 18 1v5l-18-1"
+            fill="none" stroke="#6b4a2b" stroke-width="1.12"/>
+      <use href="#vin-day-worm-turn" xlink:href="#vin-day-worm-turn" transform="translate(128 197)"/>
+      <use href="#vin-day-worm-turn" xlink:href="#vin-day-worm-turn" transform="translate(152 197)"/>
+      <use href="#vin-day-worm-turn" xlink:href="#vin-day-worm-turn" transform="translate(176 197)"/>
+      <use href="#vin-day-worm-turn" xlink:href="#vin-day-worm-turn" transform="translate(200 197)"/>
+      <use href="#vin-day-worm-turn" xlink:href="#vin-day-worm-turn" transform="translate(224 197)"/>
+      <use href="#vin-day-worm-turn" xlink:href="#vin-day-worm-turn" transform="translate(248 197)"/>
+      <use href="#vin-day-worm-turn" xlink:href="#vin-day-worm-turn" transform="translate(272 197)"/>
+      <use href="#vin-day-worm-turn" xlink:href="#vin-day-worm-turn" transform="translate(293 197)"/>
+      <path d="M99 230H322M96 225 102 235M319 225 325 235M109 222v15m202-15v15M77 156 64 222 48 222
+               M246 44l15-27h38m21 86 19 31h22"
+            fill="none" stroke="#a0442a" stroke-width=".73" opacity=".64"/>
+    </g>
+
+    <g id="vin-day-leaf-long">
+      <path d="M0 0Q14-16 37-17 61-19 85-4 68-3 55 8 32 20 0 0Z"
+            fill="url(#vin-day-sepia-wash)" stroke="#6b4a2b" stroke-width="1.02"/>
+      <path d="M4 0Q30 6 53-1T80-4M14 2q9-8 18-12M24 4Q34-1 42-12M37 3Q49-1 57-11
+               M49 0Q63-6 69-8M18 3Q28 9 36 12M31 4Q41 9 48 7M47 1Q53 4 60 2"
+            fill="none" stroke="#a0442a" stroke-width=".68" stroke-linecap="round" opacity=".82"/>
+      <path d="M14 4Q35 10 56 1L48 10Q31 15 14 4Z" fill="url(#vin-day-sepia-hatching)" opacity=".53"/>
+      <path d="M9-2Q30-18 51-14M54-11Q71-10 80-5" fill="none" stroke="#6b4a2b" stroke-width=".57" opacity=".65"/>
+    </g>
+
+    <g id="vin-day-leaf-lobed">
+      <path d="M0 0Q8-12 20-14L24-19 30-15 39-22 45-17 55-20 59-14 69-13 81-6
+               69-4 64 1 57 1 52 8 45 6 38 12 31 9 24 12Q11 9 0 0Z"
+            fill="url(#vin-day-sanguine-wash)" stroke="#6b4a2b" stroke-width="1.08" stroke-linejoin="round"/>
+      <path d="M2 0Q32 1 53-6T75-7M16 0Q20-6 24-13M25-1Q31-7 36-14M36-3Q42-9 46-15
+               M46-5Q53-10 57-14M21 0Q27 6 30 7M32-2Q40 4 43 5M44-3 52 2M55-6 62-2"
+            fill="none" stroke="#933720" stroke-width=".67" stroke-linecap="round" opacity=".84"/>
+      <path d="M8-1Q20 6 32 3 47 1 59-4L52 5 44 5 37 9 30 7 25 9Q15 5 8-1Z"
+            fill="url(#vin-day-sanguine-hatching)" opacity=".49"/>
+    </g>
+
+    <g id="vin-day-botanical">
+      <path d="M123 269Q119 242 135 205 157 159 151 127 147 93 165 68 171 51 169 23
+               M122 269Q126 243 140 207 162 162 155 126 149 93 170 68"
+            fill="none" stroke="#6b4a2b" stroke-width="1.32" stroke-linecap="round"/>
+      <path d="M141 202Q119 178 93 166M150 173Q180 156 217 151M153 134Q128 112 102 105
+               M155 104Q180 88 199 88M167 69Q149 57 131 49M172 60Q184 45 198 34"
+            fill="none" stroke="#6b4a2b" stroke-width="1.04" stroke-linecap="round"/>
+      <use href="#vin-day-leaf-long" xlink:href="#vin-day-leaf-long" transform="translate(94 167) rotate(193) scale(1.02)"/>
+      <use href="#vin-day-leaf-lobed" xlink:href="#vin-day-leaf-lobed" transform="translate(214 152) rotate(-18) scale(.88)"/>
+      <use href="#vin-day-leaf-lobed" xlink:href="#vin-day-leaf-lobed" transform="translate(104 106) rotate(198) scale(.95)"/>
+      <use href="#vin-day-leaf-long" xlink:href="#vin-day-leaf-long" transform="translate(197 88) rotate(-20) scale(.85)"/>
+      <use href="#vin-day-leaf-long" xlink:href="#vin-day-leaf-long" transform="translate(133 50) rotate(203) scale(.74)"/>
+      <use href="#vin-day-leaf-lobed" xlink:href="#vin-day-leaf-lobed" transform="translate(196 35) rotate(-34) scale(.62)"/>
+      <path d="M168 30Q160 23 156 17 155 10 160 9 166 6 168 16
+               170 5 176 7 182 11 173 22 182 15 186 19 188 24 179 29L171 33Z"
+            fill="url(#vin-day-sanguine-wash)" stroke="#933720" stroke-width="1.04"/>
+      <path d="M170 31Q169 16 175 11M169 29Q162 23 159 15M173 28 183 22" fill="none" stroke="#a0442a" stroke-width=".68"/>
+      <path d="M123 267Q101 274 87 270M122 268Q109 281 93 285M126 267Q139 281 154 283
+               M123 271Q121 287 113 297M124 269Q130 280 129 292M118 270Q104 272 101 281
+               M134 276Q143 275 149 275M111 280 112 287M129 285l7 6"
+            fill="none" stroke="#a0442a" stroke-width=".98" stroke-linecap="round"/>
+      <path d="M104 277l-7 2m15 11-5 2m35-13 10 1m-29 11-4 6m-27-26-8 3" fill="none" stroke="#6b4a2b" stroke-width=".57"/>
+      <path d="M239 225Q249 205 268 216 280 225 265 242 250 250 239 225Z"
+            fill="url(#vin-day-sanguine-hatching)" stroke="#6b4a2b" stroke-width="1"/>
+      <path d="M239 225Q254 228 268 216M245 232Q254 233 264 226M251 240Q259 238 267 231"
+            fill="none" stroke="#933720" stroke-width=".73"/>
+      <path d="M236 243Q251 261 275 241M234 240l-2 6m41-8 4 5M203 95l31 12h25M86 171l-12 26H43"
+            fill="none" stroke="#6b4a2b" stroke-width=".66" opacity=".63"/>
+    </g>
+
+    <path id="vin-day-hand-contour" d="M-52 138C-43 114-34 94-35 72-38 56-45 44-57 30
+      -66 20-80 16-85 5-88-3-84-8-78-7-61-4-52 9-39 13-31 15-33 1-36-13
+      L-51-59C-54-67-53-76-47-78-42-80-38-74-35-68L-19-36
+      C-16-31-13-31-14-39L-24-91C-26-102-25-112-18-113-12-114-9-107-7-99
+      L5-53C7-46 10-47 10-54L11-100C11-110 14-117 21-115 26-114 28-107 28-101
+      L29-56C30-49 34-49 36-55L46-88C48-95 53-100 58-97 63-94 62-88 60-81
+      L52-44C48-28 49-15 50-1 54 22 50 41 43 58 36 76 34 97 37 123Z"/>
+
+    <g id="vin-day-hand">
+      <path d="M-95-41H77M-96 15H72M-92 66H67M-80 113H61M-6-124 3 131"
+            fill="none" stroke="#a0442a" stroke-width=".66" opacity=".36" stroke-dasharray="4 5"/>
+      <use href="#vin-day-hand-contour" xlink:href="#vin-day-hand-contour" fill="url(#vin-day-sanguine-wash)" stroke="#933720" stroke-width="1.55"/>
+      <path d="M-51 135Q-42 107-39 91-35 67-46 49L-55 36Q-49 54-50 78L-59 135Z
+               M35 121Q31 90 40 62L45 48Q47 32 45 20 40 38 35 51 28 70 25 91L27 124Z
+               M-38 12Q-24 23-20 36-18 46-22 52-35 45-40 30Z
+               M10 13Q24 14 33-3 36-9 40-11 37 13 28 27 20 38 11 38Z"
+            fill="url(#vin-day-sanguine-hatching)" opacity=".78"/>
+      <path d="M-45 128Q-37 106-36 87-34 65-43 48M28 123Q24 91 32 67 40 45 41 30
+               M-28 88Q-18 66-24 49-31 20-48 14M-20 65Q-12 45-22 28-28 18-35 16
+               M-26 45Q-18 29-9 24 7 14 20 11 36 6 42-11
+               M-13 53Q-5 41 7 39 24 36 36 23M-18 20Q-4 8 14 7 28 6 38-4
+               M-41 22Q-55 15-60 9M-60 24Q-50 25-48 34"
+            fill="none" stroke="#a0442a" stroke-width="1.06" stroke-linecap="round" opacity=".91"/>
+      <path d="M-21 87Q-18 67-10 53M-13 93Q-6 66 1 50M-6 97Q3 71 14 55M7 107Q17 75 25 62
+               M-17 111Q-14 93-12 82M15 113Q21 94 23 83M-28 117l6-18"
+            fill="none" stroke="#6b4a2b" stroke-width=".78" stroke-linecap="round" opacity=".65"/>
+      <path d="M-43-68q-4 2-1 9l4 10q5 2 8-3M-17-102q-4 4-1 11l2 10q4 2 8-2
+               M16-104q-4 3-3 10v10q4 4 9 0M52-89q-4 2-5 8l-2 8q3 4 8 1M-78-2q5 0 10 6l5 5"
+            fill="none" stroke="#933720" stroke-width=".73" opacity=".83"/>
+      <path d="M-34-40q5-3 10-3m-8 7q5-2 9-2m7-30q6-3 11-2m-9 7q6-2 10 0
+               m15-7q7-2 14 1m-14 3q8-1 14 1m15-4q7-1 13 2m-14 3q7-1 12 1"
+            fill="none" stroke="#a0442a" stroke-width=".77" stroke-linecap="round"/>
+      <path d="M-35-42-26-12-19 2m6-64 8 38 4 16m16-59 1 33 1 20m26-51-9 35-6 18"
+            fill="none" stroke="#a0442a" stroke-width=".67" opacity=".53"/>
+      <path d="M50-19 75-40H109M-31 79l-28 22h-34M34 43l32 15h31M-44 128Q-2 112 34 121"
+            fill="none" stroke="#6b4a2b" stroke-width=".66" opacity=".63"/>
+      <path d="M-50 141Q-6 132 39 124M-58 143l3-10m96-13-5 10"
+            fill="none" stroke="#933720" stroke-width=".67" opacity=".60"/>
+    </g>
+
+    <g id="vin-day-divider">
+      <path d="M-6-43Q-13-48-9-57-5-63 0-62 5-63 9-57 13-48 6-43Z"
+            fill="url(#vin-day-sepia-wash)" stroke="#6b4a2b" stroke-width="1.25"/>
+      <circle cy="-53" r="3.25" fill="#f3e9d2" stroke="#a0442a" stroke-width=".9"/>
+      <path d="M-5-47-1-41-41 61-47 72-45 60-11-43ZM5-47 11-43 45 60 47 72 41 61 1-41Z"
+            fill="url(#vin-day-sepia-hatching)" stroke="#6b4a2b" stroke-width="1.08" stroke-linejoin="round"/>
+      <path d="M-9-39-43 63M9-39 43 63M-18-11Q0-7 18-11M-18-7Q0-3 18-7"
+            fill="none" stroke="#a0442a" stroke-width=".85" stroke-linecap="round"/>
+      <path d="M0-12v8m-4-4h8M-58 69Q-1 54 58 69M-63 73Q-2 57 63 73"
+            fill="none" stroke="#6b4a2b" stroke-width=".65" opacity=".65"/>
+      <path d="M-56 64l10 11m93-10-7 10M0 62v12" fill="none" stroke="#a0442a" stroke-width=".68" opacity=".67"/>
+    </g>
+
+    <g id="vin-day-geometry">
+      <g fill="none" stroke-linecap="round">
+        <circle r="62" stroke="#6b4a2b" stroke-width="1.02"/>
+        <circle r="50" stroke="#a0442a" stroke-width=".78" opacity=".62"/>
+        <circle r="34" stroke="#6b4a2b" stroke-width=".68" opacity=".54"/>
+        <path d="M-44-44H44V44H-44Z" stroke="#6b4a2b" stroke-width=".9" opacity=".71"/>
+        <path d="M0-62 62 0 0 62-62 0ZM-44-44 44 44m0-88-88 88M-75 0H75M0-76V76"
+              stroke="#a0442a" stroke-width=".69" opacity=".61"/>
+        <path d="M-53-22A57 57 0 0 1 24-52M52 26A59 59 0 0 1-26 53" stroke="#6b4a2b" stroke-width=".57" opacity=".59" stroke-dasharray="2 3"/>
+        <path d="M-67 30Q-47 55-18 62M59-18Q72-10 75 1M-4 0H4M0-4V4" stroke="#6b4a2b" stroke-width=".72" opacity=".73"/>
+      </g>
+      <g fill="#f3e9d2" stroke="#933720" stroke-width=".81">
+        <circle cy="-62" r="1.65"/><circle cy="62" r="1.65"/><circle cx="-62" r="1.65"/><circle cx="62" r="1.65"/>
+        <circle cx="-44" cy="-44" r="1.55"/><circle cx="44" cy="44" r="1.55"/>
+      </g>
+      <use href="#vin-day-divider" xlink:href="#vin-day-divider" transform="translate(104 14) rotate(17) scale(.47)" opacity=".85"/>
+    </g>
+
+    <g id="vin-day-proportions">
+      <g fill="none">
+        <circle cy="-2" r="103" stroke="#a0442a" stroke-width="1.07" opacity=".69"/>
+        <path d="M-85-89H85V87H-85Z" stroke="#6b4a2b" stroke-width=".96" opacity=".72"/>
+        <path d="M-84-89 84 87m0-176-168 176M0-112V111M-113-2H112M-92-48H92M-91 44H90"
+              stroke="#a0442a" stroke-width=".62" opacity=".42" stroke-dasharray="3 4"/>
+        <path d="M-101 85V-87M-106-89l10 4m-10 171 10 4M-85 99H85M-88 95l6 8m164-8 6 8
+                 M-101-47h-6m6 45h-6m6 46h-6"
+              stroke="#6b4a2b" stroke-width=".67" opacity=".69"/>
+      </g>
+      <path d="M-12-73Q-11-89 2-89 14-89 17-78L19-71 14-67Q11-57 4-57
+               L3-49 17-45 28-31 42-14 63-7 70-2 65 3 42-1 19-15 12-25
+               Q8-9 12 7L19 18 23 34 34 54 46 71 52 75 49 81 37 79 26 67 12 51
+               1 32-3 47-8 65-9 81 3 87-1 91-22 90-25 84-24 65-23 47-21 30-23 16
+               -18 0-20-21-22-33-30-29-42-34-54-47-62-67-64-75-59-80-55-75-52-65
+               -41-52-33-47-22-53-8-56-7-61Q-13-66-12-73Z"
+            fill="url(#vin-day-sanguine-wash)" stroke="#933720" stroke-width="1.29" stroke-linejoin="round"/>
+      <path d="M-13-72Q-9-78-1-79 6-82 11-86M3-73l8 1-6 3M11-65q-5 3-8 1
+               M-9-52Q-2-43 9-44M-20-32q15 9 32 7M-20-20Q-6-15 12-21
+               M-18-3Q-3 3 11-3M-19 13Q-5 19 15 11M-18 19Q-10 25-3 22 5 20 18 18
+               M-15 24Q-17 50-19 65M-17 39Q-9 38-7 30M5 29Q11 45 23 56M20 52Q26 61 36 69
+               M-38-40Q-50-49-53-61M21-33l13 17 24 9"
+            fill="none" stroke="#a0442a" stroke-width=".84" stroke-linecap="round"/>
+      <path d="M-21-29Q-16-12-20 0L-22 15Q-11 23-1 23L-6 15Q-11 9-11-3L-13-24Z
+               M10 31Q17 49 35 68L45 76 48 76Q30 55 22 35L18 22Z
+               M-16 45Q-13 45-8 39L-15 64-17 85-23 84-22 64Z"
+            fill="url(#vin-day-sanguine-hatching)" opacity=".72"/>
+      <path d="M-23 17Q-8 23 17 14M-21 20Q-8 26 18 17M-18-47Q-7-49 2-44"
+            fill="none" stroke="#6b4a2b" stroke-width=".78" opacity=".82"/>
+      <path d="M47 72l5 5m-73 5 10-1m-1-152q-2-8 1-13 10-11 23-1M63-7l-4 6"
+            fill="none" stroke="#6b4a2b" stroke-width=".62" opacity=".69"/>
+    </g>
+
+    <g id="vin-day-auger-flight">
+      <path d="M-10-24C-23-17-18 3-10 15-3 27 7 29 13 21 20 10 8-16-1-23
+               Q-6-27-10-24Z" fill="url(#vin-day-sanguine-wash)" stroke="#a0442a" stroke-width="1.05"/>
+      <path d="M-10-24Q-17-15-11 1-7 16 3 22 9 27 13 21" fill="none" stroke="#6b4a2b" stroke-width=".68"/>
+      <path d="M-13-15l6 5m-7 1 7 5m-4 2 6 4m-3 3 5 4m-3 3 6 4"
+            fill="none" stroke="#a0442a" stroke-width=".56" opacity=".67"/>
+    </g>
+
+    <g id="vin-day-archimedes-screw">
+      <path d="M-127-30H123V29H-127Z" fill="url(#vin-day-sepia-wash)" stroke="#6b4a2b" stroke-width="1.15"/>
+      <path d="M-127-30Q-141-18-142 0-142 19-127 29M123-30Q137-20 138-1 138 20 123 29"
+            fill="none" stroke="#6b4a2b" stroke-width="1.06"/>
+      <ellipse cx="-126" cy="-.5" rx="12" ry="29.5" fill="none" stroke="#a0442a" stroke-width=".87"/>
+      <ellipse cx="123" cy="-.5" rx="12" ry="29.5" fill="none" stroke="#6b4a2b" stroke-width=".96"/>
+      <path d="M-149-1H157M-145 4H150" fill="none" stroke="#6b4a2b" stroke-width="1.05"/>
+      <use href="#vin-day-auger-flight" xlink:href="#vin-day-auger-flight" transform="translate(-106 0)"/>
+      <use href="#vin-day-auger-flight" xlink:href="#vin-day-auger-flight" transform="translate(-73 0)"/>
+      <use href="#vin-day-auger-flight" xlink:href="#vin-day-auger-flight" transform="translate(-40 0)"/>
+      <use href="#vin-day-auger-flight" xlink:href="#vin-day-auger-flight" transform="translate(-7 0)"/>
+      <use href="#vin-day-auger-flight" xlink:href="#vin-day-auger-flight" transform="translate(26 0)"/>
+      <use href="#vin-day-auger-flight" xlink:href="#vin-day-auger-flight" transform="translate(59 0)"/>
+      <use href="#vin-day-auger-flight" xlink:href="#vin-day-auger-flight" transform="translate(92 0)"/>
+      <path d="M-126-30Q-101-50-69-43 6-48 75-47L123-30-111-34Z"
+            fill="url(#vin-day-sepia-wash)" stroke="#6b4a2b" stroke-width="1.02" stroke-linejoin="round"/>
+      <path d="M-105-37 78-43M-85-42 95-38M-111-34 121-30M-122 28H120M-113 24h60m93 0h64"
+            fill="none" stroke="#a0442a" stroke-width=".66" opacity=".63"/>
+      <path d="M-111 30-118 53-102 57-89 30M80 30 70 57 86 58 103 29"
+            fill="none" stroke="#6b4a2b" stroke-width="1.05"/>
+      <path d="M-116 49h13m178 4 11 2M-121 56H110M152 2l6-19 18-3"
+            fill="none" stroke="#6b4a2b" stroke-width=".82"/>
+      <path d="M176-20l8 2 1 5-8 1-4-5Z" fill="#ecdfc2" stroke="#a0442a" stroke-width=".85"/>
+      <path d="M-136-62H132M-136-67v11m268-11v11M-139-63l6 3m263-3 5 3"
+            fill="none" stroke="#a0442a" stroke-width=".68" opacity=".59"/>
+    </g>
+  </defs>
+
+  <g id="vin-day-paper">
+    <rect width="1600" height="900" fill="url(#vin-day-backing)"/>
+    <use href="#vin-day-page-shape" xlink:href="#vin-day-page-shape" transform="translate(2 4)" fill="#6b4a2b" opacity=".27"/>
+    <use href="#vin-day-page-shape" xlink:href="#vin-day-page-shape" fill="url(#vin-day-parchment)" stroke="#a58658" stroke-width="1.05"/>
+    <g clip-path="url(#vin-day-page-clip)">
+      <rect width="1600" height="900" fill="url(#vin-day-edge-toning)"/>
+      <ellipse cx="221" cy="99" rx="252" ry="126" transform="rotate(-19 221 99)" fill="url(#vin-day-age-wash)" opacity=".56"/>
+      <ellipse cx="1480" cy="78" rx="206" ry="108" transform="rotate(19 1480 78)" fill="url(#vin-day-age-wash)" opacity=".61"/>
+      <ellipse cx="119" cy="798" rx="206" ry="143" transform="rotate(22 119 798)" fill="url(#vin-day-age-wash)" opacity=".79"/>
+      <ellipse cx="1449" cy="829" rx="228" ry="134" transform="rotate(-18 1449 829)" fill="url(#vin-day-age-wash)" opacity=".68"/>
+      <ellipse cx="33" cy="375" rx="123" ry="216" fill="url(#vin-day-age-wash)" opacity=".48"/>
+      <ellipse cx="1570" cy="456" rx="86" ry="239" fill="url(#vin-day-age-wash)" opacity=".53"/>
+      <ellipse cx="798" cy="449" rx="530" ry="298" fill="url(#vin-day-central-reserve)"/>
+      <rect width="1600" height="900" fill="url(#vin-day-paper-fibres)" opacity=".51"/>
+      <path d="M10 298Q31 309 24 337T28 398M1550 13Q1542 38 1553 53T1549 88
+               M15 739Q38 748 38 770 36 798 57 818M1379 887Q1385 861 1413 855 1440 854 1447 826"
+            fill="none" stroke="#c4a874" stroke-width="1.15" opacity=".24" stroke-linecap="round"/>
+      <path d="M19 25Q251 19 442 23M1093 22Q1378 18 1571 23M23 869Q210 879 367 871
+               M37 834q11 10 22 11m1484-697 16 2m-1495-46 11-2m1340 756 19-1"
+            fill="none" stroke="#c4a874" stroke-width=".76" opacity=".35" stroke-linecap="round"/>
+      <g fill="#c4a874" opacity=".42">
+        <circle cx="47" cy="113" r="1.8"/><circle cx="54" cy="123" r="1.05"/><circle cx="66" cy="110" r="1.15"/>
+        <circle cx="27" cy="456" r="1.35"/><circle cx="43" cy="473" r="1.8"/><circle cx="31" cy="463" r=".92"/>
+        <circle cx="109" cy="819" r="2.1"/><circle cx="115" cy="827" r="1.04"/><circle cx="123" cy="842" r="1.3"/>
+        <circle cx="1504" cy="74" r="1.78"/><circle cx="1516" cy="83" r="1.17"/><circle cx="1527" cy="72" r=".88"/>
+        <circle cx="1493" cy="771" r="1.55"/><circle cx="1508" cy="778" r="1.12"/><circle cx="1516" cy="765" r="1.31"/>
+      </g>
+    </g>
+    <path d="M1494 889Q1524 861 1525 824 1553 826 1589 790 1587 827 1566 851L1539 886Z"
+          fill="url(#vin-day-fold-shadow)" opacity=".69"/>
+    <path d="M1524 826Q1556 822 1588 791 1587 823 1567 850L1539 886Q1537 856 1524 826Z"
+          fill="url(#vin-day-fold)" stroke="#bda36e" stroke-width=".94"/>
+    <path d="M1527 827Q1561 819 1581 801M1538 876Q1536 858 1529 841"
+          fill="none" stroke="#f8f0dc" stroke-width="1" opacity=".76" stroke-linecap="round"/>
+  </g>
+
+  <g id="vin-day-morning-light" class="vin-day-motion vin-day-warm-light" opacity=".81">
+    <ellipse cx="1229" cy="172" rx="465" ry="207" transform="rotate(-17 1229 172)" fill="url(#vin-day-window-light)"/>
+    <ellipse cx="1162" cy="262" rx="349" ry="103" transform="rotate(-27 1162 262)" fill="url(#vin-day-window-light)" opacity=".58"/>
+  </g>
+
+  <g id="vin-day-top-annotations" fill="none" stroke="#6b4a2b">
+    <use href="#vin-day-cursive-a" xlink:href="#vin-day-cursive-a" transform="translate(558 46) rotate(-1.8) scale(-1.56 .91)" opacity=".70"/>
+    <use href="#vin-day-cursive-b" xlink:href="#vin-day-cursive-b" transform="translate(515 69) rotate(.8) scale(-1.42 .86)" opacity=".58"/>
+    <use href="#vin-day-cursive-a" xlink:href="#vin-day-cursive-a" transform="translate(1530 49) rotate(-.6) scale(-1.63 .91)" opacity=".69"/>
+    <use href="#vin-day-cursive-b" xlink:href="#vin-day-cursive-b" transform="translate(1515 70) rotate(1.3) scale(-1.53 .85)" opacity=".61"/>
+    <use href="#vin-day-cursive-a" xlink:href="#vin-day-cursive-a" transform="translate(1440 90) rotate(1.2) scale(-1.08 .68)" opacity=".44"/>
+    <path d="M92 82Q292 76 508 80M1079 81Q1308 76 1518 89" stroke="#a0442a" stroke-width=".66" opacity=".38"/>
+  </g>
+
+  <g id="vin-day-ornithopter-study">
+    <use href="#vin-day-wing" xlink:href="#vin-day-wing" transform="translate(58 102) rotate(-2) scale(1.14)"/>
+    <g stroke="#6b4a2b">
+      <use href="#vin-day-cursive-b" xlink:href="#vin-day-cursive-b" transform="translate(370 122) rotate(-3) scale(-.47 .54)" opacity=".53"/>
+      <use href="#vin-day-cursive-a" xlink:href="#vin-day-cursive-a" transform="translate(251 291) rotate(-3) scale(-.60 .55)" opacity=".65"/>
+      <use href="#vin-day-cursive-b" xlink:href="#vin-day-cursive-b" transform="translate(467 247) rotate(1.3) scale(-.56 .58)" opacity=".56"/>
+      <use href="#vin-day-cursive-a" xlink:href="#vin-day-cursive-a" transform="translate(458 263) rotate(1) scale(-.47 .49)" opacity=".49"/>
+    </g>
+    <use href="#vin-day-register-ticks" xlink:href="#vin-day-register-ticks" transform="translate(154 272) rotate(-11) scale(.78)"/>
+  </g>
+
+  <g id="vin-day-geometric-study">
+    <use href="#vin-day-geometry" xlink:href="#vin-day-geometry" transform="translate(781 134)"/>
+    <g stroke="#6b4a2b">
+      <use href="#vin-day-cursive-b" xlink:href="#vin-day-cursive-b" transform="translate(826 221) scale(-.47 .53)" opacity=".57"/>
+      <use href="#vin-day-cursive-a" xlink:href="#vin-day-cursive-a" transform="translate(914 93) rotate(-9) scale(-.27 .45)" opacity=".49"/>
+    </g>
+    <path d="M704 143 682 153H657M814 173 840 193 864 198" fill="none" stroke="#a0442a" stroke-width=".68" opacity=".53"/>
+  </g>
+
+  <g id="vin-day-mechanical-study">
+    <use href="#vin-day-mechanism" xlink:href="#vin-day-mechanism" transform="translate(43 321) rotate(-4) scale(1.10)"/>
+    <g stroke="#6b4a2b">
+      <use href="#vin-day-cursive-a" xlink:href="#vin-day-cursive-a" transform="translate(349 324) rotate(-2) scale(-.67 .68)" opacity=".67"/>
+      <use href="#vin-day-cursive-b" xlink:href="#vin-day-cursive-b" transform="translate(360 593) rotate(-2) scale(-1.16 .79)" opacity=".63"/>
+      <use href="#vin-day-cursive-a" xlink:href="#vin-day-cursive-a" transform="translate(334 615) rotate(.9) scale(-1.02 .72)" opacity=".60"/>
+      <use href="#vin-day-cursive-b" xlink:href="#vin-day-cursive-b" transform="translate(286 636) rotate(-1.8) scale(-.86 .65)" opacity=".48"/>
+    </g>
+    <g transform="translate(115 755) rotate(-9)" fill="none" stroke-linecap="round">
+      <ellipse rx="40" ry="24" stroke="#6b4a2b" stroke-width="1.08"/>
+      <ellipse cy="8" rx="40" ry="24" stroke="#a0442a" stroke-width=".89"/>
+      <ellipse cy="2" rx="27" ry="15" stroke="#6b4a2b" stroke-width=".83"/>
+      <path d="M-40 0V8M40 0V8M-24 17v9m7-5v8m7-5v7m10-7v7m10-8v7m9-10v8m8-12v8"
+            stroke="#6b4a2b" stroke-width=".73"/>
+      <path d="M-53 0H52M0-34V35" stroke="#a0442a" stroke-width=".65" stroke-dasharray="4 4" opacity=".53"/>
+      <path d="M38 13l28 19h25M-17-17l-12-18h-19" stroke="#6b4a2b" stroke-width=".65"/>
+    </g>
+    <g stroke="#6b4a2b">
+      <use href="#vin-day-cursive-a" xlink:href="#vin-day-cursive-a" transform="translate(288 708) rotate(-5) scale(-.80 .62)" opacity=".55"/>
+      <use href="#vin-day-cursive-b" xlink:href="#vin-day-cursive-b" transform="translate(300 830) rotate(-1) scale(-.90 .69)" opacity=".61"/>
+      <use href="#vin-day-cursive-a" xlink:href="#vin-day-cursive-a" transform="translate(275 849) rotate(1.8) scale(-.77 .57)" opacity=".49"/>
+    </g>
+  </g>
+
+  <g id="vin-day-botanical-study">
+    <use href="#vin-day-botanical" xlink:href="#vin-day-botanical" transform="translate(1186 109) rotate(6) scale(1.06)"/>
+    <g stroke="#6b4a2b">
+      <use href="#vin-day-cursive-b" xlink:href="#vin-day-cursive-b" transform="translate(1536 410) rotate(-2.4) scale(-.96 .69)" opacity=".62"/>
+      <use href="#vin-day-cursive-a" xlink:href="#vin-day-cursive-a" transform="translate(1515 430) rotate(.6) scale(-.73 .60)" opacity=".52"/>
+      <use href="#vin-day-cursive-b" xlink:href="#vin-day-cursive-b" transform="translate(1297 282) rotate(-7) scale(-.38 .47)" opacity=".47"/>
+    </g>
+    <use href="#vin-day-register-ticks" xlink:href="#vin-day-register-ticks" transform="translate(1480 177) rotate(84) scale(.68)"/>
+  </g>
+
+  <g id="vin-day-anatomical-study">
+    <use href="#vin-day-hand" xlink:href="#vin-day-hand" transform="translate(1355 592) rotate(-11) scale(.98)"/>
+    <g stroke="#6b4a2b">
+      <use href="#vin-day-cursive-b" xlink:href="#vin-day-cursive-b" transform="translate(1493 516) rotate(-1.4) scale(-.33 .48)" opacity=".58"/>
+      <use href="#vin-day-cursive-a" xlink:href="#vin-day-cursive-a" transform="translate(1518 646) rotate(4) scale(-.37 .48)" opacity=".57"/>
+      <use href="#vin-day-cursive-b" xlink:href="#vin-day-cursive-b" transform="translate(1516 662) rotate(2) scale(-.34 .44)" opacity=".46"/>
+      <use href="#vin-day-cursive-a" xlink:href="#vin-day-cursive-a" transform="translate(1512 750) rotate(-3) scale(-.86 .71)" opacity=".64"/>
+      <use href="#vin-day-cursive-b" xlink:href="#vin-day-cursive-b" transform="translate(1497 770) rotate(1) scale(-.70 .58)" opacity=".53"/>
+    </g>
+  </g>
+
+  <g id="vin-day-lower-studies">
+    <use href="#vin-day-proportions" xlink:href="#vin-day-proportions" transform="translate(527 764) rotate(-2)"/>
+    <use href="#vin-day-divider" xlink:href="#vin-day-divider" transform="translate(795 793) rotate(-12) scale(.93)"/>
+    <use href="#vin-day-archimedes-screw" xlink:href="#vin-day-archimedes-screw" transform="translate(1081 801) rotate(-13) scale(.98)"/>
+    <use href="#vin-day-register-ticks" xlink:href="#vin-day-register-ticks" transform="translate(679 858) scale(1.10)"/>
+    <g stroke="#6b4a2b">
+      <use href="#vin-day-cursive-a" xlink:href="#vin-day-cursive-a" transform="translate(740 746) rotate(-3) scale(-.48 .56)" opacity=".65"/>
+      <use href="#vin-day-cursive-b" xlink:href="#vin-day-cursive-b" transform="translate(726 762) rotate(-1) scale(-.46 .51)" opacity=".54"/>
+      <use href="#vin-day-cursive-a" xlink:href="#vin-day-cursive-a" transform="translate(1127 720) rotate(-9) scale(-.72 .63)" opacity=".62"/>
+      <use href="#vin-day-cursive-b" xlink:href="#vin-day-cursive-b" transform="translate(1326 846) rotate(-2) scale(-.80 .61)" opacity=".56"/>
+      <use href="#vin-day-cursive-a" xlink:href="#vin-day-cursive-a" transform="translate(1309 864) rotate(1) scale(-.71 .54)" opacity=".47"/>
+    </g>
+    <path d="M615 769q35 16 63 8m153 30 35-17 20 2m255 26h37l23 15h40"
+          fill="none" stroke="#a0442a" stroke-width=".71" opacity=".44"/>
+  </g>
+
+  <g id="vin-day-dust" aria-hidden="true" fill="#fff9e8">
+    <g class="vin-day-motion vin-day-dust-near" opacity=".41">
+      <circle cx="1451" cy="122" r="1.65"/><circle cx="1396" cy="153" r=".82"/>
+      <circle cx="1328" cy="199" r="1.23"/><circle cx="1239" cy="227" r="1.43"/>
+      <circle cx="1116" cy="268" r="1.13"/><circle cx="1048" cy="294" r=".77"/>
+    </g>
+    <g class="vin-day-motion vin-day-dust-far" opacity=".36">
+      <circle cx="1468" cy="151" r=".77"/><circle cx="1411" cy="201" r="1.27"/>
+      <circle cx="1294" cy="203" r=".88"/><circle cx="1185" cy="267" r="1.11"/>
+      <circle cx="1122" cy="310" r=".78"/><circle cx="1004" cy="344" r=".71"/>
+    </g>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3NTEzZjg5Mi1hZDY1LTRlMmMtYjY0OS1iMzJlYjJmOGZjOTgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOiGtGNAzFoIxMVH6o4WDdwAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5ZmMxMTIzNC1hZGIwLTRkZTgtYTM2MC0xMzY2MDA5MjgzNGVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoq3rAPgUQnm/7PvzlnwuzWwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggBipiwc+mZaBnPNfMCJWohHBRAfHf1dLAwDt3Wfh0KDekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaAWypyoANIQ8Ei+hwRkaY9gAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIanKDepLPgaT9jI0/5zdpkbL4DdISZqMalLVkYVEpTYZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GaMCZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjc1MTNmODkyLWFkNjUtNGUyYy1iNjQ5LWIzMmViMmY4ZmM5OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjRhZmQ2MWI2LTJhNjMtNDg3NS1iN2QwLTU0ZjRjZWFkNTgzYXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAGKmLBz6ZloGc818wIlaiEcFEB8d/V0sDAO3dZ+HQoN6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggINqH6pf55NlLJJeXngoLNmCnaFVud3hFG/HjPCZbDJCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggWiKnrrNM9rqPT2XhJDGO4kEgg0s91aWLHwQEjW5QC4p0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFUhKM9ReDU6/NCkUtTT/8LKvW22d+FpnoRSICPAqKlXXWvr9m6J9ATbeS7Rc+qtuUPMTWjiG8PwnQo5nfehqR4=</c2pa:manifest></metadata></svg>

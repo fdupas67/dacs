@@ -1,0 +1,466 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="hw-title hw-desc" overflow="hidden">
+  <title id="hw-title">Nuit d’Halloween au clair de lune</title>
+  <desc id="hw-desc">Une voûte de branches nues encadre un ciel nocturne dégagé. Dans les marges, une pleine lune ambrée éclaire un cimetière embrumé et trois citrouilles sculptées.</desc>
+
+  <style>
+    .hw-mist-far { animation: hw-drift-far 47s ease-in-out infinite alternate; }
+    .hw-mist-near { animation: hw-drift-near 38s ease-in-out infinite alternate; }
+    .hw-star-slow { animation: hw-twinkle 11s ease-in-out infinite alternate; }
+    .hw-star-delayed { animation: hw-twinkle 15s ease-in-out -7s infinite alternate; }
+    .hw-cloud-high { animation: hw-cloud-slide 35s ease-in-out infinite alternate; }
+    .hw-cloud-low { animation: hw-cloud-slide 46s ease-in-out -16s infinite alternate-reverse; }
+    .hw-moon-glow { animation: hw-moon-breathe 23s ease-in-out infinite alternate; }
+    .hw-pumpkin-glow { animation: hw-ember-breathe 12s ease-in-out infinite alternate; }
+    .hw-pumpkin-offset { animation-delay: -5s; }
+    .hw-pumpkin-late { animation-delay: -8s; }
+    .hw-bat-right { animation: hw-flight-right 44s linear infinite; }
+    .hw-bat-left { animation: hw-flight-left 53s linear -23s infinite; }
+    .hw-bat-high { animation: hw-flight-high 57s linear -12s infinite; }
+
+    @keyframes hw-drift-far {
+      from { transform: translateX(-23px); }
+      to { transform: translateX(24px); }
+    }
+    @keyframes hw-drift-near {
+      from { transform: translateX(19px); }
+      to { transform: translateX(-27px); }
+    }
+    @keyframes hw-twinkle {
+      from { opacity: .36; }
+      to { opacity: .79; }
+    }
+    @keyframes hw-cloud-slide {
+      from { transform: translateX(-54px); }
+      to { transform: translateX(61px); }
+    }
+    @keyframes hw-moon-breathe {
+      from { opacity: .79; }
+      to { opacity: .97; }
+    }
+    @keyframes hw-ember-breathe {
+      from { opacity: .74; }
+      to { opacity: 1; }
+    }
+    @keyframes hw-flight-right {
+      0% { transform: translate(0, 6px); opacity: 0; }
+      14% { opacity: .8; }
+      47% { transform: translate(136px, -8px); }
+      81% { opacity: .8; }
+      100% { transform: translate(286px, 13px); opacity: 0; }
+    }
+    @keyframes hw-flight-left {
+      0% { transform: translate(0, 0); opacity: 0; }
+      16% { opacity: .75; }
+      49% { transform: translate(-110px, -14px); }
+      80% { opacity: .75; }
+      100% { transform: translate(-240px, 9px); opacity: 0; }
+    }
+    @keyframes hw-flight-high {
+      0% { transform: translate(0, 0); opacity: 0; }
+      18% { opacity: .67; }
+      51% { transform: translate(112px, 11px); }
+      83% { opacity: .67; }
+      100% { transform: translate(224px, -8px); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hw-motion { animation: none !important; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="hw-sky" x1="0" y1="0" x2="0" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1a1026"/>
+      <stop offset=".57" stop-color="#130c1d"/>
+      <stop offset="1" stop-color="#0c0712"/>
+    </linearGradient>
+
+    <linearGradient id="hw-horizon" x1="0" y1="605" x2="0" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a1840" stop-opacity="0"/>
+      <stop offset=".58" stop-color="#2a1840" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#2a1840" stop-opacity=".12"/>
+    </linearGradient>
+
+    <radialGradient id="hw-center-shade" cx="50%" cy="51%" r="56%">
+      <stop offset="0" stop-color="#0c0712" stop-opacity=".45"/>
+      <stop offset=".56" stop-color="#0c0712" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#0c0712" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="hw-lunar-halo">
+      <stop offset="0" stop-color="#fff6e0" stop-opacity=".31"/>
+      <stop offset=".38" stop-color="#f4d79a" stop-opacity=".2"/>
+      <stop offset=".66" stop-color="#f4d79a" stop-opacity=".075"/>
+      <stop offset="1" stop-color="#f4d79a" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="hw-lunar-disc" cx="34%" cy="27%" r="78%">
+      <stop offset="0" stop-color="#fff6e0"/>
+      <stop offset=".55" stop-color="#f4d79a"/>
+      <stop offset="1" stop-color="#c6a177"/>
+    </radialGradient>
+
+    <linearGradient id="hw-cloud-tint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a2057" stop-opacity="0"/>
+      <stop offset=".42" stop-color="#3a2057" stop-opacity=".44"/>
+      <stop offset=".7" stop-color="#3a2057" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#3a2057" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="hw-bark" x1="0" y1="0" x2="1" y2=".25">
+      <stop offset="0" stop-color="#0a0610"/>
+      <stop offset=".62" stop-color="#110919"/>
+      <stop offset="1" stop-color="#180e22"/>
+    </linearGradient>
+
+    <linearGradient id="hw-earth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#180e22"/>
+      <stop offset=".77" stop-color="#0a0610"/>
+    </linearGradient>
+
+    <linearGradient id="hw-stone" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#180e22"/>
+      <stop offset="1" stop-color="#0a0610"/>
+    </linearGradient>
+
+    <linearGradient id="hw-mist-band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9b8e0" stop-opacity="0"/>
+      <stop offset=".43" stop-color="#c9b8e0" stop-opacity=".14"/>
+      <stop offset=".65" stop-color="#c9b8e0" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#c9b8e0" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="hw-mist-pool">
+      <stop offset="0" stop-color="#c9b8e0" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#c9b8e0" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="hw-lantern-halo">
+      <stop offset="0" stop-color="#ffb24d" stop-opacity=".32"/>
+      <stop offset=".52" stop-color="#ff7a1a" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="hw-lantern-fire" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff7a1a"/>
+      <stop offset="1" stop-color="#ffb24d"/>
+    </linearGradient>
+
+    <linearGradient id="hw-pumpkin-shell" x1=".18" y1="0" x2=".72" y2="1">
+      <stop offset="0" stop-color="#965125"/>
+      <stop offset=".56" stop-color="#5b2a25"/>
+      <stop offset="1" stop-color="#211025"/>
+    </linearGradient>
+
+    <clipPath id="hw-moon-clip">
+      <circle cx="1287" cy="204" r="81"/>
+    </clipPath>
+
+    <path id="hw-star" d="M0-5.2Q.9-.8 4.8 0 .9.8 0 5.2-.9.8-4.8 0-.9-.8 0-5.2Z"/>
+
+    <path id="hw-bat" d="M0 2C-1 0-3-1-3-3L-4-7-1-5 2-5 4-7 4-3C4-1 5 0 5 2
+      C11-6 17-7 24-6L31-12C28-7 29-3 34 1 27-1 25 1 24 6 20 2 15 3 14 8
+      10 5 6 6 2 10-2 7-5 5-9 7-11 2-15 2-19 5-21 0-26-1-31 1-25-4-25-8-27-12
+      -21-8-15-7-10-6-5-5-3-1 0 2Z"/>
+
+    <g id="hw-web">
+      <path d="M0 0 122 0M0 0 102 24M0 0 85 49M0 0 66 76M0 0 38 98M0 0 9 112M0 0 0 116"
+            fill="none" stroke="#c9b8e0" stroke-width=".75"/>
+      <path d="M25 0Q24 3 22 5Q21 8 19 11Q18 15 15 17Q13 21 9 23Q6 26 2 27
+               M46 0Q45 6 40 9Q39 15 33 19Q32 24 25 30Q23 36 15 39Q12 44 4 46
+               M69 0Q68 9 61 14Q58 23 51 29Q48 38 38 43Q34 54 22 57Q18 65 6 67
+               M93 0Q91 12 81 19Q77 32 68 39Q63 50 51 58Q46 70 29 75Q24 88 7 92
+               M115 0Q111 16 99 23Q95 39 83 48Q77 62 64 73Q53 86 37 95Q29 104 9 110"
+            fill="none" stroke="#c9b8e0" stroke-width=".68"/>
+    </g>
+
+    <g id="hw-tree-side">
+      <path d="M0 0H122Q106 58 93 100L78 175 59 283 51 411 58 544 70 654 78 746
+               Q91 793 121 824L0 853 0 787Q16 742 22 688L26 571 16 469 14 391 20 288 10 215 0 169Z"
+            fill="url(#hw-bark)"/>
+      <path d="M38 325C65 245 103 182 159 127 218 70 292 46 381 29 463 13 558 16 649 35
+               Q718 47 799 45L856 35 817 50Q756 59 703 56L645 48
+               C546 27 462 30 382 48 295 67 234 97 182 145 126 197 89 255 60 326Z"
+            fill="url(#hw-bark)"/>
+      <path d="M113 195Q161 139 208 126L282 105 321 85 303 103 283 117 224 137Q181 151 148 183Z
+               M207 105Q233 67 265 56L323 31 348 6 340 27 327 41 271 67Q254 76 243 94Z
+               M331 43Q391 17 428 13L471 0 449 16 411 25 384 40Z
+               M439 31Q493 41 535 61L591 76 560 73 528 69Q481 51 455 46Z
+               M567 28Q606 7 641 9L694 5 655 16 625 19 595 33Z
+               M639 36 684 21 721 14 698 26 673 44Z
+               M65 262Q81 205 80 163L72 121 86 143 92 166 88 225Z"
+            fill="#0a0610"/>
+      <path d="M163 132Q191 113 199 79L206 43 209 64 207 86 193 120Z
+               M269 110Q308 111 332 122L372 119 351 128 330 129 302 122Z
+               M394 40Q426 47 452 65L485 72 461 71 443 68 415 56Z
+               M550 48Q580 46 607 55L632 69 611 64 585 56Z
+               M733 50Q761 43 776 28L787 14 784 26 773 41 751 53Z"
+            fill="#180e22"/>
+      <path d="M33 739Q34 632 31 567 25 461 37 393M53 362Q75 267 124 200 169 137 236 99
+               310 56 396 42M82 162Q102 108 135 76 162 47 180 17"
+            fill="none" stroke="#3a2057" stroke-width="1.6" opacity=".42" stroke-linecap="round"/>
+      <path d="M54 453Q74 415 97 395L120 360 117 378 104 400 79 430 58 480Z
+               M58 538Q78 506 96 500L131 477 119 492 96 510 69 547Z"
+            fill="#0a0610"/>
+    </g>
+
+    <g id="hw-distant-side">
+      <path d="M110 795Q122 671 119 525L116 411 123 286 131 231 135 298 130 425
+               Q130 514 135 599L143 795Z
+               M161 795Q173 683 177 553L174 450 185 357 190 318 191 365 185 452
+               190 573 182 718 185 796Z
+               M216 803Q222 717 220 648L224 589 230 542 231 603 230 655 234 802Z"
+            fill="#180e22"/>
+      <path d="M124 483Q138 451 154 429L167 394 165 419 159 437 130 506Z
+               M182 514Q162 485 150 475L140 453 154 472 182 495Z
+               M181 425Q197 401 213 385L226 360 223 377 218 388 186 440Z"
+            fill="#180e22"/>
+    </g>
+
+    <g id="hw-fence-picket">
+      <path d="M0 4V-53" fill="none" stroke="#0a0610" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M0-65 4-55 0-49-4-55Z" fill="#0a0610"/>
+      <path d="M.8-49V0" fill="none" stroke="#3a2057" stroke-opacity=".44" stroke-width=".75"/>
+    </g>
+
+    <g id="hw-fence-side">
+      <path d="M-20 744Q52 721 127 720 194 721 308 753M-20 773Q55 750 127 749 195 748 310 777"
+            fill="none" stroke="#0a0610" stroke-width="4.2"/>
+      <path d="M-11 742Q55 721 127 720 196 723 307 752" fill="none" stroke="#3a2057" stroke-width="1" opacity=".52"/>
+      <use href="#hw-fence-picket" xlink:href="#hw-fence-picket" transform="translate(4 788) rotate(-8)"/>
+      <use href="#hw-fence-picket" xlink:href="#hw-fence-picket" transform="translate(33 782) rotate(-6)"/>
+      <use href="#hw-fence-picket" xlink:href="#hw-fence-picket" transform="translate(62 774) rotate(-4)"/>
+      <use href="#hw-fence-picket" xlink:href="#hw-fence-picket" transform="translate(92 770) rotate(-3)"/>
+      <use href="#hw-fence-picket" xlink:href="#hw-fence-picket" transform="translate(122 768) rotate(2)"/>
+      <use href="#hw-fence-picket" xlink:href="#hw-fence-picket" transform="translate(153 771) rotate(3)"/>
+      <use href="#hw-fence-picket" xlink:href="#hw-fence-picket" transform="translate(185 775) rotate(5)"/>
+      <use href="#hw-fence-picket" xlink:href="#hw-fence-picket" transform="translate(217 782) rotate(5)"/>
+      <use href="#hw-fence-picket" xlink:href="#hw-fence-picket" transform="translate(248 789) rotate(7)"/>
+      <use href="#hw-fence-picket" xlink:href="#hw-fence-picket" transform="translate(279 796) rotate(9)"/>
+      <path d="M308 794 299 729 306 720 313 727 320 796Z" fill="#0a0610"/>
+      <path d="M307 729 315 791" fill="none" stroke="#3a2057" stroke-width="1.4" opacity=".56"/>
+      <path d="M299 728Q289 724 288 717 287 710 294 710 299 710 297 715
+               M310 728Q319 720 325 723 330 726 325 730 322 733 320 729"
+            fill="none" stroke="#0a0610" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+
+    <g id="hw-stone-arched">
+      <path d="M-25 1-22-47Q-22-64 0-71 21-64 23-48L25 1Z"
+            fill="url(#hw-stone)" stroke="#0a0610" stroke-width="1.6"/>
+      <path d="M-19-4-17-46Q-17-60 0-65 17-59 18-45L20-4"
+            fill="none" stroke="#3a2057" stroke-width="1.25" opacity=".61"/>
+      <path d="M-7-44H7M-5-37H5" fill="none" stroke="#3a2057" stroke-width="1.1" opacity=".47"/>
+      <path d="M-28 1H28L31 8H-30Z" fill="#0a0610"/>
+    </g>
+
+    <g id="hw-stone-sloped">
+      <path d="M-19 1-17-41-9-51 11-50 19-42 20 1Z"
+            fill="url(#hw-stone)" stroke="#0a0610" stroke-width="1.6"/>
+      <path d="M-13-8-12-39-7-46 10-45 14-40" fill="none" stroke="#3a2057" stroke-width="1.3" opacity=".62"/>
+      <path d="M-6-32H7M-4-26H3" fill="none" stroke="#3a2057" stroke-width="1" opacity=".4"/>
+      <path d="M-24 1H23L24 6H-25Z" fill="#0a0610"/>
+    </g>
+
+    <g id="hw-pumpkin">
+      <ellipse cx="0" cy="26" rx="42" ry="6" fill="#0a0610" opacity=".84"/>
+      <path d="M-6-25Q-8-35-3-42L4-42Q0-34 5-25Z"
+            fill="#180e22" stroke="#684432" stroke-width="1.2"/>
+      <path d="M-34-14C-29-26-19-29-10-27-3-31 4-30 11-27 24-31 35-22 39-10
+               44 3 39 15 29 21 21 28 11 28 1 26-8 29-21 26-27 21-37 16-42 5-40-4Z"
+            fill="url(#hw-pumpkin-shell)" stroke="#180e22" stroke-width="1.5"/>
+      <path d="M-21-24Q-32-17-33-1T-23 20M-12-26Q-21-15-20 1T-13 23
+               M10-27Q19-14 19 0T11 24M21-24Q31-17 32-2T23 21"
+            fill="none" stroke="#c07742" stroke-width="1.2" opacity=".66"/>
+      <path d="M-28-16Q-25-19-22-20M16-22Q22-22 26-17M-8 23Q1 26 8 23"
+            fill="none" stroke="#ffb24d" stroke-width=".85" opacity=".46" stroke-linecap="round"/>
+    </g>
+
+    <g id="hw-carved-light">
+      <path d="M-24-6-16-16-7-6Q-15-1-24-6ZM8-6 17-16 25-6Q17-1 8-6ZM-3 3 1-3 5 3Z
+               M-23 7Q-14 11-9 11L-7 7-2 8-1 12 7 11 8 8 12 7 13 9Q20 8 24 5
+               20 16 6 19-3 19-16 19-23 7Z"
+            fill="url(#hw-lantern-fire)" stroke="#3d1a22" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M-19-6-16-11M13-6 17-11M-14 13Q-7 17 2 16T15 12"
+            fill="none" stroke="#fff6e0" stroke-opacity=".55" stroke-width=".9" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <g id="hw-background">
+    <rect width="1600" height="900" fill="url(#hw-sky)"/>
+    <rect x="0" y="605" width="1600" height="295" fill="url(#hw-horizon)"/>
+    <rect width="1600" height="900" fill="url(#hw-center-shade)"/>
+  </g>
+
+  <g id="hw-stars" fill="#f4d79a">
+    <g opacity=".68" class="hw-motion hw-star-slow">
+      <use href="#hw-star" xlink:href="#hw-star" transform="translate(1160 139) scale(.72)"/>
+      <circle cx="301" cy="154" r="1.45"/>
+      <circle cx="1401" cy="189" r="1.25"/>
+    </g>
+    <g opacity=".55" class="hw-motion hw-star-delayed">
+      <use href="#hw-star" xlink:href="#hw-star" transform="translate(1099 110) scale(.62)"/>
+      <use href="#hw-star" xlink:href="#hw-star" transform="translate(1371 114) scale(.56)"/>
+      <circle cx="235" cy="187" r="1.25"/>
+    </g>
+    <g opacity=".36">
+      <circle cx="207" cy="208" r="1.2"/>
+      <circle cx="345" cy="116" r="1.3"/>
+      <circle cx="393" cy="136" r=".95"/>
+      <circle cx="1026" cy="121" r="1.1"/>
+      <circle cx="1124" cy="172" r="1.3"/>
+      <circle cx="1205" cy="120" r="1"/>
+      <circle cx="1421" cy="141" r="1.2"/>
+      <circle cx="1394" cy="257" r="1.15"/>
+    </g>
+  </g>
+
+  <g id="hw-moon">
+    <g opacity=".9" class="hw-motion hw-moon-glow">
+      <circle cx="1287" cy="204" r="185" fill="url(#hw-lunar-halo)"/>
+      <circle cx="1287" cy="204" r="113" fill="url(#hw-lunar-halo)" opacity=".44"/>
+    </g>
+    <circle cx="1287" cy="204" r="81" fill="url(#hw-lunar-disc)" stroke="#fff6e0" stroke-opacity=".52" stroke-width="1.1"/>
+    <g clip-path="url(#hw-moon-clip)">
+      <g fill="#85677f" opacity=".13">
+        <path d="M1224 167Q1244 145 1261 153 1275 156 1269 165 1256 175 1258 186
+                 1252 195 1234 190 1217 188 1224 167Z"/>
+        <path d="M1291 208Q1304 197 1316 202 1322 206 1317 215 1306 224 1317 232
+                 1325 240 1315 247 1300 252 1293 239 1281 234 1282 225Z"/>
+        <path d="M1326 152Q1352 155 1360 173 1367 192 1357 201 1348 204 1345 190
+                 1343 175 1330 174 1316 168 1326 152Z"/>
+        <path d="M1225 238Q1236 228 1249 239 1254 246 1262 245 1272 247 1271 259
+                 1254 266 1237 257Z"/>
+        <circle cx="1291" cy="159" r="5.3"/>
+        <circle cx="1270" cy="217" r="4.2"/>
+        <circle cx="1337" cy="232" r="3.7"/>
+        <circle cx="1284" cy="255" r="3.4"/>
+      </g>
+    </g>
+    <g class="hw-motion hw-cloud-high">
+      <path d="M1118 188C1160 175 1204 189 1241 181S1315 180 1338 176
+               Q1380 170 1446 183C1391 181 1371 187 1335 190S1277 184 1238 192
+               1165 190 1118 188Z" fill="url(#hw-cloud-tint)"/>
+    </g>
+    <g class="hw-motion hw-cloud-low">
+      <path d="M1127 231C1166 227 1189 208 1246 218S1315 229 1368 217Q1408 208 1450 218
+               C1402 218 1389 226 1350 229S1282 232 1237 225 1164 234 1127 231Z"
+            fill="url(#hw-cloud-tint)" opacity=".77"/>
+      <path d="M1157 247Q1218 237 1251 244T1327 247Q1365 239 1415 246
+               Q1377 248 1340 253 1289 260 1251 250T1157 247Z"
+            fill="url(#hw-cloud-tint)" opacity=".37"/>
+    </g>
+  </g>
+
+  <g id="hw-bats" fill="#0a0610">
+    <g transform="translate(1164 225)">
+      <g opacity=".78" class="hw-motion hw-bat-right">
+        <use href="#hw-bat" xlink:href="#hw-bat" transform="rotate(-8) scale(.53)"/>
+      </g>
+    </g>
+    <g transform="translate(338 232)">
+      <g opacity=".67" class="hw-motion hw-bat-left">
+        <use href="#hw-bat" xlink:href="#hw-bat" transform="rotate(8) scale(-.43 .43)"/>
+      </g>
+    </g>
+    <g transform="translate(1188 153)">
+      <g opacity=".67" class="hw-motion hw-bat-high">
+        <use href="#hw-bat" xlink:href="#hw-bat" transform="rotate(5) scale(.3)"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="hw-distant-trees" opacity=".74">
+    <use href="#hw-distant-side" xlink:href="#hw-distant-side"/>
+    <use href="#hw-distant-side" xlink:href="#hw-distant-side" transform="translate(1600 9) scale(-1 1)"/>
+  </g>
+
+  <g id="hw-canopy">
+    <use href="#hw-tree-side" xlink:href="#hw-tree-side"/>
+    <use href="#hw-tree-side" xlink:href="#hw-tree-side" transform="translate(1600 0) scale(-1 1)"/>
+    <path d="M700 45Q765 43 797 48T884 42L909 44Q867 55 832 54L792 52Q746 54 700 45Z" fill="#0a0610"/>
+    <path d="M751 47 771 33 773 23 765 34 736 47ZM840 51 860 63 889 70 873 62 859 53Z" fill="#180e22"/>
+    <use href="#hw-web" xlink:href="#hw-web" transform="translate(23 19) rotate(5) scale(.95)" opacity=".34"/>
+    <use href="#hw-web" xlink:href="#hw-web" transform="translate(1582 23) rotate(-7) scale(-.83 .83)" opacity=".28"/>
+    <path d="M95 79Q93 104 94 119M1527 71Q1529 93 1528 104" fill="none" stroke="#c9b8e0" stroke-width=".67" opacity=".22"/>
+  </g>
+
+  <g id="hw-cemetery-horizon">
+    <path d="M0 757Q147 699 298 750T550 762Q683 743 813 757T1082 768
+             Q1191 761 1292 734T1600 745V900H0Z" fill="#180e22"/>
+    <path d="M0 785Q110 740 234 770T462 803Q606 791 752 802T1034 800
+             Q1190 803 1294 769T1600 764V900H0Z" fill="url(#hw-earth)"/>
+    <path d="M0 756Q147 700 298 751T552 763M1100 769Q1197 759 1292 735T1600 745"
+          fill="none" stroke="#3a2057" stroke-width="1" opacity=".27"/>
+  </g>
+
+  <g id="hw-ground-mist-far">
+    <ellipse cx="767" cy="799" rx="790" ry="58" fill="url(#hw-mist-pool)" opacity=".74"/>
+    <g class="hw-motion hw-mist-far">
+      <path d="M-60 773C89 727 213 777 391 772S637 752 769 775 1036 777 1192 756
+               1480 738 1660 771L1660 854C1485 833 1342 863 1189 846S935 862 758 841
+               517 844 361 836 96 861-60 838Z" fill="url(#hw-mist-band)"/>
+    </g>
+  </g>
+
+  <g id="hw-ironwork">
+    <use href="#hw-fence-side" xlink:href="#hw-fence-side"/>
+    <use href="#hw-fence-side" xlink:href="#hw-fence-side" transform="translate(1600 -8) scale(-1 1)"/>
+  </g>
+
+  <g id="hw-graves">
+    <use href="#hw-stone-arched" xlink:href="#hw-stone-arched" transform="translate(171 795) rotate(-9) scale(.94)"/>
+    <use href="#hw-stone-sloped" xlink:href="#hw-stone-sloped" transform="translate(244 800) rotate(7) scale(.78)"/>
+    <use href="#hw-stone-arched" xlink:href="#hw-stone-arched" transform="translate(1419 795) rotate(8) scale(.89)"/>
+  </g>
+
+  <g id="hw-ground-mist-near" class="hw-motion hw-mist-near">
+    <path d="M-70 815C92 784 204 834 378 816S621 824 779 817 1022 832 1215 812
+             1488 783 1670 827L1670 887C1520 859 1389 883 1220 872S997 893 807 878
+             552 894 382 873 126 897-70 869Z" fill="url(#hw-mist-band)" opacity=".9"/>
+    <path d="M-70 856C114 841 168 868 323 857S542 853 699 863 949 848 1138 855
+             1390 868 1670 848V914H-70Z" fill="url(#hw-mist-band)" opacity=".52"/>
+  </g>
+
+  <g id="hw-foreground">
+    <path d="M0 823Q94 807 173 826 252 806 325 835 410 844 501 900H0Z" fill="#0a0610"/>
+    <path d="M1600 812Q1509 802 1431 819 1338 800 1264 843 1192 851 1104 900H1600Z" fill="#0a0610"/>
+    <path d="M29 858Q44 838 66 829M52 867Q60 851 77 845M96 857Q90 840 76 831
+             M381 872Q392 856 411 850M401 880Q399 864 387 854
+             M1508 859Q1518 839 1536 833M1548 855Q1544 838 1531 827
+             M1220 873Q1218 856 1202 849M1231 873Q1245 857 1259 854"
+          fill="none" stroke="#3a2057" stroke-width="1.45" stroke-linecap="round" opacity=".53"/>
+    <path d="M6 886Q60 865 104 870M373 890Q434 885 473 898M1128 898Q1193 883 1235 887M1511 879Q1556 867 1592 871"
+          fill="none" stroke="#180e22" stroke-width="1.6" opacity=".78" stroke-linecap="round"/>
+  </g>
+
+  <g id="hw-jack-o-lanterns">
+    <g transform="translate(288 821) rotate(-6) scale(1.03)">
+      <g opacity=".88" class="hw-motion hw-pumpkin-glow">
+        <ellipse cy="5" rx="81" ry="60" fill="url(#hw-lantern-halo)"/>
+        <ellipse cy="31" rx="64" ry="16" fill="url(#hw-lantern-halo)" opacity=".57"/>
+      </g>
+      <use href="#hw-pumpkin" xlink:href="#hw-pumpkin"/>
+      <g opacity=".9" class="hw-motion hw-pumpkin-glow">
+        <use href="#hw-carved-light" xlink:href="#hw-carved-light"/>
+      </g>
+    </g>
+    <g transform="translate(1347 828) rotate(7) scale(1.12)">
+      <g opacity=".84" class="hw-motion hw-pumpkin-glow hw-pumpkin-offset">
+        <ellipse cy="4" rx="79" ry="58" fill="url(#hw-lantern-halo)"/>
+        <ellipse cy="30" rx="66" ry="16" fill="url(#hw-lantern-halo)" opacity=".57"/>
+      </g>
+      <use href="#hw-pumpkin" xlink:href="#hw-pumpkin"/>
+      <g opacity=".91" class="hw-motion hw-pumpkin-glow hw-pumpkin-offset">
+        <use href="#hw-carved-light" xlink:href="#hw-carved-light"/>
+      </g>
+    </g>
+    <g transform="translate(1475 807) rotate(-10) scale(.69)">
+      <g opacity=".75" class="hw-motion hw-pumpkin-glow hw-pumpkin-late">
+        <ellipse cy="4" rx="75" ry="55" fill="url(#hw-lantern-halo)"/>
+      </g>
+      <use href="#hw-pumpkin" xlink:href="#hw-pumpkin"/>
+      <g opacity=".87" class="hw-motion hw-pumpkin-glow hw-pumpkin-late">
+        <use href="#hw-carved-light" xlink:href="#hw-carved-light"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -4,7 +4,7 @@
  * n'existe que si le thème a des décorations et que l'interrupteur « Décorations » est activé.
  * Une image public/themes/<id>/background.png (ou banner.png) remplace le motif SVG si elle existe.
  */
-import { memo, useEffect, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { paint, themeById, uniqueIds } from '../lib/themes';
 import { useStore } from '../store/store';
 
@@ -79,6 +79,56 @@ export const ThemeDecor = memo(function ThemeDecor() {
     return th.grand.scene[mode].map((l, i) => ({ ...l, html: uniqueIds(paint(l.svg, p), `${th.id}-${mode}-${i}`) }));
   }, [th, mode]);
 
+  // Illustration de fond plein cadre (SVG complet fourni, ex. GPT-Image) : inlinée telle quelle,
+  // SANS paint ni uniqueIds (elle garde ses couleurs, ses <use href="#…"> et ses animations internes).
+  // On force seulement le remplissage du cadre (slice) et on retire ses dimensions fixes.
+  const artHtml = useMemo(() => {
+    const art = th.grand?.sceneArt?.[mode];
+    if (!art) return null;
+    return art.replace(/<svg\b[^>]*>/, (tag) =>
+      tag
+        .replace(/\s(?:width|height|preserveAspectRatio)="[^"]*"/g, '')
+        .replace(/<svg\b/, '<svg preserveAspectRatio="xMidYMid slice"'),
+    );
+  }, [th, mode]);
+
+  // Particules de premier plan (feuilles, pollen…) générées dynamiquement : positionnées en %,
+  // leur NOMBRE suit « Densité » et leur TAILLE suit « Taille » — donc constantes quel que soit l'écran.
+  const particles = useMemo(() => {
+    if (!th.grand?.particles) return null;
+    const p = th[mode];
+    const density = Math.max(0, a.decorDensity ?? 0.6);
+    const scaleF = a.decorScale ?? 1;
+    const rand = (n: number) => {
+      const h = Math.sin(n * 127.1) * 43758.5453;
+      return h - Math.floor(h);
+    };
+    const out: { html: string; left: number; top: number; size: number; cls: string; delay: number; dur: number; opacity: number; dx: number; rot: number }[] = [];
+    th.grand.particles.forEach((pt, ti) => {
+      const n = Math.round(pt.count * density);
+      const dur = pt.dur ?? 15;
+      const fall = pt.anim === 'g-fall';
+      for (let i = 0; i < n; i++) {
+        const k = ti * 97 + i + 1;
+        out.push({
+          html: uniqueIds(paint(pt.svg, p), `pt-${th.id}-${mode}-${ti}-${i}`),
+          left: Math.round(rand(k * 1.7) * 1000) / 10,
+          // Les feuilles qui tombent démarrent au-dessus du cadre et le traversent ; les autres sont réparties.
+          top: fall ? Math.round((rand(k * 3.3 + 11) * 22 - 14) * 10) / 10 : Math.round(rand(k * 3.3 + 11) * 1000) / 10,
+          size: Math.round(pt.size * scaleF),
+          cls: pt.anim || '',
+          delay: Math.round(((k * 7.31) % dur) * 10) / 10,
+          dur: dur + (k % 5),
+          opacity: pt.opacity ?? 1,
+          // Dérive horizontale (±) et rotation totale pendant la chute.
+          dx: fall ? Math.round((rand(k * 5.1 + 3) - 0.5) * 220) : 0,
+          rot: fall ? 220 + Math.round(rand(k * 2.9 + 7) * 320) : 0,
+        });
+      }
+    });
+    return out;
+  }, [th, mode, a.decorDensity, a.decorScale]);
+
   // Signaux pour les micro-animations : génération en cours (manomètre) et message envoyé (trajet, encre)
   useEffect(() => {
     if (!active || !th.grand) return;
@@ -114,12 +164,30 @@ export const ThemeDecor = memo(function ThemeDecor() {
     return (
       <div className="decor-layer grand" aria-hidden="true" data-theme-decor={th.id}>
         <div className="decor-pattern" style={patternStyleOf(bgImage)} />
-        {/* Scène en SVG dessinée dans lib/themesGrand.ts (aucun fichier externe) */}
+        {/* Fond : illustration plein cadre fournie si présente, sinon scène en couches (lib/themes*.ts) */}
         <div className="decor-scene">
-          {scene.map((l, i) => (
-            <div key={i} className={`gs-layer gs-${l.slot} ${l.dense ? 'dense' : ''}`} style={{ opacity: Math.min(l.opacity ?? 0.1, 0.35) }} dangerouslySetInnerHTML={{ __html: l.html }} />
-          ))}
-          {scene.map((l, i) => (l.mirror ? <div key={`m${i}`} className={`gs-layer gs-${l.slot} mirror ${l.dense ? 'dense' : ''}`} style={{ opacity: Math.min(l.opacity ?? 0.1, 0.35) }} dangerouslySetInnerHTML={{ __html: uniqueIds(l.html, 'm') }} /> : null))}
+          {artHtml ? (
+            <div className="gs-layer gs-full decor-art" dangerouslySetInnerHTML={{ __html: artHtml }} />
+          ) : (
+            <>
+              {scene.map((l, i) => (
+                <div key={i} className={`gs-layer gs-${l.slot} ${l.dense ? 'dense' : ''}`} style={{ opacity: Math.min(l.opacity ?? 0.1, 0.35) }} dangerouslySetInnerHTML={{ __html: l.html }} />
+              ))}
+              {scene.map((l, i) => (l.mirror ? <div key={`m${i}`} className={`gs-layer gs-${l.slot} mirror ${l.dense ? 'dense' : ''}`} style={{ opacity: Math.min(l.opacity ?? 0.1, 0.35) }} dangerouslySetInnerHTML={{ __html: uniqueIds(l.html, 'm') }} /> : null))}
+            </>
+          )}
+          {particles && (
+            <div className="decor-particles">
+              {particles.map((pc, i) => (
+                <div
+                  key={`p${i}`}
+                  className={`decor-particle ${pc.cls}`}
+                  style={{ left: `${pc.left}%`, top: `${pc.top}%`, width: pc.size, height: pc.size, opacity: pc.opacity, animationDelay: `-${pc.delay}s`, animationDuration: `${pc.dur}s`, ['--p-dx' as string]: `${pc.dx}px`, ['--p-rot' as string]: `${pc.rot}deg` } as CSSProperties}
+                  dangerouslySetInnerHTML={{ __html: pc.html }}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     );

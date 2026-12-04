@@ -1,0 +1,520 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="ulysse-day-art" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="ulysse-day-title ulysse-day-desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="ulysse-day-title">Les Voyages d’Ulysse — Plein jour sur la mer Égée</title>
+  <desc id="ulysse-day-desc">Une galère grecque à voile carrée traverse une mer turquoise. Des dauphins bondissent près de sa coque. Sur la côte opposée, un temple dorique domine une falaise plantée d’oliviers et de cyprès. Un cadre de méandres en bronze, d’amphores, de colonnes et de laurier entoure le ciel ouvert.</desc>
+  <style>
+    .ulysse-day-ship-motion {
+      transform-box: view-box;
+      transform-origin: 0 0;
+      animation: ulysse-day-pitch 24s ease-in-out infinite;
+    }
+    .ulysse-day-sail-motion {
+      transform-box: view-box;
+      transform-origin: -29px -260px;
+      animation: ulysse-day-fill-sail 19s ease-in-out infinite;
+    }
+    .ulysse-day-waves-front { animation: ulysse-day-swell-front 42s ease-in-out infinite alternate; }
+    .ulysse-day-waves-back { animation: ulysse-day-swell-back 57s ease-in-out -21s infinite alternate-reverse; }
+    .ulysse-day-reflections { animation: ulysse-day-shimmer 23s ease-in-out infinite alternate; }
+    .ulysse-day-reflections-late { animation: ulysse-day-shimmer 32s ease-in-out -11s infinite alternate-reverse; }
+    .ulysse-day-dolphin-motion {
+      transform-box: view-box;
+      transform-origin: 0 0;
+      animation: ulysse-day-leap 29s ease-in-out infinite;
+    }
+    .ulysse-day-dolphin-late { animation-delay: -12s; animation-duration: 37s; }
+    @keyframes ulysse-day-pitch {
+      0%, 100% { transform: translateY(1px) rotate(-.55deg); }
+      48% { transform: translateY(-3px) rotate(.65deg); }
+      73% { transform: translateY(-1px) rotate(.21deg); }
+    }
+    @keyframes ulysse-day-fill-sail {
+      0%, 100% { transform: scale(1, 1); }
+      53% { transform: skewX(.5deg) scale(1.018, 1.012); }
+    }
+    @keyframes ulysse-day-swell-front {
+      from { transform: translate(-10px, 1px); }
+      to { transform: translate(13px, -3px); }
+    }
+    @keyframes ulysse-day-swell-back {
+      from { transform: translate(11px, 1px); opacity: .63; }
+      to { transform: translate(-13px, -2px); opacity: .79; }
+    }
+    @keyframes ulysse-day-shimmer {
+      0%, 16% { opacity: .48; }
+      60% { opacity: .84; }
+      100% { opacity: .67; }
+    }
+    @keyframes ulysse-day-leap {
+      0%, 100% { transform: translate(0, 1px) rotate(-1.4deg); }
+      50% { transform: translate(3px, -4px) rotate(1.5deg); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <defs>
+    <linearGradient id="ulysse-day-sky" x1=".15" y1="0" x2=".25" y2="1">
+      <stop stop-color="#6fb3d6"/>
+      <stop offset=".38" stop-color="#9acbe0"/>
+      <stop offset=".74" stop-color="#c6e1eb"/>
+      <stop offset="1" stop-color="#cfe6ee"/>
+    </linearGradient>
+    <radialGradient id="ulysse-day-sky-wash" cx=".49" cy=".44" r=".72">
+      <stop stop-color="#e9f2f1" stop-opacity=".35"/>
+      <stop offset=".67" stop-color="#cfe6ee" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#2f7fa3" stop-opacity=".16"/>
+    </radialGradient>
+    <linearGradient id="ulysse-day-sea" gradientUnits="userSpaceOnUse" x1="780" y1="624" x2="805" y2="900">
+      <stop stop-color="#5ab0cf"/>
+      <stop offset=".24" stop-color="#3f9fb3"/>
+      <stop offset=".55" stop-color="#2f8fa3"/>
+      <stop offset="1" stop-color="#1e6d84"/>
+    </linearGradient>
+    <linearGradient id="ulysse-day-air" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ece3cf" stop-opacity="0"/>
+      <stop offset=".49" stop-color="#f5eddd" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#ece3cf" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="ulysse-day-sun-halo">
+      <stop stop-color="#fff8df" stop-opacity=".83"/>
+      <stop offset=".36" stop-color="#fff3d4" stop-opacity=".46"/>
+      <stop offset=".66" stop-color="#f5ebcb" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#f5ebcb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ulysse-day-sun" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fffae7"/>
+      <stop offset=".63" stop-color="#f8efcf"/>
+      <stop offset="1" stop-color="#ece3cf"/>
+    </linearGradient>
+    <radialGradient id="ulysse-day-sun-water">
+      <stop stop-color="#ece3cf" stop-opacity=".38"/>
+      <stop offset=".45" stop-color="#e0e9dd" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#cfe6ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ulysse-day-reflection-ink" x1="0" y1="0" x2="1" y2=".84">
+      <stop stop-color="#ece3cf" stop-opacity=".15"/>
+      <stop offset=".47" stop-color="#fff3d7" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#ece3cf" stop-opacity=".19"/>
+    </linearGradient>
+    <linearGradient id="ulysse-day-horizon-line" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#2f7fa3" stop-opacity=".32"/>
+      <stop offset=".48" stop-color="#2f7fa3" stop-opacity=".18"/>
+      <stop offset=".78" stop-color="#ece3cf" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#2f7fa3" stop-opacity=".29"/>
+    </linearGradient>
+    <linearGradient id="ulysse-day-bronze" x1="0" y1="0" x2=".89" y2="1">
+      <stop stop-color="#f3d891"/>
+      <stop offset=".26" stop-color="#d8b25a"/>
+      <stop offset=".55" stop-color="#aa8241"/>
+      <stop offset=".77" stop-color="#caa355"/>
+      <stop offset="1" stop-color="#85603a"/>
+    </linearGradient>
+    <linearGradient id="ulysse-day-border" x1=".15" y1="0" x2=".88" y2="1">
+      <stop stop-color="#492c30"/>
+      <stop offset=".37" stop-color="#243748"/>
+      <stop offset=".72" stop-color="#203644"/>
+      <stop offset="1" stop-color="#493139"/>
+    </linearGradient>
+    <linearGradient id="ulysse-day-clay" x1=".13" y1="0" x2=".84" y2="1">
+      <stop stop-color="#f0af75"/>
+      <stop offset=".34" stop-color="#d2693a"/>
+      <stop offset=".68" stop-color="#b4471f"/>
+      <stop offset="1" stop-color="#873f35"/>
+    </linearGradient>
+    <linearGradient id="ulysse-day-sail" x1=".12" y1="0" x2=".91" y2=".76">
+      <stop stop-color="#e4c894"/>
+      <stop offset=".29" stop-color="#f9edcd"/>
+      <stop offset=".56" stop-color="#ece3cf"/>
+      <stop offset=".82" stop-color="#d4bd9d"/>
+      <stop offset="1" stop-color="#a8b4b7"/>
+    </linearGradient>
+    <linearGradient id="ulysse-day-sail-fold" x1=".16" y1="0" x2=".85" y2="1">
+      <stop stop-color="#866750" stop-opacity=".1"/>
+      <stop offset=".57" stop-color="#8c6b59" stop-opacity=".21"/>
+      <stop offset="1" stop-color="#577b8d" stop-opacity=".37"/>
+    </linearGradient>
+    <linearGradient id="ulysse-day-hull" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#df9a64"/>
+      <stop offset=".24" stop-color="#d2693a"/>
+      <stop offset=".52" stop-color="#b4471f"/>
+      <stop offset=".78" stop-color="#87483c"/>
+      <stop offset="1" stop-color="#473f43"/>
+    </linearGradient>
+    <linearGradient id="ulysse-day-limestone" x1=".12" y1="0" x2=".83" y2="1">
+      <stop stop-color="#f4e8c8"/>
+      <stop offset=".27" stop-color="#ece3cf"/>
+      <stop offset=".54" stop-color="#c6b89d"/>
+      <stop offset=".78" stop-color="#acac9e"/>
+      <stop offset="1" stop-color="#718f99"/>
+    </linearGradient>
+    <linearGradient id="ulysse-day-island-top" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#b8ba85"/>
+      <stop offset=".47" stop-color="#969f76"/>
+      <stop offset="1" stop-color="#71876c"/>
+    </linearGradient>
+    <linearGradient id="ulysse-day-cypress" x1="0" y1="0" x2="1" y2=".7">
+      <stop stop-color="#869e69"/>
+      <stop offset=".4" stop-color="#617f59"/>
+      <stop offset="1" stop-color="#3a6251"/>
+    </linearGradient>
+    <radialGradient id="ulysse-day-olive-crown" cx=".36" cy=".26" r=".83">
+      <stop stop-color="#c4c68d"/>
+      <stop offset=".41" stop-color="#a4b182"/>
+      <stop offset=".73" stop-color="#78926f"/>
+      <stop offset="1" stop-color="#516f61"/>
+    </radialGradient>
+    <linearGradient id="ulysse-day-dolphin" x1=".15" y1="0" x2=".76" y2="1">
+      <stop stop-color="#7294a8"/>
+      <stop offset=".33" stop-color="#2f7fa3"/>
+      <stop offset=".65" stop-color="#739aa8"/>
+      <stop offset="1" stop-color="#c8d4cc"/>
+    </linearGradient>
+    <linearGradient id="ulysse-day-wave-color" x1="0" y1="0" x2=".14" y2="1">
+      <stop stop-color="#cfe6ee" stop-opacity=".96"/>
+      <stop offset=".26" stop-color="#5ab0cf" stop-opacity=".93"/>
+      <stop offset=".67" stop-color="#3793ad" stop-opacity=".83"/>
+      <stop offset="1" stop-color="#2f7fa3" stop-opacity=".66"/>
+    </linearGradient>
+
+    <pattern id="ulysse-day-key" width="50" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 16h7V4h19v12h-8V9h4M26 4h17v12h7M7 16h6V8h9m4 8h12V9h-7m0 0v3h3" fill="none" stroke="#d8b25a" stroke-width="1.25" stroke-linecap="square" opacity=".86"/>
+      <path d="M0 19h50M0 1h50" fill="none" stroke="#b38e4f" stroke-width=".65" opacity=".66"/>
+    </pattern>
+    <pattern id="ulysse-day-ceramic-grain" width="74" height="53" patternUnits="userSpaceOnUse">
+      <path d="M7 8h.9m28 5h.8m17 21h1.1m-42 6h.9m-11-15h.7m62-9h.7m-37 18h1.1m45 13h.8M21 49h.85" fill="none" stroke="#ece3cf" stroke-width=".84" stroke-linecap="round" opacity=".52"/>
+      <path d="m16 5 4-.5m40 18 3 .5M7 47l3-.5m34-5 3-.6m-6-19 2-.4" fill="none" stroke="#2f7fa3" stroke-width=".68" opacity=".46"/>
+    </pattern>
+    <pattern id="ulysse-day-hatching" width="6.3" height="6.3" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path d="M1 0v6.3" stroke="#4b5d68" stroke-width=".78" opacity=".49"/>
+      <path d="M3.3 0v6.3" stroke="#ece3cf" stroke-width=".35" opacity=".49"/>
+    </pattern>
+    <pattern id="ulysse-day-tesserae" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M.8 1 6 .8v5.4L.7 6z" fill="#d8b25a" opacity=".79"/>
+      <path d="m8 1 5 .3.3 5-5.2-.1z" fill="#b8894c" opacity=".74"/>
+      <path d="M1 8h5.1l-.3 5.3-5-.2z" fill="#d2693a" opacity=".71"/>
+      <path d="m8 8 5.1-.1-.1 5.1-5.2.1z" fill="#d8b25a" opacity=".68"/>
+    </pattern>
+    <clipPath id="ulysse-day-scene-clip"><rect x="34" y="34" width="1532" height="832" rx="13"/></clipPath>
+
+    <path id="ulysse-day-rosette-ray" d="M0-16c-2 4-3 7 0 11 3-4 2-7 0-11z"/>
+    <g id="ulysse-day-rosette">
+      <circle r="21" fill="#263543" stroke="#d8b25a" stroke-width=".92"/>
+      <circle r="18.2" fill="none" stroke="#aa8241" stroke-width=".63"/>
+      <g fill="url(#ulysse-day-bronze)">
+        <use href="#ulysse-day-rosette-ray"/><use href="#ulysse-day-rosette-ray" transform="rotate(45)"/>
+        <use href="#ulysse-day-rosette-ray" transform="rotate(90)"/><use href="#ulysse-day-rosette-ray" transform="rotate(135)"/>
+        <use href="#ulysse-day-rosette-ray" transform="rotate(180)"/><use href="#ulysse-day-rosette-ray" transform="rotate(225)"/>
+        <use href="#ulysse-day-rosette-ray" transform="rotate(270)"/><use href="#ulysse-day-rosette-ray" transform="rotate(315)"/>
+      </g>
+      <circle r="3" fill="#d2693a" stroke="#d8b25a" stroke-width=".65"/>
+    </g>
+    <g id="ulysse-day-laurel-leaf">
+      <path d="M0 0c8-9 21-14 35-16-9 12-21 18-35 16z" fill="currentColor" stroke="#d8b25a" stroke-width=".55" stroke-opacity=".75"/>
+      <path d="M1-.2q17-5 31-14" fill="none" stroke="#efce87" stroke-width=".62" opacity=".79"/>
+    </g>
+    <g id="ulysse-day-laurel" color="#96956b">
+      <path d="M0 31c21-9 45-19 70-46 11-12 19-25 24-38" fill="none" stroke="#b18b48" stroke-width="1.28" stroke-linecap="round" opacity=".9"/>
+      <use href="#ulysse-day-laurel-leaf" transform="translate(8 27) rotate(-55) scale(.9)" color="#a49a61"/>
+      <use href="#ulysse-day-laurel-leaf" transform="translate(19 22) rotate(11) scale(.9 -.9)" color="#817c58"/>
+      <use href="#ulysse-day-laurel-leaf" transform="translate(28 18) rotate(-59) scale(.88)"/>
+      <use href="#ulysse-day-laurel-leaf" transform="translate(40 11) rotate(-3) scale(.89 -.89)" color="#a8a068"/>
+      <use href="#ulysse-day-laurel-leaf" transform="translate(50 3) rotate(-61) scale(.88)" color="#aba56d"/>
+      <use href="#ulysse-day-laurel-leaf" transform="translate(61 -7) rotate(-25) scale(.86 -.86)" color="#86865d"/>
+      <use href="#ulysse-day-laurel-leaf" transform="translate(71 -16) rotate(-78) scale(.79)"/>
+      <use href="#ulysse-day-laurel-leaf" transform="translate(77 -25) rotate(-42) scale(.7 -.7)" color="#9d965e"/>
+      <use href="#ulysse-day-laurel-leaf" transform="translate(86 -36) rotate(-53) scale(.65)"/>
+      <circle cx="42" cy="7" r="2.1" fill="#d2693a" opacity=".92"/>
+      <circle cx="63" cy="-9" r="1.85" fill="#d2693a" opacity=".9"/>
+    </g>
+    <path id="ulysse-day-amphora-body" d="M-14-44h28v12q0 8 9 14c13 9 18 23 15 37-3 16-20 31-32 36l-1 7 15 5v5h-40v-5l15-5-1-7C-18 50-35 35-38 19c-3-14 2-28 15-37q9-6 9-14z"/>
+    <clipPath id="ulysse-day-amphora-clip"><use href="#ulysse-day-amphora-body"/></clipPath>
+    <g id="ulysse-day-amphora">
+      <path d="M-14-32c-18 0-30 5-32 20-1 10 5 17 11 17m49-37c18 0 30 5 32 20 1 10-5 17-11 17" fill="none" stroke="#64443b" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-14-32c-18 0-30 5-32 20-1 10 5 17 11 17m49-37c18 0 30 5 32 20 1 10-5 17-11 17" fill="none" stroke="url(#ulysse-day-clay)" stroke-width="5.1" stroke-linecap="round"/>
+      <use href="#ulysse-day-amphora-body" fill="url(#ulysse-day-clay)" stroke="#6e4438" stroke-width="1.4"/>
+      <g clip-path="url(#ulysse-day-amphora-clip)">
+        <path d="M-41-2h82v7h-82zm0 35h82v6h-82zm5-16h72v.9h-72zm0-35h72v3h-72zM-16-35h32v2h-32z" fill="#543543"/>
+        <path d="M-42 8h84m-84 22h84M-40 44h80" fill="none" stroke="#ebbd81" stroke-width=".98" opacity=".8"/>
+        <path d="M-34 21h11v-9h10v12h-6v-7h3m3-5h12v12h-8v-7h4m4-5h12v12H3v-7h4m4-5h12v12h-8v-7h4m4-5h12v12h-8v-7h4" fill="none" stroke="#533541" stroke-width="1.12"/>
+        <path d="M-25-10c-9 10-10 21-8 33m8 15q8 10 18 15m12 11h11" fill="none" stroke="#f6c287" stroke-width=".94" stroke-linecap="round" opacity=".82"/>
+        <path d="M17-18q28 37 4 66l17-9 5-44z" fill="url(#ulysse-day-hatching)" opacity=".37"/>
+      </g>
+      <path d="M-19-49h38v7h-38z" fill="url(#ulysse-day-clay)" stroke="#8e5b42" stroke-width="1.02"/>
+      <path d="M-17-48h34m-29 7h24m-27 108h30" fill="none" stroke="#f2bc83" stroke-width=".85" opacity=".87"/>
+    </g>
+    <g id="ulysse-day-column">
+      <path d="M-16-2h32l-4 11v62l7 5v5h-38v-5l7-5V9z" fill="url(#ulysse-day-bronze)" stroke="#947242" stroke-width=".95"/>
+      <path d="M-19-6h38v6h-38zM-15 7h30v4h-30zM-21 80h42v5h-42z" fill="url(#ulysse-day-bronze)" stroke="#927243" stroke-width=".79"/>
+      <path d="M-9 12c1 16 1 48 0 57m5-57c1 18 1 48 0 57m5-57v57m5-57c-1 16-1 48 0 57m4-57c-1 16-1 48 0 57" fill="none" stroke="#80623d" stroke-width=".8" opacity=".78"/>
+      <path d="M-17-5h34m-30 14h26m-30 69h34" fill="none" stroke="#f6de9f" stroke-width=".71" opacity=".81"/>
+    </g>
+
+    <g id="ulysse-day-wave">
+      <path d="M0 57c26-2 45-15 61-33 15-17 28-27 51-26 25 1 42 14 42 34 0 16-13 28-29 27-12-1-19-8-19-17 0-8 6-14 14-14 5 0 9 3 9 7-4-3-9-2-11 2-2 5 2 10 8 10 8 0 14-6 14-15 0-12-11-21-27-21-18 0-28 11-41 26C50 63 23 68 0 67z" fill="url(#ulysse-day-wave-color)"/>
+      <path d="M5 56c25-4 41-18 56-34 15-17 30-26 52-25 24 1 43 14 43 35 0 17-14 29-31 28-12-.8-20-8-20-18 0-9 6-15 15-15 5 0 9 3 9 8" fill="none" stroke="#cfe6ee" stroke-width="1.28" stroke-linecap="round" opacity=".87"/>
+      <path d="M19 59c24-7 36-21 51-35m4-1c17-17 31-21 44-18m20 9c8 5 12 13 11 21m-6 11c-5 7-12 10-19 10M1 73c38-2 59-21 75-32 10-8 19-14 28-14m34 32c13-3 22-11 26-20" fill="none" stroke="#ece3cf" stroke-width=".69" stroke-linecap="round" opacity=".71"/>
+      <path d="M68 20c3-4 4-7 4-9 2 3 2 5 1 7m17-13c2-2 2-5 2-8 3 2 4 4 3 6m31-7c3 1 6 1 8 0-1 3-4 3-6 3m-79 35c-5 2-8 2-11 1 3 4 6 4 9 3" fill="#cfe6ee" opacity=".79"/>
+    </g>
+    <g id="ulysse-day-wave-run">
+      <use href="#ulysse-day-wave"/>
+      <use href="#ulysse-day-wave" transform="translate(161 0) scale(.92 .91)"/>
+      <use href="#ulysse-day-wave" transform="translate(307 0) scale(.99 1.02)"/>
+      <use href="#ulysse-day-wave" transform="translate(464 0) scale(.9 .88)"/>
+      <use href="#ulysse-day-wave" transform="translate(604 0) scale(.98 .94)"/>
+    </g>
+
+    <path id="ulysse-day-sail-shape" d="M-126-252c53-22 113-25 182-12 6 41 25 84 45 122-73-13-141-5-209 15 8-48 3-89-18-125z"/>
+    <clipPath id="ulysse-day-sail-clip"><use href="#ulysse-day-sail-shape"/></clipPath>
+    <path id="ulysse-day-hull-shape" d="M-191-66c11 12 24 19 45 23 76 13 215 11 286-8 28-8 43-22 57-42 2 26-7 45-26 59l27 5-24 16c-69 37-211 40-294 26-40-7-66-23-78-49-5-10-3-21 7-30z"/>
+    <clipPath id="ulysse-day-hull-clip"><use href="#ulysse-day-hull-shape"/></clipPath>
+    <g id="ulysse-day-oar">
+      <path d="M0 0 24 37" fill="none" stroke="#52433e" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M0 0 24 37" fill="none" stroke="#cb995e" stroke-width="1.55" stroke-linecap="round"/>
+      <path d="m20 32 3-2 12 11 1 5-5 2-4-4z" fill="url(#ulysse-day-clay)" stroke="#8d5c41" stroke-width=".78"/>
+      <path d="m25 35 8 9" fill="none" stroke="#edbc7d" stroke-width=".58" opacity=".81"/>
+    </g>
+
+    <g id="ulysse-day-dolphin">
+      <path d="M-65 14c1-7 4-11 8-16 9-11 21-18 34-21l-3-13c10 1 16 6 20 11 17 0 28 8 38 16 4 3 10 5 16 5l6 3-8 4-15-1-9-3c-8 1-16 2-25 0l-6 11c-4 4-10 7-15 7l5-17c-13 2-25 9-34 16-5 4-5 10-11 13-4 2-9 1-13 2l4-7-12-4c7-6 13-7 20-6z" fill="url(#ulysse-day-dolphin)" stroke="#2b6886" stroke-width="1.06" stroke-linejoin="round"/>
+      <path d="M-56 10c21-15 39-16 57-12 13 3 25-2 35-1-12 5-23 6-39 4-21-3-38 7-53 9z" fill="#dce6df" opacity=".71"/>
+      <path d="M-59 4c12-13 27-23 47-25 16-2 27 3 38 11m-51-21q8 1 14 6m26 21q6 4 15 3" fill="none" stroke="#cfe6ee" stroke-width=".83" stroke-linecap="round" opacity=".76"/>
+      <circle cx="24" cy="-8.3" r="1.18" fill="#25475a"/>
+      <circle cx="24.4" cy="-8.65" r=".34" fill="#ece3cf"/>
+    </g>
+    <g id="ulysse-day-seabird">
+      <path d="M-15-2c5-.8 10 0 15 4.6C6-2 11-3 16-2 10-.1 5 .9 1 4l-3-.2c-3-3.3-8-4.6-13-5.8z" fill="#ece3cf" stroke="#2f7fa3" stroke-width=".79" stroke-linejoin="round"/>
+      <path d="M-15-2q7 .4 11 2m11 .3Q12-1.3 16-2" fill="none" stroke="#2f7fa3" stroke-width=".7" stroke-linecap="round"/>
+    </g>
+    <g id="ulysse-day-cypress-tree">
+      <path d="M-.8 2v-19" stroke="#7c6951" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="M-1-7c-8-1-11-12-9-23 1-7 3-13 5-20 2-9 3-20 5-28 4 9 4 20 6 28 2 10 4 16 4 24 0 12-4 19-11 19z" fill="url(#ulysse-day-cypress)" stroke="#496d56" stroke-width=".77"/>
+      <path d="M0-66c-1 17-6 33-5 45m6-35c2 16 5 25 4 36" fill="none" stroke="#c2c694" stroke-width=".57" stroke-linecap="round" opacity=".54"/>
+    </g>
+    <g id="ulysse-day-olive-tree">
+      <path d="M-4 1c2-12-2-17-10-25m15 24c-1-13 4-22 13-27M-2-11c-5-9-8-11-15-13m16 12c6-7 11-8 16-9" fill="none" stroke="#75624c" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M-34-23c-4-6 2-14 11-15 3-7 14-9 21-5 9-7 20-5 25 1 9-1 15 4 15 12 0 9-9 14-17 12-6 4-15 4-22 0-8 5-17 3-22-1-5 1-10 0-11-4z" fill="url(#ulysse-day-olive-crown)" stroke="#647d62" stroke-width="1"/>
+      <path d="M-26-33q5-3 12-2m7-5q7-4 14-1m9 1q7 0 11 4m-48 11q7 3 14 0m9-7q7-2 13 0m-8 10q8 2 14-1" fill="none" stroke="#d3d4a4" stroke-width="1.12" stroke-linecap="round" opacity=".69"/>
+    </g>
+    <g id="ulysse-day-olive-leaf">
+      <path d="M0 0c7-7 16-10 31-9C23-2 12 2 0 0z" fill="currentColor" stroke="#647e67" stroke-width=".5"/>
+      <path d="M1 0q15-4 29-8" fill="none" stroke="#d8d8a8" stroke-width=".52" opacity=".78"/>
+    </g>
+    <g id="ulysse-day-olive-sprig" color="#91a680">
+      <path d="M0 22c22-3 64-21 93-56" fill="none" stroke="#63775c" stroke-width="1.31" stroke-linecap="round"/>
+      <use href="#ulysse-day-olive-leaf" transform="translate(11 20) rotate(-53) scale(.9)"/>
+      <use href="#ulysse-day-olive-leaf" transform="translate(21 16) rotate(19) scale(.91)" color="#738d74"/>
+      <use href="#ulysse-day-olive-leaf" transform="translate(28 13) rotate(-59) scale(.94)" color="#b6be8f"/>
+      <use href="#ulysse-day-olive-leaf" transform="translate(39 7) rotate(11) scale(.98)"/>
+      <use href="#ulysse-day-olive-leaf" transform="translate(48 2) rotate(-65) scale(.93)" color="#aab585"/>
+      <use href="#ulysse-day-olive-leaf" transform="translate(59 -6) rotate(-4) scale(.91)" color="#748f74"/>
+      <use href="#ulysse-day-olive-leaf" transform="translate(68 -13) rotate(-69) scale(.83)"/>
+      <use href="#ulysse-day-olive-leaf" transform="translate(77 -20) rotate(-22) scale(.76)"/>
+      <ellipse cx="50" cy="8" rx="2.85" ry="3.66" transform="rotate(32 50 8)" fill="#647758"/>
+      <ellipse cx="65" cy="-1" rx="2.58" ry="3.34" transform="rotate(31 65 -1)" fill="#73865e"/>
+    </g>
+    <g id="ulysse-day-temple-column">
+      <path d="M-6 0H6L5 51H-5z" fill="url(#ulysse-day-limestone)" stroke="#9a8f7e" stroke-width=".73"/>
+      <path d="M-7-3H7V1H-7zM-7 50H7v3H-7z" fill="#ece3cf" stroke="#9e9080" stroke-width=".61"/>
+      <path d="M-3 4v43m3-43v43m3-43v43" stroke="#a29887" stroke-width=".55" opacity=".86"/>
+      <path d="M-2 4v43" stroke="#faf0d8" stroke-width=".59" opacity=".81"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#ulysse-day-border)"/>
+  <g clip-path="url(#ulysse-day-scene-clip)">
+    <!-- Ciel égéen, soleil et oiseaux -->
+    <rect width="1600" height="900" fill="url(#ulysse-day-sky)"/>
+    <rect width="1600" height="900" fill="url(#ulysse-day-sky-wash)"/>
+    <rect width="1600" height="900" fill="url(#ulysse-day-ceramic-grain)" opacity=".26"/>
+    <g transform="translate(1317 202)">
+      <circle r="174" fill="url(#ulysse-day-sun-halo)"/>
+      <path d="M0-97v-30m0 224v30m-97-127h-31m225 0h31M-69-69l-20-20M69 69l20 20m-158-20-20 20M69-69l20-20m-126-1-9-22m83 22 9-22m-136 75-22-9m202 9 22-9" fill="none" stroke="#f7ebc9" stroke-width="1.18" stroke-linecap="round" opacity=".54"/>
+      <circle r="60" fill="url(#ulysse-day-sun)"/>
+      <circle r="59.3" fill="none" stroke="#fff9e4" stroke-width="1" opacity=".73"/>
+    </g>
+    <g fill="url(#ulysse-day-air)">
+      <path d="M205 190c72-20 119-15 168-17 65-3 100-15 162-8 42 5 67 14 108 10-51 18-88 9-136 11-94 4-200 14-302 4z" opacity=".57"/>
+      <path d="M811 248c55-10 90-19 137-15 35 2 69 12 124 7-38 13-80 10-119 11-56 3-98 8-142-3z" opacity=".44"/>
+      <path d="M1246 321c60-13 102-25 145-24 68 2 99 15 172 6-37 19-108 21-170 17-53-4-96 8-147 1z" opacity=".53"/>
+      <path d="M484 582c190-13 424-17 610-6 107 7 234 16 470-4v52H36v-24c176 5 319-9 448-18z" opacity=".21"/>
+    </g>
+    <g opacity=".79">
+      <use href="#ulysse-day-seabird" transform="translate(316 282) rotate(-12) scale(.68)"/>
+      <use href="#ulysse-day-seabird" transform="translate(354 263) rotate(-7) scale(.83)"/>
+      <use href="#ulysse-day-seabird" transform="translate(392 275) rotate(-4) scale(.54)"/>
+      <use href="#ulysse-day-seabird" transform="translate(1145 349) rotate(5) scale(.63)"/>
+      <use href="#ulysse-day-seabird" transform="translate(1182 324) rotate(-7) scale(.92)"/>
+      <use href="#ulysse-day-seabird" transform="translate(1221 340) rotate(-3) scale(.71)"/>
+      <use href="#ulysse-day-seabird" transform="translate(1261 314) rotate(-5) scale(.55)"/>
+    </g>
+
+    <!-- Mer ouverte et îlots à l’horizon -->
+    <path d="M0 624c246-3 509 0 799 0 294 0 531-3 801 0v276H0z" fill="url(#ulysse-day-sea)"/>
+    <path d="M34 624c248-3 506 0 765 0s533-3 767 0" fill="none" stroke="url(#ulysse-day-horizon-line)" stroke-width="1.26"/>
+    <path d="M388 625l27-6 13-6 19 4 14-4 18 6 39 6zm563 0 27-5 18-8 25-2 19 5 18-2 21 8 25 4zm169 0 23-6 14-8 24 3 16 6 39 5z" fill="#6a99ac" opacity=".42"/>
+    <path d="m416 619 13-5 18 4 14-4m518 7 17-8 26-2 17 5m85 8 19-4 14-8 24 3" fill="none" stroke="#ece3cf" stroke-width=".72" opacity=".53"/>
+    <ellipse cx="1287" cy="689" rx="217" ry="94" fill="url(#ulysse-day-sun-water)" opacity=".76"/>
+    <g class="ulysse-day-reflections" opacity=".68">
+      <path d="M1263 639h66m-81 8 40 1 57-1m-112 12 31-.7 47 1 53-1m-146 11h43m12 0 48-.6m15 .6h44m-163 13 32-1 35 1m13 0 41-1m15 1h25m-166 12 57-1m21 1h61m-125 13 43-1m13 1 40-.5m-72 12h29m-8 10h38" fill="none" stroke="url(#ulysse-day-reflection-ink)" stroke-width="1.18" stroke-linecap="round"/>
+    </g>
+    <g class="ulysse-day-reflections-late" fill="none" stroke="#cfe6ee" stroke-width=".88" stroke-linecap="round" opacity=".61">
+      <path d="M474 666h63m46 20q38-1 61 0m46-35h45m40 53h62m37-42h56m-406 64h78m335 12h61m44-89h38m-259 108h107" opacity=".41"/>
+      <path d="M1119 654h62m-29 10h51m-100 42q39-3 82-2m-104 37h56m-73 13h70m78-5h62" opacity=".51"/>
+    </g>
+
+    <!-- Falaise calcaire, temple dorique et oliveraie -->
+    <path d="M1210 679l21-18 23-5 12-24 20-13 5-22 18-19 15-18 28-5 17-13 23 1 11-10 44 6 24 11 44 1 26 18 25 5 34 12v90l-36 8-29-4-36 8-45-5-37 9-39-4-44 8-35-6-37 5z" fill="url(#ulysse-day-limestone)" stroke="#818d8b" stroke-width="1.17" stroke-linejoin="round"/>
+    <path d="m1254 656 12-24 20-13 5-22 18-19 15-18 28-5 17-13 23 1 11-10 44 6 24 11 44 1 26 18 25 5 34 12v20l-40-12-40-8-35-2-29 9-40-11-40 5-42 17-33 6-35 15z" fill="url(#ulysse-day-island-top)" opacity=".83"/>
+    <path d="m1255 665 25-27 27-11 7-28 30-13-2 27-19 22-4 30-22 17zm137-89-12 35-21 12 4 17-18 21 6 22 36-8 18-24 18-9-8-22 8-31zm87 15 15 24-10 25 18 27 39 9-19-27 3-31-15-22z" fill="url(#ulysse-day-hatching)" opacity=".58"/>
+    <path d="m1238 669 22-9 15-22 19-10 12-27m10 12 22-11 11-12 19-4m-51 75 16-24 22-14 7-26m-8 79 31-14 11-20 24-11m-27-48 31-3 19 6m-15 67 24-17 7-29m31-13 22 14 18 4m-92 36 25 13 12 9m62-61 26 8 18-1" fill="none" stroke="#786f68" stroke-width=".85" stroke-linecap="round" stroke-linejoin="round" opacity=".67"/>
+    <path d="m1306 580 18-16 30-6 17-13 21 1 12-9 41 6 25 10 43 1 20 13m-281 104 38 6 28-5m43 5 30-2 39-7m38-.5 42 4 23-5" fill="none" stroke="#f6eed9" stroke-width="1.18" stroke-linecap="round" opacity=".77"/>
+    <g transform="translate(1421 541)">
+      <path d="M-83 0H81l13 6H-94z" fill="#e0d2b4" stroke="#978d79" stroke-width=".89"/>
+      <path d="M-74-7H73l9 7H-83z" fill="#ece3cf" stroke="#a5957e" stroke-width=".82"/>
+      <path d="M-67-14H64l9 7H-74z" fill="#d9c8a7" stroke="#a5957e" stroke-width=".75"/>
+      <path d="m55-69 36 10v45H55z" fill="#afad9f" stroke="#8d8d80" stroke-width=".97"/>
+      <path d="M-60-65H60v51H-60z" fill="#8f8a7a" stroke="#7b7a71" stroke-width="1.01"/>
+      <path d="M-49-62h99v48h-99z" fill="#b7ad98"/>
+      <path d="M-13-53h26v39h-26z" fill="#7d827a" opacity=".85"/>
+      <use href="#ulysse-day-temple-column" transform="translate(-52 -65)"/>
+      <use href="#ulysse-day-temple-column" transform="translate(-31 -65)"/>
+      <use href="#ulysse-day-temple-column" transform="translate(-10 -65)"/>
+      <use href="#ulysse-day-temple-column" transform="translate(11 -65)"/>
+      <use href="#ulysse-day-temple-column" transform="translate(32 -65)"/>
+      <use href="#ulysse-day-temple-column" transform="translate(53 -65)"/>
+      <path d="m66-65 5 2-.7 47-5.3 1zm13 4 5 2-1 44-5 1z" fill="#d2c7ad" stroke="#9c937f" stroke-width=".7"/>
+      <path d="M-67-75H64v11H-67z" fill="#ece3cf" stroke="#a2947d" stroke-width=".96"/>
+      <path d="m63-75 31 12v7l-31-8z" fill="#c5b498" stroke="#a2947d" stroke-width=".88"/>
+      <path d="M-70-76 0-103l70 27z" fill="#f0e6ce" stroke="#9d8e78" stroke-width="1.02" stroke-linejoin="round"/>
+      <path d="m-54-79 54-20 54 20z" fill="#d6c2a3" stroke="#ad9a80" stroke-width=".71"/>
+      <path d="m-61-69 4-2 4 2m9 0 4-2 4 2m9 0 4-2 4 2m9 0 4-2 4 2m9 0 4-2 4 2m9 0 4-2 4 2m9 0 4-2 4 2" fill="none" stroke="#b4471f" stroke-width=".71" opacity=".69"/>
+      <path d="M-11-81q11-12 22 0z" fill="#ece3cf" stroke="#a89378" stroke-width=".7"/>
+      <path d="M-68-76H68m-142 69H73m-156 7H82" fill="none" stroke="#faf0d8" stroke-width="1.14" opacity=".91"/>
+    </g>
+    <use href="#ulysse-day-cypress-tree" transform="translate(1317 562) scale(.78 .87)"/>
+    <use href="#ulysse-day-cypress-tree" transform="translate(1338 556) scale(.63 .68)"/>
+    <use href="#ulysse-day-cypress-tree" transform="translate(1511 551) scale(.8 .98)"/>
+    <use href="#ulysse-day-cypress-tree" transform="translate(1530 559) scale(.69 .78)"/>
+    <use href="#ulysse-day-olive-tree" transform="translate(1287 601) scale(.69)"/>
+    <use href="#ulysse-day-olive-tree" transform="translate(1353 585) scale(.77)"/>
+    <use href="#ulysse-day-olive-tree" transform="translate(1472 572) scale(.75)"/>
+    <use href="#ulysse-day-olive-tree" transform="translate(1547 606) scale(.8)"/>
+    <path d="M1213 683q33-4 65 1m18 8q38 1 71-4m40 6 43-5m35 4 43-2m19-5 65 1" fill="none" stroke="#cfe6ee" stroke-width="1.08" stroke-linecap="round" opacity=".76"/>
+
+    <!-- Galère à voile unique, cordages et œil de proue -->
+    <g transform="translate(250 721)">
+      <g class="ulysse-day-ship-motion">
+        <path d="M-195-31c1-11 3-24 2-36-2-15-15-23-22-21 8 3 11 11 7 16-4 5-10 1-10-4-9 9-5 22 5 29 6 4 15 8 18 16z" fill="url(#ulysse-day-hull)" stroke="#9e5b40" stroke-width="1.03"/>
+        <path d="M174-45c20-21 24-40 22-60-1-11-7-19-13-19-2-4 3-9 10-9 12 1 20 10 21 25 2 25-15 53-28 63z" fill="url(#ulysse-day-clay)" stroke="#8d6347" stroke-width="1.16"/>
+        <path d="M184-122q10 1 12 10m4-9c16 24-3 53-15 67m7-73q4 0 7 4" fill="none" stroke="#d8b25a" stroke-width=".91" stroke-linecap="round" opacity=".91"/>
+        <path d="M-18-28v-247l5-6 6 5 2 248z" fill="url(#ulysse-day-bronze)" stroke="#775943" stroke-width="1.15"/>
+        <path d="M-16-278c13-3 25-1 40 9-14-1-23-2-40 3z" fill="#b4471f" opacity=".91"/>
+        <path d="M-139-252c65-21 137-28 206-12l2 5c-63-10-136-4-205 14z" fill="url(#ulysse-day-bronze)" stroke="#8a6346" stroke-width="1"/>
+        <g class="ulysse-day-sail-motion">
+          <use href="#ulysse-day-sail-shape" fill="url(#ulysse-day-sail)" stroke="#807467" stroke-width="1.56"/>
+          <g clip-path="url(#ulysse-day-sail-clip)">
+            <path d="M-125-244c20 30 28 89 5 117 31-1 61-10 79-11-1-50-16-98-37-117zm134-23c20 38 25 94 30 119l63 7c-18-42-32-82-44-123z" fill="url(#ulysse-day-sail-fold)"/>
+            <path d="M-111-254c25 40 30 85 20 123m10-129c24 29 40 82 44 118m-9-123c24 43 41 87 41 119m-11-122c24 31 41 84 45 120m-13-121c24 36 41 78 50 123m-24-122c21 36 39 76 52 125" fill="none" stroke="#8b7e71" stroke-width=".95" opacity=".63"/>
+            <path d="M-123-248c58-20 120-25 184-12m-174 125c71-22 141-28 212-16" fill="none" stroke="#fbefd3" stroke-width="1.5" opacity=".91"/>
+            <path d="M-105-146c72-22 136-24 200-13" fill="none" stroke="#d2693a" stroke-width="5.4" opacity=".75"/>
+            <path d="M-107-149c72-22 136-24 200-13m-198 18c72-22 136-24 200-13" fill="none" stroke="#b38a46" stroke-width=".86" opacity=".85"/>
+            <path d="M-97-227c13 24 17 58 15 71m37-84c9 18 15 34 18 54m54-59c8 17 16 39 20 56" fill="none" stroke="#fff4d7" stroke-width="1" stroke-linecap="round" opacity=".82"/>
+            <path d="M-126-149c84-19 160-15 227-20v38h-228z" fill="url(#ulysse-day-hatching)" opacity=".25"/>
+          </g>
+          <path d="M-108-126l-27 83m230-99 19 96m-222-80c20-12 31-9 39 1m168-18c-8-7-16-6-21-2" fill="none" stroke="#8c7456" stroke-width="1" stroke-linecap="round" opacity=".81"/>
+        </g>
+        <path d="M-135-250-165-42m105-222 44-14 58 8m22 5 87 207m-165-216-75 220" fill="none" stroke="#927a59" stroke-width="1.04" stroke-linecap="round" opacity=".87"/>
+        <use href="#ulysse-day-hull-shape" fill="url(#ulysse-day-hull)" stroke="#674739" stroke-width="1.85"/>
+        <g clip-path="url(#ulysse-day-hull-clip)">
+          <path d="M-204-12c102 30 302 30 405-11v54h-405z" fill="url(#ulysse-day-hatching)" opacity=".66"/>
+          <path d="M-186-56c14 17 40 22 69 26 87 10 223 5 301-27m-376 18c27 14 51 17 80 21 73 9 210 4 281-21m-351 26C-99 14 74 13 174-16m-306 27c83 16 207 8 278-12" fill="none" stroke="#d8b25a" stroke-width=".98" stroke-linecap="round" opacity=".86"/>
+          <path d="M-168-25c77 19 212 18 293-2" fill="none" stroke="#b4471f" stroke-width="5.5" opacity=".79"/>
+          <path d="M-160-24c73 17 211 17 280-2" fill="none" stroke="#ece3cf" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="1 5.5" opacity=".7"/>
+          <path d="M-143-21v25m32-23v25m36-22v24m31-22v24m35-22v25m36-22v22m33-25v22m31-25-2 22m31-26-1 19" fill="none" stroke="#6d453c" stroke-width=".65" opacity=".79"/>
+        </g>
+        <path d="M122-42c11-9 24-11 39-9-7 9-17 16-30 16z" fill="#ece3cf" stroke="#774638" stroke-width="1.02"/>
+        <path d="M129-41q13-7 25-8m-7 10q5-2 10-7" fill="none" stroke="#b4471f" stroke-width=".86"/>
+        <ellipse cx="143" cy="-43.7" rx="4.65" ry="4.8" fill="#304657"/>
+        <circle cx="144.1" cy="-45.4" r="1.05" fill="#f5e4b4"/>
+        <path d="M172-34l26 5-23 15" fill="none" stroke="#d8b25a" stroke-width="1.22" stroke-linejoin="round" opacity=".91"/>
+        <use href="#ulysse-day-oar" transform="translate(-149 -13) scale(.81)"/>
+        <use href="#ulysse-day-oar" transform="translate(-127 -11) scale(.86)"/>
+        <use href="#ulysse-day-oar" transform="translate(-105 -9) scale(.9)"/>
+        <use href="#ulysse-day-oar" transform="translate(-82 -8) scale(.92)"/>
+        <use href="#ulysse-day-oar" transform="translate(-59 -7) scale(.95)"/>
+        <use href="#ulysse-day-oar" transform="translate(-35 -6) scale(.98)"/>
+        <use href="#ulysse-day-oar" transform="translate(-11 -6) scale(1 .98)"/>
+        <use href="#ulysse-day-oar" transform="translate(13 -7) scale(1 .96)"/>
+        <use href="#ulysse-day-oar" transform="translate(37 -8) scale(.96 .93)"/>
+        <use href="#ulysse-day-oar" transform="translate(60 -10) scale(.93 .9)"/>
+        <use href="#ulysse-day-oar" transform="translate(83 -12) scale(.88 .86)"/>
+        <use href="#ulysse-day-oar" transform="translate(105 -15) scale(.83 .81)"/>
+      </g>
+      <path d="M-194 21c46 8 94 10 133 11m-167-7q26 6 47 7m-9 11q32 6 60 5m219-7c47-1 74-10 95-22m-65 33c38-6 62-15 91-24m-28-11 42-16" fill="none" stroke="#cfe6ee" stroke-width="1.05" stroke-linecap="round" opacity=".73"/>
+    </g>
+
+    <!-- Dauphins et sillages -->
+    <g transform="translate(452 753)">
+      <g class="ulysse-day-dolphin-motion">
+        <use href="#ulysse-day-dolphin" transform="rotate(-12) scale(.85)"/>
+      </g>
+      <path d="M-65 32q14-5 30-2m-21 8h25m-28-12-5-5m14 4-1-7m10 5 4-4" fill="none" stroke="#cfe6ee" stroke-width=".84" stroke-linecap="round" opacity=".84"/>
+    </g>
+    <g transform="translate(534 775)">
+      <g class="ulysse-day-dolphin-motion ulysse-day-dolphin-late">
+        <use href="#ulysse-day-dolphin" transform="rotate(-8) scale(.59)" opacity=".91"/>
+      </g>
+      <path d="M-47 23c8 0 14-3 24-2m-16 6h21m-24-9-4-4m11 3 2-5" fill="none" stroke="#cfe6ee" stroke-width=".73" stroke-linecap="round" opacity=".77"/>
+    </g>
+
+    <!-- Volutes de céramique et rameaux d’olivier -->
+    <g class="ulysse-day-waves-back" opacity=".72">
+      <use href="#ulysse-day-wave-run" transform="translate(-79 768) scale(1 .65)" opacity=".68"/>
+      <use href="#ulysse-day-wave-run" transform="translate(699 766) scale(1 .71)" opacity=".59"/>
+      <use href="#ulysse-day-wave" transform="translate(1467 775) scale(.9 .68)" opacity=".58"/>
+    </g>
+    <path d="M0 831c151-8 247 15 401 13 160-2 233-22 410-18 129 3 248 15 374 11 133-4 264-22 415-13v76H0z" fill="#1e6d84" opacity=".79"/>
+    <g class="ulysse-day-waves-front" opacity=".91">
+      <use href="#ulysse-day-wave-run" transform="translate(-89 804) scale(1.02 .89)"/>
+      <use href="#ulysse-day-wave-run" transform="translate(705 804) scale(1.02 .89)"/>
+      <use href="#ulysse-day-wave" transform="translate(1494 805) scale(1 .86)"/>
+    </g>
+    <use href="#ulysse-day-olive-sprig" transform="translate(46 366) rotate(-29) scale(1.02)" opacity=".8"/>
+    <use href="#ulysse-day-olive-sprig" transform="translate(1559 385) rotate(21) scale(-1.12 1.12)" opacity=".82"/>
+    <use href="#ulysse-day-olive-sprig" transform="translate(1461 822) rotate(6) scale(-1.11 1.11)" opacity=".78"/>
+  </g>
+
+  <!-- Cadre de bronze, méandres et tesselles -->
+  <path d="M8 8h1584v884H8zM35 35h1530v830H35z" fill="url(#ulysse-day-border)" fill-rule="evenodd"/>
+  <rect x="45" y="13" width="1510" height="20" fill="url(#ulysse-day-key)"/>
+  <rect x="45" y="867" width="1510" height="20" fill="url(#ulysse-day-key)"/>
+  <rect width="810" height="20" fill="url(#ulysse-day-key)" transform="translate(32 45) rotate(90)"/>
+  <rect width="810" height="20" fill="url(#ulysse-day-key)" transform="translate(1568 855) rotate(-90)"/>
+  <path d="M8 8h1584v884H8zM35 35h1530v830H35z" fill="none" stroke="url(#ulysse-day-bronze)" stroke-width="1.42"/>
+  <path d="M4 4h1592v892H4zM40 40h1520v820H40z" fill="none" stroke="#d8b25a" stroke-width=".65" opacity=".64"/>
+  <g fill="url(#ulysse-day-tesserae)" stroke="#c29a50" stroke-width=".78">
+    <rect x="11" y="11" width="23" height="23"/>
+    <rect x="1566" y="11" width="23" height="23"/>
+    <rect x="11" y="866" width="23" height="23"/>
+    <rect x="1566" y="866" width="23" height="23"/>
+  </g>
+  <use href="#ulysse-day-rosette" transform="translate(800 23) scale(.72)"/>
+  <use href="#ulysse-day-rosette" transform="translate(800 877) scale(.72)"/>
+  <path d="M761 23h20m38 0h20m-78 854h20m38 0h20" stroke="#d8b25a" stroke-width="1.05" opacity=".84"/>
+  <g opacity=".91">
+    <use href="#ulysse-day-column" transform="translate(58 56) scale(.71 .88)"/>
+    <use href="#ulysse-day-amphora" transform="translate(110 103) scale(.59)"/>
+    <use href="#ulysse-day-laurel" transform="translate(63 127) scale(.87)"/>
+    <use href="#ulysse-day-column" transform="translate(1542 56) scale(-.71 .88)"/>
+    <use href="#ulysse-day-amphora" transform="translate(1490 103) scale(-.59 .59)"/>
+    <use href="#ulysse-day-laurel" transform="translate(1537 127) scale(-.87 .87)"/>
+  </g>
+  <g opacity=".94">
+    <path d="M42 772q29 24 32 88H42zm1516 0q-29 24-32 88h32z" fill="#2f7fa3" opacity=".42"/>
+    <use href="#ulysse-day-laurel" transform="translate(61 842) rotate(-10) scale(.82)"/>
+    <use href="#ulysse-day-laurel" transform="translate(1539 842) rotate(10) scale(-.82 .82)"/>
+    <use href="#ulysse-day-column" transform="translate(59 790) scale(.68 .79)"/>
+    <use href="#ulysse-day-column" transform="translate(1541 790) scale(-.68 .79)"/>
+    <use href="#ulysse-day-amphora" transform="translate(108 816) scale(.51 .54)"/>
+    <use href="#ulysse-day-amphora" transform="translate(1492 816) scale(-.51 .54)"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToyZjdjYWQ1Ni1jNmY5LTQ3NDctOWIyYS04ODNkOWZhZmY1MDEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHn3hmQ/Zrkhv+IUOOEdcmEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmM2ZkMzQyNS0yZWYyLTQyYjYtYjQ4MS1hYTBkYzdiOWEwMjBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoj57hZo+s54vUhHvQmnyxjQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggEhkI+3Pf/DFc3h7ZFbCQyeWQ5jhf5MCfH2E4iA4IL2+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDHToFQ15JO8/H+9nrmpYoMAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIKpMcCWBBcr82DjPFXIMgOweEdGqAdFo+kaslO1xrZPeZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GZfuZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjJmN2NhZDU2LWM2ZjktNDc0Ny05YjJhLTg4M2Q5ZmFmZjUwMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmExNjk1NWNjLWFlZjgtNDg1ZC1iZjcyLTZkODA4MDYxY2YxZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCASGQj7c9/8MVzeHtkVsJDJ5ZDmOF/kwJ8fYTiIDggvb6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggqyjq4BSpozKkA9ju7cCbTw02rVbjOY57Gm/QJ3irqPmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgglWo9LCb5aU44uGI9MERwmZS9qtbijHWuXtCC/6PUtcV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPOfQED/BJz7So+U6RwWGxP6KqVi3GcV8Zri4EQRdZ/+JDNq8MwSswT8zr1iyLzQgIVSZ5TUuviJxGiPb0QgKIA=</c2pa:manifest></metadata></svg>

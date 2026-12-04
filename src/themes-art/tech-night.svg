@@ -1,0 +1,448 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="tech-art" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="tech-title tech-desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="tech-title">Circuit imprimé — Terminal de nuit</title>
+  <desc id="tech-desc">Un circuit imprimé noir encadre une zone de lecture dégagée. De fines impulsions vertes et cyan circulent entre les microprocesseurs, les vias et les composants. Dans l’angle inférieur gauche, un terminal affiche des barres de données abstraites.</desc>
+  <style>
+    .tech-pulse {
+      stroke-dasharray: 3.2 96.8;
+      animation: tech-travel 31s linear infinite;
+    }
+    .tech-pulse-tail {
+      stroke-dasharray: 9 91;
+      animation: tech-travel 31s linear infinite;
+    }
+    .tech-pulse-slow { animation-duration: 46s; animation-delay: -16s; }
+    .tech-pulse-late { animation-duration: 38s; animation-delay: -27s; }
+    .tech-led { animation: tech-led-breathe 12s ease-in-out infinite alternate; }
+    .tech-led-late { animation-duration: 17s; animation-delay: -8s; }
+    .tech-cursor { animation: tech-cursor-fade 5.8s ease-in-out infinite; }
+    .tech-data { animation: tech-data-scroll 38s linear infinite; }
+    .tech-data-late { animation-duration: 51s; animation-delay: -19s; }
+    @keyframes tech-travel {
+      from { stroke-dashoffset: 100; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes tech-led-breathe {
+      from { opacity: .59; }
+      to { opacity: .93; }
+    }
+    @keyframes tech-cursor-fade {
+      0%, 100% { opacity: .84; }
+      31% { opacity: .84; }
+      62% { opacity: .22; }
+      78% { opacity: .22; }
+    }
+    @keyframes tech-data-scroll {
+      from { transform: translateY(0); }
+      to { transform: translateY(-48px); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <defs>
+    <linearGradient id="tech-board" x1=".12" y1="0" x2=".78" y2="1">
+      <stop stop-color="#0a0f0c"/>
+      <stop offset=".42" stop-color="#070b09"/>
+      <stop offset=".74" stop-color="#080e0d"/>
+      <stop offset="1" stop-color="#070b09"/>
+    </linearGradient>
+    <radialGradient id="tech-central-wash" cx=".51" cy=".43" r=".63">
+      <stop stop-color="#142b21" stop-opacity=".24"/>
+      <stop offset=".62" stop-color="#102019" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#070b09" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tech-green-field">
+      <stop stop-color="#39ff88" stop-opacity=".15"/>
+      <stop offset=".4" stop-color="#39ff88" stop-opacity=".061"/>
+      <stop offset="1" stop-color="#39ff88" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tech-cyan-field">
+      <stop stop-color="#2bb3ff" stop-opacity=".16"/>
+      <stop offset=".42" stop-color="#2bb3ff" stop-opacity=".065"/>
+      <stop offset="1" stop-color="#2bb3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tech-dot-mask-light" cx=".5" cy=".47" r=".73">
+      <stop stop-color="white" stop-opacity=".26"/>
+      <stop offset=".51" stop-color="white" stop-opacity=".39"/>
+      <stop offset="1" stop-color="white" stop-opacity=".82"/>
+    </radialGradient>
+    <mask id="tech-dot-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+      <rect width="1600" height="900" fill="url(#tech-dot-mask-light)"/>
+    </mask>
+    <linearGradient id="tech-frame-ink" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#39ff88" stop-opacity=".65"/>
+      <stop offset=".24" stop-color="#2d775d" stop-opacity=".43"/>
+      <stop offset=".49" stop-color="#2bb3ff" stop-opacity=".49"/>
+      <stop offset=".76" stop-color="#246c62" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#39ff88" stop-opacity=".59"/>
+    </linearGradient>
+    <linearGradient id="tech-chip-case" x1=".12" y1="0" x2=".88" y2="1">
+      <stop stop-color="#24332e"/>
+      <stop offset=".27" stop-color="#15211e"/>
+      <stop offset=".65" stop-color="#0b1211"/>
+      <stop offset="1" stop-color="#1a2b25"/>
+    </linearGradient>
+    <linearGradient id="tech-chip-die" x1=".07" y1="0" x2=".92" y2="1">
+      <stop stop-color="#183a2d"/>
+      <stop offset=".32" stop-color="#112722"/>
+      <stop offset=".73" stop-color="#0b1615"/>
+      <stop offset="1" stop-color="#152d29"/>
+    </linearGradient>
+    <linearGradient id="tech-pin-metal" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#789b91"/>
+      <stop offset=".26" stop-color="#b1cabc"/>
+      <stop offset=".5" stop-color="#4d6d63"/>
+      <stop offset="1" stop-color="#283f38"/>
+    </linearGradient>
+    <linearGradient id="tech-component-case" x1="0" y1="0" x2=".68" y2="1">
+      <stop stop-color="#2e4540"/>
+      <stop offset=".48" stop-color="#192723"/>
+      <stop offset="1" stop-color="#0d1714"/>
+    </linearGradient>
+    <linearGradient id="tech-terminal-glass" x1="0" y1="0" x2=".89" y2="1">
+      <stop stop-color="#11221b"/>
+      <stop offset=".49" stop-color="#090f0d"/>
+      <stop offset="1" stop-color="#0a1715"/>
+    </linearGradient>
+    <linearGradient id="tech-terminal-bar" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#223b31"/>
+      <stop offset=".58" stop-color="#162620"/>
+      <stop offset="1" stop-color="#153037"/>
+    </linearGradient>
+    <linearGradient id="tech-feed-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".19" stop-color="white" stop-opacity=".86"/>
+      <stop offset=".72" stop-color="white" stop-opacity=".86"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="tech-feed-mask" maskUnits="userSpaceOnUse" x="73" y="739" width="239" height="48">
+      <rect x="73" y="739" width="239" height="48" fill="url(#tech-feed-fade)"/>
+    </mask>
+    <mask id="tech-monitor-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="106" height="48">
+      <rect width="106" height="48" fill="url(#tech-feed-fade)"/>
+    </mask>
+    <pattern id="tech-dots" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r=".72" fill="#39ff88" opacity=".24"/>
+      <circle cx="24" cy="24" r=".52" fill="#2bb3ff" opacity=".17"/>
+    </pattern>
+    <pattern id="tech-micro-grid" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M8 0H0V8" fill="none" stroke="#7dc8a9" stroke-width=".45" opacity=".41"/>
+      <rect x="2.9" y="3" width="1" height="1" fill="#d7ffe6" opacity=".35"/>
+    </pattern>
+    <pattern id="tech-scan-lines" width="2" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 3.5h2" stroke="#39ff88" stroke-width=".56" opacity=".19"/>
+    </pattern>
+
+    <g id="tech-via">
+      <circle r="4.15" fill="#0a100e" stroke="currentColor" stroke-width="1.15" stroke-opacity=".69"/>
+      <circle r="2.5" fill="none" stroke="currentColor" stroke-width=".53" stroke-opacity=".53"/>
+      <circle r=".93" fill="currentColor" opacity=".54"/>
+    </g>
+    <g id="tech-land">
+      <rect x="-3.1" y="-3.1" width="6.2" height="6.2" fill="#0b1511" stroke="currentColor" stroke-width=".82" stroke-opacity=".72"/>
+      <rect x="-1" y="-1" width="2" height="2" fill="currentColor" opacity=".51"/>
+    </g>
+    <g id="tech-led-unit">
+      <rect x="-7" y="-5" width="14" height="10" fill="#111e19" stroke="#42645b" stroke-width=".75"/>
+      <path d="M-7-3h-4v6h4m14-6h4v6H7" fill="none" stroke="#7a958a" stroke-width="1.05"/>
+      <rect x="-3.4" y="-2.3" width="6.8" height="4.6" fill="currentColor" opacity=".82"/>
+      <rect x="-1.5" y="-1.1" width="3" height="1.25" fill="#d7ffe6" opacity=".79"/>
+      <circle r="13" fill="currentColor" opacity=".07"/>
+      <circle r="8" fill="currentColor" opacity=".10"/>
+    </g>
+    <g id="tech-component">
+      <rect x="-19" y="-9" width="38" height="18" fill="#0b1310" stroke="#26423a" stroke-width=".8"/>
+      <path d="M-15-5h7V5h-7zM8-5h7V5H8z" fill="url(#tech-pin-metal)" stroke="#5b7c70" stroke-width=".58"/>
+      <rect x="-9" y="-6.5" width="18" height="13" fill="url(#tech-component-case)" stroke="#1a322a" stroke-width=".85"/>
+      <path d="M-6-4h12m-3 1v6" fill="none" stroke="currentColor" stroke-width=".75" stroke-opacity=".48"/>
+    </g>
+    <g id="tech-capacitor">
+      <rect x="-12" y="-11" width="24" height="22" fill="#101c17" stroke="#37574c" stroke-width=".8"/>
+      <path d="M-9-8h18v4H-9zm0 12h18v4H-9z" fill="url(#tech-pin-metal)"/>
+      <rect x="-7.8" y="-5.8" width="15.6" height="11.6" fill="url(#tech-component-case)"/>
+      <path d="M-5-3.9h10m-1 1.6v5.3" fill="none" stroke="currentColor" stroke-width=".8" stroke-opacity=".62"/>
+    </g>
+    <g id="tech-connector">
+      <rect x="-32" y="-12" width="64" height="24" fill="url(#tech-component-case)" stroke="#4a6b60" stroke-width=".9"/>
+      <rect x="-27" y="-7" width="54" height="14" fill="#080e0c" stroke="#243f35" stroke-width=".8"/>
+      <path d="M-21-5v10m7-10v10m7-10v10m7-10v10m7-10v10m7-10v10m7-10v10" fill="none" stroke="url(#tech-pin-metal)" stroke-width="2.15"/>
+      <path d="M-30-10h60m-59 20h58" stroke="currentColor" stroke-width=".7" opacity=".38"/>
+    </g>
+    <g id="tech-pin">
+      <path d="M-3.5-78h7v14h-7z" fill="#0b1512" stroke="#345044" stroke-width=".62"/>
+      <path d="M-2.1-76h4.2v19h-4.2z" fill="url(#tech-pin-metal)" stroke="#648679" stroke-width=".58"/>
+      <path d="M-1-75h2" stroke="#d7ffe6" stroke-width=".75" opacity=".63"/>
+    </g>
+    <g id="tech-pins">
+      <use href="#tech-pin" x="-44"/><use href="#tech-pin" x="-33"/>
+      <use href="#tech-pin" x="-22"/><use href="#tech-pin" x="-11"/>
+      <use href="#tech-pin"/><use href="#tech-pin" x="11"/>
+      <use href="#tech-pin" x="22"/><use href="#tech-pin" x="33"/>
+      <use href="#tech-pin" x="44"/>
+    </g>
+    <g id="tech-chip">
+      <rect x="-68" y="-68" width="136" height="136" fill="none" stroke="currentColor" stroke-width=".57" stroke-opacity=".27"/>
+      <use href="#tech-pins"/>
+      <use href="#tech-pins" transform="rotate(90)"/>
+      <use href="#tech-pins" transform="rotate(180)"/>
+      <use href="#tech-pins" transform="rotate(270)"/>
+      <rect x="-60" y="-60" width="120" height="120" fill="#070b09" stroke="#0a1914" stroke-width="2"/>
+      <rect x="-58" y="-58" width="116" height="116" fill="url(#tech-chip-case)" stroke="#4a655a" stroke-width="1.03"/>
+      <rect x="-52" y="-52" width="104" height="104" fill="none" stroke="currentColor" stroke-width=".84" stroke-opacity=".37"/>
+      <path d="M-57-44v-13h13m88 0h13v13m0 88v13H44m-88 0h-13V44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-opacity=".72"/>
+      <path d="M-38-48h21m7 0H3m24 0h12M-36 48h11m8 0h18m7 0h13" fill="none" stroke="#8cb7a4" stroke-width=".83" stroke-opacity=".55"/>
+      <rect x="-34" y="-34" width="68" height="68" fill="url(#tech-chip-die)" stroke="currentColor" stroke-width=".96" stroke-opacity=".71"/>
+      <rect x="-27" y="-27" width="54" height="54" fill="url(#tech-micro-grid)" opacity=".65"/>
+      <path d="M-22 17V1h13v-14H3v-9m8 0v15H0V9h10v12m11-36v14h-5v12h6m-41 12V12h7" fill="none" stroke="currentColor" stroke-width="1.03" stroke-opacity=".65"/>
+      <rect x="-4.5" y="-4.5" width="9" height="9" fill="#0b1d17" stroke="currentColor" stroke-width=".93"/>
+      <rect x="-1.65" y="-1.65" width="3.3" height="3.3" fill="#d7ffe6" opacity=".75"/>
+      <g fill="currentColor" opacity=".64">
+        <rect x="-48" y="-46" width="3.5" height="3.5"/>
+        <rect x="43" y="-46" width="3.5" height="3.5"/>
+        <rect x="-48" y="42" width="3.5" height="3.5"/>
+        <rect x="43" y="42" width="3.5" height="3.5"/>
+      </g>
+    </g>
+    <g id="tech-memory">
+      <rect x="-21" y="-34" width="42" height="68" fill="url(#tech-chip-case)" stroke="#48635a" stroke-width=".94"/>
+      <rect x="-15" y="-28" width="30" height="56" fill="none" stroke="currentColor" stroke-width=".68" stroke-opacity=".44"/>
+      <path d="M-21-25h-6m6 10h-6m6 10h-6m6 10h-6m6 10h-6m6 10h-6m48-50h6m-6 10h6m-6 10h6m-6 10h6m-6 10h6m-6 10h6" fill="none" stroke="#819f94" stroke-width="2.3"/>
+      <path d="M-9-18H8m-17 5h12m-12 6H6M-9 9H8m-17 5h9m-9 5H6" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity=".54"/>
+      <rect x="7" y="19" width="3" height="3" fill="currentColor" opacity=".7"/>
+    </g>
+
+    <!-- Les pistes animées et leur géométrie commune -->
+    <path id="tech-route-upper-a" pathLength="100" d="M151 102V71h145V50h240"/>
+    <path id="tech-route-upper-b" pathLength="100" d="M184 102V87h143V66h322"/>
+    <path id="tech-route-upper-c" pathLength="100" d="M107 102V61H73V49H44v229h33v79h122v76h52"/>
+    <path id="tech-route-left-a" pathLength="100" d="M217 214h27v66h-21v98h69v126h-75v73h-99v65"/>
+    <path id="tech-route-left-b" pathLength="100" d="M63 192H52v293h87v58h-59v99"/>
+    <path id="tech-route-left-c" pathLength="100" d="M217 159h56v61h51v124h-62v79"/>
+    <path id="tech-route-right-a" pathLength="100" d="M1449 109V72h-163V52h-242"/>
+    <path id="tech-route-right-b" pathLength="100" d="M1416 109V89h-174V71H937"/>
+    <path id="tech-route-right-c" pathLength="100" d="M1526 188h28v209h-47v113h-77v92"/>
+    <path id="tech-route-right-d" pathLength="100" d="M1372 199h-49v99h-49v107h68v121h-40v77"/>
+    <path id="tech-route-lower-a" pathLength="100" d="M1428 756v44h-148v48h-183"/>
+    <path id="tech-route-lower-b" pathLength="100" d="M1494 756v64h-67v36h-207"/>
+    <path id="tech-route-lower-c" pathLength="100" d="M287 806v37h191v-23h95v35h193"/>
+    <path id="tech-route-lower-d" pathLength="100" d="M95 806v30h146v23h222"/>
+
+    <g id="tech-code-bars" fill="currentColor">
+      <rect width="20" height="2.7"/><rect x="25" width="36" height="2.7" opacity=".66"/>
+      <rect x="66" width="11" height="2.7" opacity=".82"/><rect x="82" width="31" height="2.7" opacity=".51"/>
+      <rect x="118" width="19" height="2.7" opacity=".72"/><rect x="142" width="4" height="2.7" opacity=".54"/>
+    </g>
+    <g id="tech-code-tile">
+      <use href="#tech-code-bars" transform="translate(4 4) scale(1.23 1)" color="#39ff88" opacity=".54"/>
+      <use href="#tech-code-bars" transform="translate(14 12) scale(.8 1)" color="#2bb3ff" opacity=".65"/>
+      <use href="#tech-code-bars" transform="translate(14 20) scale(1.07 1)" color="#d7ffe6" opacity=".36"/>
+      <use href="#tech-code-bars" transform="translate(4 28) scale(.62 1)" color="#39ff88" opacity=".59"/>
+      <use href="#tech-code-bars" transform="translate(22 36) scale(1.19 1)" color="#2bb3ff" opacity=".49"/>
+      <use href="#tech-code-bars" transform="translate(13 44) scale(.91 1)" color="#39ff88" opacity=".57"/>
+    </g>
+    <g id="tech-monitor">
+      <rect x="-9" y="-10" width="124" height="68" fill="#0a1411" stroke="#355c50" stroke-width=".85"/>
+      <rect width="106" height="48" fill="#0d1a16" stroke="#244a3d" stroke-width=".68"/>
+      <g mask="url(#tech-monitor-mask)">
+        <g class="tech-data tech-data-late">
+          <use href="#tech-code-tile" transform="scale(.47 1)"/>
+          <use href="#tech-code-tile" transform="translate(0 48) scale(.47 1)"/>
+        </g>
+      </g>
+      <path d="M94 5h6m-3 0v37m-3 0h6" fill="none" stroke="#2bb3ff" stroke-width=".73" opacity=".52"/>
+    </g>
+  </defs>
+
+  <!-- Champ de lecture, presque noir -->
+  <rect width="1600" height="900" fill="url(#tech-board)"/>
+  <rect width="1600" height="900" fill="url(#tech-central-wash)"/>
+  <rect width="1600" height="900" fill="url(#tech-dots)" mask="url(#tech-dot-mask)"/>
+  <g>
+    <ellipse cx="147" cy="177" rx="212" ry="184" fill="url(#tech-green-field)"/>
+    <ellipse cx="1404" cy="185" rx="231" ry="169" fill="url(#tech-cyan-field)"/>
+    <ellipse cx="1470" cy="680" rx="215" ry="206" fill="url(#tech-green-field)"/>
+    <ellipse cx="147" cy="752" rx="226" ry="155" fill="url(#tech-green-field)" opacity=".77"/>
+    <ellipse cx="1512" cy="496" rx="156" ry="145" fill="url(#tech-cyan-field)" opacity=".43"/>
+  </g>
+
+  <!-- Cadre technique à angles droits -->
+  <rect x="13.5" y="13.5" width="1573" height="873" fill="none" stroke="url(#tech-frame-ink)" stroke-width=".94"/>
+  <path d="M25 156V25h207m1136 0h207v131M25 744v131h207m1136 0h207V744" fill="none" stroke="#2b6b54" stroke-width="1.04" opacity=".76"/>
+  <path d="M25 65V25h47m1456 0h47v40M25 835v40h47m1456 0h47v-40" fill="none" stroke="url(#tech-frame-ink)" stroke-width="2.66"/>
+  <path d="M15 19h131m1308 0h131M15 881h131m1308 0h131M19 295v310m1562-310v310" fill="none" stroke="#39ff88" stroke-width="1.19" stroke-linecap="square" stroke-dasharray="1 6" opacity=".39"/>
+  <g fill="#2bb3ff" opacity=".62">
+    <rect x="12" y="223" width="3" height="31"/><rect x="12" y="260" width="3" height="7"/>
+    <rect x="1585" y="633" width="3" height="28"/><rect x="1585" y="667" width="3" height="7"/>
+    <rect x="768" y="12" width="21" height="3"/><rect x="792" y="12" width="6" height="3"/>
+    <rect x="808" y="885" width="21" height="3"/><rect x="832" y="885" width="6" height="3"/>
+  </g>
+
+  <!-- Pistes principales et ramifications -->
+  <g fill="none" stroke-linejoin="miter" stroke-linecap="butt">
+    <g stroke="#39ff88" stroke-width="7" opacity=".044">
+      <use href="#tech-route-upper-a"/><use href="#tech-route-upper-b"/><use href="#tech-route-upper-c"/>
+      <use href="#tech-route-left-a"/><use href="#tech-route-left-b"/>
+      <use href="#tech-route-right-c"/><use href="#tech-route-lower-a"/><use href="#tech-route-lower-c"/>
+    </g>
+    <g stroke="#2bb3ff" stroke-width="7" opacity=".047">
+      <use href="#tech-route-left-c"/><use href="#tech-route-right-a"/><use href="#tech-route-right-b"/>
+      <use href="#tech-route-right-d"/><use href="#tech-route-lower-b"/><use href="#tech-route-lower-d"/>
+    </g>
+    <g stroke="#39ff88" stroke-width="1.26" opacity=".43">
+      <use href="#tech-route-upper-a"/><use href="#tech-route-upper-b"/><use href="#tech-route-upper-c"/>
+      <use href="#tech-route-left-a"/><use href="#tech-route-left-b"/><use href="#tech-route-right-c"/>
+      <use href="#tech-route-lower-a"/><use href="#tech-route-lower-c"/>
+    </g>
+    <g stroke="#2bb3ff" stroke-width="1.2" opacity=".48">
+      <use href="#tech-route-left-c"/><use href="#tech-route-right-a"/><use href="#tech-route-right-b"/>
+      <use href="#tech-route-right-d"/><use href="#tech-route-lower-b"/><use href="#tech-route-lower-d"/>
+    </g>
+    <g stroke="#39ff88" stroke-width=".85" opacity=".29">
+      <path d="M129 102V82H96V71H85m88 31V79h115V60h91m-184 42V96h155V80h61v25h50M96 102V73H65v135H63m154-27h14v49h42v98h43m-99-103h13v35h-43v54h-57m-23-58v55h13v77H91v78h73v67h34m-7-155v35h-21v74h73v53h-29v46h66m-43-18v17h62v60m-245-145v57h8v61m182-109h41v76h-19v38"/>
+      <path d="M1405 109V100h-43V92h-95m225 17V63h38v44h34v187h-30v41m-8-158h18v124h-34v30h-78v53m-60-218h-24v35h-36v77h-53m113-34h-25v127h19v66h27v76h-41v89m-32 0v-20h-48v-88h21v-58h-52m253 117v-24h25v-89h-28m-59 257v27h-38v24h-77v25h-97m-1065-77v24h127v21h104m-73-39v9h106v15h108"/>
+    </g>
+    <g stroke="#2bb3ff" stroke-width=".87" opacity=".29">
+      <path d="M217 137h38v-27h127v15h62m-227 34h78v35h33v86h26m-291-77H35v227h37v88h32m47-262v61h48v28h31m-47 33v43h-32v49h-34m146-26h56v101h-54m64-246v69h-20v37h-34m-115 172v54m-49 0v-31h35v-42h38"/>
+      <path d="M1372 155h-64v-40h-129V99h-72m265 111h-58v37h-46v78h-31m289-115h13v153h-37v73h-69v60h-20m-91-65h-22v77h29v60h-44m219 75h19v111h-18m-99 2v33h-149v39h-91m-40-12h78v-11h28m157-32h-12v80h-63m-1092-39v9h70v-18h88v37h89m-23-20v9h79v-9h50"/>
+    </g>
+    <g stroke="#78ad98" stroke-width=".69" opacity=".28">
+      <path d="M256 229h17m-11 12h33m-62 114h40m-42 12h26m-131 202h35m-126-23h12m7 16h24m25-202h37m-19 13h15m376-307h31m11 0h49m424 5h59m7 0h20m195 227h32m-19 10h13m58 123h27m107 80h24m-47 15h39m-267 89h28m-69 13h48m-16 123h19m-28 15h34"/>
+    </g>
+
+    <!-- Impulsions avec une traîne atténuée -->
+    <g stroke="#39ff88" stroke-width="4.3" opacity=".16">
+      <use class="tech-pulse-tail" href="#tech-route-upper-a"/>
+      <use class="tech-pulse-tail tech-pulse-slow" href="#tech-route-upper-c"/>
+      <use class="tech-pulse-tail tech-pulse-late" href="#tech-route-left-a"/>
+      <use class="tech-pulse-tail tech-pulse-late" href="#tech-route-right-c"/>
+      <use class="tech-pulse-tail tech-pulse-slow" href="#tech-route-lower-a"/>
+      <use class="tech-pulse-tail" href="#tech-route-lower-c"/>
+    </g>
+    <g stroke="#2bb3ff" stroke-width="4.3" opacity=".18">
+      <use class="tech-pulse-tail tech-pulse-late" href="#tech-route-left-c"/>
+      <use class="tech-pulse-tail tech-pulse-slow" href="#tech-route-right-a"/>
+      <use class="tech-pulse-tail" href="#tech-route-right-d"/>
+      <use class="tech-pulse-tail tech-pulse-late" href="#tech-route-lower-b"/>
+    </g>
+    <g stroke="#39ff88" stroke-width="1.86" opacity=".84">
+      <use class="tech-pulse" href="#tech-route-upper-a"/>
+      <use class="tech-pulse tech-pulse-slow" href="#tech-route-upper-c"/>
+      <use class="tech-pulse tech-pulse-late" href="#tech-route-left-a"/>
+      <use class="tech-pulse tech-pulse-late" href="#tech-route-right-c"/>
+      <use class="tech-pulse tech-pulse-slow" href="#tech-route-lower-a"/>
+      <use class="tech-pulse" href="#tech-route-lower-c"/>
+    </g>
+    <g stroke="#2bb3ff" stroke-width="1.86" opacity=".89">
+      <use class="tech-pulse tech-pulse-late" href="#tech-route-left-c"/>
+      <use class="tech-pulse tech-pulse-slow" href="#tech-route-right-a"/>
+      <use class="tech-pulse" href="#tech-route-right-d"/>
+      <use class="tech-pulse tech-pulse-late" href="#tech-route-lower-b"/>
+    </g>
+  </g>
+
+  <!-- Vias, points de test et composants discrets -->
+  <g color="#39ff88">
+    <use href="#tech-via" x="536" y="50"/><use href="#tech-land" x="649" y="66"/>
+    <use href="#tech-land" x="252" y="433"/><use href="#tech-via" x="292" y="504"/>
+    <use href="#tech-via" x="223" y="331"/><use href="#tech-land" x="198" y="533"/>
+    <use href="#tech-via" x="187" y="314"/><use href="#tech-via" x="461" y="105"/>
+    <use href="#tech-via" x="1430" y="544"/><use href="#tech-via" x="1510" y="301"/>
+    <use href="#tech-land" x="1280" y="825"/><use href="#tech-via" x="1097" y="848"/>
+    <use href="#tech-land" x="766" y="855"/><use href="#tech-via" x="573" y="820"/>
+  </g>
+  <g color="#2bb3ff">
+    <use href="#tech-via" x="324" y="344"/><use href="#tech-via" x="262" y="423"/>
+    <use href="#tech-land" x="354" y="280"/><use href="#tech-via" x="444" y="125"/>
+    <use href="#tech-via" x="1044" y="52"/><use href="#tech-land" x="937" y="71"/>
+    <use href="#tech-via" x="1237" y="325"/><use href="#tech-land" x="1274" y="405"/>
+    <use href="#tech-via" x="1342" y="526"/><use href="#tech-land" x="1302" y="603"/>
+    <use href="#tech-via" x="1220" y="856"/><use href="#tech-land" x="1166" y="828"/>
+    <use href="#tech-via" x="463" y="859"/><use href="#tech-land" x="1362" y="92"/>
+  </g>
+
+  <use href="#tech-chip" transform="translate(140 180)" color="#39ff88"/>
+  <use href="#tech-chip" transform="translate(1449 187)" color="#2bb3ff"/>
+  <use href="#tech-chip" transform="translate(1461 679)" color="#39ff88"/>
+  <use href="#tech-memory" transform="translate(114 418)" color="#2bb3ff"/>
+  <use href="#tech-memory" transform="translate(1478 425)" color="#39ff88"/>
+  <use href="#tech-memory" transform="translate(1318 711) rotate(90) scale(.83)" color="#2bb3ff"/>
+  <use href="#tech-connector" transform="translate(419 66) scale(.85)" color="#2bb3ff"/>
+  <use href="#tech-connector" transform="translate(1237 71) scale(.85)" color="#2bb3ff"/>
+  <use href="#tech-connector" transform="translate(1280 847) scale(.84)" color="#39ff88"/>
+
+  <g color="#39ff88">
+    <use href="#tech-component" transform="translate(251 139) rotate(90)"/>
+    <use href="#tech-component" transform="translate(223 280) rotate(90)"/>
+    <use href="#tech-component" transform="translate(218 541)"/>
+    <use href="#tech-component" transform="translate(1342 523) rotate(90)"/>
+    <use href="#tech-capacitor" transform="translate(71 300) scale(.84)"/>
+    <use href="#tech-capacitor" transform="translate(72 324) scale(.84)"/>
+    <use href="#tech-capacitor" transform="translate(1517 344) rotate(90)"/>
+    <use href="#tech-capacitor" transform="translate(1517 371) rotate(90)"/>
+  </g>
+  <g color="#2bb3ff">
+    <use href="#tech-component" transform="translate(137 531)"/>
+    <use href="#tech-component" transform="translate(292 559) rotate(90) scale(.92)"/>
+    <use href="#tech-component" transform="translate(1290 269) rotate(90)"/>
+    <use href="#tech-component" transform="translate(1353 760) rotate(90)"/>
+    <use href="#tech-capacitor" transform="translate(306 171) scale(.83)"/>
+    <use href="#tech-capacitor" transform="translate(306 198) scale(.83)"/>
+    <use href="#tech-capacitor" transform="translate(1302 575)"/>
+  </g>
+  <g class="tech-led" opacity=".77" color="#39ff88">
+    <use href="#tech-led-unit" transform="translate(275 103) scale(.82)"/>
+    <use href="#tech-led-unit" transform="translate(171 347)"/>
+    <use href="#tech-led-unit" transform="translate(194 347) scale(.86)"/>
+    <use href="#tech-led-unit" transform="translate(74 590) scale(.85)"/>
+    <use href="#tech-led-unit" transform="translate(1509 545) scale(.95)"/>
+    <use href="#tech-led-unit" transform="translate(1349 670) scale(.79)"/>
+    <use href="#tech-led-unit" transform="translate(1325 670) scale(.79)"/>
+  </g>
+  <g class="tech-led tech-led-late" opacity=".69" color="#2bb3ff">
+    <use href="#tech-led-unit" transform="translate(322 305) scale(.8)"/>
+    <use href="#tech-led-unit" transform="translate(257 576) scale(.86)"/>
+    <use href="#tech-led-unit" transform="translate(1343 132) scale(.85)"/>
+    <use href="#tech-led-unit" transform="translate(1330 373) scale(.76)"/>
+    <use href="#tech-led-unit" transform="translate(1310 373) scale(.76)"/>
+    <use href="#tech-led-unit" transform="translate(1544 792) scale(.9)"/>
+  </g>
+
+  <!-- Moniteurs secondaires et données abstraites -->
+  <use href="#tech-monitor" transform="translate(176 454) scale(.81)"/>
+  <use href="#tech-monitor" transform="translate(1382 463) scale(.79)"/>
+
+  <!-- Fenêtre terminal sans caractères typographiques -->
+  <g>
+    <rect x="53" y="645" width="277" height="166" fill="#050907" opacity=".83"/>
+    <rect x="48" y="640" width="277" height="166" fill="url(#tech-terminal-glass)" stroke="#339a74" stroke-width="1.19"/>
+    <rect x="51.5" y="643.5" width="270" height="159" fill="none" stroke="#173b2e" stroke-width=".73"/>
+    <path d="M48 654v-14h15m247 0h15v14m0 138v14h-15m-247 0H48v-14" fill="none" stroke="#39ff88" stroke-width="1.55" opacity=".72"/>
+    <rect x="55" y="647" width="263" height="23" fill="url(#tech-terminal-bar)"/>
+    <path d="M55 670h263" stroke="#3f7b66" stroke-width=".97" opacity=".67"/>
+    <circle cx="67" cy="658.5" r="2.75" fill="#39ff88" opacity=".79"/>
+    <circle cx="77.5" cy="658.5" r="2.75" fill="#2bb3ff" opacity=".75"/>
+    <circle cx="88" cy="658.5" r="2.75" fill="#d7ffe6" opacity=".64"/>
+    <path d="M102 658.5h18m6 0h9m7 0h17m132 0h10m5 0h5" fill="none" stroke="#a2c3b4" stroke-width="1.4" opacity=".49"/>
+    <rect x="55" y="671" width="263" height="128" fill="url(#tech-scan-lines)" opacity=".58"/>
+    <path d="M73 682v45m0 4h229" fill="none" stroke="#467260" stroke-width=".76" opacity=".55"/>
+    <g fill="none" stroke="#39ff88" stroke-width="1.65" stroke-linecap="square" opacity=".94">
+      <path d="m82 684 6 4-6 4m10 1h7"/>
+    </g>
+    <rect class="tech-cursor" x="104" y="685" width="5.4" height="8.4" fill="#d7ffe6" opacity=".84"/>
+    <use href="#tech-code-bars" transform="translate(83 705) scale(1.26 1)" color="#39ff88" opacity=".71"/>
+    <use href="#tech-code-bars" transform="translate(95 713) scale(.96 1)" color="#2bb3ff" opacity=".71"/>
+    <use href="#tech-code-bars" transform="translate(95 721) scale(1.11 1)" color="#d7ffe6" opacity=".49"/>
+    <g mask="url(#tech-feed-mask)">
+      <g class="tech-data">
+        <use href="#tech-code-tile" x="79" y="739"/>
+        <use href="#tech-code-tile" x="79" y="787"/>
+      </g>
+    </g>
+    <path d="M307 740v46" stroke="#264f43" stroke-width="1.8"/>
+    <rect x="306" y="754" width="2" height="13" fill="#2bb3ff" opacity=".58"/>
+    <path d="M62 790h247" stroke="#355c4f" stroke-width=".68" opacity=".67"/>
+    <g fill="#39ff88" opacity=".62">
+      <rect x="63" y="794" width="16" height="2"/><rect x="83" y="794" width="6" height="2"/>
+      <rect x="93" y="794" width="3" height="2"/><rect x="300" y="794" width="8" height="2"/>
+    </g>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplYmRhZmIxNy0xODNhLTQwYzktODk4NS01YjFiNTlhMTRiNjgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNOnoqCOVLlKx849v13sKRwAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyZWJiNzM2OS03NjZhLTQzYmMtYjlmMC03OGFhM2RjYjMxNGNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoZCLp0h/vfoXCNdalt8NpBQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggCHtzOZbQuoIqJNWlb4ZYNNgmX+l6fonrB7oswez2lLakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIPKzdhuyJ3hyodqAsIFHM0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIkpzpAo2mr1pWgroRGbm0Sl7IXIpdouPi7LE66dmAOVZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GW9hZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmViZGFmYjE3LTE4M2EtNDBjOS04OTg1LTViMWI1OWExNGI2OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjQ4MGMyNDkwLTdhMmYtNGQ5ZS05Y2RiLWUwMGIzNTUyMzM4NHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAIe3M5ltC6giok1aVvhlg02CZf6Xp+iesHuizB7PaUtqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg/yrc1Z7r1qbStMy08yKXdhO8gEHSB5JihD3g99kZyheiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg9tuH9HEqhbM4k/vxpbp2X7eVl4ed2eBIxK28ptfIyyx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPDi6S77h1an+qng8kkaTZ8vDv7aW7NGXoq3BKqPpOm9wNzPdk6uJbjPqsavUv4/OnjG+d2T3RAy/NpMqiL6VfE=</c2pa:manifest></metadata></svg>

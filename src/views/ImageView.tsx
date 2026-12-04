@@ -4,6 +4,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/Icon';
+import { MusicButton } from '../components/MusicButton';
 import { Lightbox, Slider } from '../components/ui';
 import { GalleryPanel } from '../components/gallery/GalleryPanel';
 import { guardStorage } from '../lib/storageMeter';
@@ -190,6 +191,7 @@ export function ImageView() {
         <span className="header-title">{t('Génération d\'images')}</span>
         <span className="header-spacer" />
         <span className="muted small">{t('{n} image(s) dans la galerie', { n: s.gallery.length })}</span>
+        <MusicButton />
       </header>
       <div className="image-view">
         <div className="image-form">

@@ -1,0 +1,558 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="noel-art" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="noel-title noel-desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="noel-title">Veillée de Noël sous la neige</title>
+  <desc id="noel-desc">Sous une guirlande de houx dorée, un sapin décoré et une fenêtre chaude encadrent un ciel nocturne paisible. Une lune pâle veille sur les cadeaux, les branches de sapin et les congères.</desc>
+  <style>
+    .noel-light { animation: noel-twinkle 10s ease-in-out infinite alternate; }
+    .noel-light-slow { animation: noel-twinkle 14s ease-in-out -6s infinite alternate; }
+    .noel-light-late { animation: noel-twinkle 12s ease-in-out -8s infinite alternate; }
+    .noel-window-light { animation: noel-window-breathe 23s ease-in-out infinite alternate; }
+    .noel-flakes-far { animation: noel-fall-far 340s linear infinite; }
+    .noel-flakes-near { animation: noel-fall-near 245s linear -61s infinite; }
+    @keyframes noel-twinkle {
+      0%, 20% { opacity: .73; }
+      57% { opacity: .98; }
+      100% { opacity: .87; }
+    }
+    @keyframes noel-window-breathe {
+      0% { opacity: .73; }
+      60% { opacity: .87; }
+      100% { opacity: .79; }
+    }
+    @keyframes noel-fall-far {
+      from { transform: translateY(0); }
+      to { transform: translateY(900px); }
+    }
+    @keyframes noel-fall-near {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(6px, 225px); }
+      50% { transform: translate(0, 450px); }
+      75% { transform: translate(-6px, 675px); }
+      100% { transform: translate(0, 900px); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <defs>
+    <linearGradient id="noel-sky" x1="0" y1="0" x2=".62" y2="1">
+      <stop stop-color="#0f1f17"/>
+      <stop offset=".39" stop-color="#0b1811"/>
+      <stop offset=".72" stop-color="#101b27"/>
+      <stop offset="1" stop-color="#15243a"/>
+    </linearGradient>
+    <radialGradient id="noel-sky-depth" cx=".51" cy=".43" r=".73">
+      <stop stop-color="#0b1811" stop-opacity=".27"/>
+      <stop offset=".68" stop-color="#0b1811" stop-opacity="0"/>
+      <stop offset="1" stop-color="#07100e" stop-opacity=".58"/>
+    </radialGradient>
+    <radialGradient id="noel-moon-halo">
+      <stop stop-color="#bfcde0" stop-opacity=".16"/>
+      <stop offset=".55" stop-color="#bfcde0" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#bfcde0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="noel-moon-light" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f4eedb"/>
+      <stop offset="1" stop-color="#a9b9c9"/>
+    </linearGradient>
+    <radialGradient id="noel-gold-halo">
+      <stop stop-color="#fff1b7" stop-opacity=".77"/>
+      <stop offset=".24" stop-color="#e8c25a" stop-opacity=".42"/>
+      <stop offset=".6" stop-color="#c9a227" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#c9a227" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="noel-window-halo">
+      <stop stop-color="#ffe3a0" stop-opacity=".42"/>
+      <stop offset=".43" stop-color="#e8c25a" stop-opacity=".23"/>
+      <stop offset=".75" stop-color="#bf8739" stop-opacity=".075"/>
+      <stop offset="1" stop-color="#bf8739" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="noel-gold" x1=".15" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fff1b7"/>
+      <stop offset=".38" stop-color="#e8c25a"/>
+      <stop offset=".72" stop-color="#c9a227"/>
+      <stop offset="1" stop-color="#8c5a22"/>
+    </linearGradient>
+    <linearGradient id="noel-holly-green" x1="0" y1="0" x2=".93" y2="1">
+      <stop stop-color="#3fae68"/>
+      <stop offset=".53" stop-color="#1e6b3a"/>
+      <stop offset="1" stop-color="#112f25"/>
+    </linearGradient>
+    <linearGradient id="noel-fir-green" x1="0" y1="0" x2=".68" y2="1">
+      <stop stop-color="#318457"/>
+      <stop offset=".45" stop-color="#1e6b3a"/>
+      <stop offset="1" stop-color="#0e2c23"/>
+    </linearGradient>
+    <linearGradient id="noel-fir-deep" x1=".06" y1="0" x2=".8" y2="1">
+      <stop stop-color="#23593f"/>
+      <stop offset=".52" stop-color="#15442f"/>
+      <stop offset="1" stop-color="#0a241e"/>
+    </linearGradient>
+    <radialGradient id="noel-red-glass" cx=".32" cy=".25" r=".82">
+      <stop stop-color="#f48078"/>
+      <stop offset=".25" stop-color="#e04b55"/>
+      <stop offset=".66" stop-color="#b3202f"/>
+      <stop offset="1" stop-color="#591d29"/>
+    </radialGradient>
+    <radialGradient id="noel-gold-glass" cx=".31" cy=".25" r=".8">
+      <stop stop-color="#fff1b7"/>
+      <stop offset=".31" stop-color="#e8c25a"/>
+      <stop offset=".66" stop-color="#c9a227"/>
+      <stop offset="1" stop-color="#805124"/>
+    </radialGradient>
+    <linearGradient id="noel-snow" x1="0" y1="0" x2=".22" y2="1">
+      <stop stop-color="#e6e3db"/>
+      <stop offset=".32" stop-color="#aebccc"/>
+      <stop offset=".75" stop-color="#73879f"/>
+      <stop offset="1" stop-color="#516982"/>
+    </linearGradient>
+    <linearGradient id="noel-drift" x1="0" y1="0" x2=".5" y2="1">
+      <stop stop-color="#a6b5c5"/>
+      <stop offset=".36" stop-color="#788da6"/>
+      <stop offset="1" stop-color="#354b65"/>
+    </linearGradient>
+    <linearGradient id="noel-snow-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f5efe3"/>
+      <stop offset=".41" stop-color="#e2e6e3"/>
+      <stop offset="1" stop-color="#8a9db3"/>
+    </linearGradient>
+    <linearGradient id="noel-wood" x1="0" y1="0" x2=".95" y2="1">
+      <stop stop-color="#93704b"/>
+      <stop offset=".26" stop-color="#654731"/>
+      <stop offset=".58" stop-color="#4a3125"/>
+      <stop offset="1" stop-color="#342821"/>
+    </linearGradient>
+    <linearGradient id="noel-wood-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#c99d66"/>
+      <stop offset=".44" stop-color="#876947"/>
+      <stop offset="1" stop-color="#493328"/>
+    </linearGradient>
+    <linearGradient id="noel-warm-glass" x1=".18" y1="0" x2=".78" y2="1">
+      <stop stop-color="#d49c48"/>
+      <stop offset=".28" stop-color="#efc774"/>
+      <stop offset=".58" stop-color="#ffdf93"/>
+      <stop offset=".84" stop-color="#e8ac56"/>
+      <stop offset="1" stop-color="#a96832"/>
+    </linearGradient>
+    <radialGradient id="noel-glass-core" cx=".48" cy=".62" r=".68">
+      <stop stop-color="#fff1c0" stop-opacity=".8"/>
+      <stop offset=".55" stop-color="#ffdfa0" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#e8c25a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="noel-pane-reflection" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff6db" stop-opacity=".67"/>
+      <stop offset="1" stop-color="#fff6db" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="noel-red-paper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e04b55"/>
+      <stop offset=".69" stop-color="#b3202f"/>
+      <stop offset="1" stop-color="#7d2530"/>
+    </linearGradient>
+    <linearGradient id="noel-green-paper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#3fae68"/>
+      <stop offset=".56" stop-color="#1e6b3a"/>
+      <stop offset="1" stop-color="#124331"/>
+    </linearGradient>
+    <linearGradient id="noel-cone-scale" x1=".1" y1="0" x2=".9" y2="1">
+      <stop stop-color="#bb8c58"/>
+      <stop offset=".58" stop-color="#825633"/>
+      <stop offset="1" stop-color="#503525"/>
+    </linearGradient>
+    <pattern id="noel-wrap-pattern" width="20" height="17" patternUnits="userSpaceOnUse">
+      <path d="m4 4 2 3-2 3-2-3zm10 9 1 2-1 2-1-2z" fill="none" stroke="#e8c25a" stroke-width=".6" opacity=".61"/>
+      <circle cx="15" cy="4" r=".75" fill="#f9d484" opacity=".68"/>
+    </pattern>
+
+    <path id="noel-holly-leaf" d="M0 0C7-5 11-12 11-19 19-15 29-18 32-28 38-22 48-24 53-33 58-28 66-29 77-35 71-25 70-19 76-16 68-14 63-8 65-1 57-4 50-1 47 6 42 1 33 1 28 7 23 2 13 1 0 0z"/>
+    <g id="noel-leaf">
+      <use href="#noel-holly-leaf" fill="url(#noel-holly-green)" stroke="#0c2e24" stroke-width="1.2"/>
+      <path d="M0 0C29-3 48-12 69-29" fill="none" stroke="#76af74" stroke-width="1" opacity=".73"/>
+      <path d="m18-4 1-9m12 5 4-12m10 6 9-10m-22 16 12 6m4-13 12 1m0-8 9-1" fill="none" stroke="#3fae68" stroke-width=".68" stroke-linecap="round" opacity=".79"/>
+      <path d="M15-18c7 2 14 0 17-9m9 4c5 0 9-3 12-9m9 4 12-5" fill="none" stroke="#9cc58b" stroke-width=".74" stroke-linecap="round" opacity=".53"/>
+    </g>
+    <g id="noel-berries">
+      <circle cx="-6.7" cy="-2" r="6.25" fill="url(#noel-red-glass)" stroke="#68232b" stroke-width=".8"/>
+      <circle cx="6.1" cy="-3.3" r="6.2" fill="url(#noel-red-glass)" stroke="#68232b" stroke-width=".8"/>
+      <circle cy="5.3" r="6.9" fill="url(#noel-red-glass)" stroke="#68232b" stroke-width=".8"/>
+      <path d="M-9-4.5l1.5-.8M3.3-5.7l1.4-.8M-2.8 2.6l1.6-.9" fill="none" stroke="#ffc2a2" stroke-width="1" stroke-linecap="round" opacity=".83"/>
+    </g>
+    <g id="noel-holly">
+      <use href="#noel-leaf" transform="rotate(-15) scale(.88)"/>
+      <use href="#noel-leaf" transform="rotate(64) scale(.77)"/>
+      <use href="#noel-leaf" transform="rotate(154) scale(.94)"/>
+      <use href="#noel-leaf" transform="rotate(223) scale(.71)"/>
+      <use href="#noel-berries"/>
+    </g>
+
+    <g id="noel-fir-sprig">
+      <path d="M0 0C24-12 42-15 60-19 81-23 102-23 134-34 115-20 104-19 96-16l24-1-25 7 19 1-29 5 17 3-26 2 15 6-21-2 9 7-19-3 5 7-21-6 5 7-18-6 3 6L0 0z" fill="url(#noel-fir-deep)"/>
+      <path d="M1 0C34-8 86-11 132-33" fill="none" stroke="#8b8561" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M12-3q8-9 16-13m-11 12q14-13 25-16m-18 15q17-16 31-19M34-7q14-13 32-18M44-9q20-13 36-17M55-11q20-14 40-18M69-14q15-12 34-17M83-18q15-11 34-15M99-22l29-13M16-4q11 6 20 10M23-5Q39 4 47 8M33-7Q48 2 62 6M44-9Q63 0 74 3M55-11q18 6 33 8M67-14q17 4 32 5M80-17q17 3 30 0M96-21q16 1 25-3" fill="none" stroke="#3fae68" stroke-width="1.05" stroke-linecap="round" opacity=".81"/>
+      <path d="M29-7q10-10 18-13m10 8q18-12 27-14m-37 16q14 6 21 7m7-13q16 2 22 3m6-11 21-9" fill="none" stroke="#9dbf87" stroke-width=".7" stroke-linecap="round" opacity=".54"/>
+    </g>
+    <g id="noel-lamp">
+      <ellipse cy="3" rx="21" ry="19" fill="url(#noel-gold-halo)" opacity=".7"/>
+      <path d="M-2.2-.8v3.6h4.4V-.8z" fill="#8b6637" stroke="#453b29" stroke-width=".65"/>
+      <path d="M-1.8 2.3c-1.1 1.4-1.9 3.1-1.2 4.8.9 2.1 5.1 2.1 6 0 .7-1.7-.1-3.4-1.2-4.8z" fill="#e8c25a" stroke="#f2cb71" stroke-width=".6"/>
+      <path d="M-.65 3.7c-.6 1-1 2-.7 2.9" fill="none" stroke="#fff1c9" stroke-width="1.1" stroke-linecap="round"/>
+    </g>
+    <g id="noel-garland-left">
+      <path d="M-30 18C35 35 75 82 139 99c60 16 120-4 185-26 60-20 105-6 160 17 79 33 174 22 245-13 36-17 53-22 71-22" fill="none" stroke="#08140f" stroke-width="26" opacity=".72"/>
+      <path d="M-30 18C35 35 75 82 139 99c60 16 120-4 185-26 60-20 105-6 160 17 79 33 174 22 245-13 36-17 53-22 71-22" fill="none" stroke="#153828" stroke-width="19"/>
+      <use href="#noel-fir-sprig" transform="translate(-30 22) rotate(41) scale(1.05)"/>
+      <use href="#noel-fir-sprig" transform="translate(23 44) rotate(39) scale(.83)"/>
+      <use href="#noel-fir-sprig" transform="translate(168 101) rotate(201) scale(.78)"/>
+      <use href="#noel-fir-sprig" transform="translate(113 81) rotate(29) scale(1.03)"/>
+      <use href="#noel-fir-sprig" transform="translate(195 98) rotate(-19) scale(1.08)"/>
+      <use href="#noel-fir-sprig" transform="translate(291 80) rotate(191) scale(.85)"/>
+      <use href="#noel-fir-sprig" transform="translate(290 80) rotate(-11) scale(1.08)"/>
+      <use href="#noel-fir-sprig" transform="translate(396 67) rotate(194) scale(.76)"/>
+      <use href="#noel-fir-sprig" transform="translate(372 66) rotate(30) scale(.96)"/>
+      <use href="#noel-fir-sprig" transform="translate(516 99) rotate(211) scale(.85)"/>
+      <use href="#noel-fir-sprig" transform="translate(461 79) rotate(34) scale(.99)"/>
+      <use href="#noel-fir-sprig" transform="translate(569 105) rotate(3) scale(.91)"/>
+      <use href="#noel-fir-sprig" transform="translate(637 99) rotate(172) scale(.87)"/>
+      <use href="#noel-fir-sprig" transform="translate(645 98) rotate(-14) scale(1.03)"/>
+      <use href="#noel-fir-sprig" transform="translate(756 66) rotate(170) scale(.73)"/>
+      <use href="#noel-fir-sprig" transform="translate(739 70) rotate(-8) scale(.63)"/>
+      <use href="#noel-holly" transform="translate(36 48) rotate(-12) scale(.79)"/>
+      <use href="#noel-holly" transform="translate(157 93) rotate(56) scale(.81)"/>
+      <use href="#noel-holly" transform="translate(265 83) rotate(137) scale(.68)"/>
+      <use href="#noel-holly" transform="translate(368 66) rotate(82) scale(.84)"/>
+      <use href="#noel-holly" transform="translate(473 85) rotate(37) scale(.66)"/>
+      <use href="#noel-holly" transform="translate(571 101) rotate(116) scale(.8)"/>
+      <use href="#noel-holly" transform="translate(681 86) rotate(160) scale(.67)"/>
+      <use href="#noel-holly" transform="translate(753 64) rotate(99) scale(.61)"/>
+      <path d="M-16 44C82 75 110 127 205 112c54-9 108-44 165-36 49 7 91 37 139 45 67 11 120 0 175-19 49-17 78-42 116-38" fill="none" stroke="#5b492b" stroke-width="2"/>
+      <path d="M-16 44C82 75 110 127 205 112c54-9 108-44 165-36 49 7 91 37 139 45 67 11 120 0 175-19 49-17 78-42 116-38" fill="none" stroke="#c9a227" stroke-width=".75" opacity=".8"/>
+      <g class="noel-light">
+        <use href="#noel-lamp" x="16" y="55"/>
+        <use href="#noel-lamp" x="147" y="113"/>
+        <use href="#noel-lamp" x="318" y="79"/>
+        <use href="#noel-lamp" x="481" y="114"/>
+        <use href="#noel-lamp" x="635" y="116"/>
+        <use href="#noel-lamp" x="756" y="73"/>
+      </g>
+      <g class="noel-light-slow">
+        <use href="#noel-lamp" x="59" y="74"/>
+        <use href="#noel-lamp" x="200" y="112"/>
+        <use href="#noel-lamp" x="371" y="76"/>
+        <use href="#noel-lamp" x="539" y="124"/>
+        <use href="#noel-lamp" x="681" y="102"/>
+      </g>
+      <g class="noel-light-late">
+        <use href="#noel-lamp" x="101" y="98"/>
+        <use href="#noel-lamp" x="259" y="94"/>
+        <use href="#noel-lamp" x="426" y="93"/>
+        <use href="#noel-lamp" x="586" y="124"/>
+        <use href="#noel-lamp" x="718" y="87"/>
+      </g>
+    </g>
+    <path id="noel-ray-star" d="M0-32 5-8 20-19 11-4 35 0 11 4 20 19 5 8 0 32-5 8-20 19-11 4-35 0-11-4-20-19-5-8z"/>
+    <g id="noel-bauble-red">
+      <path d="M0-21v5q-3 0-3 3" fill="none" stroke="#e8c25a" stroke-width="1" stroke-linecap="round"/>
+      <rect x="-3.3" y="-15.3" width="6.6" height="4.2" rx="1" fill="url(#noel-gold)"/>
+      <circle r="12.5" fill="url(#noel-red-glass)" stroke="#772738" stroke-width="1"/>
+      <path d="M-9 4q9-7 18 0M-7 7q7-4 14 0" fill="none" stroke="#e8c25a" stroke-width=".65" opacity=".87"/>
+      <path d="M-8-4q1-4 5-5" fill="none" stroke="#ffd6b2" stroke-width="1.15" stroke-linecap="round" opacity=".82"/>
+    </g>
+    <g id="noel-bauble-gold">
+      <path d="M0-20v5q-3 0-3 3" fill="none" stroke="#e8c25a" stroke-width="1" stroke-linecap="round"/>
+      <rect x="-3" y="-14" width="6" height="4" rx=".9" fill="url(#noel-gold)"/>
+      <circle r="11.5" fill="url(#noel-gold-glass)" stroke="#98692b" stroke-width=".9"/>
+      <path d="M-10 0c3-3 5-3 8 0s6 3 9 0l3-2m-17 7q7-2 14 0" fill="none" stroke="#fff1b7" stroke-width=".75" opacity=".78"/>
+      <path d="M-7-4q1-4 5-5" fill="none" stroke="#fff5ca" stroke-width="1.3" stroke-linecap="round" opacity=".9"/>
+    </g>
+
+    <path id="noel-pane-opening" d="M-85 360V110C-85 53-55 22 0 17c55 5 85 36 85 93v250z"/>
+    <clipPath id="noel-pane-clip"><use href="#noel-pane-opening"/></clipPath>
+    <g id="noel-frost">
+      <path d="M0 0q13-11 13-24M6-8q11-1 19-11m-12 8 5-10M10-16l-2-10m15 9 4-8M2-5l-1-10m10 3 10-1" fill="none" stroke="#fff4d3" stroke-width=".8" stroke-linecap="round" opacity=".72"/>
+      <path d="M3-6q10-3 18-12M9-14l1-8" fill="none" stroke="#fff4d3" stroke-width=".55" opacity=".66"/>
+    </g>
+
+    <g id="noel-bow">
+      <path d="M-2 2c-8 3-16 9-24 17l10-1 1 6C-9 13-3 9 2 7m0-5c9 2 17 9 23 17l-9-1-2 6C10 14 4 10-2 7" fill="url(#noel-gold)" stroke="#a4752b" stroke-width=".8"/>
+      <path d="M0 1C-11-5-16-15-26-14c-8 0-6 11 0 15C-21 5-10 6 0 4m0-3c11-6 16-16 26-15 8 0 6 11 0 15C21 5 10 6 0 4" fill="url(#noel-gold)" stroke="#a4752b" stroke-width=".8"/>
+      <path d="M-3 2C-10-2-18-7-24-8c-3-1-3 3-1 5 4 4 12 5 22 5M3 2C10-2 18-7 24-8c3-1 3 3 1 5-4 4-12 5-22 5" fill="#aa752b" opacity=".78"/>
+      <path d="M-28-10q6-3 13 2m30 0q8-5 13-2" fill="none" stroke="#fff1b7" stroke-width="1" stroke-linecap="round"/>
+      <rect x="-4.5" y="-3.3" width="9" height="9" rx="3" fill="url(#noel-gold)" stroke="#a4752b" stroke-width=".8"/>
+    </g>
+    <path id="noel-cone-petal" d="M-8 0Q0-5 8 0L5 4Q0 9-5 4z"/>
+    <g id="noel-pinecone">
+      <path d="M0-31c12 2 21 19 20 36-1 15-9 25-20 25S-19 20-20 5c-1-17 8-34 20-36z" fill="#4a3125" stroke="#382921" stroke-width="1.4"/>
+      <g fill="url(#noel-cone-scale)" stroke="#5a3927" stroke-width=".75" stroke-linejoin="round">
+        <use href="#noel-cone-petal" transform="translate(0 -24) scale(.71)"/>
+        <use href="#noel-cone-petal" transform="translate(-5 -17) scale(.82)"/>
+        <use href="#noel-cone-petal" transform="translate(6 -17) scale(.82)"/>
+        <use href="#noel-cone-petal" transform="translate(-9 -9) scale(.9)"/>
+        <use href="#noel-cone-petal" transform="translate(0 -10) scale(.94)"/>
+        <use href="#noel-cone-petal" transform="translate(10 -9) scale(.9)"/>
+        <use href="#noel-cone-petal" transform="translate(-12 -1)"/>
+        <use href="#noel-cone-petal" transform="translate(0 -2)"/>
+        <use href="#noel-cone-petal" transform="translate(12 -1)"/>
+        <use href="#noel-cone-petal" transform="translate(-12 7)"/>
+        <use href="#noel-cone-petal" transform="translate(0 6)"/>
+        <use href="#noel-cone-petal" transform="translate(12 7)"/>
+        <use href="#noel-cone-petal" transform="translate(-9 14)"/>
+        <use href="#noel-cone-petal" transform="translate(3 14)"/>
+        <use href="#noel-cone-petal" transform="translate(12 15) scale(.71)"/>
+        <use href="#noel-cone-petal" transform="translate(-5 21) scale(.8)"/>
+        <use href="#noel-cone-petal" transform="translate(5 21) scale(.8)"/>
+      </g>
+      <path d="M-10-6q3-2 7-1m8-1q5-1 8 1M-14 1q4-2 8-1m7 9q6-2 10 0m-21 7q4-2 8-1" fill="none" stroke="#e1c3a1" stroke-width=".85" stroke-linecap="round" opacity=".65"/>
+    </g>
+
+    <g id="noel-far-snow" fill="#dce8ec">
+      <g opacity=".4">
+        <circle cx="32" cy="94" r="1"/><circle cx="83" cy="168" r="1.2"/>
+        <circle cx="226" cy="73" r=".92"/><circle cx="267" cy="178" r="1.1"/>
+        <circle cx="337" cy="54" r=".76"/><circle cx="429" cy="159" r=".9"/>
+        <circle cx="579" cy="41" r=".95"/><circle cx="694" cy="140" r="1"/>
+        <circle cx="856" cy="85" r=".83"/><circle cx="1016" cy="120" r=".93"/>
+        <circle cx="1143" cy="42" r=".88"/><circle cx="1241" cy="115" r=".98"/>
+        <circle cx="1375" cy="54" r=".88"/><circle cx="1531" cy="124" r="1"/>
+        <circle cx="44" cy="345" r="1.1"/><circle cx="331" cy="375" r=".82"/>
+        <circle cx="1216" cy="309" r=".8"/><circle cx="1299" cy="241" r=".9"/>
+        <circle cx="1504" cy="388" r="1.08"/><circle cx="1578" cy="312" r="1.3"/>
+        <circle cx="62" cy="554" r=".94"/><circle cx="252" cy="482" r="1"/>
+        <circle cx="310" cy="601" r="1.2"/><circle cx="1190" cy="551" r=".83"/>
+        <circle cx="1301" cy="506" r="1.03"/><circle cx="1548" cy="566" r="1"/>
+        <circle cx="34" cy="698" r="1.14"/><circle cx="209" cy="754" r="1.21"/>
+        <circle cx="427" cy="771" r=".94"/><circle cx="596" cy="831" r="1"/>
+        <circle cx="765" cy="754" r=".9"/><circle cx="959" cy="863" r=".96"/>
+        <circle cx="1120" cy="781" r=".95"/><circle cx="1268" cy="757" r="1.2"/>
+        <circle cx="1441" cy="696" r="1.12"/><circle cx="1566" cy="836" r="1.2"/>
+      </g>
+      <g opacity=".21">
+        <circle cx="388" cy="265" r=".84"/><circle cx="521" cy="334" r=".75"/>
+        <circle cx="640" cy="217" r=".9"/><circle cx="768" cy="431" r=".8"/>
+        <circle cx="889" cy="293" r=".76"/><circle cx="1047" cy="381" r=".91"/>
+        <circle cx="1159" cy="455" r=".83"/><circle cx="451" cy="489" r=".75"/>
+        <circle cx="578" cy="742" r=".9"/><circle cx="668" cy="582" r=".81"/>
+        <circle cx="792" cy="646" r=".86"/><circle cx="928" cy="502" r=".9"/>
+        <circle cx="1017" cy="680" r=".75"/><circle cx="1116" cy="606" r=".89"/>
+      </g>
+    </g>
+    <g id="noel-near-snow" fill="#e9edf0">
+      <g opacity=".5">
+        <circle cx="53" cy="252" r="1.75"/><circle cx="116" cy="186" r="1.47"/>
+        <circle cx="227" cy="291" r="1.58"/><circle cx="303" cy="223" r="1.14"/>
+        <circle cx="28" cy="422" r="1.65"/><circle cx="200" cy="449" r="1.3"/>
+        <circle cx="289" cy="506" r="1.58"/><circle cx="89" cy="620" r="1.42"/>
+        <circle cx="45" cy="860" r="1.72"/><circle cx="277" cy="799" r="1.5"/>
+        <circle cx="439" cy="859" r="1.35"/><circle cx="808" cy="881" r="1.34"/>
+        <circle cx="1107" cy="833" r="1.42"/><circle cx="1308" cy="722" r="1.7"/>
+        <circle cx="1501" cy="813" r="1.57"/><circle cx="1570" cy="694" r="1.77"/>
+        <circle cx="1436" cy="530" r="1.28"/><circle cx="1575" cy="467" r="1.53"/>
+        <circle cx="1282" cy="402" r="1.48"/><circle cx="1335" cy="305" r="1.42"/>
+        <circle cx="1529" cy="222" r="1.65"/><circle cx="1283" cy="96" r="1.25"/>
+      </g>
+      <g opacity=".16">
+        <circle cx="407" cy="122" r="1.1"/><circle cx="565" cy="483" r="1.1"/>
+        <circle cx="754" cy="259" r="1.05"/><circle cx="906" cy="719" r="1.06"/>
+        <circle cx="1088" cy="278" r="1.14"/><circle cx="1193" cy="632" r="1.11"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- Ciel et zone de lecture -->
+  <rect width="1600" height="900" fill="url(#noel-sky)"/>
+  <rect width="1600" height="900" fill="url(#noel-sky-depth)"/>
+  <path d="M15 207V15h1570v192M15 689v196h1570V689" fill="none" stroke="#c9a227" stroke-width=".75" opacity=".29"/>
+  <path d="M22 161V22h1556v139m0 593v124H22V754" fill="none" stroke="#e8c25a" stroke-width=".6" opacity=".16"/>
+  <g fill="#c9d8de" opacity=".34">
+    <circle cx="362" cy="186" r="1.05"/><circle cx="459" cy="211" r=".8"/>
+    <circle cx="590" cy="173" r=".9"/><circle cx="687" cy="262" r=".72"/>
+    <circle cx="812" cy="164" r=".83"/><circle cx="887" cy="216" r=".74"/>
+    <circle cx="1037" cy="164" r="1"/><circle cx="1121" cy="237" r=".87"/>
+    <circle cx="1172" cy="171" r=".72"/><circle cx="1240" cy="258" r=".96"/>
+    <circle cx="1339" cy="149" r="1.1"/><circle cx="1472" cy="192" r="1.08"/>
+    <circle cx="1539" cy="151" r=".9"/><circle cx="1543" cy="287" r=".93"/>
+  </g>
+  <g transform="translate(1246 181)">
+    <circle r="92" fill="url(#noel-moon-halo)"/>
+    <path d="M12-35A37 37 0 1 0 31 23C9 26-8 13-9-5c-1-13 8-24 21-30z" fill="url(#noel-moon-light)" opacity=".85"/>
+    <path d="M-26-14c-6 13-4 25 6 36M-17 25c6 4 13 5 20 4" fill="none" stroke="#f4eedb" stroke-width=".75" stroke-linecap="round" opacity=".42"/>
+    <path d="m49-5 1.05 3.95L54 0l-3.95 1.05L49 5l-1.05-3.95L44 0l3.95-1.05z" fill="#dce5e8" opacity=".53"/>
+  </g>
+
+  <!-- Relief enneigé et lumière de la fenêtre -->
+  <path d="M0 748c116-20 207-17 302 30 70 34 139 53 228 57 104 4 168-13 269-12 127 0 224 22 320 3 98-19 153-63 247-78 93-16 167 2 234-20v172H0z" fill="url(#noel-drift)"/>
+  <path d="M0 801c98-6 157 10 251 31 150 33 205 18 330 12 145-7 249 31 393 25 134-5 255-48 380-44 94 3 163-8 246-32v107H0z" fill="url(#noel-snow)"/>
+  <path d="M0 804c100-5 162 13 249 30 154 29 218 18 331 12 122-7 246 30 394 25 147-5 257-49 386-43 86 4 164-10 240-33" fill="none" stroke="#dce4e6" stroke-width="1.2" opacity=".44"/>
+  <path d="M0 866c88-25 161-1 236 7 120 13 199-8 309-8 94 0 167 29 265 29 81 0 148-17 226-19 100-3 190 16 280 4 115-15 199-25 284-21v42H0z" fill="url(#noel-drift)" opacity=".7"/>
+
+  <!-- Fenêtre à meneaux, vitres chaudes et givre -->
+  <g transform="translate(1418 257)">
+    <g class="noel-window-light" opacity=".8">
+      <ellipse cy="176" rx="210" ry="295" fill="url(#noel-window-halo)"/>
+      <ellipse cy="532" rx="180" ry="51" fill="url(#noel-window-halo)" opacity=".72"/>
+    </g>
+    <path d="M-120 384V109C-120 43-76-8 0-15c76 7 120 58 120 124v275z" fill="#091713" stroke="#091713" stroke-width="15" opacity=".66" transform="translate(4 8)"/>
+    <path d="M-118 384V109C-118 41-75-8 0-15c75 7 118 56 118 124v275z" fill="url(#noel-wood)" stroke="#291f1b" stroke-width="3.5"/>
+    <path d="M-106 371V109C-106 49-68 5 0-3c68 8 106 52 106 112v262z" fill="none" stroke="url(#noel-wood-edge)" stroke-width="4.8"/>
+    <path d="M-99 367V109C-99 51-64 12 0 4c64 8 99 47 99 105v258z" fill="#3b2a22" stroke="#a77d50" stroke-width="1"/>
+    <use href="#noel-pane-opening" fill="url(#noel-warm-glass)"/>
+    <g clip-path="url(#noel-pane-clip)">
+      <rect x="-85" y="16" width="170" height="345" fill="url(#noel-glass-core)" opacity=".75"/>
+      <path d="M-113 169-24 41 3 47l-110 161zm74 88 119-165 13 16-111 167zm53 97 98-149 13 25-86 138z" fill="url(#noel-pane-reflection)" opacity=".37"/>
+      <path d="M-84 344c28-23 59 5 87-6 28-10 51-4 82-25v48H-85z" fill="#f4d493" opacity=".34"/>
+      <use href="#noel-frost" transform="translate(-83 356) scale(1.3)"/>
+      <use href="#noel-frost" transform="translate(83 357) scale(-1.32 1.1)"/>
+      <use href="#noel-frost" transform="translate(-82 242) scale(.82)"/>
+      <use href="#noel-frost" transform="translate(82 246) scale(-.8 .9)"/>
+      <use href="#noel-frost" transform="translate(-79 111) rotate(65) scale(.66)"/>
+      <use href="#noel-frost" transform="translate(80 109) rotate(-65) scale(-.66 .66)"/>
+      <path d="M0 17v344m-86-243H86M-86 238H86M-85 118c31-7 62-34 85-96 23 62 54 89 85 96" fill="none" stroke="#503627" stroke-width="10"/>
+      <path d="M-2 22v337m-83-243H84m-169 120H84M-83 114C-51 106-22 76-1 22m2 0c23 56 51 85 82 92" fill="none" stroke="#aa7545" stroke-width="2.1"/>
+      <path d="M3 30v130m0 90v66m-83-194h69m20 0h70m-156 121h65m21 0h69" fill="none" stroke="#ffdfa0" stroke-width=".86" opacity=".62"/>
+    </g>
+    <use href="#noel-pane-opening" fill="none" stroke="#6f472d" stroke-width="4"/>
+    <path d="M-88 357V109c0-56 31-91 88-96 57 5 88 40 88 96v248" fill="none" stroke="#d3a16b" stroke-width="1.15" opacity=".77"/>
+    <path d="M-110 128v216m7-174v184m210-216v207m-8-177v142M-94 62c11-27 37-50 58-56M95 63C83 35 63 19 43 11" fill="none" stroke="#c99d66" stroke-width=".79" opacity=".49"/>
+    <path d="M-135 365H135l11 14-13 14h-266l-13-14z" fill="url(#noel-wood)" stroke="#342821" stroke-width="2.4"/>
+    <path d="M-139 378h278m-266 7h254" stroke="#a77d50" stroke-width="1.05" opacity=".74"/>
+    <path d="M-141 366c8-8 17-6 28-10s30 4 44 2c17-3 29-4 44-1 15 4 27 2 45-1 18-2 30 4 46 3 17-1 27-7 42-4 11 2 21 2 30 8l4 8c-11 1-13 7-25 6-12-1-18-4-31 0-8 2-9 13-15 13-4 0-4-13-12-13-15 0-28 4-41 1-12-2-33-2-45 0-12 3-21-2-34-2-13-1-20 3-31 2-6-1-9-4-16-3-9 0-16 3-24 1z" fill="url(#noel-snow-rim)"/>
+    <path d="M-134 365c19-8 34-4 56-3 25 1 31-7 57-1 20 5 36-4 55-1 23 4 46 1 62-3 15-3 30 3 39 6" fill="none" stroke="#f8f2e4" stroke-width="1" opacity=".83"/>
+  </g>
+
+  <!-- Sapin, neige sur les ramures et ornements -->
+  <g transform="translate(145 201)">
+    <ellipse cx="-3" cy="568" rx="155" ry="27" fill="#172a32" opacity=".46"/>
+    <path d="M-15 453h29l9 118c-13 6-30 6-43 0z" fill="url(#noel-wood)" stroke="#30261f" stroke-width="2"/>
+    <path d="M0 0c-8 29-19 51-41 67l16-3c-13 24-34 41-60 56l23-4c-18 27-45 46-68 59l30-5c-21 32-45 55-71 67l34-4c-23 32-48 54-80 71l34-5c-25 32-47 52-72 62l34-5c-15 23-36 43-62 58l31-4c-18 27-41 51-67 65l33-3c-17 24-32 42-64 57 55 12 106 10 149-1 46 12 98 13 147 2-17-9-37-27-52-49l38 7c-34-19-56-40-70-65l33 7c-32-18-55-38-69-62l34 4c-33-17-58-42-73-68l32 6c-35-20-59-42-72-70l28 5c-31-19-54-43-66-66l25 5c-27-14-48-33-60-56l20 3C16 50 7 27 0 0z" fill="url(#noel-fir-deep)" transform="translate(0 13) scale(.67 1.06)"/>
+    <path d="M0 1c-10 42-37 78-61 97l26-5c-15 34-37 49-75 76l32-2c24-8 49-17 76-19 25 2 49 17 77 18l24 3C62 138 40 123 27 88l24 9C24 74 10 39 0 1z" fill="url(#noel-fir-green)"/>
+    <path d="M-9 102c-27 66-61 106-113 138l36-6-17 16c34-5 66-17 97-23 35 5 73 20 116 20l-22-16 31 4C69 201 29 154-9 102z" fill="url(#noel-fir-green)"/>
+    <path d="M-9 194c-26 75-77 135-130 166l43-9-18 19c40-8 77-18 113-20 40 4 80 19 121 21l-24-20 37 7C80 325 34 268-9 194z" fill="url(#noel-fir-green)"/>
+    <path d="M-11 307c-34 83-82 137-153 181l45-6-17 17c49-3 92-19 136-23 51 7 89 21 143 20l-23-18 41 5C98 449 44 384-11 307z" fill="url(#noel-fir-green)"/>
+    <path d="M-12 416c-42 65-92 108-158 138 55 8 115 2 166-12 62 13 116 20 172 11-65-30-125-80-180-137z" fill="url(#noel-fir-deep)"/>
+    <g opacity=".87">
+      <use href="#noel-fir-sprig" transform="translate(4 114) rotate(165) scale(.57)"/>
+      <use href="#noel-fir-sprig" transform="translate(-7 117) rotate(29) scale(.65)"/>
+      <use href="#noel-fir-sprig" transform="translate(-24 184) rotate(170) scale(.72)"/>
+      <use href="#noel-fir-sprig" transform="translate(15 195) rotate(33) scale(.8)"/>
+      <use href="#noel-fir-sprig" transform="translate(6 235) rotate(167) scale(.99)"/>
+      <use href="#noel-fir-sprig" transform="translate(-13 253) rotate(28) scale(1.05)"/>
+      <use href="#noel-fir-sprig" transform="translate(-19 312) rotate(166) scale(.94)"/>
+      <use href="#noel-fir-sprig" transform="translate(3 327) rotate(32) scale(1.04)"/>
+      <use href="#noel-fir-sprig" transform="translate(-5 386) rotate(153) scale(1.29)"/>
+      <use href="#noel-fir-sprig" transform="translate(3 394) rotate(41) scale(1.2)"/>
+      <use href="#noel-fir-sprig" transform="translate(-20 459) rotate(164) scale(1.15)"/>
+      <use href="#noel-fir-sprig" transform="translate(-2 475) rotate(26) scale(1.23)"/>
+      <use href="#noel-fir-sprig" transform="translate(-16 523) rotate(181) scale(1.07)"/>
+      <use href="#noel-fir-sprig" transform="translate(16 514) rotate(27) scale(1.19)"/>
+    </g>
+    <g fill="url(#noel-snow-rim)">
+      <path d="M-8 58c-10 17-28 27-48 37 16-2 34-7 45-16 7-6 7-3 15-1 6 1 12 1 19 0C9 73 0 67-8 58z" opacity=".87"/>
+      <path d="M-78 161c16-9 33-18 48-19 7 0 14 3 22 2 28-5 54 7 76 17-26-2-44-11-65-8-21 4-24-6-41-2-14 3-21 10-40 10z" opacity=".83"/>
+      <path d="M-107 234c24-15 48-15 73-20 9-2 18-8 28-7 11 0 20 6 31 7 17 1 34 8 49 17-21-2-33-9-48-9-14 0-22-7-34-7-9 0-15 5-24 7-23 4-51 5-75 12z" opacity=".79"/>
+      <path d="M-122 351c27-16 50-18 81-18 17 0 26-9 44-7 14 2 23 7 39 8 22 3 41 8 61 19-24-3-40-10-63-11-17-1-25-9-39-9-16-1-24 7-44 7-26 0-47 2-79 11z" opacity=".79"/>
+      <path d="M-143 477c24-16 50-13 72-19 21-6 31-17 48-15 15 2 24 11 38 12 13 0 23-2 39 5l27 15c-29-5-51-11-68-11-17 0-23-10-38-12-13-1-24 10-43 16-23 7-50 4-75 9z" opacity=".73"/>
+      <path d="M-157 547c21-11 39-12 63-12 18 0 37-7 48-6 27 0 48 12 74 6 28-8 50 4 79 12-30 0-52-12-78-6-25 7-49-5-75-5-15 1-33 8-48 7-26-2-42 5-63 4z" opacity=".68"/>
+    </g>
+    <g fill="none" stroke-linecap="round">
+      <path d="M-33 119C-2 143 26 141 59 148M-69 205c48 37 101 26 142 14M-104 306c51 40 152 45 209 3M-128 411c69 62 172 54 247 22M-151 513c65 63 205 61 296 9" stroke="#88713b" stroke-width="1.05"/>
+      <path d="M-33 119C-2 143 26 141 59 148M-69 205c48 37 101 26 142 14M-104 306c51 40 152 45 209 3M-128 411c69 62 172 54 247 22M-151 513c65 63 205 61 296 9" stroke="#e8c25a" stroke-width="1.65" stroke-dasharray=".8 6" opacity=".79"/>
+    </g>
+    <use href="#noel-bauble-red" transform="translate(-28 133) scale(.82)"/>
+    <use href="#noel-bauble-gold" transform="translate(44 160) scale(.79)"/>
+    <use href="#noel-bauble-gold" transform="translate(-59 224) scale(.94)"/>
+    <use href="#noel-bauble-red" transform="translate(15 251) scale(.96)"/>
+    <use href="#noel-bauble-red" transform="translate(78 237) scale(.82)"/>
+    <use href="#noel-bauble-red" transform="translate(-96 334) scale(.97)"/>
+    <use href="#noel-bauble-gold" transform="translate(-21 318) scale(.86)"/>
+    <use href="#noel-bauble-gold" transform="translate(60 347) scale(1.05)"/>
+    <use href="#noel-bauble-gold" transform="translate(-117 443)"/>
+    <use href="#noel-bauble-red" transform="translate(-43 424) scale(1.12)"/>
+    <use href="#noel-bauble-gold" transform="translate(27 452) scale(.87)"/>
+    <use href="#noel-bauble-red" transform="translate(102 419) scale(1.03)"/>
+    <use href="#noel-bauble-red" transform="translate(-132 523) scale(.91)"/>
+    <use href="#noel-bauble-gold" transform="translate(-68 550) scale(1.05)"/>
+    <use href="#noel-bauble-red" transform="translate(63 530) scale(1.08)"/>
+    <use href="#noel-bauble-gold" transform="translate(126 536) scale(.87)"/>
+    <g class="noel-light-slow">
+      <use href="#noel-lamp" transform="translate(0 140) scale(.69)"/>
+      <use href="#noel-lamp" transform="translate(-30 226) scale(.71)"/>
+      <use href="#noel-lamp" transform="translate(44 332) scale(.74)"/>
+      <use href="#noel-lamp" transform="translate(-69 447) scale(.77)"/>
+      <use href="#noel-lamp" transform="translate(88 551) scale(.75)"/>
+    </g>
+    <g class="noel-light-late">
+      <use href="#noel-lamp" transform="translate(42 226) scale(.73)"/>
+      <use href="#noel-lamp" transform="translate(-67 327) scale(.71)"/>
+      <use href="#noel-lamp" transform="translate(84 448) scale(.79)"/>
+      <use href="#noel-lamp" transform="translate(-24 557) scale(.76)"/>
+    </g>
+  </g>
+
+  <!-- Guirlande haute et étoile suspendue -->
+  <use href="#noel-garland-left"/>
+  <use href="#noel-garland-left" transform="translate(1600) scale(-1 1)"/>
+  <use href="#noel-holly" transform="translate(800 55) rotate(48) scale(.79)"/>
+  <g transform="translate(107 146)">
+    <path d="M0-75v43" fill="none" stroke="#c9a227" stroke-width=".85" opacity=".79"/>
+    <ellipse rx="78" ry="73" fill="url(#noel-gold-halo)" opacity=".59"/>
+    <use href="#noel-ray-star" fill="url(#noel-gold)" stroke="#e8c25a" stroke-width=".95" stroke-linejoin="round"/>
+    <path d="M0-29V0l18-17L0 0l31 0L0 1v27L-1 1l-28-1 28-1-17-16L0 0z" fill="#fff1b7" opacity=".69"/>
+    <path d="M-2-46h4M-2 46h4M-45-2v4m90-4v4m-75-34 3 3m55 58 3 3m-61 1 3-3m55-58 3-3" fill="none" stroke="#e8c25a" stroke-width="1.1" stroke-linecap="round" opacity=".75"/>
+    <circle r="2.45" fill="#fff3c8"/>
+  </g>
+
+  <!-- Cadeaux, branches et pommes de pin -->
+  <g transform="translate(233 805)">
+    <ellipse cx="8" cy="38" rx="133" ry="24" fill="#31445a" opacity=".49"/>
+    <path d="m-77-39 89 10v66l-89-14z" fill="url(#noel-red-paper)" stroke="#7d2732" stroke-width="1"/>
+    <path d="m12-29 31-21v66L12 37z" fill="#872634" stroke="#702635" stroke-width="1"/>
+    <path d="m-77-39 31-21 89 10-31 21z" fill="#e04b55" stroke="#a02e3d" stroke-width="1"/>
+    <path d="m-77-39 89 10v66l-89-14z" fill="url(#noel-wrap-pattern)" opacity=".65"/>
+    <path d="m-40-35 14 1v65l-14-2zM-40-35l31-21 14 2-31 20z" fill="url(#noel-gold)"/>
+    <path d="m-77-39 89 10 31-21" fill="none" stroke="#f5a786" stroke-width="1" opacity=".66"/>
+    <use href="#noel-bow" transform="translate(-17 -45) scale(.79)"/>
+    <path d="m-2-12 73 9v53l-73-13z" fill="url(#noel-green-paper)" stroke="#1c5237" stroke-width="1"/>
+    <path d="m71-3 23-16v51L71 50z" fill="#154732" stroke="#1b4233" stroke-width="1"/>
+    <path d="m-2-12 23-16 73 9L71-3z" fill="#3fae68" stroke="#26794a" stroke-width="1"/>
+    <path d="m-2-12 73 9v53l-73-13z" fill="url(#noel-wrap-pattern)" opacity=".71"/>
+    <path d="m29-8 12 1v52l-12-2zM29-8l23-16 12 1L41-7z" fill="url(#noel-gold)"/>
+    <path d="m-2-12 73 9 23-16" fill="none" stroke="#93c688" stroke-width="1" opacity=".68"/>
+    <use href="#noel-bow" transform="translate(46 -17) scale(.66)"/>
+  </g>
+  <g transform="translate(1352 797)">
+    <ellipse cx="38" cy="41" rx="121" ry="20" fill="#33475d" opacity=".47"/>
+    <path d="m-58-20 71 12v55l-71-11z" fill="url(#noel-green-paper)" stroke="#1d593c" stroke-width="1"/>
+    <path d="m13-8 25-17v55L13 47z" fill="#144735" stroke="#1b4737" stroke-width="1"/>
+    <path d="m-58-20 25-17 71 12-25 17z" fill="#3fae68" stroke="#2c7a4c" stroke-width="1"/>
+    <path d="m-58-20 71 12v55l-71-11z" fill="url(#noel-wrap-pattern)" opacity=".73"/>
+    <path d="m-28-15 12 2v55l-12-2zM-28-15l25-17 12 2-25 17z" fill="url(#noel-gold)"/>
+    <use href="#noel-bow" transform="translate(-9 -22) scale(.7)"/>
+    <path d="m16-37 79 9v67L16 29z" fill="url(#noel-red-paper)" stroke="#782b36" stroke-width="1"/>
+    <path d="m95-28 31-23v66L95 39z" fill="#8b2935" stroke="#782b36" stroke-width="1"/>
+    <path d="m16-37 31-23 79 9-31 23z" fill="#e04b55" stroke="#a33745" stroke-width="1"/>
+    <path d="m16-37 79 9v67L16 29z" fill="url(#noel-wrap-pattern)" opacity=".72"/>
+    <path d="m50-33 14 2v66l-14-2zM50-33l31-23 14 2-31 23z" fill="url(#noel-gold)"/>
+    <path d="m16-37 79 9 31-23" fill="none" stroke="#f5a786" stroke-width="1" opacity=".63"/>
+    <use href="#noel-bow" transform="translate(73 -45) scale(.83)"/>
+  </g>
+  <g id="noel-ground-foliage" transform="translate(70 875)">
+    <ellipse cx="39" cy="7" rx="116" ry="13" fill="#3d5366" opacity=".53"/>
+    <use href="#noel-fir-sprig" transform="translate(1 4) rotate(171) scale(.73)"/>
+    <use href="#noel-fir-sprig" transform="translate(4 5) rotate(-57) scale(.88)"/>
+    <use href="#noel-fir-sprig" transform="translate(2 7) rotate(5) scale(1.06)"/>
+    <use href="#noel-fir-sprig" transform="translate(2 8) rotate(30) scale(.83)"/>
+    <use href="#noel-fir-sprig" transform="translate(33 4) rotate(-3) scale(.91)"/>
+    <use href="#noel-pinecone" transform="translate(23 -14) rotate(-42) scale(.92)"/>
+    <use href="#noel-pinecone" transform="translate(57 0) rotate(67) scale(.74)"/>
+    <use href="#noel-berries" transform="translate(3 -2) scale(.66)"/>
+    <path d="M67-25q13-7 27-7m-28 22q16-8 29-8m-82-14 8-9" fill="none" stroke="#e2e6e3" stroke-width="1.35" stroke-linecap="round" opacity=".79"/>
+  </g>
+  <use href="#noel-ground-foliage" transform="translate(1600 -4) scale(-1 1)"/>
+  <path d="M108 854c20 3 34 3 44 0m167-12c16 3 29 3 41 0m894-4c18 4 31 3 42 0m144 25c22 4 41 4 53 0" fill="none" stroke="#dce4e6" stroke-width="1.05" stroke-linecap="round" opacity=".59"/>
+
+  <!-- Flocons répartis sur deux couches continues -->
+  <g class="noel-flakes-far">
+    <use href="#noel-far-snow"/>
+    <use href="#noel-far-snow" y="-900"/>
+  </g>
+  <g class="noel-flakes-near">
+    <use href="#noel-near-snow"/>
+    <use href="#noel-near-snow" y="-900"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjYTgyZTczNC1jMzZjLTQ3MmItYjcxZC05ODNiMWFhYjNhMjIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLi8z3uv3NjWvX+t36QcF+8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0MTJmMDA4NS1hMTkxLTQ4NjEtYWE4Mi01NTdjOGM1NWZiMTBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNozc2Ui+G+YXApIUFoYPtpCQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggIJ9iLXyWSHMBozq8c3lKJ6WTYoyoIjnJwwE336JKc7ikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaL3IYdfico9Q7ooS86yr/IoAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMeMy0Nak2u0Uhn36sI8OAZUAaHM4h1twc4hejwJ8WbSZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GZepZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmNhODJlNzM0LWMzNmMtNDcyYi1iNzFkLTk4M2IxYWFiM2EyMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjNjOWFmMDY2LWMzODYtNGE5NS04MzI1LWEwOTI5NmE1MjE0YnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAgn2ItfJZIcwGjOrxzeUonpZNijKgiOcnDATffokpzuKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggIsu5ACjgAoAi30tR3yh9w6PbY122WgDX0CcDTgH5TDiiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggdj3M9z9zP6nmj2bqCX5te/hFw40Hzj103hmGrgmkMZh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMP6NICRIyf4QAhdH2JLURMPeMiPyySMIPYSmBGv1sCIrfpgAoXKUZgMapv5CLkr5gnfMhLxWZjMZVC+vWpa1FE=</c2pa:manifest></metadata></svg>

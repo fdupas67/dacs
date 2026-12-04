@@ -1,0 +1,510 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="be-day-title be-day-desc" overflow="hidden" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="be-day-title">Belle Époque, boulevard à la lumière du jour</title>
+  <desc id="be-day-desc">Des iris, des pavots et des nénuphars encadrent une réserve de lecture ivoire. Deux lampes à gaz éteintes flanquent le cartouche doré. En bas, la tour Eiffel et des terrasses se dessinent au filet d’or.</desc>
+
+  <style>
+    .be-day-gold-light { animation: be-day-gold-gleam 23s ease-in-out infinite alternate; }
+    .be-day-gold-light-slow { animation-delay: -8s; }
+    .be-day-light { animation: be-day-daylight-shift 47s ease-in-out infinite alternate; }
+    .be-day-flower {
+      transform-box: fill-box;
+      transform-origin: 50% 82%;
+      animation: be-day-petal-sway 33s ease-in-out infinite alternate;
+    }
+    .be-day-flower-offset { animation-delay: -11s; }
+    .be-day-flower-slow { animation-duration: 43s; animation-delay: -19s; }
+
+    @keyframes be-day-gold-gleam {
+      from { opacity: .35; }
+      to { opacity: .62; }
+    }
+    @keyframes be-day-daylight-shift {
+      from { opacity: .72; }
+      to { opacity: .93; }
+    }
+    @keyframes be-day-petal-sway {
+      0% { transform: rotate(-.38deg); }
+      57% { transform: rotate(.22deg); }
+      100% { transform: rotate(.48deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .be-day-motion { animation: none !important; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="be-day-paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dce7df"/>
+      <stop offset=".23" stop-color="#fbf6ea"/>
+      <stop offset=".63" stop-color="#fbf6ea"/>
+      <stop offset="1" stop-color="#f4ecd8"/>
+    </linearGradient>
+
+    <radialGradient id="be-day-emerald-veil">
+      <stop offset="0" stop-color="#2f8a66" stop-opacity=".05"/>
+      <stop offset=".59" stop-color="#0f5e45" stop-opacity=".034"/>
+      <stop offset="1" stop-color="#0f5e45" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="be-day-ivory-veil">
+      <stop offset="0" stop-color="#fffdf6" stop-opacity=".85"/>
+      <stop offset=".59" stop-color="#fffdf6" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#fbf6ea" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="be-day-edge-vignette" r="70%">
+      <stop offset=".50" stop-color="#f4ecd8" stop-opacity="0"/>
+      <stop offset=".81" stop-color="#dce7df" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#b08a2e" stop-opacity=".15"/>
+    </radialGradient>
+
+    <linearGradient id="be-day-gold" x1="0" y1="0" x2=".89" y2="1">
+      <stop offset="0" stop-color="#8a692f"/>
+      <stop offset=".24" stop-color="#b08a2e"/>
+      <stop offset=".43" stop-color="#ecd089"/>
+      <stop offset=".62" stop-color="#d4af47"/>
+      <stop offset=".83" stop-color="#9b7633"/>
+      <stop offset="1" stop-color="#b08a2e"/>
+    </linearGradient>
+
+    <linearGradient id="be-day-gold-line" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b08a2e"/>
+      <stop offset=".34" stop-color="#d4af47"/>
+      <stop offset=".58" stop-color="#ecd089"/>
+      <stop offset="1" stop-color="#b08a2e"/>
+    </linearGradient>
+
+    <linearGradient id="be-day-leaf-tint" x1="0" y1="0" x2="1" y2=".7">
+      <stop offset="0" stop-color="#0f5e45"/>
+      <stop offset=".47" stop-color="#2f8a66"/>
+      <stop offset="1" stop-color="#347359"/>
+    </linearGradient>
+
+    <linearGradient id="be-day-ivory-petal" x1="0" y1="0" x2=".69" y2="1">
+      <stop offset="0" stop-color="#fffdf6"/>
+      <stop offset=".53" stop-color="#fbf6ea"/>
+      <stop offset="1" stop-color="#e0c9a2"/>
+    </linearGradient>
+
+    <linearGradient id="be-day-burgundy-petal" x1="0" y1="0" x2=".83" y2="1">
+      <stop offset="0" stop-color="#b44d63"/>
+      <stop offset=".41" stop-color="#9c2a44"/>
+      <stop offset="1" stop-color="#7d1d34"/>
+    </linearGradient>
+
+    <linearGradient id="be-day-panel-tint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#dce7df"/>
+      <stop offset=".53" stop-color="#e8ede0"/>
+      <stop offset="1" stop-color="#f4ecd8"/>
+    </linearGradient>
+
+    <linearGradient id="be-day-lamp-glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf6" stop-opacity=".88"/>
+      <stop offset=".43" stop-color="#eef1e6" stop-opacity=".84"/>
+      <stop offset=".71" stop-color="#eef1e6" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#dce7df" stop-opacity=".80"/>
+    </linearGradient>
+
+    <linearGradient id="be-day-boulevard-ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b08a2e" stop-opacity=".22"/>
+      <stop offset=".40" stop-color="#b08a2e" stop-opacity=".68"/>
+      <stop offset=".74" stop-color="#b08a2e" stop-opacity=".73"/>
+      <stop offset="1" stop-color="#b08a2e" stop-opacity=".34"/>
+    </linearGradient>
+
+    <linearGradient id="be-day-wet-stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dce7df" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#e4d3b1" stop-opacity=".51"/>
+    </linearGradient>
+
+    <radialGradient id="be-day-reflection">
+      <stop offset="0" stop-color="#fffdf6" stop-opacity=".72"/>
+      <stop offset=".45" stop-color="#eef1e6" stop-opacity=".43"/>
+      <stop offset="1" stop-color="#eef1e6" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="be-day-stone-seams" width="58" height="18" patternUnits="userSpaceOnUse" x="17" y="799">
+      <path d="M0 1H58M0 9H58M12 1 10 9M40 1 39 9M25 9l-2 9M53 9l-2 9"
+            fill="none" stroke="#b08a2e" stroke-width=".6" opacity=".44"/>
+      <path d="M3 2H10m14 8h10m7-7h8M2 11h9"
+            fill="none" stroke="#fffdf6" stroke-width=".55" opacity=".76"/>
+    </pattern>
+
+    <g id="be-day-leaf">
+      <path d="M0 0C16-17 34-21 53-16 65-13 80-16 92-25
+               87-8 72 4 60 8 40 16 20 11 0 0Z"
+            fill="url(#be-day-leaf-tint)" stroke="#b08a2e" stroke-width="1.13"/>
+      <path d="M2 0Q29 2 51-6T85-20M20 1Q27-7 36-11M32-1Q43-9 51-12M49-5Q60-10 67-12
+               M19 2Q30 7 40 8M33 0Q47 4 53 3M48-4Q62-2 70-5"
+            fill="none" stroke="#ecd089" stroke-width=".67" stroke-linecap="round" opacity=".75"/>
+      <path d="M10-4Q30-17 51-14M62 5Q79-6 85-16" fill="none" stroke="#dce7df" stroke-width=".59" opacity=".53"/>
+    </g>
+
+    <g id="be-day-willow-leaf">
+      <path d="M0 0Q17-21 40-15 57-13 69-23 67-6 48 4 24 14 0 0Z"
+            fill="url(#be-day-leaf-tint)" stroke="#b08a2e" stroke-width=".95"/>
+      <path d="M3 0Q23 1 42-6T66-18M15 0q11-7 18-10M23 1q9 5 17 4M38-5l11 2"
+            fill="none" stroke="#ecd089" stroke-width=".63" opacity=".76" stroke-linecap="round"/>
+    </g>
+
+    <g id="be-day-iris">
+      <g class="be-day-motion be-day-flower">
+        <path d="M0 9C-11-1-15-13-9-24-6-30-2-37 0-46 8-40 15-33 16-24
+                 18-16 11-8 7-1Z" fill="url(#be-day-ivory-petal)" stroke="#b08a2e" stroke-width="1.15"/>
+        <path d="M0 6C-11 3-25-8-33-20-39-15-38-8-32-1-28 6-17 10-2 11Z"
+              fill="url(#be-day-ivory-petal)" stroke="#b08a2e" stroke-width="1.02"/>
+        <path d="M3 8C18 2 26-9 30-21 35-17 37-11 33-4 26 6 15 12 3 11Z"
+              fill="url(#be-day-ivory-petal)" stroke="#b08a2e" stroke-width="1.02"/>
+        <path d="M0 7C-13 3-19 2-29 5-39 8-39 17-46 24-33 26-25 26-16 20-9 17-6 12 0 7Z"
+              fill="url(#be-day-burgundy-petal)" stroke="#d4af47" stroke-width="1.16"/>
+        <path d="M2 7C13 4 21 3 31 7 40 12 40 20 47 23 34 28 26 26 16 21 9 17 6 13 2 7Z"
+              fill="url(#be-day-burgundy-petal)" stroke="#d4af47" stroke-width="1.16"/>
+        <path d="M0 8Q-8 17-5 29-3 37 0 42 4 36 6 29 8 18 0 8Z"
+              fill="url(#be-day-ivory-petal)" stroke="#b08a2e" stroke-width="1"/>
+        <path d="M0 3Q-3-19 1-39M6-3Q12-16 10-24M-5 6Q-19 3-30-13M7 7Q20 2 28-14
+                 M-4 10Q-19 16-36 22M5 10Q22 16 39 22M0 17V34"
+              fill="none" stroke="#7d1d34" stroke-width=".79" stroke-linecap="round" opacity=".62"/>
+        <path d="M-6 10Q-17 12-26 18M7 10Q20 14 27 19" fill="none" stroke="#ecd089" stroke-width="1.46" stroke-linecap="round"/>
+        <path d="M-4 4Q0 1 4 4L4 11Q0 15-4 11Z" fill="#d4af47" stroke="#b08a2e" stroke-width=".74"/>
+      </g>
+    </g>
+
+    <g id="be-day-poppy">
+      <g class="be-day-motion be-day-flower be-day-flower-offset">
+        <path d="M0 7C-13 9-31 1-35-13-39-24-28-30-18-26-14-38 0-39 7-28
+                 18-35 33-29 34-17 44-12 39 3 28 9 18 15 8 13 0 7Z"
+              fill="url(#be-day-burgundy-petal)" stroke="#d4af47" stroke-width="1.07"/>
+        <path d="M0 5Q-17 6-23-6-29-18-18-24-6-22 0-7M1 5Q16 7 24-1 34-11 27-22
+                 17-24 6-15 2-8M-31-13Q-20-12-15 1M30-13Q21-12 15 3"
+              fill="none" stroke="#ecd089" stroke-width=".66" opacity=".66"/>
+        <path d="M-15 8Q-3 17 0 20 14 17 24 6 11 10 2 6-6 8-15 8Z"
+              fill="#9c2a44" stroke="#b08a2e" stroke-width=".8"/>
+        <ellipse cy="2" rx="10" ry="6.2" fill="#0f5e45" stroke="#d4af47" stroke-width=".9"/>
+        <path d="M-7 1-3-2 0 1 3-2 7 1M-6 4H6" fill="none" stroke="#ecd089" stroke-width=".85"/>
+        <path d="M-29-22q5-5 9-3m32-4q9-4 16 1" fill="none" stroke="#fffdf6" stroke-width=".66" opacity=".65" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <g id="be-day-waterlily">
+      <path d="M-50 10Q-28 1-7 8L0 16 12 7Q33 4 47 15 24 26 3 24-25 24-50 10Z"
+            fill="url(#be-day-leaf-tint)" stroke="#b08a2e" stroke-width=".98"/>
+      <path d="M-42 12Q-25 18-7 20M12 18Q25 19 39 15" fill="none" stroke="#d4af47" stroke-width=".63" opacity=".76"/>
+      <g class="be-day-motion be-day-flower be-day-flower-slow">
+        <path d="M0 11Q-23 4-22-20-12-15-5-5-9-19 0-33 9-19 5-5 12-15 22-20 23 4 0 11Z"
+              fill="url(#be-day-ivory-petal)" stroke="#b08a2e" stroke-width=".98"/>
+        <path d="M0 12Q-28 10-34-8-22-9-10 2-11-6 0-18 11-6 10 2 22-9 34-8 28 10 0 12Z"
+              fill="url(#be-day-ivory-petal)" stroke="#b08a2e" stroke-width="1"/>
+        <path d="M0 13Q-23 15-26 4-14 0-5 5 0-2 5 5 14 0 26 4 23 15 0 13Z"
+              fill="url(#be-day-burgundy-petal)" stroke="#d4af47" stroke-width=".88"/>
+        <path d="M0-26V-13M0-13V2M-28-6Q-18 1-13 2M28-6Q18 1 13 2M-17 6Q-9 10-4 9M17 6Q9 10 4 9"
+              fill="none" stroke="#b08a2e" stroke-width=".65" stroke-linecap="round"/>
+        <circle cy="7" r="2.8" fill="#ecd089"/>
+      </g>
+    </g>
+
+    <g id="be-day-stem-bud">
+      <path d="M0 1Q-9-7-8-16-2-16 0-10 2-16 8-16 9-7 0 1Z" fill="#7d1d34" stroke="#d4af47" stroke-width=".95"/>
+      <path d="M0-1Q1-6 0-10" fill="none" stroke="#ecd089" stroke-width=".73"/>
+      <circle cy="3" r="1.2" fill="#d4af47"/>
+    </g>
+
+    <g id="be-day-lantern-case">
+      <path d="M-19-27Q-17-48 0-57 17-48 19-27L14-4Q0 3-14-4Z"
+            fill="url(#be-day-lamp-glass)" stroke="#b08a2e" stroke-width="1.52"/>
+      <path d="M0-59Q-7-55-8-47-16-44-19-31M0-59Q7-55 8-47 16-44 19-31
+               M-20-28Q0-23 20-28M-14-4Q0 2 14-4M0-54V-29"
+            fill="none" stroke="#d4af47" stroke-width=".91" opacity=".85" stroke-linecap="round"/>
+      <path d="M-15-24-11-8M15-24 11-8" fill="none" stroke="#fffdf6" stroke-width=".65" opacity=".89"/>
+      <path d="M-17-5Q0 2 17-5L11 2H-11ZM-9-5H9L6-11H-6Z"
+            fill="url(#be-day-gold)" stroke="#b08a2e" stroke-width=".79"/>
+      <circle cy="-59" r="2.6" fill="url(#be-day-gold)" stroke="#ecd089" stroke-width=".65"/>
+    </g>
+
+    <g id="be-day-dragonfly-wing">
+      <path d="M0 0C-10-10-26-21-49-22-60-23-70-17-65-12-60-7-42-8-30-4-18 0-9 4 0 0Z"
+            fill="url(#be-day-lamp-glass)" stroke="#d4af47" stroke-width="1.06"/>
+      <path d="M-1 0C-14-1-29-4-46-4-60-3-65 4-58 8-45 15-20 7-1 0Z"
+            fill="url(#be-day-lamp-glass)" stroke="#b08a2e" stroke-width=".92"/>
+      <path d="M-6 0Q-29-12-60-15M-8 1Q-28 1-54 6M-36-7l-4-12m17 15-7-13m-8 18-8 6m21-8-7 8"
+            fill="none" stroke="#b08a2e" stroke-width=".65" opacity=".66" stroke-linecap="round"/>
+    </g>
+
+    <g id="be-day-dragonfly-lamp">
+      <path d="M0-61Q0-86-19-95-30-100-33-90-34-82-26-80-22-79-21-83"
+            fill="none" stroke="#b08a2e" stroke-width="2.45" stroke-linecap="round"/>
+      <path d="M0-64Q-3-87-18-93-26-97-31-92" fill="none" stroke="#ecd089" stroke-width=".77" stroke-linecap="round"/>
+      <use href="#be-day-dragonfly-wing" xlink:href="#be-day-dragonfly-wing" transform="translate(-13 -41) rotate(9) scale(.92)"/>
+      <use href="#be-day-dragonfly-wing" xlink:href="#be-day-dragonfly-wing" transform="translate(13 -41) rotate(-9) scale(-.92 .92)"/>
+      <use href="#be-day-lantern-case" xlink:href="#be-day-lantern-case"/>
+      <path d="M0 2Q0 14 8 23 12 28 8 35 0 30 0 22-1 30-8 35-12 28-8 23-1 14 0 2Z"
+            fill="url(#be-day-gold)" stroke="#b08a2e" stroke-width=".9"/>
+      <circle cy="39" r="2.15" fill="#ecd089"/>
+    </g>
+
+    <g id="be-day-street-lamp">
+      <path d="M-12 179H12L9 173H4L3 155V38Q4 15 18 10 35 5 40-5 45-15 36-18
+               29-20 26-14 25-10 29-9M-3 155V36Q-4 13-13 6-21 1-24 11-25 17-20 19"
+            fill="none" stroke="#b08a2e" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M0 158V37Q1 17 15 12 28 8 37 1M-9 176H9"
+            fill="none" stroke="#ecd089" stroke-width=".72" opacity=".78" stroke-linecap="round"/>
+      <path d="M-4 149Q0 140 4 149L5 158H-5ZM-5 37Q0 30 5 37L4 44H-4Z"
+            fill="url(#be-day-gold)" stroke="#b08a2e" stroke-width=".72"/>
+      <use href="#be-day-lantern-case" xlink:href="#be-day-lantern-case" transform="translate(37 11) scale(.72)"/>
+      <path d="M-6 97Q-16 80-29 85-33 88-28 92M5 115Q18 96 28 99 33 102 27 106"
+            fill="none" stroke="#b08a2e" stroke-width="1.15" stroke-linecap="round"/>
+    </g>
+
+    <g id="be-day-upper-corner">
+      <path d="M15 21H373C331 31 302 56 283 86 264 116 258 144 230 169
+               195 199 148 184 120 222 99 250 91 286 60 312L15 332Z"
+            fill="url(#be-day-panel-tint)" fill-opacity=".67" stroke="#b08a2e" stroke-width="1.43"/>
+      <path d="M26 30H334C294 49 278 72 267 101 256 127 247 150 222 163
+               187 185 149 172 123 202 99 230 93 271 62 298L24 319Z"
+            fill="none" stroke="#d4af47" stroke-width=".77" opacity=".83"/>
+      <path d="M36 294C21 247 43 202 91 180 136 159 200 177 222 125
+               240 82 215 61 183 74 154 86 158 122 172 124 184 127 190 113 183 107"
+            fill="none" stroke="url(#be-day-gold)" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M33 270C43 225 75 215 111 207 158 197 194 200 226 157
+               253 119 253 83 281 58 298 43 319 41 341 36"
+            fill="none" stroke="#b08a2e" stroke-width="1.44" stroke-linecap="round"/>
+      <path d="M38 194C68 179 91 157 96 127 100 101 87 77 65 79 46 80 48 102 58 103
+               71 105 72 90 66 88"
+            fill="none" stroke="#d4af47" stroke-width="1.65" stroke-linecap="round"/>
+      <path d="M45 189C50 154 82 143 111 135S158 113 155 84 127 37 94 45 41 61 28 54
+               M111 136Q127 125 126 106"
+            fill="none" stroke="#b08a2e" stroke-width="1.15" stroke-linecap="round"/>
+      <path d="M59 277Q69 216 117 217 146 216 150 238 153 254 140 259 130 263 125 254 122 248 129 244
+               M159 63Q175 38 202 49 222 58 244 46"
+            fill="none" stroke="#b08a2e" stroke-width=".96" stroke-linecap="round" opacity=".73"/>
+      <path d="M41 258C55 207 88 190 125 185M149 174Q206 174 220 130
+               M230 140Q243 108 240 90M43 189Q80 167 92 143"
+            fill="none" stroke="#ecd089" stroke-width=".88" stroke-linecap="round"
+            opacity=".49" class="be-day-motion be-day-gold-light"/>
+      <use href="#be-day-leaf" xlink:href="#be-day-leaf" transform="translate(90 181) rotate(-37) scale(.85)"/>
+      <use href="#be-day-willow-leaf" xlink:href="#be-day-willow-leaf" transform="translate(122 173) rotate(155) scale(.84)"/>
+      <use href="#be-day-leaf" xlink:href="#be-day-leaf" transform="translate(219 126) rotate(-94) scale(.83)"/>
+      <use href="#be-day-willow-leaf" xlink:href="#be-day-willow-leaf" transform="translate(236 140) rotate(-47) scale(.71)"/>
+      <use href="#be-day-leaf" xlink:href="#be-day-leaf" transform="translate(73 224) rotate(-71) scale(.57)"/>
+      <use href="#be-day-willow-leaf" xlink:href="#be-day-willow-leaf" transform="translate(114 218) rotate(77) scale(.66)"/>
+      <path d="M88 183Q100 151 117 131M176 173Q178 151 189 127M228 152Q215 166 210 193
+               M249 95Q255 73 267 68" fill="none" stroke="#b08a2e" stroke-width="1.15" stroke-linecap="round"/>
+      <use href="#be-day-iris" xlink:href="#be-day-iris" transform="translate(116 119) rotate(-23) scale(1.03)"/>
+      <use href="#be-day-poppy" xlink:href="#be-day-poppy" transform="translate(190 123) rotate(14) scale(.73)"/>
+      <use href="#be-day-waterlily" xlink:href="#be-day-waterlily" transform="translate(209 196) rotate(-22) scale(.51)"/>
+      <use href="#be-day-stem-bud" xlink:href="#be-day-stem-bud" transform="translate(267 68) rotate(36) scale(.72)"/>
+      <use href="#be-day-stem-bud" xlink:href="#be-day-stem-bud" transform="translate(145 53) rotate(49) scale(.53)"/>
+      <path d="M35 42Q50 39 65 33M24 74v37M282 47q10-9 23-13"
+            fill="none" stroke="#b08a2e" stroke-width=".62" stroke-linecap="round" opacity=".67"/>
+    </g>
+
+    <g id="be-day-side-panel">
+      <path d="M18 225C30 226 44 247 64 269 89 294 121 296 137 330 154 367 145 409 146 459
+               145 506 149 555 133 601 116 646 74 649 52 685 31 719 38 755 17 783Z"
+            fill="url(#be-day-panel-tint)" stroke="#b08a2e" stroke-width="1.18" opacity=".91"/>
+      <path d="M28 267C56 309 105 301 125 338 143 373 136 415 137 460
+               136 512 142 560 123 604 105 639 70 645 47 680"
+            fill="none" stroke="#d4af47" stroke-width=".76" opacity=".73"/>
+      <path d="M45 678C69 634 38 598 51 550 61 508 108 486 111 452
+               114 428 94 411 77 415 61 419 59 436 70 442 80 446 87 437 82 432
+               M51 552C42 519 42 488 59 460"
+            fill="none" stroke="url(#be-day-gold)" stroke-width="2.35" stroke-linecap="round"/>
+      <path d="M47 656Q64 620 60 597 56 568 89 535 111 515 121 487M84 428Q92 380 80 352 72 332 54 330
+               M53 532Q28 508 40 482 45 471 52 466"
+            fill="none" stroke="#b08a2e" stroke-width="1.11" stroke-linecap="round"/>
+      <use href="#be-day-willow-leaf" xlink:href="#be-day-willow-leaf" transform="translate(53 553) rotate(154) scale(.61)"/>
+      <use href="#be-day-leaf" xlink:href="#be-day-leaf" transform="translate(75 514) rotate(-60) scale(.62)"/>
+      <use href="#be-day-willow-leaf" xlink:href="#be-day-willow-leaf" transform="translate(57 611) rotate(-37) scale(.67)"/>
+      <use href="#be-day-willow-leaf" xlink:href="#be-day-willow-leaf" transform="translate(82 398) rotate(-114) scale(.64)"/>
+      <use href="#be-day-poppy" xlink:href="#be-day-poppy" transform="translate(115 484) rotate(28) scale(.43)"/>
+      <use href="#be-day-iris" xlink:href="#be-day-iris" transform="translate(50 328) rotate(-26) scale(.48)"/>
+      <use href="#be-day-stem-bud" xlink:href="#be-day-stem-bud" transform="translate(52 465) rotate(28) scale(.54)"/>
+      <path d="M46 663Q63 633 55 597 48 568 62 544M71 509Q96 482 106 467"
+            fill="none" stroke="#ecd089" stroke-width=".72" opacity=".47"
+            class="be-day-motion be-day-gold-light be-day-gold-light-slow"/>
+      <use href="#be-day-street-lamp" xlink:href="#be-day-street-lamp" transform="translate(117 383)"/>
+    </g>
+
+    <g id="be-day-lower-corner">
+      <path d="M14 879V690C54 698 75 721 88 753 98 778 124 782 151 793
+               188 806 207 842 261 850 303 857 341 874 378 879Z"
+            fill="url(#be-day-panel-tint)" fill-opacity=".88" stroke="#b08a2e" stroke-width="1.34"/>
+      <path d="M24 871V711C58 719 70 735 81 760 93 787 115 792 147 802
+               186 816 208 851 263 859L328 873Z"
+            fill="none" stroke="#d4af47" stroke-width=".78" opacity=".77"/>
+      <path d="M36 721C28 767 64 809 111 825 154 840 203 812 219 834
+               232 850 217 867 201 863 189 861 187 853 193 847"
+            fill="none" stroke="url(#be-day-gold)" stroke-width="2.45" stroke-linecap="round"/>
+      <path d="M25 754C50 776 72 774 94 793 112 808 137 817 159 810
+               173 805 182 792 173 783 165 776 155 784 158 791"
+            fill="none" stroke="#d4af47" stroke-width="1.22" stroke-linecap="round"/>
+      <path d="M27 860C49 824 91 829 112 847 129 861 143 872 180 872
+               M71 780Q79 805 66 824M123 827Q140 841 156 840M181 826Q170 814 165 808"
+            fill="none" stroke="#b08a2e" stroke-width="1.15" stroke-linecap="round"/>
+      <path d="M39 747Q46 796 100 817M123 827Q153 835 186 825M207 834Q221 838 219 848"
+            fill="none" stroke="#ecd089" stroke-width=".84" opacity=".51" class="be-day-motion be-day-gold-light"/>
+      <use href="#be-day-leaf" xlink:href="#be-day-leaf" transform="translate(81 814) rotate(19) scale(.78)"/>
+      <use href="#be-day-willow-leaf" xlink:href="#be-day-willow-leaf" transform="translate(110 829) rotate(145) scale(.8)"/>
+      <use href="#be-day-leaf" xlink:href="#be-day-leaf" transform="translate(155 835) rotate(32) scale(.72)"/>
+      <use href="#be-day-willow-leaf" xlink:href="#be-day-willow-leaf" transform="translate(64 801) rotate(-105) scale(.64)"/>
+      <use href="#be-day-waterlily" xlink:href="#be-day-waterlily" transform="translate(140 816) rotate(10) scale(.92)"/>
+      <use href="#be-day-iris" xlink:href="#be-day-iris" transform="translate(71 782) rotate(-33) scale(.58)"/>
+      <use href="#be-day-poppy" xlink:href="#be-day-poppy" transform="translate(185 829) rotate(34) scale(.47)"/>
+      <use href="#be-day-stem-bud" xlink:href="#be-day-stem-bud" transform="translate(171 787) rotate(42) scale(.55)"/>
+    </g>
+
+    <g id="be-day-cartouche-half">
+      <path d="M0-45C29-46 35-67 72-69 128-72 158-32 188-18
+               215-5 242-11 248-32 254-51 235-60 226-49 219-40 226-34 232-36
+               M0 59C64 58 84 39 129 33 165 27 195 36 217 21 228 13 237 0 248-32"
+            fill="none" stroke="url(#be-day-gold)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M0-39C35-42 45-61 74-62 123-64 151-34 182-17 202-6 224-5 235-15
+               M0 52C58 53 84 33 125 28 165 22 193 29 213 16"
+            fill="none" stroke="#d4af47" stroke-width=".78" opacity=".81" stroke-linecap="round"/>
+      <path d="M64-62Q76-50 89-52 105-55 113-54M87 42C121 36 130 15 164 10
+               176 8 186 11 190 18 193 25 184 29 180 24"
+            fill="none" stroke="#b08a2e" stroke-width="1.35" stroke-linecap="round"/>
+      <path d="M73-67C123-73 153-39 180-22M106 38Q143 25 173 28"
+            fill="none" stroke="#ecd089" stroke-width=".92" opacity=".52" class="be-day-motion be-day-gold-light"/>
+      <use href="#be-day-willow-leaf" xlink:href="#be-day-willow-leaf" transform="translate(119 34) rotate(-25) scale(.57)"/>
+      <use href="#be-day-willow-leaf" xlink:href="#be-day-willow-leaf" transform="translate(110 -56) rotate(30) scale(.51)"/>
+    </g>
+
+    <g id="be-day-frieze-half">
+      <path d="M0 0C42 0 64-32 101-29 134-27 154 2 190 2
+               227 2 233-20 257-20 274-20 280-8 272-3 267 0 264-5 267-8
+               M0 11C50 11 66-22 103-21 137-20 154 9 189 9 227 9 242-13 259-13
+               M111-22Q131-31 146-24T168-9M205 0Q214-13 223-14"
+            fill="none" stroke="url(#be-day-gold-line)" stroke-width="1.48" stroke-linecap="round"/>
+      <path d="M15-1Q58-10 77-25M126-19Q157 1 188 5"
+            fill="none" stroke="#ecd089" stroke-width=".74" stroke-linecap="round" opacity=".53"
+            class="be-day-motion be-day-gold-light"/>
+      <use href="#be-day-willow-leaf" xlink:href="#be-day-willow-leaf" transform="translate(60 -17) rotate(-22) scale(.47)"/>
+      <use href="#be-day-willow-leaf" xlink:href="#be-day-willow-leaf" transform="translate(179 1) rotate(-159) scale(.43)"/>
+      <use href="#be-day-stem-bud" xlink:href="#be-day-stem-bud" transform="translate(101 -29) rotate(18) scale(.57)"/>
+      <use href="#be-day-waterlily" xlink:href="#be-day-waterlily" transform="translate(188 -1) scale(.36)"/>
+    </g>
+
+    <g id="be-day-boulevard-window">
+      <path d="M-4 13V0Q0-5 4 0V13ZM-6 15H6M0 0V12M-4 5H4"
+            fill="none" stroke="#b08a2e" stroke-opacity=".79" stroke-width=".67"/>
+    </g>
+
+    <g id="be-day-boulevard-house">
+      <path d="M0 47V7H73V47M-3 8 7-5H65L76 8M0 10H73M2 28H71M2 44H71
+               M15-6v-8h8v8m32 0v-8h8v8"
+            fill="none" stroke="url(#be-day-boulevard-ink)" stroke-width="1.14" stroke-linejoin="round"/>
+      <use href="#be-day-boulevard-window" xlink:href="#be-day-boulevard-window" transform="translate(11 14)"/>
+      <use href="#be-day-boulevard-window" xlink:href="#be-day-boulevard-window" transform="translate(29 14)"/>
+      <use href="#be-day-boulevard-window" xlink:href="#be-day-boulevard-window" transform="translate(47 14)"/>
+      <use href="#be-day-boulevard-window" xlink:href="#be-day-boulevard-window" transform="translate(64 14)"/>
+      <path d="M9 44V35H25V44M30 44V35H44V44M49 44V35H65V44"
+            fill="none" stroke="#b08a2e" stroke-width=".67" opacity=".63"/>
+    </g>
+
+    <g id="be-day-cafe">
+      <path d="M-4 10Q33-2 75 10L68 18H3Z" fill="#7d1d34" fill-opacity=".35" stroke="#b08a2e" stroke-width=".94"/>
+      <path d="M5 10Q32 2 66 10M17 7l-5 10m16-13-2 13m14-13 2 13m12-11 5 10M3 18H68
+               M6 18V34M66 18V34" fill="none" stroke="#ecd089" stroke-width=".69" opacity=".86"/>
+      <path d="M10 31Q17 28 24 31M17 31v12m-5 0h10m25-12q8-3 15 0m-8 0v12m-5 0h10
+               M29 35l-3-4m3 4h7v8m-7-8v8M44 35l3-4m-3 4h-6v8m6-8v8"
+            fill="none" stroke="#b08a2e" stroke-width=".65" stroke-linecap="round" opacity=".77"/>
+    </g>
+  </defs>
+
+  <g id="be-day-background">
+    <rect width="1600" height="900" fill="url(#be-day-paper)"/>
+    <ellipse cx="800" cy="415" rx="760" ry="453" fill="url(#be-day-emerald-veil)"/>
+    <ellipse cx="800" cy="432" rx="598" ry="316" fill="url(#be-day-ivory-veil)" opacity=".84" class="be-day-motion be-day-light"/>
+    <rect width="1600" height="900" fill="url(#be-day-edge-vignette)"/>
+    <path d="M30 16H1570Q1584 16 1584 30V870Q1584 884 1570 884H30Q16 884 16 870V30Q16 16 30 16Z"
+          fill="none" stroke="#b08a2e" stroke-width="1.42"/>
+    <path d="M32 22H1568Q1578 22 1578 32V868Q1578 878 1568 878H32Q22 878 22 868V32Q22 22 32 22Z"
+          fill="none" stroke="#d4af47" stroke-width=".68" opacity=".65"/>
+    <path d="M374 25H1226M378 875H1222" fill="none" stroke="#d4af47" stroke-width=".68" opacity=".66"/>
+  </g>
+
+  <g id="be-day-side-panels">
+    <use href="#be-day-side-panel" xlink:href="#be-day-side-panel"/>
+    <use href="#be-day-side-panel" xlink:href="#be-day-side-panel" transform="translate(1600 0) scale(-1 1)"/>
+  </g>
+
+  <g id="be-day-upper-corners">
+    <use href="#be-day-upper-corner" xlink:href="#be-day-upper-corner"/>
+    <use href="#be-day-upper-corner" xlink:href="#be-day-upper-corner" transform="translate(1600 0) scale(-1 1)"/>
+  </g>
+
+  <g id="be-day-cartouche" transform="translate(800 100)">
+    <path d="M0-45C29-46 35-67 72-69 126-72 157-34 188-18
+             212-6 230-13 243-23 233 17 209 32 170 31 131 30 115 37 90 47
+             58 59 27 59 0 59-27 59-58 59-90 47-115 37-131 30-170 31
+             -209 32-233 17-243-23-230-13-212-6-188-18-157-34-126-72-72-69
+             -35-67-29-46 0-45Z" fill="#f4ecd8" fill-opacity=".64"/>
+    <ellipse cy="-6" rx="162" ry="58" fill="url(#be-day-ivory-veil)" opacity=".72"/>
+    <use href="#be-day-cartouche-half" xlink:href="#be-day-cartouche-half"/>
+    <use href="#be-day-cartouche-half" xlink:href="#be-day-cartouche-half" transform="scale(-1 1)"/>
+    <path d="M0-44Q-11-53-10-62-4-61 0-55 4-61 10-62 11-53 0-44Z"
+          fill="url(#be-day-gold)" stroke="#ecd089" stroke-width=".65"/>
+    <path d="M0 59Q-9 54-10 46 0 47 0 54 0 47 10 46 9 54 0 59Z"
+          fill="#7d1d34" stroke="#d4af47" stroke-width=".87"/>
+    <circle cy="63" r="1.85" fill="#b08a2e"/>
+  </g>
+
+  <g id="be-day-upper-gas-lamps">
+    <use href="#be-day-dragonfly-lamp" xlink:href="#be-day-dragonfly-lamp" transform="translate(523 150)"/>
+    <use href="#be-day-dragonfly-lamp" xlink:href="#be-day-dragonfly-lamp" transform="translate(1077 150) scale(-1 1)"/>
+  </g>
+
+  <g id="be-day-boulevard">
+    <path d="M235 787Q800 768 1365 787L1431 848H169Z" fill="url(#be-day-wet-stone)"/>
+    <path d="M235 787Q800 768 1365 787L1431 848H169Z" fill="url(#be-day-stone-seams)" opacity=".41"/>
+    <path d="M257 792Q800 775 1343 792M207 823Q800 805 1393 823M189 844Q800 829 1411 844"
+          fill="none" stroke="#b08a2e" stroke-width=".74" opacity=".34"/>
+
+    <g id="be-day-city-left" opacity=".67">
+      <use href="#be-day-boulevard-house" xlink:href="#be-day-boulevard-house" transform="translate(280 744) scale(1.21 .95)"/>
+      <use href="#be-day-boulevard-house" xlink:href="#be-day-boulevard-house" transform="translate(370 751) scale(.98 .8)"/>
+      <use href="#be-day-boulevard-house" xlink:href="#be-day-boulevard-house" transform="translate(445 744) scale(1.27 .95)"/>
+      <use href="#be-day-boulevard-house" xlink:href="#be-day-boulevard-house" transform="translate(541 756) scale(.86 .68)"/>
+      <use href="#be-day-boulevard-house" xlink:href="#be-day-boulevard-house" transform="translate(609 757) scale(.79 .65)"/>
+      <use href="#be-day-cafe" xlink:href="#be-day-cafe" transform="translate(455 760) scale(1.02 .86)"/>
+      <path d="M686 787v-19q0-10 11-10h12m-12 0v4m-12 25h3M421 793v-27q0-11 10-10h9m-7 0v6"
+            fill="none" stroke="#b08a2e" stroke-width=".92" stroke-linecap="round"/>
+      <path d="M431 759h4l-1 5h-2ZM695 759h4l-1 4h-2Z" fill="#eef1e6" stroke="#b08a2e" stroke-width=".52"/>
+      <ellipse cx="433" cy="813" rx="61" ry="12" fill="url(#be-day-reflection)" opacity=".64"/>
+      <ellipse cx="497" cy="818" rx="54" ry="10" fill="url(#be-day-reflection)" opacity=".57"/>
+      <path d="M414 809Q434 806 454 809M418 815h31m-21 5h15M469 816q26-3 49 0"
+            fill="none" stroke="#fffdf6" stroke-width=".65" opacity=".74" stroke-linecap="round"/>
+    </g>
+
+    <use href="#be-day-city-left" xlink:href="#be-day-city-left" transform="translate(1600 0) scale(-1 1)"/>
+
+    <g id="be-day-eiffel" transform="translate(800 783)" fill="none" stroke-linecap="round" opacity=".60">
+      <path d="M-31 1C-22-11-16-24-11-39S-3-64-2-77H2C3-64 6-54 11-39S22-11 31 1
+               M-18 1Q0-28 18 1M-3-77 0-84 3-77M0-84v-9"
+            stroke="#b08a2e" stroke-width="1.17"/>
+      <path d="M-25-12H25M-19-24H19M-12-39H12M-8-51H8M-4-66H4M-33 2H-16M16 2H33"
+            stroke="#b08a2e" stroke-width=".68"/>
+      <path d="M-24-12-15-24-10-39-5-51M24-12 15-24 10-39 5-51
+               M-20-18-12-12M20-18 12-12M-10-38 0-51 10-38M-5-53 3-65M5-53-3-65"
+            stroke="#b08a2e" stroke-width=".67"/>
+      <path d="M-43 4H43" stroke="#b08a2e" stroke-width=".63" opacity=".52"/>
+    </g>
+  </g>
+
+  <g id="be-day-lower-corners">
+    <use href="#be-day-lower-corner" xlink:href="#be-day-lower-corner"/>
+    <use href="#be-day-lower-corner" xlink:href="#be-day-lower-corner" transform="translate(1600 0) scale(-1 1)"/>
+  </g>
+
+  <g id="be-day-lower-frieze">
+    <path d="M301 879C377 866 426 858 496 861 555 863 623 854 693 851
+             747 848 774 855 800 857 826 855 853 848 907 851 977 854 1045 863 1104 861
+             1174 858 1223 866 1299 879Z" fill="#f4ecd8" fill-opacity=".85"/>
+    <path d="M314 878Q439 855 540 863M1286 878Q1161 855 1060 863"
+          fill="none" stroke="#b08a2e" stroke-width=".83" opacity=".76"/>
+    <use href="#be-day-frieze-half" xlink:href="#be-day-frieze-half" transform="translate(800 870) scale(-1.5 1)"/>
+    <use href="#be-day-frieze-half" xlink:href="#be-day-frieze-half" transform="translate(800 870) scale(1.5 1)"/>
+    <use href="#be-day-waterlily" xlink:href="#be-day-waterlily" transform="translate(800 861) scale(.57)"/>
+    <path d="M787 884Q800 878 813 884 800 890 787 884Z" fill="url(#be-day-gold)" stroke="#b08a2e" stroke-width=".66"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkZTg2YTAxMC0yZTRlLTQ3OTktYjg3ZC1hMDllNjZiZjNkYzAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEfSJ2dg1EPCgTJBd0fUqfMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3M2UwMmVjZC0zYTc0LTQ0Y2EtOTU2Ni1jNzhmMmIxOWZjMTlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoqfVas7VtWRSQyssMC7HPjQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggPeYjkPXLKgQN1CoRDDokgmJzoqu+Ul4tuchucgAymO6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEcCyvxiNneNOK1x7PNYLZsAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBLMoZ5Gz8BNXSlXW0xkKpUbXWwGhI9QsDGVYtxWObxMZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GX4QZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmRlODZhMDEwLTJlNGUtNDc5OS1iODdkLWEwOWU2NmJmM2RjMC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjM4ZjIyZjgxLTI2MDctNDRhYi04MDFjLWU3NWRkNzAzMTA2MnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCA95iOQ9csqBA3UKhEMOiSCYnOiq75SXi25yG5yADKY7qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggm7S/03rnRaKummEsSJeXriiM2lYqq6P6VSuA3qOtHa+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggvNbTx5EhyVVLvQ58jzQ6fgA+TBhCDHytaHjEYSCNmKN0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCP37xM3ivVj6QEmd2Onh+sm36XeZG3zAd92YFOSSwavzI1xSy5p8nNouZnIm0y5RjJHiRwwkUx2Ut8EWt9bIoM=</c2pa:manifest></metadata></svg>

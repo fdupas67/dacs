@@ -1,0 +1,470 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="ulysse-art" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="ulysse-title ulysse-desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="ulysse-title">Les Voyages d’Ulysse — La mer vineuse</title>
+  <desc id="ulysse-desc">Sous la lune et les constellations, une galère grecque à voile carrée traverse la mer nocturne. Deux sirènes ailées se tiennent sur un rocher. Au loin se devinent un temple et un monstre marin. Une bordure de méandres, d’amphores, de colonnes doriques et de laurier encadre la scène.</desc>
+  <style>
+    .ulysse-ship-motion {
+      transform-box: view-box;
+      transform-origin: 0 0;
+      animation: ulysse-pitch 24s ease-in-out infinite;
+    }
+    .ulysse-waves-front { animation: ulysse-swell-front 42s ease-in-out infinite alternate; }
+    .ulysse-waves-back { animation: ulysse-swell-back 57s ease-in-out -21s infinite alternate-reverse; }
+    .ulysse-reflections { animation: ulysse-shimmer 23s ease-in-out infinite alternate; }
+    .ulysse-stars { animation: ulysse-shimmer 27s ease-in-out -8s infinite alternate; }
+    .ulysse-stars-late { animation: ulysse-shimmer 36s ease-in-out -17s infinite alternate-reverse; }
+    .ulysse-moon-aura { animation: ulysse-breathe 33s ease-in-out infinite alternate; }
+    @keyframes ulysse-pitch {
+      0%, 100% { transform: translateY(1px) rotate(-.55deg); }
+      48% { transform: translateY(-3px) rotate(.65deg); }
+      73% { transform: translateY(-1px) rotate(.21deg); }
+    }
+    @keyframes ulysse-swell-front {
+      from { transform: translate(-10px, 1px); }
+      to { transform: translate(13px, -3px); }
+    }
+    @keyframes ulysse-swell-back {
+      from { transform: translate(11px, 1px); opacity: .63; }
+      to { transform: translate(-13px, -2px); opacity: .79; }
+    }
+    @keyframes ulysse-shimmer {
+      0%, 16% { opacity: .53; }
+      60% { opacity: .87; }
+      100% { opacity: .71; }
+    }
+    @keyframes ulysse-breathe {
+      from { opacity: .7; }
+      to { opacity: .92; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <defs>
+    <linearGradient id="ulysse-sky" x1=".14" y1="0" x2=".65" y2="1">
+      <stop stop-color="#0a1a2a"/>
+      <stop offset=".43" stop-color="#0e2436"/>
+      <stop offset=".78" stop-color="#141b3a"/>
+      <stop offset="1" stop-color="#262442"/>
+    </linearGradient>
+    <linearGradient id="ulysse-sea" x1="0" y1="0" x2=".16" y2="1">
+      <stop stop-color="#141b3a"/>
+      <stop offset=".22" stop-color="#1c223c"/>
+      <stop offset=".56" stop-color="#25223d"/>
+      <stop offset=".81" stop-color="#0e2436"/>
+      <stop offset="1" stop-color="#0a1a2a"/>
+    </linearGradient>
+    <radialGradient id="ulysse-vignette" cx=".51" cy=".46" r=".72">
+      <stop offset=".54" stop-color="#081420" stop-opacity="0"/>
+      <stop offset="1" stop-color="#081420" stop-opacity=".62"/>
+    </radialGradient>
+    <radialGradient id="ulysse-sky-wash">
+      <stop stop-color="#5ab0cf" stop-opacity=".13"/>
+      <stop offset=".47" stop-color="#5ab0cf" stop-opacity=".055"/>
+      <stop offset="1" stop-color="#5ab0cf" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ulysse-moon-halo">
+      <stop stop-color="#dce2e3" stop-opacity=".41"/>
+      <stop offset=".31" stop-color="#c7d8e0" stop-opacity=".21"/>
+      <stop offset=".58" stop-color="#82b7d2" stop-opacity=".094"/>
+      <stop offset="1" stop-color="#5ab0cf" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ulysse-moon-face" cx=".34" cy=".28" r=".83">
+      <stop stop-color="#f2ebd5"/>
+      <stop offset=".51" stop-color="#e0e3da"/>
+      <stop offset=".82" stop-color="#b0c8d3"/>
+      <stop offset="1" stop-color="#7d9cb5"/>
+    </radialGradient>
+    <radialGradient id="ulysse-moon-water">
+      <stop stop-color="#a0c5d3" stop-opacity=".22"/>
+      <stop offset=".43" stop-color="#5ab0cf" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#5ab0cf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ulysse-bronze" x1="0" y1="0" x2=".89" y2="1">
+      <stop stop-color="#f1d38a"/>
+      <stop offset=".26" stop-color="#d8b25a"/>
+      <stop offset=".55" stop-color="#9f783c"/>
+      <stop offset=".77" stop-color="#c29950"/>
+      <stop offset="1" stop-color="#765137"/>
+    </linearGradient>
+    <linearGradient id="ulysse-border" x1=".15" y1="0" x2=".88" y2="1">
+      <stop stop-color="#211e2e"/>
+      <stop offset=".37" stop-color="#122236"/>
+      <stop offset=".72" stop-color="#101b2a"/>
+      <stop offset="1" stop-color="#29212f"/>
+    </linearGradient>
+    <linearGradient id="ulysse-clay" x1=".13" y1="0" x2=".84" y2="1">
+      <stop stop-color="#ecaa69"/>
+      <stop offset=".34" stop-color="#d2693a"/>
+      <stop offset=".68" stop-color="#a95139"/>
+      <stop offset="1" stop-color="#713a38"/>
+    </linearGradient>
+    <linearGradient id="ulysse-sail" x1=".12" y1="0" x2=".91" y2=".76">
+      <stop stop-color="#d8b88a"/>
+      <stop offset=".29" stop-color="#bfa47f"/>
+      <stop offset=".56" stop-color="#a88c71"/>
+      <stop offset=".82" stop-color="#816775"/>
+      <stop offset="1" stop-color="#5e5265"/>
+    </linearGradient>
+    <linearGradient id="ulysse-sail-fold" x1=".16" y1="0" x2=".85" y2="1">
+      <stop stop-color="#1c2038" stop-opacity=".1"/>
+      <stop offset=".57" stop-color="#322641" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#28223e" stop-opacity=".56"/>
+    </linearGradient>
+    <linearGradient id="ulysse-hull" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#b56c4c"/>
+      <stop offset=".24" stop-color="#8f5548"/>
+      <stop offset=".52" stop-color="#653d42"/>
+      <stop offset=".78" stop-color="#3f2b39"/>
+      <stop offset="1" stop-color="#182032"/>
+    </linearGradient>
+    <linearGradient id="ulysse-rock" x1=".19" y1="0" x2=".73" y2="1">
+      <stop stop-color="#555068"/>
+      <stop offset=".4" stop-color="#38384f"/>
+      <stop offset=".74" stop-color="#272942"/>
+      <stop offset="1" stop-color="#142135"/>
+    </linearGradient>
+    <linearGradient id="ulysse-wave-color" x1="0" y1="0" x2=".14" y2="1">
+      <stop stop-color="#5ab0cf" stop-opacity=".76"/>
+      <stop offset=".36" stop-color="#4f87a5" stop-opacity=".83"/>
+      <stop offset=".77" stop-color="#32506f" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#263758" stop-opacity=".44"/>
+    </linearGradient>
+    <linearGradient id="ulysse-horizon-line" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#5ab0cf" stop-opacity=".13"/>
+      <stop offset=".36" stop-color="#5ab0cf" stop-opacity=".075"/>
+      <stop offset=".61" stop-color="#5ab0cf" stop-opacity=".11"/>
+      <stop offset=".85" stop-color="#a5bbc6" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#5ab0cf" stop-opacity=".14"/>
+    </linearGradient>
+    <linearGradient id="ulysse-reflection-ink" x1="0" y1="0" x2="1" y2=".84">
+      <stop stop-color="#5ab0cf" stop-opacity=".18"/>
+      <stop offset=".47" stop-color="#c2d4db" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#5ab0cf" stop-opacity=".21"/>
+    </linearGradient>
+
+    <pattern id="ulysse-key" width="50" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 16h7V4h19v12h-8V9h4M26 4h17v12h7M7 16h6V8h9m4 8h12V9h-7m0 0v3h3" fill="none" stroke="#d8b25a" stroke-width="1.25" stroke-linecap="square" opacity=".77"/>
+      <path d="M0 19h50M0 1h50" fill="none" stroke="#a8884c" stroke-width=".65" opacity=".53"/>
+    </pattern>
+    <pattern id="ulysse-ceramic-grain" width="74" height="53" patternUnits="userSpaceOnUse">
+      <path d="M7 8h.9m28 5h.8m17 21h1.1m-42 6h.9m-11-15h.7m62-9h.7m-37 18h1.1m45 13h.8M21 49h.85" fill="none" stroke="#d8b25a" stroke-width=".84" stroke-linecap="round" opacity=".38"/>
+      <path d="m16 5 4-.5m40 18 3 .5M7 47l3-.5m34-5 3-.6m-6-19 2-.4" fill="none" stroke="#0a1a2a" stroke-width=".68" opacity=".66"/>
+    </pattern>
+    <pattern id="ulysse-hatching" width="6.3" height="6.3" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path d="M1 0v6.3" stroke="#0a1a2a" stroke-width=".78" opacity=".53"/>
+      <path d="M3.3 0v6.3" stroke="#d8b25a" stroke-width=".35" opacity=".3"/>
+    </pattern>
+    <pattern id="ulysse-tesserae" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M.8 1 6 .8v5.4L.7 6z" fill="#d8b25a" opacity=".65"/>
+      <path d="m8 1 5 .3.3 5-5.2-.1z" fill="#a77e48" opacity=".67"/>
+      <path d="M1 8h5.1l-.3 5.3-5-.2z" fill="#b96b47" opacity=".57"/>
+      <path d="m8 8 5.1-.1-.1 5.1-5.2.1z" fill="#d8b25a" opacity=".53"/>
+    </pattern>
+    <clipPath id="ulysse-scene-clip"><rect x="34" y="34" width="1532" height="832" rx="13"/></clipPath>
+    <clipPath id="ulysse-lunar-clip"><circle r="60"/></clipPath>
+
+    <g id="ulysse-star">
+      <circle r="11" fill="url(#ulysse-moon-halo)" opacity=".67"/>
+      <path d="M0-5.6C.55-1.5 1.5-.55 5.6 0 1.5.55.55 1.5 0 5.6-.55 1.5-1.5.55-5.6 0-1.5-.55-.55-1.5 0-5.6z" fill="#c5d5df"/>
+      <circle r=".85" fill="#f2ebd5"/>
+    </g>
+    <path id="ulysse-rosette-ray" d="M0-16c-2 4-3 7 0 11 3-4 2-7 0-11z"/>
+    <g id="ulysse-rosette">
+      <circle r="21" fill="#161d2c" stroke="#d8b25a" stroke-width=".92"/>
+      <circle r="18.2" fill="none" stroke="#9f783c" stroke-width=".63"/>
+      <g fill="url(#ulysse-bronze)">
+        <use href="#ulysse-rosette-ray"/><use href="#ulysse-rosette-ray" transform="rotate(45)"/>
+        <use href="#ulysse-rosette-ray" transform="rotate(90)"/><use href="#ulysse-rosette-ray" transform="rotate(135)"/>
+        <use href="#ulysse-rosette-ray" transform="rotate(180)"/><use href="#ulysse-rosette-ray" transform="rotate(225)"/>
+        <use href="#ulysse-rosette-ray" transform="rotate(270)"/><use href="#ulysse-rosette-ray" transform="rotate(315)"/>
+      </g>
+      <circle r="3" fill="#d2693a" stroke="#d8b25a" stroke-width=".65"/>
+    </g>
+    <g id="ulysse-laurel-leaf">
+      <path d="M0 0c8-9 21-14 35-16-9 12-21 18-35 16z" fill="currentColor" stroke="#d8b25a" stroke-width=".55" stroke-opacity=".62"/>
+      <path d="M1-.2q17-5 31-14" fill="none" stroke="#efce87" stroke-width=".62" opacity=".68"/>
+    </g>
+    <g id="ulysse-laurel" color="#887a56">
+      <path d="M0 31c21-9 45-19 70-46 11-12 19-25 24-38" fill="none" stroke="#d8b25a" stroke-width="1.28" stroke-linecap="round" opacity=".83"/>
+      <use href="#ulysse-laurel-leaf" transform="translate(8 27) rotate(-55) scale(.9)" color="#9c8754"/>
+      <use href="#ulysse-laurel-leaf" transform="translate(19 22) rotate(11) scale(.9 -.9)" color="#78664c"/>
+      <use href="#ulysse-laurel-leaf" transform="translate(28 18) rotate(-59) scale(.88)"/>
+      <use href="#ulysse-laurel-leaf" transform="translate(40 11) rotate(-3) scale(.89 -.89)" color="#a18a53"/>
+      <use href="#ulysse-laurel-leaf" transform="translate(50 3) rotate(-61) scale(.88)" color="#a18a53"/>
+      <use href="#ulysse-laurel-leaf" transform="translate(61-7) rotate(-25) scale(.86 -.86)" color="#82744e"/>
+      <use href="#ulysse-laurel-leaf" transform="translate(71 -16) rotate(-78) scale(.79)"/>
+      <use href="#ulysse-laurel-leaf" transform="translate(77 -25) rotate(-42) scale(.7 -.7)" color="#9d8651"/>
+      <use href="#ulysse-laurel-leaf" transform="translate(86 -36) rotate(-53) scale(.65)"/>
+      <circle cx="42" cy="7" r="2.1" fill="#d2693a" opacity=".84"/>
+      <circle cx="63" cy="-9" r="1.85" fill="#d2693a" opacity=".83"/>
+    </g>
+
+    <path id="ulysse-amphora-body" d="M-14-44h28v12q0 8 9 14c13 9 18 23 15 37-3 16-20 31-32 36l-1 7 15 5v5h-40v-5l15-5-1-7C-18 50-35 35-38 19c-3-14 2-28 15-37q9-6 9-14z"/>
+    <clipPath id="ulysse-amphora-clip"><use href="#ulysse-amphora-body"/></clipPath>
+    <g id="ulysse-amphora">
+      <path d="M-14-32c-18 0-30 5-32 20-1 10 5 17 11 17m49-37c18 0 30 5 32 20 1 10-5 17-11 17" fill="none" stroke="#1a1b2a" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-14-32c-18 0-30 5-32 20-1 10 5 17 11 17m49-37c18 0 30 5 32 20 1 10-5 17-11 17" fill="none" stroke="url(#ulysse-clay)" stroke-width="5.1" stroke-linecap="round"/>
+      <use href="#ulysse-amphora-body" fill="url(#ulysse-clay)" stroke="#382831" stroke-width="1.4"/>
+      <g clip-path="url(#ulysse-amphora-clip)">
+        <path d="M-41-2h82v7h-82zm0 35h82v6h-82zm5-16h72v.9h-72zm0-35h72v3h-72zM-16-35h32v2h-32z" fill="#3c2932"/>
+        <path d="M-42 8h84m-84 22h84M-40 44h80" fill="none" stroke="#e5ac6b" stroke-width=".98" opacity=".72"/>
+        <path d="M-34 21h11v-9h10v12h-6v-7h3m3-5h12v12h-8v-7h4m4-5h12v12H3v-7h4m4-5h12v12h-8v-7h4m4-5h12v12h-8v-7h4" fill="none" stroke="#322936" stroke-width="1.12"/>
+        <path d="M-25-10c-9 10-10 21-8 33m8 15q8 10 18 15m12 11h11" fill="none" stroke="#f2b879" stroke-width=".94" stroke-linecap="round" opacity=".69"/>
+        <path d="M17-18q28 37 4 66l17-9 5-44z" fill="url(#ulysse-hatching)" opacity=".37"/>
+      </g>
+      <path d="M-19-49h38v7h-38z" fill="url(#ulysse-clay)" stroke="#55363a" stroke-width="1.02"/>
+      <path d="M-17-48h34m-29 7h24m-27 108h30" fill="none" stroke="#ebae73" stroke-width=".85" opacity=".77"/>
+    </g>
+    <g id="ulysse-column">
+      <path d="M-16-2h32l-4 11v62l7 5v5h-38v-5l7-5V9z" fill="url(#ulysse-bronze)" stroke="#785839" stroke-width=".95"/>
+      <path d="M-19-6h38v6h-38zM-15 7h30v4h-30zM-21 80h42v5h-42z" fill="url(#ulysse-bronze)" stroke="#6f5239" stroke-width=".79"/>
+      <path d="M-9 12c1 16 1 48 0 57m5-57c1 18 1 48 0 57m5-57v57m5-57c-1 16-1 48 0 57m4-57c-1 16-1 48 0 57" fill="none" stroke="#614837" stroke-width=".8" opacity=".71"/>
+      <path d="M-17-5h34m-30 14h26m-30 69h34" fill="none" stroke="#f2d79b" stroke-width=".71" opacity=".7"/>
+    </g>
+
+    <g id="ulysse-wave">
+      <path d="M0 57c26-2 45-15 61-33 15-17 28-27 51-26 25 1 42 14 42 34 0 16-13 28-29 27-12-1-19-8-19-17 0-8 6-14 14-14 5 0 9 3 9 7-4-3-9-2-11 2-2 5 2 10 8 10 8 0 14-6 14-15 0-12-11-21-27-21-18 0-28 11-41 26C50 63 23 68 0 67z" fill="url(#ulysse-wave-color)"/>
+      <path d="M5 56c25-4 41-18 56-34 15-17 30-26 52-25 24 1 43 14 43 35 0 17-14 29-31 28-12-.8-20-8-20-18 0-9 6-15 15-15 5 0 9 3 9 8" fill="none" stroke="#5ab0cf" stroke-width="1.28" stroke-linecap="round" opacity=".7"/>
+      <path d="M19 59c24-7 36-21 51-35m4-1c17-17 31-21 44-18m20 9c8 5 12 13 11 21m-6 11c-5 7-12 10-19 10M1 73c38-2 59-21 75-32 10-8 19-14 28-14m34 32c13-3 22-11 26-20" fill="none" stroke="#9bbdcb" stroke-width=".69" stroke-linecap="round" opacity=".51"/>
+      <path d="M68 20c3-4 4-7 4-9 2 3 2 5 1 7m17-13c2-2 2-5 2-8 3 2 4 4 3 6m31-7c3 1 6 1 8 0-1 3-4 3-6 3m-79 35c-5 2-8 2-11 1 3 4 6 4 9 3" fill="#5ab0cf" opacity=".69"/>
+    </g>
+    <g id="ulysse-wave-run">
+      <use href="#ulysse-wave"/>
+      <use href="#ulysse-wave" transform="translate(161 0) scale(.92 .91)"/>
+      <use href="#ulysse-wave" transform="translate(307 0) scale(.99 1.02)"/>
+      <use href="#ulysse-wave" transform="translate(464 0) scale(.9 .88)"/>
+      <use href="#ulysse-wave" transform="translate(604 0) scale(.98 .94)"/>
+    </g>
+
+    <path id="ulysse-sail-shape" d="M-126-252c53-22 113-25 182-12 6 41 25 84 45 122-73-13-141-5-209 15 8-48 3-89-18-125z"/>
+    <clipPath id="ulysse-sail-clip"><use href="#ulysse-sail-shape"/></clipPath>
+    <path id="ulysse-hull-shape" d="M-191-66c11 12 24 19 45 23 76 13 215 11 286-8 28-8 43-22 57-42 2 26-7 45-26 59l27 5-24 16c-69 37-211 40-294 26-40-7-66-23-78-49-5-10-3-21 7-30z"/>
+    <clipPath id="ulysse-hull-clip"><use href="#ulysse-hull-shape"/></clipPath>
+    <g id="ulysse-oar">
+      <path d="M0 0 24 37" fill="none" stroke="#1a2334" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M0 0 24 37" fill="none" stroke="#c08c55" stroke-width="1.55" stroke-linecap="round"/>
+      <path d="m20 32 3-2 12 11 1 5-5 2-4-4z" fill="url(#ulysse-clay)" stroke="#6b4d48" stroke-width=".78"/>
+      <path d="m25 35 8 9" fill="none" stroke="#e7b575" stroke-width=".58" opacity=".69"/>
+    </g>
+
+    <g id="ulysse-siren">
+      <!-- Corps d’oiseau, queue et serres -->
+      <path d="M14 3c15-6 28-6 41 2l35-11-12 11 16-4-13 10 10-1-16 9c-19 8-46 6-60-5z" fill="url(#ulysse-clay)" stroke="#1b2234" stroke-width="1.24"/>
+      <path d="M61 13 85 4m-21 13 19-7m-20 10 13-4" fill="none" stroke="#3c2e39" stroke-width=".8" stroke-linecap="round" opacity=".81"/>
+      <path d="m27 17-2 13-9 5 5 2 5-3 3 1 3-3-3-1 4-12m8 1 3 10-6 5 5 1 5-4 6 1-1-3-5-1-1-9" fill="url(#ulysse-clay)" stroke="#3d2f3a" stroke-width=".85" stroke-linejoin="round"/>
+      <!-- Aile en éventail -->
+      <path d="M28 10C17 2 13-11 18-24c6-15 27-29 51-44l-8 15 20-10-13 18 20-10-11 17 17-6-16 17 13-4c-6 15-27 33-43 39-7 3-13 4-20 2z" fill="url(#ulysse-clay)" stroke="#272135" stroke-width="1.23"/>
+      <path d="M27 4c-6-10-4-19 5-30 8-10 21-18 32-27M33 9c7-9 22-15 35-28l12-12M28-2c12-13 25-19 40-37l9-12M41 4c14-7 26-15 35-29M24-9q5-15 18-26" fill="none" stroke="#542f3b" stroke-width=".89" stroke-linecap="round"/>
+      <path d="M21-22c8-15 23-25 43-39m-28 31c3-1 6 0 7 3m-14 6c3-2 7-2 9 1m-12 7c3-2 6-2 8 1m16-25c3-1 5 0 6 2" fill="none" stroke="#e3a66d" stroke-width=".84" stroke-linecap="round" opacity=".7"/>
+      <!-- Buste drapé et profil -->
+      <path d="M17 11c-14 2-22-7-23-17-.8-8 .5-15 7-22l1-8 11-4 4 12c9 5 14 14 14 25z" fill="url(#ulysse-clay)" stroke="#292436" stroke-width="1.18"/>
+      <path d="M1-27C-3-21-1-11 6-6l14 9-4 7C3 7-3 2-6-6c-3-8-1-17 7-21z" fill="#443341" stroke="#68444a" stroke-width=".68"/>
+      <path d="M3-23c10 4 15 11 17 20m-22-13c1 6 5 11 13 15m-8-19c6 4 9 9 10 13" fill="none" stroke="#dc965d" stroke-width=".86" stroke-linecap="round" opacity=".83"/>
+      <path d="M-5-48c1-9 8-14 17-11 9 3 12 13 7 21-3 5-6 4-6 9l-10 1-1-8c-4 0-6-2-5-6l-4-2z" fill="#d2693a" stroke="#3b2d3a" stroke-width=".92" stroke-linejoin="round"/>
+      <path d="M-5-50c3-9 8-12 16-11 8 1 14 8 13 16-1 6-6 9-10 10l-2-6 3-5c1-4-3-8-7-7L1-50z" fill="#2b2838" stroke="#68434a" stroke-width=".78"/>
+      <path d="M3-55q12-6 18 7m-8-7q6 1 7 7M-2-46h4m-4 7h3" fill="none" stroke="#e4a46d" stroke-width=".67" stroke-linecap="round"/>
+      <circle cx="1" cy="-46" r=".79" fill="#302938"/>
+    </g>
+  </defs>
+
+  <!-- Ciel ouvert, lune et cartes stellaires -->
+  <rect width="1600" height="900" fill="url(#ulysse-border)"/>
+  <g clip-path="url(#ulysse-scene-clip)">
+    <rect width="1600" height="900" fill="url(#ulysse-sky)"/>
+    <ellipse cx="804" cy="318" rx="584" ry="363" fill="url(#ulysse-sky-wash)" opacity=".55"/>
+    <rect width="1600" height="900" fill="url(#ulysse-vignette)"/>
+    <rect width="1600" height="900" fill="url(#ulysse-ceramic-grain)" opacity=".12"/>
+    <g fill="#b5c8d5">
+      <g opacity=".44">
+        <circle cx="183" cy="147" r="1.04"/><circle cx="301" cy="125" r=".95"/>
+        <circle cx="357" cy="202" r="1.08"/><circle cx="532" cy="185" r=".87"/>
+        <circle cx="682" cy="165" r=".92"/><circle cx="788" cy="127" r="1"/>
+        <circle cx="845" cy="201" r=".81"/><circle cx="1017" cy="123" r="1.03"/>
+        <circle cx="1104" cy="189" r=".84"/><circle cx="1241" cy="110" r="1.05"/>
+        <circle cx="1438" cy="185" r="1.12"/><circle cx="1492" cy="278" r=".98"/>
+      </g>
+      <g opacity=".23">
+        <circle cx="412" cy="304" r=".78"/><circle cx="560" cy="267" r=".87"/>
+        <circle cx="691" cy="340" r=".71"/><circle cx="816" cy="294" r=".77"/>
+        <circle cx="954" cy="379" r=".69"/><circle cx="1083" cy="286" r=".81"/>
+        <circle cx="1191" cy="320" r=".79"/><circle cx="1303" cy="360" r=".84"/>
+      </g>
+    </g>
+    <g fill="none" stroke="#94bacd" stroke-width=".76" opacity=".41">
+      <path d="m224 154 38-41 63 12 46-37 51 17 54-15 62 29m-213 6 24 44 54-16 19-48"/>
+      <path d="m918 109 48-22 52 16 36 40 55-11 52-47m-143 18 49-25 42 54m52-47 44 20"/>
+    </g>
+    <g class="ulysse-stars" opacity=".73">
+      <use href="#ulysse-star" transform="translate(224 154) scale(.48)"/>
+      <use href="#ulysse-star" transform="translate(262 113) scale(.65)"/>
+      <use href="#ulysse-star" transform="translate(325 125) scale(.65)"/>
+      <use href="#ulysse-star" transform="translate(371 88) scale(.52)"/>
+      <use href="#ulysse-star" transform="translate(422 105) scale(.7)"/>
+      <use href="#ulysse-star" transform="translate(476 90) scale(.47)"/>
+      <use href="#ulysse-star" transform="translate(538 119) scale(.53)"/>
+      <use href="#ulysse-star" transform="translate(349 169) scale(.44)"/>
+      <use href="#ulysse-star" transform="translate(403 153) scale(.43)"/>
+    </g>
+    <g class="ulysse-stars-late" opacity=".71">
+      <use href="#ulysse-star" transform="translate(918 109) scale(.48)"/>
+      <use href="#ulysse-star" transform="translate(966 87) scale(.59)"/>
+      <use href="#ulysse-star" transform="translate(1018 103) scale(.68)"/>
+      <use href="#ulysse-star" transform="translate(1054 143) scale(.51)"/>
+      <use href="#ulysse-star" transform="translate(1067 78) scale(.45)"/>
+      <use href="#ulysse-star" transform="translate(1109 132) scale(.61)"/>
+      <use href="#ulysse-star" transform="translate(1161 85) scale(.56)"/>
+      <use href="#ulysse-star" transform="translate(1205 105) scale(.43)"/>
+      <use href="#ulysse-star" transform="translate(1416 139) scale(.51)"/>
+    </g>
+    <g transform="translate(1317 202)">
+      <g class="ulysse-moon-aura" opacity=".81">
+        <circle r="172" fill="url(#ulysse-moon-halo)"/>
+        <circle r="95" fill="url(#ulysse-moon-halo)" opacity=".51"/>
+      </g>
+      <circle r="60" fill="url(#ulysse-moon-face)"/>
+      <g clip-path="url(#ulysse-lunar-clip)">
+        <path d="M-54-20l9-17 18-8 13 3 13-11 18 4-5 11 13 7-7 14-17-2-13 11-13-3-13 7-15-5zm61 31 17-8 11 5 15-9 10 6 4 14-12 14-13-3-10 9-15-4-6-9zm-47 7 9-8 14 4 6 14-11 10-13-3-10-7z" fill="#7d9aae" opacity=".23"/>
+        <path d="M-47-14c13-4 23 5 21 14-2 8-9 12-17 12m66-40c10-8 21-1 22 7 1 6-3 12-7 15M-7 37c8-6 18-2 21 5" fill="none" stroke="#8fa9b7" stroke-width="1.32" opacity=".55"/>
+        <path d="M-53 15c22-9 35 6 58 1s34-11 60-4" fill="none" stroke="#ecebd8" stroke-width="1.4" opacity=".33"/>
+        <g fill="#8da6b8" opacity=".32">
+          <circle cx="-17" cy="-29" r="3.5"/><circle cx="3" cy="-11" r="2.75"/>
+          <circle cx="31" cy="13" r="3.2"/><circle cx="-30" cy="24" r="4.1"/>
+          <circle cx="9" cy="40" r="3.2"/><circle cx="-5" cy="11" r="2.55"/>
+        </g>
+      </g>
+      <circle r="59.3" fill="none" stroke="#f0ead7" stroke-width="1" opacity=".77"/>
+    </g>
+
+    <!-- Mer vineuse, île et créature à distance -->
+    <path d="M0 624c246-3 509 0 799 0 294 0 531-3 801 0v276H0z" fill="url(#ulysse-sea)"/>
+    <path d="M34 624c248-3 506 0 765 0s533-3 767 0" fill="none" stroke="url(#ulysse-horizon-line)" stroke-width="1.26"/>
+    <ellipse cx="1287" cy="689" rx="217" ry="94" fill="url(#ulysse-moon-water)" opacity=".67"/>
+    <g class="ulysse-reflections" opacity=".67">
+      <path d="M1263 639h66m-81 8 40 1 57-1m-112 12 31-.7 47 1 53-1m-146 11h43m12 0 48-.6m15 .6h44m-163 13 32-1 35 1m13 0 41-1m15 1h25m-166 12 57-1m21 1h61m-125 13 43-1m13 1 40-.5m-72 12h29m-8 10h38" fill="none" stroke="url(#ulysse-reflection-ink)" stroke-width="1.04" stroke-linecap="round"/>
+    </g>
+    <path d="M474 666h63m46 20q38-1 61 0m46-35h45m40 53h62m37-42h56m-406 64h78m335 12h61m44-89h38m-259 108h107" fill="none" stroke="#5ab0cf" stroke-width=".81" stroke-linecap="round" opacity=".16"/>
+    <g transform="translate(1210 626)" opacity=".74">
+      <path d="M-107 3l16-14 23-3 18-13 23 5 20-14 28 7 16 13 19-3 18 9 24 2 18 11z" fill="#293852" stroke="#6996a9" stroke-width=".86" stroke-opacity=".62"/>
+      <path d="m-85-9 17-3 18-12 21 5m29-11 19 7 16 10m26-1 12 8" fill="none" stroke="#91afb7" stroke-width=".57" opacity=".59"/>
+      <path d="m-34-37 26-13 27 12v4h-53zM-34-18h53v5h-53z" fill="#6d7484" stroke="#8ea4ab" stroke-width=".67"/>
+      <path d="M-29-34h5v16h-5zm10 0h5v16h-5zm10 0h5v16h-5zm10 0h5v16H1zm10 0h5v16h-5z" fill="#a1a6a8"/>
+      <path d="m-28-37 20-10 22 10z" fill="#314052" stroke="#9eabb1" stroke-width=".61"/>
+      <path d="M-100 8q30-2 64-1m9 2h53m17-1h43" fill="none" stroke="#5ab0cf" stroke-width=".74" stroke-linecap="round" opacity=".49"/>
+    </g>
+    <g transform="translate(1071 716)" opacity=".58">
+      <path d="M-59 5c15-7 25-23 39-23 15 0 23 13 25 21m5 1c8-5 15-13 25-12 7 1 11 6 13 12m4 0C68-6 66-19 77-23l7-3 4-6 5 7 11 3-3 4-12 1-9-1C72-9 85 0 73 5" fill="#23314a" stroke="#426780" stroke-width="1.03" stroke-linecap="round"/>
+      <path d="M-64 9c13 1 21-3 34-2m12 2h30m12-2c11 1 19 4 29 2m17-2 22 1" fill="none" stroke="#5ab0cf" stroke-width=".73" stroke-linecap="round" opacity=".45"/>
+      <circle cx="92" cy="-23" r=".92" fill="#759aae"/>
+    </g>
+
+    <!-- Galère à voile carrée et rames -->
+    <g transform="translate(250 721)">
+      <g class="ulysse-ship-motion">
+        <path d="M-195-31c1-11 3-24 2-36-2-15-15-23-22-21 8 3 11 11 7 16-4 5-10 1-10-4-9 9-5 22 5 29 6 4 15 8 18 16z" fill="url(#ulysse-hull)" stroke="#a46b54" stroke-width="1.03"/>
+        <path d="M174-45c20-21 24-40 22-60-1-11-7-19-13-19-2-4 3-9 10-9 12 1 20 10 21 25 2 25-15 53-28 63z" fill="url(#ulysse-clay)" stroke="#b28e62" stroke-width="1.16"/>
+        <path d="M184-122q10 1 12 10m4-9c16 24-3 53-15 67m7-73q4 0 7 4" fill="none" stroke="#d8b25a" stroke-width=".91" stroke-linecap="round" opacity=".86"/>
+        <path d="M-18-28v-247l5-6 6 5 2 248z" fill="url(#ulysse-bronze)" stroke="#493746" stroke-width="1.15"/>
+        <path d="M-16-278c13-3 25-1 40 9-14-1-23-2-40 3z" fill="#d2693a" opacity=".88"/>
+        <path d="M-139-252c65-21 137-28 206-12l2 5c-63-10-136-4-205 14z" fill="url(#ulysse-bronze)" stroke="#634637" stroke-width="1"/>
+        <use href="#ulysse-sail-shape" fill="url(#ulysse-sail)" stroke="#40394a" stroke-width="1.56"/>
+        <g clip-path="url(#ulysse-sail-clip)">
+          <path d="M-125-244c20 30 28 89 5 117 31-1 61-10 79-11-1-50-16-98-37-117zm134-23c20 38 25 94 30 119l63 7c-18-42-32-82-44-123z" fill="url(#ulysse-sail-fold)"/>
+          <path d="M-111-254c25 40 30 85 20 123m10-129c24 29 40 82 44 118m-9-123c24 43 41 87 41 119m-11-122c24 31 41 84 45 120m-13-121c24 36 41 78 50 123m-24-122c21 36 39 76 52 125" fill="none" stroke="#5f5053" stroke-width=".95" opacity=".59"/>
+          <path d="M-123-248c58-20 120-25 184-12m-174 125c71-22 141-28 212-16" fill="none" stroke="#e4c18d" stroke-width="1.5" opacity=".8"/>
+          <path d="M-105-146c72-22 136-24 200-13" fill="none" stroke="#d2693a" stroke-width="5.4" opacity=".59"/>
+          <path d="M-107-149c72-22 136-24 200-13m-198 18c72-22 136-24 200-13" fill="none" stroke="#d8b25a" stroke-width=".86" opacity=".73"/>
+          <path d="M-97-227c13 24 17 58 15 71m37-84c9 18 15 34 18 54m54-59c8 17 16 39 20 56" fill="none" stroke="#ecd0a0" stroke-width="1" stroke-linecap="round" opacity=".46"/>
+          <path d="M-126-149c84-19 160-15 227-20v38h-228z" fill="url(#ulysse-hatching)" opacity=".25"/>
+        </g>
+        <g fill="none" stroke="#ae9169" stroke-width="1.04" stroke-linecap="round" opacity=".85">
+          <path d="M-135-250-165-42m105-222 44-14 58 8m22 5 87 207M-108-126l-27 83m230-99 19 96m-128-228-75 220"/>
+          <path d="M-108-126c20-12 31-9 39 1m168-18c-8-7-16-6-21-2" stroke-width=".82"/>
+        </g>
+        <use href="#ulysse-hull-shape" fill="url(#ulysse-hull)" stroke="#3b2936" stroke-width="1.85"/>
+        <g clip-path="url(#ulysse-hull-clip)">
+          <path d="M-204-12c102 30 302 30 405-11v54h-405z" fill="url(#ulysse-hatching)" opacity=".66"/>
+          <path d="M-186-56c14 17 40 22 69 26 87 10 223 5 301-27m-376 18c27 14 51 17 80 21 73 9 210 4 281-21m-351 26C-99 14 74 13 174-16m-306 27c83 16 207 8 278-12" fill="none" stroke="#d8b25a" stroke-width=".98" stroke-linecap="round" opacity=".74"/>
+          <path d="M-168-25c77 19 212 18 293-2" fill="none" stroke="#d2693a" stroke-width="5.5" opacity=".76"/>
+          <path d="M-160-24c73 17 211 17 280-2" fill="none" stroke="#d8b25a" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="1 5.5" opacity=".65"/>
+          <path d="M-143-21v25m32-23v25m36-22v24m31-22v24m35-22v25m36-22v22m33-25v22m31-25-2 22m31-26-1 19" fill="none" stroke="#412f3f" stroke-width=".65" opacity=".72"/>
+        </g>
+        <path d="M122-42c11-9 24-11 39-9-7 9-17 16-30 16z" fill="#e0bf83" stroke="#533744" stroke-width="1.02"/>
+        <path d="M129-41q13-7 25-8m-7 10q5-2 10-7" fill="none" stroke="#864e44" stroke-width=".86"/>
+        <ellipse cx="143" cy="-43.7" rx="4.65" ry="4.8" fill="#272335"/>
+        <circle cx="144.1" cy="-45.4" r="1.05" fill="#f0d49d"/>
+        <path d="M172-34l26 5-23 15" fill="none" stroke="#d8b25a" stroke-width="1.22" stroke-linejoin="round" opacity=".83"/>
+        <g>
+          <use href="#ulysse-oar" transform="translate(-149 -13) scale(.81)"/>
+          <use href="#ulysse-oar" transform="translate(-127 -11) scale(.86)"/>
+          <use href="#ulysse-oar" transform="translate(-105 -9) scale(.9)"/>
+          <use href="#ulysse-oar" transform="translate(-82 -8) scale(.92)"/>
+          <use href="#ulysse-oar" transform="translate(-59 -7) scale(.95)"/>
+          <use href="#ulysse-oar" transform="translate(-35 -6) scale(.98)"/>
+          <use href="#ulysse-oar" transform="translate(-11 -6) scale(1 .98)"/>
+          <use href="#ulysse-oar" transform="translate(13 -7) scale(1 .96)"/>
+          <use href="#ulysse-oar" transform="translate(37 -8) scale(.96 .93)"/>
+          <use href="#ulysse-oar" transform="translate(60 -10) scale(.93 .9)"/>
+          <use href="#ulysse-oar" transform="translate(83 -12) scale(.88 .86)"/>
+          <use href="#ulysse-oar" transform="translate(105 -15) scale(.83 .81)"/>
+        </g>
+      </g>
+      <path d="M-194 21c46 8 94 10 133 11m-167-7q26 6 47 7m-9 11q32 6 60 5m219-7c47-1 74-10 95-22m-65 33c38-6 62-15 91-24m-28-11 42-16" fill="none" stroke="#83afc0" stroke-width="1.05" stroke-linecap="round" opacity=".5"/>
+    </g>
+
+    <!-- Rocher des deux sirènes ailées -->
+    <path d="M1290 800l18-19 31-11 17-24 34-8 20-18 31 8 35-16 27 16 29-2 35 17 33 11v90h-320z" fill="url(#ulysse-rock)" stroke="#4b5368" stroke-width="1.04" stroke-linejoin="round"/>
+    <path d="M1290 800l18-19 31-11 17-24 34-8 20-18 31 8 35-16 27 16 29-2 35 17 33 11v90h-320z" fill="url(#ulysse-hatching)" opacity=".49"/>
+    <path d="m1311 783 36-12 16-21 31-6 17-17 30 9 34-16 27 15 24-1m-162 34 43-4 26-15 28 9m-122 37 33-10 38 2 26-10m53-34 22 15 28-4m-39 19 31-5 34 11" fill="none" stroke="#8491a2" stroke-width=".86" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+    <use href="#ulysse-siren" transform="translate(1445 684) rotate(4) scale(.94)" opacity=".89"/>
+    <use href="#ulysse-siren" transform="translate(1367 709) rotate(-8) scale(1.05)" opacity=".96"/>
+    <path d="M1303 798c51-12 85-11 122-15m35 1c48-.7 72 8 101 6" fill="none" stroke="url(#ulysse-reflection-ink)" stroke-width=".81" stroke-linecap="round" opacity=".5"/>
+
+    <!-- Vagues à volutes, comme sur une frise de céramique -->
+    <g class="ulysse-waves-back" opacity=".72">
+      <use href="#ulysse-wave-run" transform="translate(-79 768) scale(1 .65)" opacity=".68"/>
+      <use href="#ulysse-wave-run" transform="translate(699 766) scale(1 .71)" opacity=".59"/>
+      <use href="#ulysse-wave" transform="translate(1467 775) scale(.9 .68)" opacity=".58"/>
+    </g>
+    <path d="M0 831c151-8 247 15 401 13 160-2 233-22 410-18 129 3 248 15 374 11 133-4 264-22 415-13v76H0z" fill="#0a1a2a" opacity=".79"/>
+    <g class="ulysse-waves-front" opacity=".91">
+      <use href="#ulysse-wave-run" transform="translate(-89 804) scale(1.02 .89)"/>
+      <use href="#ulysse-wave-run" transform="translate(705 804) scale(1.02 .89)"/>
+      <use href="#ulysse-wave" transform="translate(1494 805) scale(1 .86)"/>
+    </g>
+  </g>
+
+  <!-- Méandres, tesselles et ornements d’angle -->
+  <path d="M8 8h1584v884H8zM35 35h1530v830H35z" fill="url(#ulysse-border)" fill-rule="evenodd"/>
+  <rect x="45" y="13" width="1510" height="20" fill="url(#ulysse-key)"/>
+  <rect x="45" y="867" width="1510" height="20" fill="url(#ulysse-key)"/>
+  <rect width="810" height="20" fill="url(#ulysse-key)" transform="translate(32 45) rotate(90)"/>
+  <rect width="810" height="20" fill="url(#ulysse-key)" transform="translate(1568 855) rotate(-90)"/>
+  <path d="M8 8h1584v884H8zM35 35h1530v830H35z" fill="none" stroke="url(#ulysse-bronze)" stroke-width="1.42"/>
+  <path d="M4 4h1592v892H4zM40 40h1520v820H40z" fill="none" stroke="#d8b25a" stroke-width=".65" opacity=".49"/>
+  <g fill="url(#ulysse-tesserae)" stroke="#c29a50" stroke-width=".78">
+    <rect x="11" y="11" width="23" height="23"/>
+    <rect x="1566" y="11" width="23" height="23"/>
+    <rect x="11" y="866" width="23" height="23"/>
+    <rect x="1566" y="866" width="23" height="23"/>
+  </g>
+  <use href="#ulysse-rosette" transform="translate(800 23) scale(.72)"/>
+  <use href="#ulysse-rosette" transform="translate(800 877) scale(.72)"/>
+  <path d="M761 23h20m38 0h20m-78 854h20m38 0h20" stroke="#d8b25a" stroke-width="1.05" opacity=".71"/>
+
+  <g opacity=".78">
+    <use href="#ulysse-column" transform="translate(58 56) scale(.71 .88)"/>
+    <use href="#ulysse-amphora" transform="translate(110 103) scale(.59)"/>
+    <use href="#ulysse-laurel" transform="translate(63 127) scale(.87)"/>
+    <use href="#ulysse-column" transform="translate(1542 56) scale(-.71 .88)"/>
+    <use href="#ulysse-amphora" transform="translate(1490 103) scale(-.59 .59)"/>
+    <use href="#ulysse-laurel" transform="translate(1537 127) scale(-.87 .87)"/>
+  </g>
+  <g opacity=".81">
+    <path d="M42 772q29 24 32 88H42zm1516 0q-29 24-32 88h32z" fill="#0a1a2a" opacity=".67"/>
+    <use href="#ulysse-laurel" transform="translate(61 842) rotate(-10) scale(.82)"/>
+    <use href="#ulysse-laurel" transform="translate(1539 842) rotate(10) scale(-.82 .82)"/>
+    <use href="#ulysse-column" transform="translate(59 790) scale(.68 .79)"/>
+    <use href="#ulysse-column" transform="translate(1541 790) scale(-.68 .79)"/>
+    <use href="#ulysse-amphora" transform="translate(108 816) scale(.51 .54)"/>
+    <use href="#ulysse-amphora" transform="translate(1492 816) scale(-.51 .54)"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkNjEyZmM4Zi0zZThhLTQyMzctYWVhOC1mN2ZiMmZhNzljMTgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIpd5zpD7cmxIoLS2OUP3z8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkYjhiOGE3OC04N2RhLTQ5ZGMtYmJjZi05ZTkwNjIyMWM5MDFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoVGvTuaVSut6FakiV0q//egAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggAkp6Cy9A/hABRznh9gwxFzzqbUBmTGILu1+fDWUMuiWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDhvpgc8FP+lzo3FYIuxhtAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYID3sazrpIPbvkVqtXFhCfX7Hiv2NImcxJ4JYPCKsg0ZpZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GYVRZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQ2MTJmYzhmLTNlOGEtNDIzNy1hZWE4LWY3ZmIyZmE3OWMxOC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmJiNDUwNzJjLWMzOTEtNDhlZS1hMDkxLWFlZWMwNWZlYTQ3ZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCACSnoLL0D+EAFHOeH2DDEXPOptQGZMYgu7X58NZQy6JaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg/tulS6RvGzJSvJ7oaOuwVaIrwR+/esHvLGw1UL6FEeuiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg2xugg9h0Bh1ftAJJ59vndQsT/FO0XuoaaHrtUOCIlpB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOvfDkG3yq9WmQnMQTi7tGFVmLg4AOPH5TcUQ7/U2kxA2s+p+vU/N/36fA7wk99O5bddRbiN1FGtXjvYtagRWZk=</c2pa:manifest></metadata></svg>

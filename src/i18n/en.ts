@@ -767,6 +767,16 @@ export const EN: Record<string, string> = {
   "Archive .zip : conversations, images et vidéos de la galerie (avec dossiers, tags et aperçus), images du chat, réglages et bibliothèque (sans les clés API, sauf si vous le choisissez).": ".zip archive: conversations, gallery images and videos (with folders, tags and previews), chat images, settings and library (without API keys, unless you choose otherwise).",
   "Sauvegarde .zip (conversations, images, vidéos, réglages) ou fichier JSON exporté par cette application, y compris les anciens exports sans images.": ".zip backup (conversations, images, videos, settings) or JSON file exported by this app, including older exports without images.",
   "{n} conversation(s), {g} image(s) et {v} vidéo(s) de galerie importée(s)": "{n} conversation(s), {g} image(s) and {v} gallery video(s) imported",
+  // ---- Apparence : musique d’ambiance des thèmes ----
+  "Musique d’ambiance": "Ambient music",
+  "Joue une musique de fond propre au thème, en boucle et à faible volume. À activer ou couper d’un clic.": "Plays background music specific to the theme, looped at low volume. Turn it on or off with one click.",
+  "Volume de la musique": "Music volume",
+  "Ce thème n’a pas encore de musique.": "This theme has no music yet.",
+  // ---- Apparence : particules des thèmes « grand » ----
+  "Densité des décorations": "Decoration density",
+  "Nombre de feuilles, pollen et autres éléments animés au premier plan.": "Number of leaves, pollen and other animated elements in the foreground.",
+  "Taille des décorations": "Decoration size",
+  "Dimension de ces éléments animés.": "Size of these animated elements.",
   // ---- Parcours guidé (src/help/OnboardingTour.tsx) ----
   "Étape {n} sur {total}": "Step {n} of {total}",
   "Passer": "Skip",

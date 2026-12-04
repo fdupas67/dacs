@@ -1,0 +1,535 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="rs-day-title rs-day-desc" overflow="hidden" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="rs-day-title">Les parterres de Versailles au matin</title>
+  <desc id="rs-day-desc">Dans la lumière dorée du matin, des fontaines, des topiaires et des parterres de buis encadrent une allée claire. Une façade baroque se dessine à l’horizon sous un soleil voilé.</desc>
+
+  <style>
+    .rs-day-cloud-drift { animation: rs-day-cloud-motion 71s ease-in-out infinite alternate; }
+    .rs-day-cloud-drift-slow { animation: rs-day-cloud-motion 96s ease-in-out -23s infinite alternate-reverse; }
+    .rs-day-sun-halo { animation: rs-day-morning-light 34s ease-in-out infinite alternate; }
+    .rs-day-water-glint { animation: rs-day-water-light 12s ease-in-out infinite alternate; }
+    .rs-day-water-glint-soft { animation: rs-day-water-light 16s ease-in-out -5s infinite alternate-reverse; }
+    .rs-day-fountain-drops { animation: rs-day-drop-motion 8s ease-in-out infinite alternate; }
+
+    @keyframes rs-day-cloud-motion {
+      from { transform: translateX(-14px); }
+      to { transform: translateX(26px); }
+    }
+    @keyframes rs-day-morning-light {
+      from { opacity: .79; }
+      to { opacity: .98; }
+    }
+    @keyframes rs-day-water-light {
+      from { opacity: .39; }
+      to { opacity: .77; }
+    }
+    @keyframes rs-day-drop-motion {
+      from { transform: translateY(-2px); opacity: .42; }
+      to { transform: translateY(4px); opacity: .76; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rs-day-motion { animation: none !important; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="rs-day-sky" x1="0" y1="0" x2="0" y2="465" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9db9d8"/>
+      <stop offset=".53" stop-color="#c9d6e4"/>
+      <stop offset="1" stop-color="#f3ead6"/>
+    </linearGradient>
+
+    <radialGradient id="rs-day-solar-halo">
+      <stop offset="0" stop-color="#f6e4b0" stop-opacity=".91"/>
+      <stop offset=".42" stop-color="#f6e4b0" stop-opacity=".47"/>
+      <stop offset=".72" stop-color="#f0d27a" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#f0d27a" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="rs-day-solar-disc">
+      <stop offset="0" stop-color="#fff6dc"/>
+      <stop offset=".78" stop-color="#f6e4b0"/>
+      <stop offset="1" stop-color="#f0d27a" stop-opacity=".65"/>
+    </radialGradient>
+
+    <radialGradient id="rs-day-sky-veil">
+      <stop offset="0" stop-color="#f6f0e2" stop-opacity=".52"/>
+      <stop offset=".58" stop-color="#f6f0e2" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#f6f0e2" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="rs-day-cloud" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f6f0e2" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#f6f0e2" stop-opacity=".72"/>
+      <stop offset=".69" stop-color="#f3ead6" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#f3ead6" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="rs-day-horizon-mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3ead6" stop-opacity="0"/>
+      <stop offset=".81" stop-color="#f6f0e2" stop-opacity=".84"/>
+      <stop offset="1" stop-color="#f6f0e2" stop-opacity=".32"/>
+    </linearGradient>
+
+    <linearGradient id="rs-day-lawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dce0c0"/>
+      <stop offset=".61" stop-color="#c9d4a8"/>
+      <stop offset="1" stop-color="#b7c693"/>
+    </linearGradient>
+
+    <linearGradient id="rs-day-lawn-edges" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6f9153" stop-opacity=".29"/>
+      <stop offset=".26" stop-color="#8aa968" stop-opacity="0"/>
+      <stop offset=".74" stop-color="#8aa968" stop-opacity="0"/>
+      <stop offset="1" stop-color="#6f9153" stop-opacity=".29"/>
+    </linearGradient>
+
+    <linearGradient id="rs-day-gravel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f0e2"/>
+      <stop offset="1" stop-color="#e8dcc0"/>
+    </linearGradient>
+
+    <linearGradient id="rs-day-stone" x1="0" y1="0" x2="1" y2=".32">
+      <stop offset="0" stop-color="#b5a58d"/>
+      <stop offset=".25" stop-color="#e8dcc0"/>
+      <stop offset=".56" stop-color="#f6f0e2"/>
+      <stop offset=".81" stop-color="#e8dcc0"/>
+      <stop offset="1" stop-color="#b5a58d"/>
+    </linearGradient>
+
+    <linearGradient id="rs-day-gilt" x1="0" y1="0" x2="1" y2=".78">
+      <stop offset="0" stop-color="#8c692d"/>
+      <stop offset=".24" stop-color="#b8922a"/>
+      <stop offset=".43" stop-color="#f0d27a"/>
+      <stop offset=".67" stop-color="#d9b24a"/>
+      <stop offset="1" stop-color="#b8922a"/>
+    </linearGradient>
+
+    <linearGradient id="rs-day-hedge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8aa968"/>
+      <stop offset=".28" stop-color="#6f9153"/>
+      <stop offset="1" stop-color="#4f7043"/>
+    </linearGradient>
+
+    <linearGradient id="rs-day-topiary" x1="0" y1="0" x2="1" y2=".2">
+      <stop offset="0" stop-color="#4f7043"/>
+      <stop offset=".46" stop-color="#6f9153"/>
+      <stop offset=".73" stop-color="#8aa968"/>
+      <stop offset="1" stop-color="#6f9153"/>
+    </linearGradient>
+
+    <radialGradient id="rs-day-yew" cx="66%" cy="31%" r="69%">
+      <stop offset="0" stop-color="#8aa968"/>
+      <stop offset=".56" stop-color="#6f9153"/>
+      <stop offset="1" stop-color="#4f7043"/>
+    </radialGradient>
+
+    <linearGradient id="rs-day-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe0ec"/>
+      <stop offset=".53" stop-color="#9db9d8"/>
+      <stop offset="1" stop-color="#cfe0ec"/>
+    </linearGradient>
+
+    <linearGradient id="rs-day-water-jet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f0e2"/>
+      <stop offset=".58" stop-color="#cfe0ec"/>
+      <stop offset="1" stop-color="#9db9d8" stop-opacity=".16"/>
+    </linearGradient>
+
+    <pattern id="rs-day-gravel-grain" width="19" height="14" patternUnits="userSpaceOnUse">
+      <path d="M2 2h1m5 4h1m6-4h1m-2 8h1M4 11h1" fill="none" stroke="#b5a58d" stroke-width=".75" stroke-linecap="round" opacity=".43"/>
+      <path d="M2 7h1m7 5h1m7-6h1" fill="none" stroke="#f6f0e2" stroke-width=".95" stroke-linecap="round" opacity=".8"/>
+    </pattern>
+
+    <pattern id="rs-day-leaf-grain" width="23" height="18" patternUnits="userSpaceOnUse">
+      <path d="M1 6q2-3 5-3m4 9q2-3 5-3m3-5 3-1M3 16l2-2m14 2 2-1"
+            fill="none" stroke="#b4c58b" stroke-width=".85" stroke-linecap="round" opacity=".59"/>
+      <path d="M7 8l2-1m6-5 2-1m-4 15 2-1" fill="none" stroke="#4f7043" stroke-width=".9" stroke-linecap="round" opacity=".58"/>
+    </pattern>
+
+    <g id="rs-day-cloud-bank">
+      <path d="M218 145C267 139 326 149 378 137S457 137 509 129 567 125 618 135
+               C565 133 548 141 505 141S429 149 382 146 276 155 218 145Z" fill="url(#rs-day-cloud)"/>
+      <path d="M383 173C428 168 474 171 518 164S571 161 613 162
+               C578 166 556 174 515 174S446 180 383 173Z" fill="url(#rs-day-cloud)" opacity=".62"/>
+    </g>
+
+    <g id="rs-day-cloud-low">
+      <path d="M39 257C99 255 143 244 204 246S321 237 391 247
+               C333 251 290 258 229 254S117 268 39 257Z" fill="url(#rs-day-cloud)" opacity=".73"/>
+      <path d="M264 224Q330 213 403 220 439 224 487 221 444 231 403 227 328 229 264 224Z"
+            fill="url(#rs-day-cloud)" opacity=".46"/>
+    </g>
+
+    <g id="rs-day-sun-ray">
+      <path d="M0-45 0-59M0-65V-69" fill="none" stroke="#f0d27a" stroke-width=".9" opacity=".62" stroke-linecap="round"/>
+    </g>
+
+    <g id="rs-day-sun-rays-quarter">
+      <use href="#rs-day-sun-ray" xlink:href="#rs-day-sun-ray"/>
+      <use href="#rs-day-sun-ray" xlink:href="#rs-day-sun-ray" transform="rotate(18) scale(.91)"/>
+      <use href="#rs-day-sun-ray" xlink:href="#rs-day-sun-ray" transform="rotate(36)"/>
+      <use href="#rs-day-sun-ray" xlink:href="#rs-day-sun-ray" transform="rotate(54) scale(.91)"/>
+      <use href="#rs-day-sun-ray" xlink:href="#rs-day-sun-ray" transform="rotate(72)"/>
+    </g>
+
+    <g id="rs-day-palace-window">
+      <path d="M-5 15V1a5 5 0 0 1 10 0v14Z" fill="#a6b5c2" stroke="#b5a58d" stroke-width=".65"/>
+      <path d="M0-3V14M-4 5H4" fill="none" stroke="#e8dcc0" stroke-width=".7"/>
+      <path d="M-7 16H7" fill="none" stroke="#b8922a" stroke-width=".8" opacity=".6"/>
+    </g>
+
+    <g id="rs-day-palace-bay">
+      <path d="M0 0H34V51H0Z" fill="#f6f0e2"/>
+      <path d="M2 3H32V48H2Z" fill="none" stroke="#e8dcc0" stroke-width="1"/>
+      <use href="#rs-day-palace-window" xlink:href="#rs-day-palace-window" transform="translate(17 10)"/>
+      <path d="M12 38V33a5 5 0 0 1 10 0v5Z" fill="#b5a58d" opacity=".67"/>
+      <path d="M2 27H32M1 46H33M1 1V49M33 1V49" fill="none" stroke="#b5a58d" stroke-width=".65" opacity=".65"/>
+    </g>
+
+    <g id="rs-day-palace-wing">
+      <path d="M436 385 456 371H711L734 386Z" fill="#a3aebb" stroke="#b5a58d" stroke-width="1"/>
+      <path d="M456 371H711M450 378H725" fill="none" stroke="#e8dcc0" stroke-width="1" opacity=".8"/>
+      <path d="M439 385H734V440H439Z" fill="#e8dcc0"/>
+      <use href="#rs-day-palace-bay" xlink:href="#rs-day-palace-bay" transform="translate(445 388)"/>
+      <use href="#rs-day-palace-bay" xlink:href="#rs-day-palace-bay" transform="translate(480 388)"/>
+      <use href="#rs-day-palace-bay" xlink:href="#rs-day-palace-bay" transform="translate(515 388)"/>
+      <use href="#rs-day-palace-bay" xlink:href="#rs-day-palace-bay" transform="translate(550 388)"/>
+      <use href="#rs-day-palace-bay" xlink:href="#rs-day-palace-bay" transform="translate(585 388)"/>
+      <use href="#rs-day-palace-bay" xlink:href="#rs-day-palace-bay" transform="translate(620 388)"/>
+      <use href="#rs-day-palace-bay" xlink:href="#rs-day-palace-bay" transform="translate(655 388)"/>
+      <use href="#rs-day-palace-bay" xlink:href="#rs-day-palace-bay" transform="translate(690 388)"/>
+      <path d="M435 385H734M435 389H734M437 438H735" fill="none" stroke="#b5a58d" stroke-width="1.25"/>
+      <path d="M471 370V361H485V370M675 370V361H689V370" fill="#e8dcc0" stroke="#b5a58d" stroke-width=".75"/>
+      <path d="M470 361H486M674 361H690M466 382H696" fill="none" stroke="#b8922a" stroke-width="1" opacity=".56"/>
+      <path d="M440 447H734M452 451H737" fill="none" stroke="#b5a58d" stroke-width="1" opacity=".39"/>
+    </g>
+
+    <g id="rs-day-far-grove">
+      <path d="M0 411Q29 368 72 382 81 359 115 364 148 360 171 385 201 364 230 382
+               251 368 275 389 308 371 335 400 363 380 388 405 420 397 451 425
+               L466 453H0Z" fill="#8aa968" opacity=".56"/>
+      <path d="M0 422Q54 387 101 408 151 386 201 414 243 399 283 420 331 407 375 430 409 416 450 442V464H0Z"
+            fill="#6f9153" opacity=".37"/>
+      <path d="M10 414Q48 394 76 397M114 400Q151 385 179 402M225 411Q264 398 286 418M326 420Q353 408 381 425"
+            fill="none" stroke="#f3ead6" stroke-width="1.3" stroke-linecap="round" opacity=".43"/>
+    </g>
+
+    <g id="rs-day-hedge-wall">
+      <path d="M0 426Q35 414 77 415 103 407 135 412L193 421 223 417 278 429 328 451 344 489 343 533
+               Q326 557 306 571L0 586Z" fill="#4f7043"/>
+      <path d="M0 411Q54 402 99 402 137 390 174 406L222 411 278 423 321 442 338 464
+               337 514Q328 538 309 553L0 553Z" fill="url(#rs-day-hedge)"/>
+      <path d="M0 418Q52 409 98 409 143 398 175 413L226 416 277 430 311 445 328 469
+               328 513 303 545H0Z" fill="url(#rs-day-leaf-grain)" opacity=".73"/>
+      <path d="M0 416Q58 406 102 408 141 399 175 411L222 416 278 429 320 447 332 466"
+            fill="none" stroke="#c3d09b" stroke-width="1.3" opacity=".75"/>
+      <path d="M0 458Q66 442 123 448T229 452L282 464 321 488M0 508Q69 492 132 499T238 504L290 516"
+            fill="none" stroke="#4f7043" stroke-width="1.2" opacity=".55"/>
+      <path d="M0 542Q100 527 200 533 248 534 307 548" fill="none" stroke="#8aa968" stroke-width="1.35" opacity=".71"/>
+    </g>
+
+    <path id="rs-day-cone-crown" d="M0-154C6-147 11-131 15-111 21-84 31-54 42-21
+      45-12 42-6 34-2 22 6-23 6-35-2-43-7-45-12-41-24-30-57-22-82-16-110-11-133-6-149 0-154Z"/>
+
+    <g id="rs-day-cone">
+      <ellipse cy="32" rx="53" ry="12" fill="#4f7043" opacity=".16"/>
+      <path d="M-5-7H5L6 29H-6Z" fill="#8c795f" stroke="#756647" stroke-width=".9"/>
+      <path d="M0 0V23" fill="none" stroke="#c4ad84" stroke-width="1" opacity=".72"/>
+      <use href="#rs-day-cone-crown" xlink:href="#rs-day-cone-crown" fill="url(#rs-day-topiary)" stroke="#4f7043" stroke-width="1.1"/>
+      <use href="#rs-day-cone-crown" xlink:href="#rs-day-cone-crown" fill="url(#rs-day-leaf-grain)" opacity=".88"/>
+      <path d="M3-146Q10-113 14-87 22-50 31-25 36-13 31-8M-24-19Q-8-11 13-14"
+            fill="none" stroke="#b9c990" stroke-width="1.24" stroke-linecap="round" opacity=".58"/>
+      <path d="M-23-43Q-4-37 14-40M-17-70Q-5-66 8-69M-9-103Q-2-100 6-102"
+            fill="none" stroke="#4f7043" stroke-width="1.05" opacity=".39" stroke-linecap="round"/>
+    </g>
+
+    <path id="rs-day-orb-crown" d="M0-86C28-86 43-68 43-46 45-23 25-7 0-7
+      -26-7-44-23-44-46-44-68-27-85 0-86Z"/>
+
+    <g id="rs-day-orb">
+      <ellipse cy="20" rx="43" ry="9" fill="#4f7043" opacity=".14"/>
+      <path d="M-5-16H5L6 19H-6Z" fill="#8c795f" stroke="#756647" stroke-width=".9"/>
+      <use href="#rs-day-orb-crown" xlink:href="#rs-day-orb-crown" fill="url(#rs-day-yew)" stroke="#4f7043" stroke-width="1.1"/>
+      <use href="#rs-day-orb-crown" xlink:href="#rs-day-orb-crown" fill="url(#rs-day-leaf-grain)" opacity=".85"/>
+      <path d="M6-77Q27-74 34-55M-30-44Q-22-55-12-55M-22-34Q-7-39 9-36M11-23Q28-25 35-39"
+            fill="none" stroke="#b9c990" stroke-width="1.05" opacity=".55" stroke-linecap="round"/>
+    </g>
+
+    <g id="rs-day-baluster">
+      <path d="M-9 0H9L7 5Q2 10 4 15 10 20 8 25 7 30 3 33L5 39H-5L-3 33
+               Q-7 30-8 25-10 20-4 15-2 10-7 5Z"
+            fill="url(#rs-day-stone)" stroke="#b5a58d" stroke-width=".85"/>
+      <path d="M-3 6Q0 13-4 18-6 22-3 27" fill="none" stroke="#f6f0e2" stroke-width=".8" opacity=".85"/>
+      <path d="M-9 38H9V42H-9Z" fill="#e8dcc0" stroke="#b5a58d" stroke-width=".7"/>
+    </g>
+
+    <g id="rs-day-side-balustrade">
+      <path d="M0 540H360L370 549H0Z" fill="url(#rs-day-stone)" stroke="#b5a58d" stroke-width="1.2"/>
+      <path d="M0 544H362" stroke="#f6f0e2" stroke-width="1.15"/>
+      <use href="#rs-day-baluster" xlink:href="#rs-day-baluster" transform="translate(24 548)"/>
+      <use href="#rs-day-baluster" xlink:href="#rs-day-baluster" transform="translate(65 548)"/>
+      <use href="#rs-day-baluster" xlink:href="#rs-day-baluster" transform="translate(106 548)"/>
+      <use href="#rs-day-baluster" xlink:href="#rs-day-baluster" transform="translate(147 548)"/>
+      <use href="#rs-day-baluster" xlink:href="#rs-day-baluster" transform="translate(188 548)"/>
+      <use href="#rs-day-baluster" xlink:href="#rs-day-baluster" transform="translate(229 548)"/>
+      <use href="#rs-day-baluster" xlink:href="#rs-day-baluster" transform="translate(270 548)"/>
+      <use href="#rs-day-baluster" xlink:href="#rs-day-baluster" transform="translate(311 548)"/>
+      <use href="#rs-day-baluster" xlink:href="#rs-day-baluster" transform="translate(352 548)"/>
+      <path d="M0 590H375L378 598H0Z" fill="url(#rs-day-stone)" stroke="#b5a58d" stroke-width="1"/>
+      <path d="M0 592H373" fill="none" stroke="#f6f0e2" stroke-width="1.1"/>
+    </g>
+
+    <g id="rs-day-pedestal">
+      <path d="M-26-51H26V-9H-26Z" fill="url(#rs-day-stone)" stroke="#b5a58d" stroke-width="1"/>
+      <path d="M-34-56H34L29-49H-29ZM-30-10H30L35-3H-35ZM-37-3H37V4H-37Z"
+            fill="url(#rs-day-stone)" stroke="#b5a58d" stroke-width="1"/>
+      <path d="M-19-44H19V-16H-19Z" fill="none" stroke="#b5a58d" stroke-width=".75" opacity=".79"/>
+      <path d="M-15-40H15V-20H-15Z" fill="none" stroke="#f6f0e2" stroke-width=".8"/>
+      <path d="M0-36Q4-33 9-30 4-28 0-24-4-28-9-30-4-33 0-36Z" fill="#d9b24a" stroke="#b8922a" stroke-width=".65"/>
+      <path d="M-32-54H32M-33 0H33" fill="none" stroke="#f6f0e2" stroke-width="1.05"/>
+    </g>
+
+    <g id="rs-day-urn">
+      <path d="M-26-105Q-52-120-52-99-52-85-30-86M26-105Q52-120 52-99 52-85 30-86"
+            fill="none" stroke="#8c692d" stroke-width="5.1" stroke-linecap="round"/>
+      <path d="M-26-105Q-51-118-50-99-50-87-30-87M26-105Q51-118 50-99 50-87 30-87"
+            fill="none" stroke="#d9b24a" stroke-width="2.7" stroke-linecap="round"/>
+      <path d="M-13-123Q-7-129 0-133 7-129 13-123L21-117H-21Z" fill="url(#rs-day-gilt)" stroke="#b8922a" stroke-width="1"/>
+      <path d="M-32-117H32L28-109 30-103Q35-85 19-77 12-73 7-68L10-62 17-60H-17L-10-62-7-68
+               Q-12-73-19-77-35-85-30-103L-28-109Z"
+            fill="url(#rs-day-gilt)" stroke="#9f7626" stroke-width="1.15"/>
+      <path d="M-32-114H32M-26-107H26M-22-80Q0-72 22-80M-16-61H16"
+            fill="none" stroke="#f6e4b0" stroke-width="1.08" opacity=".86"/>
+      <path d="M-24-99Q-18-99-16-93-13-86-6-88M24-99Q18-99 16-93 13-86 6-88
+               M-15-100Q-11-94-6-96L0-102 6-96Q11-94 15-100M0-95Q4-92 0-87-4-92 0-95Z"
+            fill="none" stroke="#8c692d" stroke-width="1" stroke-linecap="round"/>
+      <path d="M-12-116Q-8-120 0-121 8-120 12-116M-8-84Q0-80 8-84"
+            fill="none" stroke="#fff6dc" stroke-width=".7" stroke-linecap="round" opacity=".72"/>
+      <ellipse cy="-133" rx="4.1" ry="3.15" fill="#f0d27a" stroke="#b8922a" stroke-width=".65"/>
+      <path d="M-20-60H20V-55H-20Z" fill="url(#rs-day-stone)" stroke="#b5a58d" stroke-width=".85"/>
+      <use href="#rs-day-pedestal" xlink:href="#rs-day-pedestal"/>
+    </g>
+
+    <g id="rs-day-statue">
+      <path d="M-21-60H22V-54H-21Z" fill="url(#rs-day-stone)" stroke="#b5a58d" stroke-width=".85"/>
+      <use href="#rs-day-pedestal" xlink:href="#rs-day-pedestal"/>
+      <path d="M-5-117Q-14-122-13-134-13-144-5-148 6-152 11-143L13-136 10-133
+               Q10-126 5-123L6-116 18-113Q23-111 24-104L25-88 17-85 14-101 11-89
+               15-72 23-62H-21Q-18-68-16-75L-13-95-16-101-22-90Q-26-87-30-90
+               L-40-99-39-104-28-97-22-111Q-18-117-10-117Z"
+            fill="url(#rs-day-stone)" stroke="#b5a58d" stroke-width="1.05" stroke-linejoin="round"/>
+      <path d="M-13-134Q-10-145 0-143 7-145 11-138M-11-138Q-6-150 3-148
+               M1-136 7-135 3-133M1-128Q5-126 8-128M-5-123Q-3-119-2-118"
+            fill="none" stroke="#a0917d" stroke-width=".8" stroke-linecap="round"/>
+      <path d="M-14-112Q-6-101 14-105M-11-102Q-6-92 12-95M-10-96Q-9-83-14-68
+               M-4-94Q-4-78-9-66M2-94Q4-80 2-67M8-94Q10-77 16-65
+               M-24-94-31-96-37-101M19-108Q23-102 22-93"
+            fill="none" stroke="#b5a58d" stroke-width="1" stroke-linecap="round"/>
+      <path d="M-8-111Q1-105 12-108M-7-86Q-8-76-11-70M4-85Q8-74 9-68"
+            fill="none" stroke="#f6f0e2" stroke-width="1.1" stroke-linecap="round" opacity=".9"/>
+      <path d="M-35-98Q-42-110-39-121M-41-110Q-50-112-49-118-43-118-41-110Z
+               M-40-115Q-38-123-33-123-32-118-40-115Z"
+            fill="#d9b24a" stroke="#b8922a" stroke-width=".78" stroke-linejoin="round"/>
+    </g>
+
+    <g id="rs-day-fountain">
+      <ellipse cy="20" rx="132" ry="35" fill="#6c745c" opacity=".13"/>
+      <path d="M-111 0C-111 20-60 39 0 39S111 20 111 0V12C111 33 61 48 0 48S-111 33-111 12Z"
+            fill="url(#rs-day-stone)" stroke="#b5a58d" stroke-width="1.1"/>
+      <ellipse rx="112" ry="37" fill="url(#rs-day-stone)" stroke="#b8922a" stroke-width="2"/>
+      <ellipse rx="101" ry="29" fill="url(#rs-day-water)" stroke="#d9b24a" stroke-width="1.65"/>
+      <path d="M-111 5C-108 26-54 39 0 39S108 26 111 5M-97 13Q-78 32 0 34 78 32 97 13"
+            fill="none" stroke="#f6f0e2" stroke-width="1.2" opacity=".81"/>
+      <path d="M-85 23Q-76 26-68 28M-45 34l12 2M45 34l-12 2M85 23q-9 3-17 5"
+            fill="none" stroke="#b5a58d" stroke-width=".85"/>
+      <path d="M-6-6-4-43H4L6-6Z" fill="url(#rs-day-stone)" stroke="#b5a58d" stroke-width=".85"/>
+      <ellipse cy="-7" rx="19" ry="5.5" fill="url(#rs-day-stone)" stroke="#b5a58d" stroke-width=".85"/>
+      <path d="M-28-47Q-26-35 0-33 26-35 28-47Z" fill="url(#rs-day-stone)" stroke="#b8922a" stroke-width="1.05"/>
+      <ellipse cy="-47" rx="28" ry="6.5" fill="url(#rs-day-water)" stroke="#d9b24a" stroke-width="1.35"/>
+      <path d="M-2-49Q-8-70 0-91 8-70 2-49" fill="none" stroke="#cfe0ec" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M0-50Q0-62 0-90M-4-49Q-29-89-53-8M4-49Q29-89 53-8
+               M-9-44Q-51-73-74-1M9-44Q51-73 74-1"
+            fill="none" stroke="url(#rs-day-water-jet)" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M-2-50Q-13-74-24-69M2-50Q13-74 24-69M-9-45Q-27-59-38-50M9-45Q27-59 38-50"
+            fill="none" stroke="#f6f0e2" stroke-width=".85" stroke-linecap="round" opacity=".78"/>
+      <g fill="#f6f0e2" opacity=".63" class="rs-day-motion rs-day-fountain-drops">
+        <circle cy="-94" r="1.25"/>
+        <circle cx="-26" cy="-70" r="1.12"/><circle cx="26" cy="-70" r="1.12"/>
+        <circle cx="-53" cy="-15" r="1.05"/><circle cx="53" cy="-15" r="1.05"/>
+        <circle cx="-65" cy="-11" r=".9"/><circle cx="65" cy="-11" r=".9"/>
+      </g>
+      <g class="rs-day-motion rs-day-water-glint" opacity=".62" fill="none" stroke="#f6f0e2" stroke-linecap="round">
+        <path d="M-85-1Q-75 4-62 3M85-1Q75 4 62 3M-70 11Q-53 16-34 15M70 11Q53 16 34 15
+                 M-25 21Q-12 23 0 22 12 23 25 21" stroke-width="1.1"/>
+        <path d="M-56-7Q-51-9-45-7M56-7Q51-9 45-7M-80 5H-74M80 5H74" stroke-width=".83"/>
+      </g>
+      <g class="rs-day-motion rs-day-water-glint-soft" opacity=".53" stroke="#f6f0e2" stroke-width=".8">
+        <path d="M-32 7h10m44 0h10M-54 20h7m101 0h-7M-13-2h6m20 0h-6" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <path id="rs-day-broderie-curve" d="M-11 6C-28-36-68-54-115-46-149-40-172-20-159 1
+      -146 20-112 16-107-3-103-17-123-22-129-11-133-4-126 0-121-4
+      M-34-16C-48-8-61 11-63 25-65 40-50 48-37 43-26 39-28 28-35 27
+      -40 25-44 30-42 34
+      M-79-40C-84-23-73-16-59-19-50-21-41-28-46-36
+      M-144 18Q-138 39-116 42-91 45-81 28-75 18-87 15-96 14-98 23
+      M-169 8Q-176 24-169 34-164 42-154 39
+      M-7 14Q-16 15-20 22-22 28-18 34"/>
+
+    <g id="rs-day-broderie-scroll">
+      <use href="#rs-day-broderie-curve" xlink:href="#rs-day-broderie-curve" fill="none" stroke="#4f7043" stroke-width="8.5" stroke-linecap="round"/>
+      <use href="#rs-day-broderie-curve" xlink:href="#rs-day-broderie-curve" fill="none" stroke="#6f9153" stroke-width="5.3" stroke-linecap="round"/>
+      <use href="#rs-day-broderie-curve" xlink:href="#rs-day-broderie-curve" transform="translate(-.65 -.95)" fill="none"
+           stroke="#a9bb7c" stroke-width="1.05" stroke-linecap="round" stroke-dasharray="1 2.5" opacity=".87"/>
+    </g>
+
+    <g id="rs-day-flower">
+      <path d="M0 6V0M0 4Q-3 4-5 1-2 0 0 3M0 5Q3 4 5 2 2 0 0 3" fill="none" stroke="#4f7043" stroke-width=".85"/>
+      <path d="M0-4Q3-6 4-3 7-1 4 1 3 4 0 2-3 4-4 1-7-1-4-3-3-6 0-4Z"
+            fill="currentColor" stroke="#7e2838" stroke-width=".45" stroke-opacity=".44"/>
+      <circle cy="-1.1" r="1.35" fill="#f0d27a"/>
+    </g>
+
+    <g id="rs-day-flower-knot">
+      <path d="M-27 0Q-13-12 0-13 13-12 27 0 14 12 0 13-13 12-27 0Z"
+            fill="#e8dcc0" stroke="#b8922a" stroke-width="1.15"/>
+      <path d="M-22 0Q-11-9 0-9 11-9 22 0 11 9 0 10-11 9-22 0Z"
+            fill="#6f9153" stroke="#4f7043" stroke-width=".85"/>
+      <use href="#rs-day-flower" xlink:href="#rs-day-flower" transform="translate(-13 0) scale(.77)" color="#7e2838"/>
+      <use href="#rs-day-flower" xlink:href="#rs-day-flower" transform="translate(-7 -3) scale(.62)" color="#c23a4e"/>
+      <use href="#rs-day-flower" xlink:href="#rs-day-flower" transform="translate(0 1) scale(.8)" color="#d9b24a"/>
+      <use href="#rs-day-flower" xlink:href="#rs-day-flower" transform="translate(7 -3) scale(.62)" color="#c23a4e"/>
+      <use href="#rs-day-flower" xlink:href="#rs-day-flower" transform="translate(13 0) scale(.77)" color="#7e2838"/>
+    </g>
+
+    <g id="rs-day-parterre">
+      <path d="M37 746Q21 750 16 772L5 855Q4 877 31 885H433Q457 878 452 855L439 773Q435 751 416 746Z"
+            fill="#b5a58d" opacity=".36"/>
+      <path d="M41 741Q26 745 21 768L11 850Q10 873 35 880H427Q451 873 447 850L435 769Q431 746 413 741Z"
+            fill="url(#rs-day-gravel)" stroke="#b8922a" stroke-width="1.5"/>
+      <path d="M41 741Q26 745 21 768L11 850Q10 873 35 880H427Q451 873 447 850L435 769Q431 746 413 741Z"
+            fill="url(#rs-day-gravel-grain)" opacity=".53"/>
+      <path d="M47 749Q34 751 29 772L20 850Q19 864 40 871H421Q439 865 438 850L427 773Q423 752 407 749Z"
+            fill="none" stroke="#4f7043" stroke-width="5.2"/>
+      <path d="M47 749Q34 751 29 772L20 850Q19 864 40 871H421Q439 865 438 850L427 773Q423 752 407 749Z"
+            fill="none" stroke="#8aa968" stroke-width="2.2"/>
+      <path d="M54 755H401M44 864H413M36 783 29 844M422 783 430 844"
+            fill="none" stroke="#d9b24a" stroke-width=".8" opacity=".83" stroke-linecap="round"/>
+      <use href="#rs-day-broderie-scroll" xlink:href="#rs-day-broderie-scroll" transform="translate(229 810)"/>
+      <use href="#rs-day-broderie-scroll" xlink:href="#rs-day-broderie-scroll" transform="translate(229 810) scale(-1 1)"/>
+      <path d="M229 760C212 769 206 779 216 787L229 795 242 787C252 779 246 769 229 760Z"
+            fill="#8aa968" stroke="#4f7043" stroke-width="1.7"/>
+      <path d="M229 764Q219 771 218 780L229 789 240 780Q239 772 229 764Z"
+            fill="none" stroke="#d9b24a" stroke-width=".9"/>
+      <use href="#rs-day-flower" xlink:href="#rs-day-flower" transform="translate(229 780) scale(.9)" color="#7e2838"/>
+      <use href="#rs-day-flower-knot" xlink:href="#rs-day-flower-knot" transform="translate(229 843) scale(.92)"/>
+      <use href="#rs-day-flower-knot" xlink:href="#rs-day-flower-knot" transform="translate(69 850) rotate(11) scale(.63)"/>
+      <use href="#rs-day-flower-knot" xlink:href="#rs-day-flower-knot" transform="translate(389 850) rotate(-11) scale(.63)"/>
+    </g>
+
+    <g id="rs-day-garden-side">
+      <path d="M0 565Q130 558 234 583L407 633 467 745 489 900H0Z" fill="#8aa968" opacity=".53"/>
+      <path d="M0 596Q145 584 249 604 365 625 421 680L490 900H457Q443 797 405 727
+               347 646 241 628 130 611 0 631Z" fill="url(#rs-day-gravel)" stroke="#b5a58d" stroke-width=".7" stroke-opacity=".42"/>
+      <path d="M0 623Q124 601 238 620 347 641 413 719M433 760Q450 806 462 885"
+            fill="none" stroke="#f6f0e2" stroke-width="1.45" opacity=".78"/>
+      <path d="M0 656Q131 621 265 640 328 650 382 689L391 742H0Z" fill="#9eb57c" opacity=".61"/>
+      <path d="M0 701Q107 666 183 672T320 674L385 700" fill="none" stroke="#6f9153" stroke-width="1.05" opacity=".34"/>
+      <use href="#rs-day-hedge-wall" xlink:href="#rs-day-hedge-wall"/>
+      <use href="#rs-day-cone" xlink:href="#rs-day-cone" transform="translate(49 481) scale(1.28)"/>
+      <use href="#rs-day-cone" xlink:href="#rs-day-cone" transform="translate(192 471) scale(.99)"/>
+      <use href="#rs-day-cone" xlink:href="#rs-day-cone" transform="translate(306 489) scale(.76)"/>
+      <use href="#rs-day-orb" xlink:href="#rs-day-orb" transform="translate(120 530) scale(.95)"/>
+      <use href="#rs-day-orb" xlink:href="#rs-day-orb" transform="translate(253 527) scale(.83)"/>
+      <use href="#rs-day-orb" xlink:href="#rs-day-orb" transform="translate(353 548) scale(.71)"/>
+      <use href="#rs-day-side-balustrade" xlink:href="#rs-day-side-balustrade"/>
+      <ellipse cx="237" cy="696" rx="155" ry="52" fill="url(#rs-day-gravel)" stroke="#b5a58d" stroke-width="1.1" stroke-opacity=".65"/>
+      <ellipse cx="237" cy="696" rx="151" ry="48" fill="url(#rs-day-gravel-grain)" opacity=".55"/>
+      <ellipse cx="237" cy="696" rx="141" ry="44" fill="none" stroke="#b8922a" stroke-opacity=".5" stroke-width=".85"/>
+      <use href="#rs-day-statue" xlink:href="#rs-day-statue" transform="translate(71 655) scale(1.03)"/>
+      <use href="#rs-day-urn" xlink:href="#rs-day-urn" transform="translate(385 662) scale(.93)"/>
+      <use href="#rs-day-fountain" xlink:href="#rs-day-fountain" transform="translate(237 687)"/>
+      <use href="#rs-day-parterre" xlink:href="#rs-day-parterre"/>
+    </g>
+  </defs>
+
+  <g id="rs-day-morning-sky">
+    <rect width="1600" height="475" fill="url(#rs-day-sky)"/>
+    <ellipse cx="800" cy="349" rx="590" ry="193" fill="url(#rs-day-sky-veil)"/>
+    <g id="rs-day-sun" transform="translate(800 194)">
+      <ellipse rx="255" ry="155" fill="url(#rs-day-solar-halo)" opacity=".88" class="rs-day-motion rs-day-sun-halo"/>
+      <circle r="84" fill="url(#rs-day-solar-halo)" opacity=".53"/>
+      <use href="#rs-day-sun-rays-quarter" xlink:href="#rs-day-sun-rays-quarter"/>
+      <use href="#rs-day-sun-rays-quarter" xlink:href="#rs-day-sun-rays-quarter" transform="rotate(90)"/>
+      <use href="#rs-day-sun-rays-quarter" xlink:href="#rs-day-sun-rays-quarter" transform="rotate(180)"/>
+      <use href="#rs-day-sun-rays-quarter" xlink:href="#rs-day-sun-rays-quarter" transform="rotate(270)"/>
+      <circle r="39" fill="url(#rs-day-solar-disc)" stroke="#f6e4b0" stroke-width="1.1"/>
+      <circle r="43" fill="none" stroke="#f6e4b0" stroke-width=".8" opacity=".47"/>
+    </g>
+    <g id="rs-day-clouds">
+      <g class="rs-day-motion rs-day-cloud-drift">
+        <use href="#rs-day-cloud-bank" xlink:href="#rs-day-cloud-bank"/>
+      </g>
+      <g transform="translate(1600 0) scale(-1 1)">
+        <g class="rs-day-motion rs-day-cloud-drift">
+          <use href="#rs-day-cloud-bank" xlink:href="#rs-day-cloud-bank"/>
+        </g>
+      </g>
+      <g class="rs-day-motion rs-day-cloud-drift-slow">
+        <use href="#rs-day-cloud-low" xlink:href="#rs-day-cloud-low"/>
+      </g>
+      <g transform="translate(1600 0) scale(-1 1)">
+        <g class="rs-day-motion rs-day-cloud-drift-slow">
+          <use href="#rs-day-cloud-low" xlink:href="#rs-day-cloud-low"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <g id="rs-day-distant-landscape">
+    <path d="M0 438Q140 422 257 432 407 442 564 434T800 438Q883 432 1036 434
+             1193 442 1343 432 1460 422 1600 438V477H0Z" fill="#a5b18b" opacity=".52"/>
+    <use href="#rs-day-far-grove" xlink:href="#rs-day-far-grove"/>
+    <use href="#rs-day-far-grove" xlink:href="#rs-day-far-grove" transform="translate(1600 0) scale(-1 1)"/>
+  </g>
+
+  <g id="rs-day-palace" opacity=".66">
+    <use href="#rs-day-palace-wing" xlink:href="#rs-day-palace-wing"/>
+    <use href="#rs-day-palace-wing" xlink:href="#rs-day-palace-wing" transform="translate(1600 0) scale(-1 1)"/>
+    <path d="M720 384 738 361H862L880 384Z" fill="#a3aebb" stroke="#b5a58d" stroke-width="1"/>
+    <path d="M738 361H862M733 368H867" fill="none" stroke="#e8dcc0" stroke-width="1"/>
+    <path d="M726 385H874V441H726Z" fill="#f6f0e2" stroke="#b5a58d" stroke-width="1"/>
+    <path d="M744 383 800 357 856 383Z" fill="#e8dcc0" stroke="#b5a58d" stroke-width="1.2"/>
+    <path d="M751 382 800 361 849 382Z" fill="none" stroke="#b8922a" stroke-width=".85" opacity=".69"/>
+    <circle cx="800" cy="374" r="5.2" fill="#d9b24a" stroke="#f6f0e2" stroke-width=".85"/>
+    <path d="M798 353V339H802V353ZM801 340 818 343 801 347Z" fill="#24407f" opacity=".54"/>
+    <path d="M734 388H866M731 437H869" fill="none" stroke="#b8922a" stroke-width="1" opacity=".64"/>
+    <path d="M738 390V435M756 390V435M776 390V435M824 390V435M844 390V435M862 390V435"
+          fill="none" stroke="#b5a58d" stroke-width="2.2" opacity=".72"/>
+    <path d="M739 390V435M757 390V435M777 390V435M823 390V435M843 390V435M861 390V435"
+          fill="none" stroke="#f6f0e2" stroke-width=".7"/>
+    <use href="#rs-day-palace-window" xlink:href="#rs-day-palace-window" transform="translate(748 404)"/>
+    <use href="#rs-day-palace-window" xlink:href="#rs-day-palace-window" transform="translate(768 404)"/>
+    <use href="#rs-day-palace-window" xlink:href="#rs-day-palace-window" transform="translate(832 404)"/>
+    <use href="#rs-day-palace-window" xlink:href="#rs-day-palace-window" transform="translate(852 404)"/>
+    <path d="M786 439V408a14 14 0 0 1 28 0v31Z" fill="#a6b5c2" stroke="#b8922a" stroke-width="1.2" stroke-opacity=".55"/>
+    <path d="M800 399V438M788 417H812M784 436H816" fill="none" stroke="#e8dcc0" stroke-width="1"/>
+    <path d="M719 445H881M714 450H886M709 454H891" fill="none" stroke="#b5a58d" stroke-width="1.1" opacity=".63"/>
+  </g>
+
+  <g id="rs-day-horizon">
+    <rect y="391" width="1600" height="77" fill="url(#rs-day-horizon-mist)"/>
+    <path d="M0 462Q217 445 444 454 646 449 800 453 954 449 1156 454 1383 445 1600 462V900H0Z" fill="url(#rs-day-lawn)"/>
+    <path d="M0 462Q217 445 444 454 646 449 800 453 954 449 1156 454 1383 445 1600 462V900H0Z" fill="url(#rs-day-lawn-edges)"/>
+    <path d="M695 446H905L956 900H644Z" fill="url(#rs-day-gravel)" opacity=".83"/>
+    <path d="M695 452 652 900M905 452 948 900" fill="none" stroke="#f6f0e2" stroke-width="1.15" opacity=".7"/>
+    <path d="M695 457 642 900M905 457 958 900" fill="none" stroke="#8aa968" stroke-width="1" opacity=".19"/>
+    <ellipse cx="800" cy="484" rx="277" ry="46" fill="url(#rs-day-sky-veil)" opacity=".37"/>
+  </g>
+
+  <g id="rs-day-mirrored-gardens">
+    <use href="#rs-day-garden-side" xlink:href="#rs-day-garden-side"/>
+    <use href="#rs-day-garden-side" xlink:href="#rs-day-garden-side" transform="translate(1600 0) scale(-1 1)"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowMjNlYWE4ZS0zNmNlLTQ3NzktODJmZi1hM2Y0NGJlNGY2YjYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEAKPeBjUi4qg70mFZ0np8UAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmY2IwYTAzMi00YzMwLTQ1YzQtODRjMC0yYjY0ZTcyMTViNGVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo63U+B6kUo6TmfaBVeZk32gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggAbJYP9swqrvtpEB0+YQoga7QCyqSg02fJTfRd0h9XlikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMDShieYTsJ3LFY4CUPm55YAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPlvKG/GKuenXpHQs0nAh+3gLWgLNTy3B2apSD9tXFBIZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GYX5Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjAyM2VhYThlLTM2Y2UtNDc3OS04MmZmLWEzZjQ0YmU0ZjZiNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQ1MzBiNDI5LTFmMTAtNGEzNS04NDA5LTYwMGNlYTIwODVmMHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCABslg/2zCqu+2kQHT5hCiBrtALKpKDTZ8lN9F3SH1eWKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggHZekA7ni5+7IXp+LlwZJ7cyLmebxZjALiJCin35vadyiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggyvIkVfUm0YQ8tdGYeMacprrcOIrmnxp7UyMp/tctBJB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQG2L3QZwj64XlFo6Fwc6bOdL0EgMcfzBi8Db02/qEEpMiMs3K/mdvz9Y849Zkowim9MC9e31qZlJUHpqAUbyoxY=</c2pa:manifest></metadata></svg>

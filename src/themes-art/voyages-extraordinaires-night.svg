@@ -1,0 +1,560 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="voyages-art" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="voyages-title voyages-desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="voyages-title">Voyages extraordinaires — Le hublot des abysses</title>
+  <desc id="voyages-desc">Un hublot victorien de laiton riveté, bordé de rouge et d’or, encadre une eau bleue profonde. Des tentacules gravés s’enroulent à gauche. À droite, une méduse lumineuse flotte au-dessus d’un banc de poissons et d’un sous-marin lointain.</desc>
+  <style>
+    .voyages-bubbles-left { animation: voyages-rise 218s linear -26s infinite; }
+    .voyages-bubbles-right { animation: voyages-rise 272s linear -91s infinite; }
+    .voyages-jelly-sway {
+      transform-box: view-box;
+      transform-origin: 0px -24px;
+      animation: voyages-sway 32s ease-in-out infinite;
+    }
+    .voyages-jelly-light { animation: voyages-breathe 23s ease-in-out infinite alternate; }
+    .voyages-glimmer { animation: voyages-breathe 20s ease-in-out -9s infinite alternate; }
+    .voyages-glimmer-late { animation: voyages-breathe 31s ease-in-out -17s infinite alternate; }
+    @keyframes voyages-rise {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(5px, -225px); }
+      50% { transform: translate(0, -450px); }
+      75% { transform: translate(-5px, -675px); }
+      100% { transform: translate(0, -900px); }
+    }
+    @keyframes voyages-sway {
+      0%, 100% { transform: rotate(-1.15deg); }
+      50% { transform: rotate(1.15deg) translateY(-3px); }
+    }
+    @keyframes voyages-breathe {
+      0%, 16% { opacity: .57; }
+      61% { opacity: .83; }
+      100% { opacity: .69; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <defs>
+    <linearGradient id="voyages-water" x1=".15" y1="0" x2=".71" y2="1">
+      <stop stop-color="#102d3d"/>
+      <stop offset=".29" stop-color="#0a1e2c"/>
+      <stop offset=".64" stop-color="#071722"/>
+      <stop offset="1" stop-color="#040c14"/>
+    </linearGradient>
+    <radialGradient id="voyages-distant-light" cx=".51" cy=".4" r=".61">
+      <stop stop-color="#588391" stop-opacity=".19"/>
+      <stop offset=".49" stop-color="#2e6e66" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#2e6e66" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="voyages-vignette" cx=".5" cy=".43" r=".66">
+      <stop offset=".51" stop-color="#040c14" stop-opacity="0"/>
+      <stop offset="1" stop-color="#030910" stop-opacity=".64"/>
+    </radialGradient>
+    <radialGradient id="voyages-silt">
+      <stop stop-color="#2e6e66" stop-opacity=".27"/>
+      <stop offset=".53" stop-color="#35616c" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#35616c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="voyages-seabed" x1="0" y1="0" x2=".21" y2="1">
+      <stop stop-color="#18353e"/>
+      <stop offset=".54" stop-color="#10242e"/>
+      <stop offset="1" stop-color="#07131c"/>
+    </linearGradient>
+    <linearGradient id="voyages-rock" x1=".14" y1="0" x2=".84" y2="1">
+      <stop stop-color="#31555a"/>
+      <stop offset=".27" stop-color="#233f46"/>
+      <stop offset=".67" stop-color="#112730"/>
+      <stop offset="1" stop-color="#091822"/>
+    </linearGradient>
+    <linearGradient id="voyages-coral" x1="0" y1="1" x2=".59" y2="0">
+      <stop stop-color="#132d31"/>
+      <stop offset=".57" stop-color="#2e6e66"/>
+      <stop offset="1" stop-color="#6f8c77"/>
+    </linearGradient>
+    <linearGradient id="voyages-arm" x1=".88" y1="0" x2=".2" y2="1">
+      <stop stop-color="#417874"/>
+      <stop offset=".32" stop-color="#2b575a"/>
+      <stop offset=".67" stop-color="#172e39"/>
+      <stop offset="1" stop-color="#091822"/>
+    </linearGradient>
+    <linearGradient id="voyages-arm-underside" x1="0" y1="1" x2=".86" y2="0">
+      <stop stop-color="#192e36"/>
+      <stop offset=".56" stop-color="#4a6260"/>
+      <stop offset="1" stop-color="#789084"/>
+    </linearGradient>
+    <radialGradient id="voyages-jelly-halo">
+      <stop stop-color="#a5e0cf" stop-opacity=".28"/>
+      <stop offset=".35" stop-color="#70c5b4" stop-opacity=".23"/>
+      <stop offset=".68" stop-color="#2e6e66" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#2e6e66" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="voyages-jelly-glass" x1=".15" y1="0" x2=".66" y2="1">
+      <stop stop-color="#c1e3cb" stop-opacity=".71"/>
+      <stop offset=".24" stop-color="#80c9b9" stop-opacity=".43"/>
+      <stop offset=".64" stop-color="#2e6e66" stop-opacity=".37"/>
+      <stop offset="1" stop-color="#9ad6c3" stop-opacity=".59"/>
+    </linearGradient>
+    <linearGradient id="voyages-jelly-threads" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="175">
+      <stop stop-color="#c1e3cb" stop-opacity=".82"/>
+      <stop offset=".35" stop-color="#80c9b9" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#2e6e66" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="voyages-hull" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#648684"/>
+      <stop offset=".23" stop-color="#3b5d61"/>
+      <stop offset=".47" stop-color="#24434d"/>
+      <stop offset=".81" stop-color="#142e3a"/>
+      <stop offset="1" stop-color="#0b202c"/>
+    </linearGradient>
+    <radialGradient id="voyages-lantern-halo">
+      <stop stop-color="#e2bd6a" stop-opacity=".75"/>
+      <stop offset=".37" stop-color="#c9972f" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#c9972f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="voyages-plankton-halo">
+      <stop stop-color="#b6ebd3" stop-opacity=".77"/>
+      <stop offset=".25" stop-color="#79c7ad" stop-opacity=".38"/>
+      <stop offset=".58" stop-color="#2e6e66" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#2e6e66" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="voyages-glass-edge" x1=".16" y1="0" x2=".84" y2="1">
+      <stop stop-color="#8bacaa" stop-opacity=".39"/>
+      <stop offset=".29" stop-color="#2e6e66" stop-opacity=".12"/>
+      <stop offset=".57" stop-color="#182e3c" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#86a1a0" stop-opacity=".26"/>
+    </linearGradient>
+
+    <linearGradient id="voyages-binding" x1="0" y1="0" x2=".81" y2="1">
+      <stop stop-color="#4f1219"/>
+      <stop offset=".19" stop-color="#9e1b1b"/>
+      <stop offset=".43" stop-color="#621721"/>
+      <stop offset=".73" stop-color="#45151f"/>
+      <stop offset="1" stop-color="#9e1b1b"/>
+    </linearGradient>
+    <linearGradient id="voyages-brass" x1=".09" y1="0" x2=".79" y2="1">
+      <stop stop-color="#7d532a"/>
+      <stop offset=".12" stop-color="#c9972f"/>
+      <stop offset=".22" stop-color="#e2bd6a"/>
+      <stop offset=".4" stop-color="#a87532"/>
+      <stop offset=".62" stop-color="#75502d"/>
+      <stop offset=".83" stop-color="#c9972f"/>
+      <stop offset=".94" stop-color="#e2bd6a"/>
+      <stop offset="1" stop-color="#6d4829"/>
+    </linearGradient>
+    <linearGradient id="voyages-bevel" x1="0" y1="0" x2=".4" y2="1">
+      <stop stop-color="#ead39a"/>
+      <stop offset=".22" stop-color="#e2bd6a"/>
+      <stop offset=".5" stop-color="#754e2a"/>
+      <stop offset=".78" stop-color="#9a6a32"/>
+      <stop offset="1" stop-color="#573922"/>
+    </linearGradient>
+    <radialGradient id="voyages-bolt-metal" cx=".32" cy=".25" r=".82">
+      <stop stop-color="#f1dc9e"/>
+      <stop offset=".33" stop-color="#e2bd6a"/>
+      <stop offset=".68" stop-color="#c9972f"/>
+      <stop offset="1" stop-color="#644027"/>
+    </radialGradient>
+    <pattern id="voyages-cloth-grain" width="9" height="11" patternUnits="userSpaceOnUse">
+      <path d="M1 0v11m4-11v11M0 4h9m-9 5h9" stroke="#f0aa77" stroke-width=".34" opacity=".23"/>
+      <path d="M3 0v11m4-11v11M0 1h9m-9 6h9" stroke="#2b1419" stroke-width=".48" opacity=".5"/>
+    </pattern>
+    <pattern id="voyages-brush-grain" width="63" height="32" patternUnits="userSpaceOnUse">
+      <path d="M2 5h12m9 4h7m14-3h8M9 17h6m9 8h16m7-9h9M1 29h10" stroke="#e2bd6a" stroke-width=".55" opacity=".39"/>
+      <path d="M14 5h4m12 5h8m-9 5h14m-4 10h8m6 5h6M5 24h8" stroke="#432d21" stroke-width=".5" opacity=".57"/>
+    </pattern>
+    <pattern id="voyages-engraving" width="5.4" height="5.4" patternUnits="userSpaceOnUse" patternTransform="rotate(33)">
+      <path d="M1 0v5.4" stroke="#081720" stroke-width=".72" opacity=".68"/>
+      <path d="M3 0v5.4" stroke="#71908a" stroke-width=".35" opacity=".21"/>
+    </pattern>
+
+    <path id="voyages-window" d="M202 53H1398C1488 53 1546 115 1546 205V695C1546 785 1488 847 1398 847H202C112 847 54 785 54 695V205C54 115 112 53 202 53z"/>
+    <path id="voyages-inner-rim" d="M202 44H1398C1494 44 1555 109 1555 205V695C1555 791 1494 856 1398 856H202C106 856 45 791 45 695V205C45 109 106 44 202 44z"/>
+    <path id="voyages-outer-rim" d="M202 18H1398C1510 18 1581 93 1581 205V695C1581 807 1510 882 1398 882H202C90 882 19 807 19 695V205C19 93 90 18 202 18z"/>
+    <path id="voyages-metal-band" fill-rule="evenodd" d="M202 18H1398C1510 18 1581 93 1581 205V695C1581 807 1510 882 1398 882H202C90 882 19 807 19 695V205C19 93 90 18 202 18zM202 53H1398C1488 53 1546 115 1546 205V695C1546 785 1488 847 1398 847H202C112 847 54 785 54 695V205C54 115 112 53 202 53z"/>
+    <clipPath id="voyages-viewport">
+      <use href="#voyages-window"/>
+    </clipPath>
+
+    <g id="voyages-rivet">
+      <circle cy=".7" r="6.8" fill="#38291f" opacity=".66"/>
+      <circle r="5.7" fill="url(#voyages-bolt-metal)" stroke="#704b2b" stroke-width=".9"/>
+      <path d="M-3.2-1.9A3.9 3.9 0 0 1 1.1-3.8" fill="none" stroke="#f1dc9e" stroke-width=".85" stroke-linecap="round" opacity=".89"/>
+    </g>
+    <g id="voyages-screw">
+      <circle r="8.7" fill="#69462a" stroke="#e2bd6a" stroke-width=".6"/>
+      <use href="#voyages-rivet"/>
+      <path d="m-3.3 1.6 6.6-3.2" stroke="#513a27" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="m-2.3 2 4.9-2.3" stroke="#f1dc9e" stroke-width=".45" opacity=".7"/>
+    </g>
+    <g id="voyages-rivet-run">
+      <use href="#voyages-rivet"/>
+      <use href="#voyages-rivet" x="46"/>
+      <use href="#voyages-rivet" x="92"/>
+      <use href="#voyages-rivet" x="138"/>
+      <use href="#voyages-rivet" x="184"/>
+      <use href="#voyages-rivet" x="230"/>
+      <use href="#voyages-rivet" x="276"/>
+      <use href="#voyages-rivet" x="322"/>
+      <use href="#voyages-rivet" x="368"/>
+    </g>
+    <g id="voyages-edge-fasteners">
+      <use href="#voyages-screw" x="197" y="31"/>
+      <use href="#voyages-rivet" x="161" y="35"/>
+      <use href="#voyages-rivet" x="130" y="46"/>
+      <use href="#voyages-screw" x="100" y="64"/>
+      <use href="#voyages-rivet" x="76" y="86"/>
+      <use href="#voyages-rivet" x="58" y="112"/>
+      <use href="#voyages-rivet" x="44" y="143"/>
+      <use href="#voyages-screw" x="37" y="174"/>
+      <use href="#voyages-rivet-run" transform="translate(237 31)"/>
+      <use href="#voyages-rivet" x="652" y="31"/>
+      <use href="#voyages-rivet" x="696" y="31"/>
+      <use href="#voyages-rivet-run" transform="translate(33 218) rotate(90) scale(.84 1)"/>
+      <use href="#voyages-rivet" x="33" y="565"/>
+      <use href="#voyages-rivet" x="33" y="603"/>
+      <use href="#voyages-rivet" x="33" y="641"/>
+      <use href="#voyages-rivet" x="33" y="679"/>
+    </g>
+    <g id="voyages-corner-stamp" fill="none" stroke="#e2bd6a" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 84V9h77M12 66V14h55" stroke-width=".8" opacity=".76"/>
+      <path d="M14 57c12-4 8-14 13-22 5-9 22-6 22-15 0-5-8-8-13-3-3 3-2 7 2 8m19-11c-4 12-14 8-22 13-9 5-6 22-15 22-5 0-8-8-3-13 3-3 7-2 8 2" stroke-width="1.2"/>
+      <path d="M25 50c3 1 5 4 4 8m21-33c1 3 4 5 8 4M15 28c5-3 8-8 9-12" stroke-width=".63" opacity=".89"/>
+      <path d="m19 17 3 3-3 3-3-3z" fill="#c9972f" stroke="none"/>
+    </g>
+    <g id="voyages-clasp">
+      <path d="M-70-9h34l12-9h48l12 9h34l9 9-9 9H36l-12 9h-48l-12-9h-34l-9-9z" fill="#4b3024" stroke="#41271f" stroke-width="2"/>
+      <path d="M-70-9h34l12-9h48l12 9h34l9 9-9 9H36l-12 9h-48l-12-9h-34l-9-9z" fill="url(#voyages-brass)" stroke="#e2bd6a" stroke-width=".85"/>
+      <path d="M-64-5h29l13-9h44l13 9h29l6 5-6 5H35l-13 9h-44L-35 5h-29l-6-5z" fill="#7c2425" stroke="#754e2a" stroke-width=".95"/>
+      <path d="M-31 0c10 0 16-10 22-9 8 1 7 13-1 13-3 0-5-3-3-5m44 1c-10 0-16-10-22-9-8 1-7 13 1 13 3 0 5-3 3-5M-10 10Q0 5 10 10" fill="none" stroke="#e2bd6a" stroke-width=".9" opacity=".82"/>
+      <path d="M0-6 4.8 0 0 6-4.8 0z" fill="url(#voyages-bolt-metal)" stroke="#5b3d27" stroke-width=".7"/>
+      <use href="#voyages-rivet" x="-52" transform="scale(1 .84)"/>
+      <use href="#voyages-rivet" x="52" transform="scale(1 .84)"/>
+    </g>
+
+    <path id="voyages-arm-low" d="M29 742c69-5 110-49 137-104 20-42 31-81 64-107 29-23 67-21 83 8 16 30-.4 60-24 70-22 9-44-3-46-24-1-12 5-26 17-32-17-1-24 7-28 21-7 26 19 48 49 45 41-5 66-48 53-84-16-46-74-60-119-24-40 32-47 66-76 110-23 35-52 54-111 44z"/>
+    <path id="voyages-arm-up" d="M37 611c36-20 53-57 64-100 11-43 21-73 52-96 31-24 43-42 37-66-6-23-27-30-43-21-14 7-15 25-5 35-3-12 2-21 13-23 12-3 21 8 18 21-4 17-28 28-54 43-41 23-48 61-62 104-11 33-31 48-53 53z"/>
+    <path id="voyages-arm-back" d="M26 751c50 23 109 17 155-10 30-17 58-45 90-47 29-1 44 20 35 37-5 10-20 12-24 3-3-6 0-11 6-14-9-.4-16 7-15 15 2 15 22 17 34 7 18-14 17-43-7-58-35-23-77-4-112 14-58 29-101 25-148-.5z"/>
+    <g id="voyages-sucker">
+      <ellipse rx="8.4" ry="5.2" fill="#1b3540" stroke="#75948b" stroke-width=".9"/>
+      <ellipse cx="-.35" cy="-.25" rx="5.4" ry="3.15" fill="#234348" stroke="#58786f" stroke-width=".77"/>
+      <path d="M-6.3.25q2.5-3.9 8.8-3.1" fill="none" stroke="#9ab1a2" stroke-width=".72" stroke-linecap="round" opacity=".71"/>
+      <path d="M-2.6 1.5Q0 2.5 3 1.3" fill="none" stroke="#112830" stroke-width=".62" stroke-linecap="round"/>
+    </g>
+
+    <path id="voyages-jelly-bell" d="M-65 10c3-30 25-58 61-60 35-2 63 23 70 55-9 12-20 15-31 10-9 9-23 12-35 4-11 8-25 7-35-1-13 5-22 3-30-8z"/>
+    <clipPath id="voyages-jelly-clip">
+      <use href="#voyages-jelly-bell"/>
+    </clipPath>
+    <g id="voyages-fish">
+      <path d="M-13 0c5-4.5 13-5 20-1.8l6-3.7-1.2 5.2L13 4.8 7 1.9C.3 5-7.2 4.1-13 0z" fill="currentColor"/>
+      <path d="m-2-2.8 3-2.4 4 2.7M-1 2.9l4 2 2-2.4" fill="currentColor"/>
+      <circle cx="-8.2" cy="-.65" r=".62" fill="#86a29e" opacity=".63"/>
+    </g>
+    <g id="voyages-biolight">
+      <circle r="8.2" fill="url(#voyages-plankton-halo)"/>
+      <circle r="1.15" fill="#a5dcc3"/>
+      <circle cx="-.3" cy="-.25" r=".45" fill="#d7ebd1"/>
+    </g>
+    <g id="voyages-bubble">
+      <circle r="4.9" fill="#74abae" fill-opacity=".07" stroke="#81a9a8" stroke-width=".65" stroke-opacity=".67"/>
+      <path d="M-3.6-1.1a3.45 3.45 0 0 1 3.2-2.7m2.1 6.6 1-.9" fill="none" stroke="#b0c7c3" stroke-width=".62" stroke-linecap="round" opacity=".63"/>
+    </g>
+    <g id="voyages-bubble-column">
+      <use href="#voyages-bubble" transform="translate(121 105) scale(.61)"/>
+      <use href="#voyages-bubble" transform="translate(105 157) scale(.33)"/>
+      <use href="#voyages-bubble" transform="translate(91 207) scale(.86)"/>
+      <use href="#voyages-bubble" transform="translate(103 229) scale(.48)"/>
+      <use href="#voyages-bubble" transform="translate(80 297) scale(.63)"/>
+      <use href="#voyages-bubble" transform="translate(134 342) scale(.32)"/>
+      <use href="#voyages-bubble" transform="translate(107 390) scale(.76)"/>
+      <use href="#voyages-bubble" transform="translate(97 400) scale(.32)"/>
+      <use href="#voyages-bubble" transform="translate(83 469) scale(.53)"/>
+      <use href="#voyages-bubble" transform="translate(123 532) scale(.96)"/>
+      <use href="#voyages-bubble" transform="translate(136 550) scale(.43)"/>
+      <use href="#voyages-bubble" transform="translate(84 606) scale(.59)"/>
+      <use href="#voyages-bubble" transform="translate(111 661) scale(.44)"/>
+      <use href="#voyages-bubble" transform="translate(150 718) scale(.77)"/>
+      <use href="#voyages-bubble" transform="translate(128 750) scale(.42)"/>
+      <use href="#voyages-bubble" transform="translate(173 802) scale(.72)"/>
+      <use href="#voyages-bubble" transform="translate(169 825) scale(.42)"/>
+    </g>
+
+    <path id="voyages-vessel-body" d="M-138 8c13-14 36-28 67-33 52-9 122-6 165 1 24 4 43 15 57 30-15 13-38 25-62 27-53 6-106 5-160-1-30-4-55-13-67-24z"/>
+    <clipPath id="voyages-hull-clip"><use href="#voyages-vessel-body"/></clipPath>
+    <g id="voyages-vessel-window">
+      <circle r="12" fill="url(#voyages-lantern-halo)" opacity=".72"/>
+      <circle r="7.4" fill="#172d35" stroke="#8a794e" stroke-width="1.1"/>
+      <circle r="4.45" fill="#c9972f" stroke="#b29862" stroke-width=".6"/>
+      <path d="M-2.4.8q-.5-2.8 2.2-3 .9-.1 1.8.4" fill="none" stroke="#f1db9d" stroke-width="1" stroke-linecap="round" opacity=".83"/>
+      <path d="M-.55-4v8" stroke="#654c36" stroke-width=".7" opacity=".67"/>
+    </g>
+
+    <g id="voyages-sea-fan">
+      <path d="M0 1C-17-22-35-32-49-60c-8-18-5-46 6-59 9 5 17 7 26 5 9-11 25-13 33-3 12-8 24-4 31 4 18 9 20 31 9 46C41-44 20-25 0 1z" fill="#2e6e66" opacity=".14"/>
+      <g fill="none" stroke="url(#voyages-coral)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 1c-8-31-27-61-44-112M0 1c0-47 8-77 17-117M0 1c18-39 43-64 56-95M0 1c-14-39-8-78-14-115M0 1C-16-29-36-50-52-72M0 1c9-31 26-55 43-75" stroke-width="1.85"/>
+        <path d="M-10-30c-12-7-26-16-35-30m23 5c-9-10-22-18-28-30m16 10c-9-13-13-21-15-29m37 43c-9-15-16-32-17-50m23 33 4-34m4 58c8-13 17-32 22-54M11-68c9-10 18-25 22-41M17-42c11-9 23-26 29-47M27-47c14-7 26-21 30-32M-15-50c8-14 13-30 13-47M3-24c12-17 29-27 39-35M-25-54c6-14 6-30 2-46" stroke-width=".97" opacity=".91"/>
+        <path d="M-45-110c6 8 17 7 26 3 11-4 24-8 36-6 11 2 25 1 33 10 9 11 9 21 5 32m-105-23c8 9 22 13 38 9 15-4 33-7 52-2 8 2 12 5 16 10m-103 8c11 6 26 7 40 4 15-4 35-4 51-1m-78 13c15 7 31 3 42 1l26-5m-68 13c12 3 30 0 58-9m-50 22c17-1 28-11 36-14" stroke-width=".68" opacity=".68"/>
+      </g>
+    </g>
+    <g id="voyages-branch-coral">
+      <path d="M0 0c-3-36-13-60-34-76 14 5 23 10 29 20-5-15-5-26-1-46 4 16 8 24 8 39 5-12 14-23 27-28-8 11-17 26-20 43 13-10 23-16 41-20-15 12-25 21-34 38 9-6 18-8 28-8C27-28 18-16 14 0z" fill="url(#voyages-coral)" stroke="#537d71" stroke-width=".67" stroke-linejoin="round"/>
+      <path d="M7-5c0-27-4-52-12-78m14 55c12-16 22-26 35-34m-36 19c2-13 7-26 14-38M-2-35c-7-15-15-26-23-34" fill="none" stroke="#a1af8b" stroke-width=".62" stroke-linecap="round" opacity=".67"/>
+    </g>
+  </defs>
+
+  <!-- Eau profonde et clair-obscur du hublot -->
+  <rect width="1600" height="900" fill="url(#voyages-binding)"/>
+  <rect width="1600" height="900" fill="url(#voyages-cloth-grain)" opacity=".65"/>
+  <g clip-path="url(#voyages-viewport)">
+    <rect width="1600" height="900" fill="url(#voyages-water)"/>
+    <ellipse cx="820" cy="286" rx="551" ry="362" fill="url(#voyages-distant-light)"/>
+    <ellipse cx="1177" cy="621" rx="421" ry="178" fill="url(#voyages-silt)" opacity=".67"/>
+    <ellipse cx="370" cy="743" rx="385" ry="130" fill="url(#voyages-silt)" opacity=".58"/>
+    <rect width="1600" height="900" fill="url(#voyages-vignette)"/>
+
+    <g fill="#9ebebd">
+      <g opacity=".17">
+        <circle cx="336" cy="176" r=".8"/><circle cx="463" cy="242" r=".82"/>
+        <circle cx="573" cy="186" r=".71"/><circle cx="717" cy="296" r=".79"/>
+        <circle cx="819" cy="197" r=".84"/><circle cx="938" cy="258" r=".76"/>
+        <circle cx="1084" cy="172" r=".9"/><circle cx="1197" cy="302" r=".75"/>
+        <circle cx="345" cy="398" r=".8"/><circle cx="495" cy="481" r=".77"/>
+        <circle cx="640" cy="410" r=".69"/><circle cx="780" cy="517" r=".74"/>
+        <circle cx="924" cy="448" r=".84"/><circle cx="1097" cy="471" r=".73"/>
+        <circle cx="354" cy="630" r=".93"/><circle cx="588" cy="653" r=".72"/>
+        <circle cx="705" cy="594" r=".65"/><circle cx="911" cy="655" r=".78"/>
+        <circle cx="1038" cy="602" r=".92"/>
+      </g>
+      <g opacity=".33">
+        <circle cx="139" cy="147" r="1.1"/><circle cx="221" cy="202" r="1.1"/>
+        <circle cx="178" cy="248" r=".8"/><circle cx="290" cy="318" r="1"/>
+        <circle cx="116" cy="336" r=".92"/><circle cx="224" cy="447" r="1.03"/>
+        <circle cx="288" cy="478" r=".73"/><circle cx="181" cy="558" r="1.12"/>
+        <circle cx="298" cy="653" r=".91"/><circle cx="345" cy="715" r="1.05"/>
+        <circle cx="1118" cy="708" r=".83"/><circle cx="1208" cy="594" r=".76"/>
+        <circle cx="1375" cy="687" r=".98"/><circle cx="1421" cy="567" r=".91"/>
+        <circle cx="1314" cy="476" r=".83"/><circle cx="1478" cy="421" r=".95"/>
+        <circle cx="1273" cy="336" r=".8"/><circle cx="1460" cy="312" r="1.01"/>
+        <circle cx="1315" cy="161" r=".8"/><circle cx="1429" cy="118" r="1.06"/>
+        <circle cx="1491" cy="224" r=".92"/>
+      </g>
+    </g>
+
+    <!-- Reliefs du fond marin -->
+    <path d="M37 748l48-25 50 3 34-31 43 11 32 23 49-9 37 25 39 4 29 26 71-6 72 21 83-2 55 14 100-7 104 14 126-13 63-31 71 1 61-41 52-2 36-35 51 14 30-18 67 27 55-8 51 20v167H37z" fill="url(#voyages-seabed)" opacity=".62"/>
+    <path d="M43 789l67-14 51 9 62-9 39 15 28-8 74 23 77 6 54 11 113-3 112 13 93-6 91 4 115-19 61 5 62-17 36 8 51-37 75-17 75 12 47-16 69 15v133H43z" fill="url(#voyages-seabed)" opacity=".94"/>
+    <path d="m94 773 66 12 61-8 41 14 28-7 62 19m837-7 54-33 74-16 54 10m-427 67 56-9 65 5" fill="none" stroke="#56817b" stroke-width=".78" opacity=".36"/>
+
+    <!-- Sous-marin victorien à distance -->
+    <g transform="translate(1300 648) rotate(-7) scale(.9)" opacity=".78">
+      <ellipse cy="8" rx="204" ry="60" fill="url(#voyages-silt)" opacity=".63"/>
+      <path d="M-129 4l-23-9-15 3 2 8-24 3v6l25 1 2 8 14-2 20-10z" fill="#17323c" stroke="#466b6c" stroke-width=".9"/>
+      <path d="M-177 11c-10-14-24-18-27-11-2 6 11 13 27 13-11 10-16 20-10 23 7 4 14-9 13-23" fill="#20434d" stroke="#5b827f" stroke-width=".9" stroke-linejoin="round"/>
+      <path d="m-113-17-25-22 36 9 31 7m-41 46-25 20 42-8 27-9" fill="#17323c" stroke="#4b7373" stroke-width=".85" stroke-linejoin="round"/>
+      <path d="M-19-24v-14c0-8 7-13 16-13h31c9 0 14 5 15 13l3 14z" fill="url(#voyages-hull)" stroke="#5b817e" stroke-width="1.25"/>
+      <path d="M-22-36h67m-62-9h54M9-50v-22q0-5 5-5h14v5H17v22m-17 0v-10h-8" fill="none" stroke="#71928b" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-10-32h9m6 0h9m6 0h9m6 0h5" fill="none" stroke="#aeba98" stroke-width="1.05" opacity=".7"/>
+      <use href="#voyages-vessel-body" fill="url(#voyages-hull)" stroke="#4f7778" stroke-width="1.46"/>
+      <g clip-path="url(#voyages-hull-clip)">
+        <path d="M-145 13c92 16 195 20 298-1v31h-300z" fill="url(#voyages-engraving)" opacity=".66"/>
+        <path d="M-135 2c48-11 98-15 151-13 67 2 97 7 130 16M-131 17c60 18 214 22 269-2M-94-21c-8 18-8 35-1 48M-54-29c-7 18-9 48-4 63M80-27c9 15 8 42 4 59m27-52c7 13 7 26 3 44" fill="none" stroke="#78a099" stroke-width=".85" opacity=".56"/>
+        <path d="M-131 3c70-17 190-23 278 0m-265 18c69 16 195 18 249-1" fill="none" stroke="#658d85" stroke-width="1.55" stroke-linecap="round" stroke-dasharray=".8 5.6" opacity=".63"/>
+      </g>
+      <use href="#voyages-vessel-window" x="-77" y="2"/>
+      <use href="#voyages-vessel-window" x="-44" y="2"/>
+      <use href="#voyages-vessel-window" x="-11" y="2"/>
+      <use href="#voyages-vessel-window" x="22" y="2"/>
+      <use href="#voyages-vessel-window" x="55" y="2"/>
+      <use href="#voyages-vessel-window" x="87" y="4"/>
+      <path d="M117 1q13 0 22 6-9 6-22 8l-5-6z" fill="#162f38" stroke="#608580" stroke-width=".88"/>
+      <circle cx="126" cy="8" r="4" fill="#e2bd6a" opacity=".59"/>
+      <path d="M132 5c14-7 26-17 67-29l5 37c-30-5-53-7-72-3z" fill="url(#voyages-lantern-halo)" opacity=".15"/>
+    </g>
+
+    <!-- Tentacules hachurés et ventouses -->
+    <g>
+      <use href="#voyages-arm-back" fill="#17333b" stroke="#4a7773" stroke-width="1.05" opacity=".84"/>
+      <use href="#voyages-arm-back" fill="url(#voyages-engraving)" opacity=".35"/>
+      <path d="M88 745c75 7 127-61 179-59 14 1 24 5 32 12m-56-.9c9-4 18-6 29-5m-80 26 19-12m-37 24 17-10m-33 20 15-7" fill="none" stroke="#64877d" stroke-width=".77" stroke-linecap="round" opacity=".57"/>
+
+      <use href="#voyages-arm-up" fill="url(#voyages-arm)" stroke="#537e76" stroke-width="1.15"/>
+      <use href="#voyages-arm-up" fill="url(#voyages-engraving)" opacity=".31"/>
+      <path d="M66 549c16-25 20-51 29-78 10-27 26-49 53-64 31-18 44-35 34-59-6-15-19-19-30-13" fill="none" stroke="url(#voyages-arm-underside)" stroke-width="3.4" stroke-linecap="round" opacity=".65"/>
+      <path d="M84 519l12-25m-6 5 11-25m-2 5 10-22m2 0 11-18m1 2 13-16m-1 4 14-14m12-7 11-8m5-12 7-10m-37-42q-6 8-4 14" fill="none" stroke="#8fa99a" stroke-width=".69" stroke-linecap="round" opacity=".56"/>
+      <g opacity=".86">
+        <use href="#voyages-sucker" transform="translate(76 531) rotate(-62) scale(.83)"/>
+        <use href="#voyages-sucker" transform="translate(84 510) rotate(-69) scale(.79)"/>
+        <use href="#voyages-sucker" transform="translate(91 489) rotate(-70) scale(.74)"/>
+        <use href="#voyages-sucker" transform="translate(98 468) rotate(-68) scale(.71)"/>
+        <use href="#voyages-sucker" transform="translate(108 449) rotate(-56) scale(.65)"/>
+        <use href="#voyages-sucker" transform="translate(121 432) rotate(-46) scale(.6)"/>
+        <use href="#voyages-sucker" transform="translate(137 419) rotate(-34) scale(.54)"/>
+        <use href="#voyages-sucker" transform="translate(153 409) rotate(-34) scale(.48)"/>
+        <use href="#voyages-sucker" transform="translate(166 397) rotate(-48) scale(.42)"/>
+        <use href="#voyages-sucker" transform="translate(176 383) rotate(-61) scale(.38)"/>
+        <use href="#voyages-sucker" transform="translate(183 368) rotate(-79) scale(.33)"/>
+      </g>
+
+      <use href="#voyages-arm-low" fill="url(#voyages-arm)" stroke="#638981" stroke-width="1.1"/>
+      <use href="#voyages-arm-low" fill="url(#voyages-engraving)" opacity=".44"/>
+      <path d="M35 723c54-11 91-43 121-94 26-44 43-86 80-106 34-19 68-14 83 13 18 31-3 68-27 76-21 7-43 0-50-17" fill="none" stroke="url(#voyages-arm-underside)" stroke-width="9" stroke-linecap="round" opacity=".43"/>
+      <path d="M74 707c42-17 60-36 84-76 31-53 46-90 83-107 37-17 67-9 80 16m-32 68c14-5 29-22 30-38m-82-53 14-8m-34 20 14-11m-28 25 13-13m-27 31 13-16m-23 33 10-16m-23 38 10-17m-23 37 11-16m-25 36 12-15m-24 30 12-13m-29 28 12-10m-33 22 13-7" fill="none" stroke="#9bb0a1" stroke-width=".8" stroke-linecap="round" opacity=".57"/>
+      <g opacity=".93">
+        <use href="#voyages-sucker" transform="translate(71 707) rotate(-21) scale(1.02)"/>
+        <use href="#voyages-sucker" transform="translate(93 695) rotate(-32) scale(1.04)"/>
+        <use href="#voyages-sucker" transform="translate(114 679) rotate(-39) scale(1.03)"/>
+        <use href="#voyages-sucker" transform="translate(133 660) rotate(-48)"/>
+        <use href="#voyages-sucker" transform="translate(150 639) rotate(-54) scale(.93)"/>
+        <use href="#voyages-sucker" transform="translate(165 615) rotate(-59) scale(.89)"/>
+        <use href="#voyages-sucker" transform="translate(178 590) rotate(-63) scale(.83)"/>
+        <use href="#voyages-sucker" transform="translate(192 566) rotate(-58) scale(.79)"/>
+        <use href="#voyages-sucker" transform="translate(208 545) rotate(-47) scale(.71)"/>
+        <use href="#voyages-sucker" transform="translate(227 530) rotate(-31) scale(.65)"/>
+        <use href="#voyages-sucker" transform="translate(247 520) rotate(-20) scale(.58)"/>
+        <use href="#voyages-sucker" transform="translate(269 516) rotate(-5) scale(.54)"/>
+        <use href="#voyages-sucker" transform="translate(288 518) rotate(13) scale(.49)"/>
+        <use href="#voyages-sucker" transform="translate(305 526) rotate(33) scale(.47)"/>
+        <use href="#voyages-sucker" transform="translate(317 541) rotate(61) scale(.43)"/>
+        <use href="#voyages-sucker" transform="translate(322 557) rotate(84) scale(.39)"/>
+        <use href="#voyages-sucker" transform="translate(319 576) rotate(110) scale(.35)"/>
+        <use href="#voyages-sucker" transform="translate(311 591) rotate(124) scale(.32)"/>
+      </g>
+    </g>
+
+    <!-- Méduse et banc de poissons -->
+    <g transform="translate(1387 248)">
+      <g class="voyages-jelly-sway">
+        <ellipse class="voyages-jelly-light" cy="14" rx="146" ry="119" fill="url(#voyages-jelly-halo)" opacity=".71"/>
+        <g fill="none" stroke="url(#voyages-jelly-threads)" stroke-linecap="round">
+          <path d="M-46 13c-20 23 4 45-3 67-6 20-19 29-16 44m39-108c-3 26 18 35 11 60-6 19-18 31-10 68M-9 20c-13 19-6 39 4 60 12 25-6 43-7 72m24-132C5 49 23 71 15 89c-7 16-7 45 9 69m8-145c22 20 1 43 15 66 12 19 14 40 7 58m-.8-122c13 18 3 27 8 44 5 15 16 21 19 38" stroke-width="1.05"/>
+          <path d="M-25 19c12 22-7 25 6 51 11 19 23 17 16 33-7 18-14 11-11 29M-4 21c12 14 16 22 8 35-7 13-3 24 10 37 10 12 7 24 2 36M23 17c19 15 16 32 7 45-9 13 6 28 17 43 7 10 4 25-3 39" stroke-width="1.7" opacity=".64"/>
+          <path d="M-54 11c-12 14-14 34-9 47s5 21-4 37m109-83c13 11 17 20 13 35-3 14 11 29 15 40m-76-66c9 27-12 40-6 55" stroke-width=".65" opacity=".81"/>
+        </g>
+        <use href="#voyages-jelly-bell" fill="url(#voyages-jelly-glass)" stroke="#a0d6bf" stroke-width="1.05" stroke-opacity=".72"/>
+        <g clip-path="url(#voyages-jelly-clip)">
+          <path d="M-72 4C-47-14-17 17 1 9 26-3 45 4 70-2v27H-72z" fill="#7cb9a7" opacity=".22"/>
+          <path d="M-64 4c14-17 24-26 50-29 30-4 60 5 80 22m-129 12c16 7 32 10 62 5 27-4 45 3 66-8" fill="none" stroke="#b0d8c0" stroke-width=".77" opacity=".69"/>
+          <path d="M-4-49c-6 9-7 36 4 68m-13-64c-15 15-17 39-22 63m12-60c-18 15-27 37-31 55m58-61c5 18 17 30 31 63m-21-60c19 11 31 33 36 59" fill="none" stroke="#9dd5be" stroke-width=".68" opacity=".69"/>
+          <path d="M-52-12c12-17 30-29 47-31 19-3 38 4 56 22m-88-9c10-6 20-10 31-11" fill="none" stroke="#d2e6cb" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+          <g fill="#d1e6cc" opacity=".6">
+            <circle cx="-43" cy="-11" r=".91"/><circle cx="-28" cy="-24" r="1.01"/>
+            <circle cx="-12" cy="-31" r=".85"/><circle cx="7" cy="-31" r="1.1"/>
+            <circle cx="21" cy="-25" r=".79"/><circle cx="37" cy="-17" r=".83"/>
+            <circle cx="-32" cy="4" r=".74"/><circle cx="18" cy="0" r=".78"/>
+            <circle cx="49" cy="3" r=".95"/>
+          </g>
+        </g>
+        <path class="voyages-jelly-light" d="M-63 10c9 10 20 12 28 7 11 9 25 9 35 1 12 8 26 6 35-4 11 5 22 2 30-8" fill="none" stroke="#bde1c8" stroke-width="1.55" stroke-linecap="round" opacity=".69"/>
+      </g>
+    </g>
+
+    <g color="#4e7977" opacity=".67">
+      <use href="#voyages-fish" transform="translate(1466 393) rotate(-9) scale(.88)"/>
+      <use href="#voyages-fish" transform="translate(1438 403) rotate(-9) scale(.8)"/>
+      <use href="#voyages-fish" transform="translate(1411 389) rotate(-6) scale(.69)"/>
+      <use href="#voyages-fish" transform="translate(1383 414) rotate(-5) scale(.81)"/>
+      <use href="#voyages-fish" transform="translate(1361 400) rotate(-4) scale(.72)"/>
+      <use href="#voyages-fish" transform="translate(1333 427) rotate(-4) scale(.77)"/>
+      <use href="#voyages-fish" transform="translate(1313 416) rotate(-3) scale(.59)"/>
+      <use href="#voyages-fish" transform="translate(1286 433) rotate(-1) scale(.55)"/>
+    </g>
+    <g color="#315763" opacity=".77">
+      <use href="#voyages-fish" transform="translate(1482 426) rotate(-6) scale(.63)"/>
+      <use href="#voyages-fish" transform="translate(1452 434) rotate(-6) scale(.71)"/>
+      <use href="#voyages-fish" transform="translate(1428 421) rotate(-5) scale(.53)"/>
+      <use href="#voyages-fish" transform="translate(1406 441) rotate(-6) scale(.61)"/>
+      <use href="#voyages-fish" transform="translate(1371 449) rotate(-3) scale(.56)"/>
+      <use href="#voyages-fish" transform="translate(1347 438) rotate(-3) scale(.5)"/>
+      <use href="#voyages-fish" transform="translate(1309 447) scale(.48)"/>
+    </g>
+
+    <!-- Coraux, roches et vie microscopique -->
+    <g>
+      <use href="#voyages-sea-fan" transform="translate(1433 802) rotate(-24) scale(.84)" opacity=".79"/>
+      <use href="#voyages-branch-coral" transform="translate(1498 804) rotate(17) scale(.92)" opacity=".86"/>
+      <use href="#voyages-branch-coral" transform="translate(1388 819) rotate(-23) scale(.58)" opacity=".71"/>
+      <use href="#voyages-sea-fan" transform="translate(208 824) rotate(27) scale(.71)" opacity=".71"/>
+      <use href="#voyages-branch-coral" transform="translate(133 812) rotate(-25) scale(.8)" opacity=".88"/>
+      <use href="#voyages-branch-coral" transform="translate(287 829) rotate(17) scale(.59)" opacity=".76"/>
+      <path d="M42 847l36-37 38-13 29 8 23-19 32 3 31 18 30-3 30 15 29 3 21 32zm1170 12 45-30 36-2 28-21 34 7 42-19 44 4 33-28 40 13 24-5 31 16v65z" fill="url(#voyages-rock)" stroke="#2d5355" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="m44 849 34-39 38-13 29 8 23-19 32 3 31 18 30-3 30 15 29 3 21 32zm1168 10 45-30 36-2 28-21 34 7 42-19 44 4 33-28 40 13 24-5 31 16v65z" fill="url(#voyages-engraving)" opacity=".53"/>
+      <path d="m94 812 23-3 22 7 26-18 30 2 19 11 23 3m30 1 19 11 21 1m979 8 33-19 35 7 39-20 45 6 33-25 39 10m-115 14-21 14-27 3m-1219 1 22-6 18 2" fill="none" stroke="#70918a" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round" opacity=".53"/>
+      <path d="M235 835q29-10 59-1 38 11 73 10l32 11H199zm1015 14q45-19 84-20 35-.9 66 12l31 14h-214z" fill="#0a1e2c" opacity=".91"/>
+    </g>
+
+    <g class="voyages-glimmer" opacity=".68">
+      <use href="#voyages-biolight" transform="translate(147 739) scale(.68)"/>
+      <use href="#voyages-biolight" transform="translate(229 769) scale(.92)"/>
+      <use href="#voyages-biolight" transform="translate(317 731) scale(.69)"/>
+      <use href="#voyages-biolight" transform="translate(368 765) scale(.49)"/>
+      <use href="#voyages-biolight" transform="translate(1199 753) scale(.67)"/>
+      <use href="#voyages-biolight" transform="translate(1353 742) scale(.82)"/>
+      <use href="#voyages-biolight" transform="translate(1458 758) scale(.72)"/>
+      <use href="#voyages-biolight" transform="translate(1468 301) scale(.61)"/>
+    </g>
+    <g class="voyages-glimmer-late" opacity=".62">
+      <use href="#voyages-biolight" transform="translate(125 689) scale(.71)"/>
+      <use href="#voyages-biolight" transform="translate(193 714) scale(.52)"/>
+      <use href="#voyages-biolight" transform="translate(276 778) scale(.85)"/>
+      <use href="#voyages-biolight" transform="translate(1251 777) scale(.56)"/>
+      <use href="#voyages-biolight" transform="translate(1408 724) scale(.75)"/>
+      <use href="#voyages-biolight" transform="translate(1493 711) scale(.69)"/>
+      <use href="#voyages-biolight" transform="translate(1308 287) scale(.56)"/>
+    </g>
+
+    <g class="voyages-bubbles-left" opacity=".72">
+      <use href="#voyages-bubble-column"/>
+      <use href="#voyages-bubble-column" y="900"/>
+    </g>
+    <g transform="translate(1600 0) scale(-1 1)">
+      <g class="voyages-bubbles-right" opacity=".65">
+        <use href="#voyages-bubble-column"/>
+        <use href="#voyages-bubble-column" y="900"/>
+      </g>
+    </g>
+    <use href="#voyages-window" fill="none" stroke="#060d15" stroke-width="22" opacity=".72"/>
+    <path d="M69 217c1-95 47-146 133-151h297m685 0h212c85 2 129 57 134 137m-2 505c-7 79-55 123-133 126h-169M70 693c1 89 47 135 121 141h197" fill="none" stroke="url(#voyages-glass-edge)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M79 188c6-55 45-96 98-108m1259 751c45-11 77-50 83-100" fill="none" stroke="#a1baba" stroke-width="1" stroke-linecap="round" opacity=".18"/>
+  </g>
+
+  <!-- Cartonnage et couronne métallique -->
+  <path d="M7 90V7h1586v83M7 810v83h1586v-83" fill="none" stroke="#e2bd6a" stroke-width=".73" opacity=".73"/>
+  <path d="M12 144V12h1576v132m0 612v132H12V756" fill="none" stroke="#c9972f" stroke-width=".65" opacity=".61"/>
+  <use href="#voyages-corner-stamp"/>
+  <use href="#voyages-corner-stamp" transform="translate(1600 0) scale(-1 1)"/>
+  <use href="#voyages-corner-stamp" transform="translate(0 900) scale(1 -1)"/>
+  <use href="#voyages-corner-stamp" transform="translate(1600 900) scale(-1 -1)"/>
+  <use href="#voyages-outer-rim" fill="none" stroke="#281b18" stroke-width="8" opacity=".8"/>
+  <use href="#voyages-metal-band" fill="url(#voyages-brass)"/>
+  <use href="#voyages-metal-band" fill="url(#voyages-brush-grain)" opacity=".53"/>
+  <use href="#voyages-outer-rim" fill="none" stroke="#684627" stroke-width="3.6"/>
+  <use href="#voyages-outer-rim" fill="none" stroke="#e2bd6a" stroke-width=".88" opacity=".88"/>
+  <use href="#voyages-inner-rim" fill="none" stroke="#6b4828" stroke-width="3.45"/>
+  <use href="#voyages-inner-rim" fill="none" stroke="#efd99d" stroke-width=".88" opacity=".72"/>
+  <use href="#voyages-window" fill="none" stroke="#38281f" stroke-width="6"/>
+  <use href="#voyages-window" fill="none" stroke="url(#voyages-bevel)" stroke-width="2.5"/>
+  <path d="M226 22h1148m-1151 4h1130m-1127 852h1148m-1151-4h1130M23 202v496m4-493v489m1550-492v496m-4-493v489" fill="none" stroke="#f3dba0" stroke-width=".62" opacity=".56"/>
+
+  <use href="#voyages-edge-fasteners"/>
+  <use href="#voyages-edge-fasteners" transform="translate(1600 0) scale(-1 1)"/>
+  <g transform="translate(0 900) scale(1 -1)">
+    <use href="#voyages-screw" x="197" y="31"/>
+    <use href="#voyages-rivet" x="161" y="35"/><use href="#voyages-rivet" x="130" y="46"/>
+    <use href="#voyages-screw" x="100" y="64"/>
+    <use href="#voyages-rivet" x="76" y="86"/><use href="#voyages-rivet" x="58" y="112"/>
+    <use href="#voyages-rivet" x="44" y="143"/><use href="#voyages-screw" x="37" y="174"/>
+    <use href="#voyages-rivet-run" transform="translate(237 31)"/>
+    <use href="#voyages-rivet" x="652" y="31"/><use href="#voyages-rivet" x="696" y="31"/>
+  </g>
+  <g transform="translate(1600 900) scale(-1 -1)">
+    <use href="#voyages-screw" x="197" y="31"/>
+    <use href="#voyages-rivet" x="161" y="35"/><use href="#voyages-rivet" x="130" y="46"/>
+    <use href="#voyages-screw" x="100" y="64"/>
+    <use href="#voyages-rivet" x="76" y="86"/><use href="#voyages-rivet" x="58" y="112"/>
+    <use href="#voyages-rivet" x="44" y="143"/><use href="#voyages-screw" x="37" y="174"/>
+    <use href="#voyages-rivet-run" transform="translate(237 31)"/>
+    <use href="#voyages-rivet" x="652" y="31"/><use href="#voyages-rivet" x="696" y="31"/>
+  </g>
+  <use href="#voyages-clasp" transform="translate(800 31)"/>
+  <use href="#voyages-clasp" transform="translate(800 869) scale(1 -1)"/>
+  <use href="#voyages-clasp" transform="translate(33 450) rotate(-90) scale(.79 1.01)"/>
+  <use href="#voyages-clasp" transform="translate(1567 450) rotate(90) scale(.79 1.01)"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToyZWYzOTJmOC04MTQ1LTRhMTYtYjkzMi00MDJjYTZlM2FiNmUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJ0cRypVVK12NY4JB9kMJ1IAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyZDRiZTkwMC1kZDNlLTQ3MmMtYjFmZC0wZDFlMjExNDJkY2ZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNovyGHz1pw8fU4MB6hRKe0WAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggkZuPq4KUq50VwpDjmC/ore3pXlO4lNMZB8XspVR1/NykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaE6TdpFdcCZFSQDob1t+qNAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYILKuwXhfLV3FLSO5BE5x0TthBZ3piMQq+JD6JmxMvBB7ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GZl+Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjJlZjM5MmY4LTgxNDUtNGExNi1iOTMyLTQwMmNhNmUzYWI2ZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjljN2NkZWVlLTEyZjQtNDE1ZC1hYjQyLWU0ZTJlZWY1MGQ1MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCRm4+rgpSrnRXCkOOYL+it7eleU7iU0xkHxeylVHX83KJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggY9qYSLk+R7aJbU6PlMGhGMJZUlJdhwsrkNrD9/JLUjyiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgggh389XqvI4uiAV+JICymUrmP3UPl2qbFqg6OVrWZ0sV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNX+ouqfAM90QgCemAqMHS5VOayeDXBLb+dgqNXOt5wC5gKHq7ky/MsNce+Xz1ha3gq5n6XBZ4q9Kn87D4jbfOQ=</c2pa:manifest></metadata></svg>

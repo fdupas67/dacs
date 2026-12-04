@@ -1,0 +1,501 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="love-day-art" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="love-day-title love-day-desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="love-day-title">Love — Rubans et cœurs en lumière de jour</title>
+  <desc id="love-day-desc">Deux cœurs de joaillerie entrelacés, des rubans de satin et des roses lumineuses bordent un fond crème et blush dégagé. De petits cœurs et des pétales descendent près du filet d’or rosé, parmi des étincelles douces.</desc>
+  <style>
+    .love-day-jewel-beat {
+      transform-box: view-box;
+      transform-origin: 0 0;
+      animation: love-day-heartbeat 16s ease-in-out infinite;
+    }
+    .love-day-ribbon-motion {
+      transform-box: view-box;
+      transform-origin: 0 0;
+      animation: love-day-ribbon-sway 36s ease-in-out infinite alternate;
+    }
+    .love-day-ribbon-late { animation-duration: 43s; animation-delay: -17s; }
+    .love-day-bokeh { animation: love-day-breathe 31s ease-in-out infinite alternate; }
+    .love-day-bokeh-late { animation-duration: 45s; animation-delay: -19s; animation-direction: alternate-reverse; }
+    .love-day-sparks { animation: love-day-twinkle 21s ease-in-out infinite alternate; }
+    .love-day-sparks-late { animation-duration: 29s; animation-delay: -12s; animation-direction: alternate-reverse; }
+    .love-day-heart-stream { animation: love-day-fall 229s linear -47s infinite; }
+    .love-day-heart-stream-late { animation-duration: 263s; animation-delay: -108s; }
+    .love-day-petal-stream { animation: love-day-petal-fall 284s linear -112s infinite; }
+    .love-day-petal-stream-late { animation-duration: 317s; animation-delay: -49s; }
+    @keyframes love-day-heartbeat {
+      0%, 100% { transform: scale(1); }
+      38% { transform: scale(1.018); }
+      54% { transform: scale(1.006); }
+      70% { transform: scale(1.012); }
+      85% { transform: scale(1); }
+    }
+    @keyframes love-day-ribbon-sway {
+      from { transform: skewX(-.75deg) translateY(0); }
+      to { transform: skewX(.75deg) translateY(-3px); }
+    }
+    @keyframes love-day-breathe {
+      from { opacity: .63; }
+      to { opacity: .87; }
+    }
+    @keyframes love-day-twinkle {
+      0%, 18% { opacity: .55; }
+      58% { opacity: .9; }
+      100% { opacity: .73; }
+    }
+    @keyframes love-day-fall {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(10px, 225px); }
+      50% { transform: translate(0, 450px); }
+      75% { transform: translate(-10px, 675px); }
+      100% { transform: translate(0, 900px); }
+    }
+    @keyframes love-day-petal-fall {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-8px, 225px); }
+      50% { transform: translate(0, 450px); }
+      75% { transform: translate(8px, 675px); }
+      100% { transform: translate(0, 900px); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <defs>
+    <linearGradient id="love-day-background" x1=".14" y1="0" x2=".76" y2="1">
+      <stop stop-color="#fff8f1"/>
+      <stop offset=".34" stop-color="#fff8f1"/>
+      <stop offset=".72" stop-color="#fbefe4"/>
+      <stop offset="1" stop-color="#f9e3e6"/>
+    </linearGradient>
+    <radialGradient id="love-day-reading-halo" cx=".5" cy=".45" r=".57">
+      <stop stop-color="#f6d2c2" stop-opacity=".23"/>
+      <stop offset=".49" stop-color="#f5b7bf" stop-opacity=".069"/>
+      <stop offset="1" stop-color="#f5b7bf" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="love-day-vignette" cx=".51" cy=".46" r=".72">
+      <stop offset=".58" stop-color="#e6b8a2" stop-opacity="0"/>
+      <stop offset="1" stop-color="#e6b8a2" stop-opacity=".31"/>
+    </radialGradient>
+    <radialGradient id="love-day-amber-halo">
+      <stop stop-color="#fff8e9" stop-opacity=".91"/>
+      <stop offset=".29" stop-color="#f6d2c2" stop-opacity=".57"/>
+      <stop offset=".63" stop-color="#e6b8a2" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#e6b8a2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="love-day-red-halo">
+      <stop stop-color="#fff5ec" stop-opacity=".72"/>
+      <stop offset=".3" stop-color="#f6c2c5" stop-opacity=".53"/>
+      <stop offset=".67" stop-color="#ff9bb0" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#ff9bb0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="love-day-bokeh-rim">
+      <stop stop-color="#fff8f1" stop-opacity=".42"/>
+      <stop offset=".6" stop-color="#f6d2c2" stop-opacity=".22"/>
+      <stop offset=".83" stop-color="#e6b8a2" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#e6b8a2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="love-day-rose-gold" x1=".08" y1="0" x2=".87" y2="1">
+      <stop stop-color="#b9826b"/>
+      <stop offset=".16" stop-color="#e6b8a2"/>
+      <stop offset=".31" stop-color="#fff0dc"/>
+      <stop offset=".47" stop-color="#c98f78"/>
+      <stop offset=".66" stop-color="#b6806d"/>
+      <stop offset=".81" stop-color="#e6b8a2"/>
+      <stop offset="1" stop-color="#bc816b"/>
+    </linearGradient>
+    <linearGradient id="love-day-frame-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e6b8a2"/>
+      <stop offset=".29" stop-color="#c98f78"/>
+      <stop offset=".53" stop-color="#b98573"/>
+      <stop offset=".78" stop-color="#e6b8a2"/>
+      <stop offset="1" stop-color="#c98f78"/>
+    </linearGradient>
+    <linearGradient id="love-day-jewel-inlay" x1=".13" y1="0" x2=".85" y2="1">
+      <stop stop-color="#f6d2c2"/>
+      <stop offset=".22" stop-color="#ffb0b9"/>
+      <stop offset=".45" stop-color="#ff4d6d"/>
+      <stop offset=".72" stop-color="#ea4663"/>
+      <stop offset="1" stop-color="#c8102e"/>
+    </linearGradient>
+    <linearGradient id="love-day-metal-flash" x1="0" y1="0" x2="1" y2=".69">
+      <stop stop-color="#fff8f1" stop-opacity=".97"/>
+      <stop offset=".36" stop-color="#fff1e4" stop-opacity=".73"/>
+      <stop offset=".68" stop-color="#f6d2c2" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#f6d2c2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="love-day-satin" x1=".08" y1=".12" x2=".8" y2=".94">
+      <stop stop-color="#d84360"/>
+      <stop offset=".13" stop-color="#ff4d6d"/>
+      <stop offset=".28" stop-color="#ffb3bf"/>
+      <stop offset=".42" stop-color="#fa748b"/>
+      <stop offset=".58" stop-color="#c8102e"/>
+      <stop offset=".73" stop-color="#ef6581"/>
+      <stop offset=".86" stop-color="#ff9daf"/>
+      <stop offset="1" stop-color="#d44765"/>
+    </linearGradient>
+    <linearGradient id="love-day-satin-turn" x1=".1" y1="0" x2=".9" y2="1">
+      <stop stop-color="#ea788e"/>
+      <stop offset=".3" stop-color="#ff9bad"/>
+      <stop offset=".49" stop-color="#e66b85"/>
+      <stop offset=".76" stop-color="#c63755"/>
+      <stop offset="1" stop-color="#ac2846"/>
+    </linearGradient>
+    <linearGradient id="love-day-satin-light" x1="0" y1="0" x2=".89" y2="1">
+      <stop stop-color="#fff8f1" stop-opacity=".18"/>
+      <stop offset=".36" stop-color="#fff9f3" stop-opacity=".88"/>
+      <stop offset=".6" stop-color="#ffe0df" stop-opacity=".59"/>
+      <stop offset="1" stop-color="#f6d2c2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="love-day-leaf" x1=".11" y1="0" x2=".88" y2="1">
+      <stop stop-color="#bdc99a"/>
+      <stop offset=".35" stop-color="#9eb48b"/>
+      <stop offset=".72" stop-color="#7f9c78"/>
+      <stop offset="1" stop-color="#647e66"/>
+    </linearGradient>
+    <radialGradient id="love-day-rose-base" cx=".35" cy=".29" r=".83">
+      <stop stop-color="#ff7890"/>
+      <stop offset=".58" stop-color="#eb5272"/>
+      <stop offset="1" stop-color="#c43f5d"/>
+    </radialGradient>
+    <linearGradient id="love-day-outer-rose" x1=".14" y1="0" x2=".79" y2="1">
+      <stop stop-color="#ffd1ce"/>
+      <stop offset=".24" stop-color="#ff9bb0"/>
+      <stop offset=".58" stop-color="#ff4d6d"/>
+      <stop offset="1" stop-color="#c8102e"/>
+    </linearGradient>
+    <linearGradient id="love-day-folded-petal" x1=".27" y1="0" x2=".71" y2="1">
+      <stop stop-color="#ffe1d9"/>
+      <stop offset=".26" stop-color="#ffacb8"/>
+      <stop offset=".58" stop-color="#ff7b93"/>
+      <stop offset=".83" stop-color="#f65678"/>
+      <stop offset="1" stop-color="#d23b60"/>
+    </linearGradient>
+    <linearGradient id="love-day-petal-light" x1=".1" y1="0" x2=".89" y2=".68">
+      <stop stop-color="#ffbdc5" stop-opacity=".38"/>
+      <stop offset=".4" stop-color="#fff8f1" stop-opacity=".93"/>
+      <stop offset=".7" stop-color="#ffe1d9" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#ff9bb0" stop-opacity=".15"/>
+    </linearGradient>
+    <linearGradient id="love-day-small-heart" x1=".17" y1="0" x2=".86" y2="1">
+      <stop stop-color="#fff0e7"/>
+      <stop offset=".34" stop-color="#f6d2c2"/>
+      <stop offset=".72" stop-color="#f6a0b0"/>
+      <stop offset="1" stop-color="#de738a"/>
+    </linearGradient>
+
+    <path id="love-day-link-outline" d="M0 75C-13 63-62 28-70-5c-9-31 11-54 36-54 15 0 28 8 34 22 6-14 19-22 34-22 25 0 45 23 36 54C62 28 13 63 0 75z"/>
+    <g id="love-day-link">
+      <use href="#love-day-link-outline" fill="none" stroke="#b77873" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" opacity=".28" transform="translate(1 3)"/>
+      <use href="#love-day-link-outline" fill="none" stroke="#ad7564" stroke-width="18.2" stroke-linejoin="round"/>
+      <use href="#love-day-link-outline" fill="none" stroke="url(#love-day-rose-gold)" stroke-width="15.2" stroke-linejoin="round"/>
+      <use href="#love-day-link-outline" fill="none" stroke="#fff1e0" stroke-width="12.2" stroke-opacity=".47" stroke-linejoin="round"/>
+      <use href="#love-day-link-outline" fill="none" stroke="url(#love-day-jewel-inlay)" stroke-width="8.2" stroke-linejoin="round"/>
+      <path d="M-68-8c-5-21 9-43 27-46 15-3 30 5 37 17m12-6c8-10 20-15 31-12 13 2 22 10 27 21M-60 11c11 19 27 32 39 42m33 5c12-9 23-18 34-31" fill="none" stroke="url(#love-day-metal-flash)" stroke-width="2.65" stroke-linecap="round"/>
+      <path d="M-65 1c7 18 21 35 40 51m31 18c15-11 30-24 42-38" fill="none" stroke="#fff2e8" stroke-width=".85" stroke-linecap="round" opacity=".76"/>
+    </g>
+    <clipPath id="love-day-link-crossing">
+      <path d="M-29 28H16V60h-45z"/>
+    </clipPath>
+    <g id="love-day-linked-hearts">
+      <ellipse cx="-8" cy="20" rx="173" ry="130" fill="url(#love-day-red-halo)" opacity=".8"/>
+      <ellipse cx="-28" cy="-31" rx="124" ry="99" fill="url(#love-day-amber-halo)" opacity=".46"/>
+      <use href="#love-day-link" transform="translate(-40 0)"/>
+      <use href="#love-day-link" transform="translate(39 19)"/>
+      <g clip-path="url(#love-day-link-crossing)">
+        <use href="#love-day-link" transform="translate(-40 0)"/>
+      </g>
+      <path d="M-42-62q2-13 12-12 9 1 9 10" fill="none" stroke="url(#love-day-rose-gold)" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="m-29-71 5 7-5 6-5-6z" fill="#f6d2c2" stroke="#c98f78" stroke-width=".8"/>
+      <path d="m-29-71 1 6-1 7-2-7z" fill="#fff8f1" opacity=".95"/>
+    </g>
+
+    <path id="love-day-sash-shape" d="M-7-13C84-8 123 20 174 35c45 13 98 9 142 1-38 25-93 39-146 31-57-8-98-34-141-28-19 3-34 13-44 25z"/>
+    <g id="love-day-sash">
+      <use href="#love-day-sash-shape" fill="#ca8791" opacity=".19" transform="translate(0 7)"/>
+      <use href="#love-day-sash-shape" fill="url(#love-day-satin)" stroke="#d86c83" stroke-width="1"/>
+      <path d="M-9 21c63-29 109-2 163 17 52 18 103 12 151 3-45 18-95 24-149 11C95 37 56 15-7 33z" fill="url(#love-day-satin-light)" opacity=".86"/>
+      <path d="M-10 38c64-24 99-2 159 15 48 13 99 10 150-6M-2-2c61 2 101 23 137 34m48 14c40 9 69 5 101 1" fill="none" stroke="#fff3e9" stroke-width=".85" stroke-linecap="round" opacity=".72"/>
+      <path d="M-14 63c19-21 43-29 72-25 34 5 70 20 113 29 47 8 96-2 136-25" fill="none" stroke="#c98f78" stroke-width=".72" opacity=".63"/>
+    </g>
+
+    <g id="love-day-streamer">
+      <path d="M0 0c20 44 4 78-23 105-41 39-32 80 12 103 39 20 77 35 74 77-3 29-29 44-67 43 26-6 45-23 45-42 0-30-32-40-72-61-57-30-70-87-30-132C-37 65-24 38-29 1z" fill="#c38190" opacity=".23" transform="translate(4 5)"/>
+      <path d="M0 0c20 44 4 78-23 105-41 39-32 80 12 103 39 20 77 35 74 77-3 29-29 44-67 43 26-6 45-23 45-42 0-30-32-40-72-61-57-30-70-87-30-132C-37 65-24 38-29 1z" fill="url(#love-day-satin)" stroke="#d16b83" stroke-width="1"/>
+      <path d="M-37 96c-31 31-28 72-12 93 14 17 39 29 65 42 22 11 38 25 41 46-9-19-26-31-53-43-28-12-52-26-66-44-21-29-19-65 17-100C-22 67-11 37-17 1l8-1c15 41-5 75-28 96z" fill="url(#love-day-satin-light)" opacity=".86"/>
+      <path d="M-26 2c6 36-8 68-34 94-38 43-27 97 29 128 39 21 71 31 72 62 0 19-17 35-45 42m2-321C7 41-4 71-24 91m-25 49c-8 32 11 55 37 67m45 29c21 13 30 26 30 49" fill="none" stroke="#fff1e6" stroke-width=".77" stroke-linecap="round" opacity=".77"/>
+    </g>
+
+    <g id="love-day-bow">
+      <path d="M-6 3c-13 22-41 39-67 66-12 13-21 26-25 41l24-16 9 12c10-20 28-39 48-55C-1 37 8 22 9 10zm8 3c31 7 48 25 55 49 8 26 23 42 51 46l-11-16 16-8c-26-2-32-25-39-43C63 8 32-1 7-5z" fill="url(#love-day-satin)" stroke="#d46b81" stroke-width="1"/>
+      <path d="M-72 89c11-18 26-32 45-46C-12 31-2 22 3 10m103 79C81 82 74 66 67 49 58 27 42 13 15 7" fill="none" stroke="#fff1e7" stroke-width="1.07" stroke-linecap="round" opacity=".78"/>
+      <path d="M-4-1c-23-24-54-59-89-53-19 3-22 25-14 42C-96 9-53 19-7 10zm8 0c23-23 55-57 90-50 19 4 22 24 13 41C95 11 51 21 7 11z" fill="url(#love-day-satin)" stroke="#df7e92" stroke-width="1.2"/>
+      <path d="M-11 3c-21-12-47-24-69-24-12 0-20 5-15 12 9 14 46 20 84 12zm22 0c22-12 48-24 69-23 12 .5 20 6 15 13-9 14-46 19-84 10z" fill="url(#love-day-satin-turn)" stroke="#bd526c" stroke-width=".79"/>
+      <path d="M-104-25c12-26 46-14 77 8m131-6c-11-25-46-13-77 8m-97-24c14 2 26 7 39 15m102-13c-14 2-26 7-39 15" fill="none" stroke="#fff8f1" stroke-width="1.44" stroke-linecap="round" opacity=".82"/>
+      <path d="M-98-31c15-15 46-6 71 13-31-13-52-18-71-5zm196 2c-15-15-46-6-71 13 31-13 52-18 71-5z" fill="url(#love-day-satin-light)" opacity=".91"/>
+      <path d="M-11-13c6-4 16-4 22 .6l3 19c-6 6-20 8-27 2z" fill="url(#love-day-satin)" stroke="#db7b8f" stroke-width="1.03"/>
+      <path d="M-8-11q8-3 15 1M-5-6l1 13m8-14 1 11" fill="none" stroke="#fff8f1" stroke-width=".8" stroke-linecap="round" opacity=".87"/>
+    </g>
+
+    <g id="love-day-rose-leaf">
+      <path d="M0 0c11-6 17-15 20-22l6 3 6-9 8 3 7-10 8 3 9-7 8 3 10-7 8 4 15-4-8 12 1 6-8 4-2 7-10 2-6 7-9-1-8 7-10-2-9 4-9-4C19 6 9 3 0 0z" fill="url(#love-day-leaf)" stroke="#77906f" stroke-width=".97" stroke-linejoin="round"/>
+      <path d="M0 0c37-6 71-18 100-41M18-4q11-7 15-18m0 15q12-9 17-20m0 15q13-9 17-19m-41 26 17 5m-3-9 18 3m-3-8 15-1m-2-6 14-3" fill="none" stroke="#e3e6bf" stroke-width=".72" stroke-linecap="round" opacity=".79"/>
+    </g>
+    <g id="love-day-foliage">
+      <path d="M0 0c43-17 79-34 116-71M5 6c50-12 101-9 145 6m-110-13c36 6 56 17 77 38" fill="none" stroke="#859d78" stroke-width="1.33" stroke-linecap="round" opacity=".82"/>
+      <use href="#love-day-rose-leaf" transform="translate(24 -9) rotate(-37) scale(.8)"/>
+      <use href="#love-day-rose-leaf" transform="translate(49 -23) rotate(-22) scale(.86)"/>
+      <use href="#love-day-rose-leaf" transform="translate(76 -41) rotate(-21) scale(.71)"/>
+      <use href="#love-day-rose-leaf" transform="translate(39 2) rotate(39) scale(.84)"/>
+      <use href="#love-day-rose-leaf" transform="translate(65 4) rotate(24) scale(.8)"/>
+      <use href="#love-day-rose-leaf" transform="translate(88 19) rotate(39) scale(.68)"/>
+      <use href="#love-day-rose-leaf" transform="translate(118 8) rotate(21) scale(.61)"/>
+    </g>
+    <g id="love-day-rose-outer">
+      <path d="M-4 10c-28 0-52-17-57-42-5-22 8-43 24-49 10-5 17-3 26-7 12-6 27-7 36 0 8 6 19 7 31 17 11 10 12 25 5 42C51-7 20 8-4 10z" fill="url(#love-day-outer-rose)" stroke="#dd6985" stroke-width="1.13"/>
+      <path d="M-58-42c4-19 20-33 38-35 10-1 21-9 33-8 12 1 22 9 32 12 7 3 13 8 17 14-11-7-23-9-35-13-15-6-27 6-41 6-22 0-35 8-44 24z" fill="url(#love-day-petal-light)"/>
+      <path d="M-50-44c5 15 13 25 26 32m-7-53c7 23 17 38 33 47m37-48c4 15 .4 30-12 45" fill="none" stroke="#ffd0d2" stroke-width=".74" stroke-linecap="round" opacity=".53"/>
+    </g>
+    <g id="love-day-rose-inner">
+      <path d="M5 16c-24 1-44-8-52-27-7-17 .5-33 17-42 10-6 21-6 34-10 13-5 30 1 38 12 8 12 9 29 2 41C36 5 23 13 5 16z" fill="url(#love-day-folded-petal)" stroke="#e77d99" stroke-width=".96"/>
+      <path d="M-47-25c4-14 15-23 29-27 10-3 20-9 31-9 12 1 20 5 27 13-12-5-22-4-32 0-17 5-25 4-39 11-7 3-12 7-16 12z" fill="url(#love-day-petal-light)" opacity=".92"/>
+      <path d="M-41-23q10 17 30 27m-7-49c7 12 15 18 27 22m25-21q2 13-5 23" fill="none" stroke="#ffd5d5" stroke-width=".64" stroke-linecap="round" opacity=".61"/>
+    </g>
+    <g id="love-day-rose">
+      <path d="M-91 9c-8-22-4-46 13-61 4-24 29-39 49-41 15-12 45-11 58 0 25-3 48 14 51 35 20 13 26 35 19 55 7 23-6 48-28 56-7 26-34 40-55 34-18 10-43 5-58-10-24-3-38-22-39-41-12-7-17-17-10-27z" fill="url(#love-day-rose-base)" stroke="#cc526f" stroke-width="1.8"/>
+      <use href="#love-day-rose-outer" transform="rotate(-23) scale(.95 1.05)"/>
+      <use href="#love-day-rose-outer" transform="rotate(29) scale(.91 1.03)"/>
+      <use href="#love-day-rose-outer" transform="rotate(86) scale(.92 1.02)"/>
+      <use href="#love-day-rose-outer" transform="rotate(139) scale(.94 .98)"/>
+      <use href="#love-day-rose-outer" transform="rotate(193) scale(1.02 .97)"/>
+      <use href="#love-day-rose-outer" transform="rotate(246) scale(.9 .98)"/>
+      <use href="#love-day-rose-outer" transform="rotate(302) scale(.91 .97)"/>
+      <use href="#love-day-rose-inner" transform="rotate(-43) scale(.94)"/>
+      <use href="#love-day-rose-inner" transform="rotate(24) scale(.9 .96)"/>
+      <use href="#love-day-rose-inner" transform="rotate(94) scale(.95 .89)"/>
+      <use href="#love-day-rose-inner" transform="rotate(164) scale(.89 .91)"/>
+      <use href="#love-day-rose-inner" transform="rotate(237) scale(.91 .87)"/>
+      <use href="#love-day-rose-inner" transform="rotate(306) scale(.88 .9)"/>
+      <use href="#love-day-rose-inner" transform="translate(-5 -1) rotate(-16) scale(.61 .67)"/>
+      <use href="#love-day-rose-inner" transform="translate(1 2) rotate(62) scale(.62 .62)"/>
+      <use href="#love-day-rose-inner" transform="translate(5 3) rotate(146) scale(.65 .61)"/>
+      <use href="#love-day-rose-inner" transform="translate(1 0) rotate(247) scale(.63 .6)"/>
+      <path d="M-22 10c-8-12 4-30 20-31 16-2 28 8 26 20C21 11 7 21-8 17c-7-2-11-4-14-7z" fill="url(#love-day-folded-petal)" stroke="#dc6f8d" stroke-width=".89"/>
+      <path d="M18 0C12-10 3-13-5-10c-7 3-9 9-4 13 4 4 10 2 14-2-7 2-11-2-7-5 4-3 10-1 13 4 3 5-1 11-8 14C12 12 21 6 18 0z" fill="#df5478" opacity=".88"/>
+      <path d="M-20 2c1-12 11-17 22-18m4 0c7 1 13 5 15 10M-13 12q10 6 18 2" fill="none" stroke="#fff3eb" stroke-width="1.1" stroke-linecap="round" opacity=".87"/>
+    </g>
+
+    <g id="love-day-heart">
+      <path d="M0 14C-4 10-17 2-17-6c0-6 4-9 9-9 4 0 7 2 8 5 2-3 5-5 9-5 5 0 8 4 8 9C17 2 4 10 0 14z" fill="url(#love-day-small-heart)" stroke="#d2939b" stroke-width=".76" stroke-opacity=".71"/>
+      <path d="M-13-6q1-4 5-4.8m13 .2 2-1.2" fill="none" stroke="#fff8f1" stroke-width="1.18" stroke-linecap="round" opacity=".94"/>
+    </g>
+    <g id="love-day-petal">
+      <path d="M-15-6c2-8 8-11 15-10 7 1 12 6 19 4C20 0 8 12-3 15-12 10-18 2-15-6z" fill="url(#love-day-folded-petal)" stroke="#de839a" stroke-width=".74"/>
+      <path d="M-14-5c5-6 11-8 18-4 4 2 9 1 13 0C12-1 4-4-2-5c-4 0-8 1-12 4z" fill="url(#love-day-petal-light)" opacity=".92"/>
+      <path d="M-10 0Q-7 8-3 13" fill="none" stroke="#ffe0df" stroke-width=".62" opacity=".71"/>
+    </g>
+    <g id="love-day-heart-column">
+      <use href="#love-day-heart" transform="translate(71 67) rotate(-17) scale(.47)" opacity=".52"/>
+      <use href="#love-day-heart" transform="translate(273 134) rotate(24) scale(.48)" opacity=".64"/>
+      <use href="#love-day-heart" transform="translate(108 213) rotate(-24) scale(.62)" opacity=".74"/>
+      <use href="#love-day-heart" transform="translate(222 296) rotate(12) scale(.49)" opacity=".65"/>
+      <use href="#love-day-heart" transform="translate(92 366) rotate(20) scale(.62)" opacity=".69"/>
+      <use href="#love-day-heart" transform="translate(276 406) rotate(-13) scale(.41)" opacity=".64"/>
+      <use href="#love-day-heart" transform="translate(163 472) rotate(-20) scale(.75)" opacity=".75"/>
+      <use href="#love-day-heart" transform="translate(81 546) rotate(14) scale(.49)" opacity=".59"/>
+      <use href="#love-day-heart" transform="translate(238 607) rotate(-19) scale(.63)" opacity=".66"/>
+      <use href="#love-day-heart" transform="translate(97 672) rotate(-21) scale(.57)" opacity=".68"/>
+      <use href="#love-day-heart" transform="translate(292 731) rotate(14) scale(.43)" opacity=".56"/>
+      <use href="#love-day-heart" transform="translate(218 803) rotate(-12) scale(.5)" opacity=".58"/>
+    </g>
+    <g id="love-day-petal-column">
+      <use href="#love-day-petal" transform="translate(126 98) rotate(27) scale(.42)" opacity=".57"/>
+      <use href="#love-day-petal" transform="translate(52 239) rotate(51) scale(.51)" opacity=".63"/>
+      <use href="#love-day-petal" transform="translate(184 331) rotate(-41) scale(.56)" opacity=".7"/>
+      <use href="#love-day-petal" transform="translate(239 422) rotate(23) scale(.44)" opacity=".6"/>
+      <use href="#love-day-petal" transform="translate(115 518) rotate(83) scale(.54)" opacity=".68"/>
+      <use href="#love-day-petal" transform="translate(271 616) rotate(19) scale(.63)" opacity=".69"/>
+      <use href="#love-day-petal" transform="translate(172 711) rotate(-32) scale(.47)" opacity=".67"/>
+      <use href="#love-day-petal" transform="translate(64 824) rotate(48) scale(.43)" opacity=".57"/>
+    </g>
+    <g id="love-day-spark">
+      <circle r="17.7" fill="url(#love-day-amber-halo)" opacity=".68"/>
+      <path d="M0-8c.61 5.55 2.45 7.39 8 8-5.55.61-7.39 2.45-8 8-.61-5.55-2.45-7.39-8-8 5.55-.61 7.39-2.45 8-8z" fill="url(#love-day-rose-gold)" stroke="#c98f78" stroke-width=".36"/>
+      <circle r="1.13" fill="#fff6e4"/>
+    </g>
+    <g id="love-day-spark-pair">
+      <use href="#love-day-spark"/>
+      <use href="#love-day-spark" transform="translate(16 -11) scale(.46)"/>
+      <circle cx="-10" cy="9" r="1" fill="#c98f78" opacity=".76"/>
+      <circle cx="16" cy="8" r=".76" fill="#c98f78" opacity=".7"/>
+    </g>
+    <g id="love-day-corner-ornament" fill="none" stroke="url(#love-day-rose-gold)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 104V75q0-41 41-41h73M42 84V72q0-30 30-30h48" stroke-width=".86"/>
+      <path d="M52 75c12-5 8-18 18-21 6-2 10 5 4 8-3 2-5 0-5-2m14-8c-5 12-18 8-21 18-2 6 5 10 8 4 2-3 0-5-2-5" stroke-width="1.03"/>
+      <path d="m52 51 2.8 3-2.8 3-2.8-3z" fill="#c98f78" stroke="none"/>
+    </g>
+  </defs>
+
+  <!-- Fond crème et bokeh en périphérie -->
+  <rect width="1600" height="900" fill="url(#love-day-background)"/>
+  <rect width="1600" height="900" fill="url(#love-day-reading-halo)"/>
+  <rect width="1600" height="900" fill="url(#love-day-vignette)"/>
+  <g class="love-day-bokeh" opacity=".74" fill="url(#love-day-red-halo)">
+    <circle cx="126" cy="224" r="116" opacity=".42"/>
+    <circle cx="245" cy="294" r="73" opacity=".41"/>
+    <circle cx="90" cy="419" r="105" opacity=".46"/>
+    <circle cx="186" cy="553" r="85" opacity=".4"/>
+    <circle cx="100" cy="698" r="119" opacity=".46"/>
+    <circle cx="283" cy="797" r="96" opacity=".43"/>
+    <circle cx="1460" cy="237" r="128" opacity=".47"/>
+    <circle cx="1378" cy="357" r="79" opacity=".31"/>
+    <circle cx="1503" cy="464" r="104" opacity=".47"/>
+    <circle cx="1422" cy="628" r="94" opacity=".46"/>
+    <circle cx="1498" cy="760" r="121" opacity=".41"/>
+    <circle cx="1266" cy="812" r="73" opacity=".32"/>
+  </g>
+  <g class="love-day-bokeh love-day-bokeh-late" opacity=".72">
+    <g fill="url(#love-day-amber-halo)">
+      <circle cx="229" cy="131" r="44" opacity=".45"/>
+      <circle cx="92" cy="310" r="52" opacity=".44"/>
+      <circle cx="214" cy="443" r="36" opacity=".49"/>
+      <circle cx="74" cy="579" r="47" opacity=".42"/>
+      <circle cx="234" cy="688" r="46" opacity=".39"/>
+      <circle cx="351" cy="812" r="40" opacity=".34"/>
+      <circle cx="1324" cy="116" r="44" opacity=".42"/>
+      <circle cx="1516" cy="313" r="44" opacity=".48"/>
+      <circle cx="1375" cy="495" r="37" opacity=".4"/>
+      <circle cx="1526" cy="578" r="51" opacity=".43"/>
+      <circle cx="1293" cy="684" r="47" opacity=".36"/>
+      <circle cx="1182" cy="851" r="39" opacity=".35"/>
+    </g>
+    <g fill="url(#love-day-bokeh-rim)">
+      <circle cx="118" cy="353" r="27" opacity=".71"/>
+      <circle cx="204" cy="489" r="35" opacity=".65"/>
+      <circle cx="99" cy="634" r="19" opacity=".76"/>
+      <circle cx="1391" cy="395" r="28" opacity=".69"/>
+      <circle cx="1487" cy="500" r="36" opacity=".59"/>
+      <circle cx="1356" cy="589" r="22" opacity=".73"/>
+      <circle cx="1504" cy="683" r="29" opacity=".62"/>
+    </g>
+  </g>
+
+  <!-- Rubans supérieurs et filet d’or rosé -->
+  <g transform="translate(0 12)">
+    <g class="love-day-ribbon-motion"><use href="#love-day-sash"/></g>
+  </g>
+  <g transform="translate(1600 12) scale(-1 1)">
+    <g class="love-day-ribbon-motion love-day-ribbon-late"><use href="#love-day-sash"/></g>
+  </g>
+  <path d="M730 26H77c-30 0-51 21-51 51v746c0 30 21 51 51 51h653m140 0h653c30 0 51-21 51-51V77c0-30-21-51-51-51H870" fill="none" stroke="url(#love-day-frame-gold)" stroke-width="1.27" opacity=".79"/>
+  <path d="M504 33H81c-29 0-48 19-48 48v446m0 42v250c0 29 19 48 48 48h423m592 0h423c29 0 48-19 48-48V569m0-42V81c0-29-19-48-48-48h-423" fill="none" stroke="#c98f78" stroke-width=".65" opacity=".51"/>
+  <use href="#love-day-corner-ornament" opacity=".8"/>
+  <use href="#love-day-corner-ornament" transform="translate(1600 0) scale(-1 1)" opacity=".8"/>
+  <use href="#love-day-corner-ornament" transform="translate(0 900) scale(1 -1)" opacity=".8"/>
+  <use href="#love-day-corner-ornament" transform="translate(1600 900) scale(-1 -1)" opacity=".8"/>
+  <path d="M747 26h24q12 0 20-6m62 6h-24q-12 0-20-6m-62 854h24q12 0 20 6m62-6h-24q-12 0-20 6M26 541l4 7-4 7-4-7zm1548 0 4 7-4 7-4-7z" fill="none" stroke="#c98f78" stroke-width=".85" opacity=".73"/>
+  <use href="#love-day-heart" transform="translate(800 26) scale(.39)" opacity=".75"/>
+  <use href="#love-day-heart" transform="translate(800 874) scale(.39)" opacity=".75"/>
+
+  <!-- Boucles et retombées de satin -->
+  <g transform="translate(125 147) rotate(-2)">
+    <g class="love-day-ribbon-motion">
+      <use href="#love-day-streamer" transform="translate(-7 1) scale(.94 1.19)"/>
+      <use href="#love-day-bow" transform="scale(1.1)"/>
+    </g>
+  </g>
+  <g transform="translate(1513 216) rotate(1) scale(-1 1)">
+    <g class="love-day-ribbon-motion love-day-ribbon-late">
+      <use href="#love-day-streamer" transform="translate(-3 0) scale(.83 1.2)"/>
+      <use href="#love-day-bow" transform="translate(5 2) scale(.57)" opacity=".81"/>
+    </g>
+  </g>
+  <g transform="translate(31 842) rotate(-23) scale(.91 .73)">
+    <g class="love-day-ribbon-motion love-day-ribbon-late"><use href="#love-day-sash"/></g>
+  </g>
+  <g transform="translate(1570 843) rotate(22) scale(-.92 .75)">
+    <g class="love-day-ribbon-motion"><use href="#love-day-sash"/></g>
+  </g>
+
+  <!-- Deux cœurs de joaillerie entrelacés -->
+  <path d="M1359 52c2 24 7 40 24 58" fill="none" stroke="#b57f6d" stroke-width="2.3" stroke-linecap="round" opacity=".76"/>
+  <path d="M1359 52c2 24 7 40 24 58" fill="none" stroke="#fff0df" stroke-width=".8" stroke-linecap="round" stroke-dasharray="1.8 3.6" opacity=".91"/>
+  <g transform="translate(1412 183) rotate(-6) scale(1.04)">
+    <g class="love-day-jewel-beat"><use href="#love-day-linked-hearts"/></g>
+  </g>
+
+  <!-- Roses et feuillages -->
+  <g>
+    <use href="#love-day-foliage" transform="translate(193 217) rotate(-32) scale(.8)" opacity=".92"/>
+    <use href="#love-day-foliage" transform="translate(207 237) rotate(40) scale(.65)" opacity=".86"/>
+    <use href="#love-day-rose" transform="translate(224 222) rotate(-24) scale(.59)"/>
+    <use href="#love-day-rose" transform="translate(158 249) rotate(28) scale(.38)" opacity=".88"/>
+
+    <use href="#love-day-foliage" transform="translate(125 771) rotate(-61) scale(.91)" opacity=".93"/>
+    <use href="#love-day-foliage" transform="translate(145 787) rotate(-12) scale(1.14)" opacity=".92"/>
+    <use href="#love-day-foliage" transform="translate(188 834) rotate(1) scale(.99)" opacity=".87"/>
+    <use href="#love-day-rose-leaf" transform="translate(103 795) rotate(192) scale(.91)" opacity=".88"/>
+    <use href="#love-day-rose" transform="translate(225 807) rotate(37) scale(.74 .71)" opacity=".96"/>
+    <use href="#love-day-rose" transform="translate(129 758) rotate(-19) scale(1.08 1.01)"/>
+    <use href="#love-day-rose" transform="translate(64 822) rotate(19) scale(.46)" opacity=".89"/>
+    <use href="#love-day-bow" transform="translate(262 845) rotate(-15) scale(.38)" opacity=".89"/>
+
+    <use href="#love-day-foliage" transform="translate(1481 780) rotate(57) scale(-.94 .94)" opacity=".92"/>
+    <use href="#love-day-foliage" transform="translate(1456 799) rotate(15) scale(-1.15 1.15)" opacity=".94"/>
+    <use href="#love-day-foliage" transform="translate(1416 833) rotate(-1) scale(-.99 .99)" opacity=".89"/>
+    <use href="#love-day-rose-leaf" transform="translate(1493 790) rotate(-2) scale(.93)" opacity=".87"/>
+    <use href="#love-day-rose" transform="translate(1373 794) rotate(-27) scale(-.74 .71)" opacity=".96"/>
+    <use href="#love-day-rose" transform="translate(1470 758) rotate(17) scale(-1.04 1.01)"/>
+    <use href="#love-day-rose" transform="translate(1541 815) rotate(-19) scale(.48)" opacity=".89"/>
+    <use href="#love-day-bow" transform="translate(1337 843) rotate(11) scale(-.39 .39)" opacity=".88"/>
+  </g>
+
+  <!-- Pluie de cœurs et de pétales -->
+  <g class="love-day-heart-stream">
+    <use href="#love-day-heart-column"/>
+    <use href="#love-day-heart-column" y="-900"/>
+  </g>
+  <g transform="translate(1600 0) scale(-1 1)">
+    <g class="love-day-heart-stream love-day-heart-stream-late" opacity=".92">
+      <use href="#love-day-heart-column"/>
+      <use href="#love-day-heart-column" y="-900"/>
+    </g>
+  </g>
+  <g class="love-day-petal-stream">
+    <use href="#love-day-petal-column"/>
+    <use href="#love-day-petal-column" y="-900"/>
+  </g>
+  <g transform="translate(1600 0) scale(-1 1)">
+    <g class="love-day-petal-stream love-day-petal-stream-late" opacity=".91">
+      <use href="#love-day-petal-column"/>
+      <use href="#love-day-petal-column" y="-900"/>
+    </g>
+  </g>
+
+  <!-- Étincelles d’or rosé -->
+  <g class="love-day-sparks" opacity=".72">
+    <use href="#love-day-spark-pair" transform="translate(294 112) scale(.68)"/>
+    <use href="#love-day-spark-pair" transform="translate(82 283) scale(.73)"/>
+    <use href="#love-day-spark-pair" transform="translate(239 357) scale(.59)"/>
+    <use href="#love-day-spark-pair" transform="translate(108 492) scale(.78)"/>
+    <use href="#love-day-spark-pair" transform="translate(250 597) scale(.63)"/>
+    <use href="#love-day-spark-pair" transform="translate(332 774) scale(.58)"/>
+    <use href="#love-day-spark-pair" transform="translate(1321 105) scale(.7)"/>
+    <use href="#love-day-spark-pair" transform="translate(1514 129) scale(.81)"/>
+    <use href="#love-day-spark-pair" transform="translate(1329 283) scale(.75)"/>
+    <use href="#love-day-spark-pair" transform="translate(1488 398) scale(.61)"/>
+    <use href="#love-day-spark-pair" transform="translate(1348 533) scale(.71)"/>
+    <use href="#love-day-spark-pair" transform="translate(1516 654) scale(.68)"/>
+  </g>
+  <g class="love-day-sparks love-day-sparks-late" opacity=".67">
+    <use href="#love-day-spark-pair" transform="translate(170 311) scale(.59)"/>
+    <use href="#love-day-spark-pair" transform="translate(72 413) scale(.66)"/>
+    <use href="#love-day-spark-pair" transform="translate(205 533) scale(.59)"/>
+    <use href="#love-day-spark-pair" transform="translate(97 639) scale(.81)"/>
+    <use href="#love-day-spark-pair" transform="translate(283 706) scale(.58)"/>
+    <use href="#love-day-spark-pair" transform="translate(1395 327) scale(.59)"/>
+    <use href="#love-day-spark-pair" transform="translate(1530 478) scale(.68)"/>
+    <use href="#love-day-spark-pair" transform="translate(1449 593) scale(.58)"/>
+    <use href="#love-day-spark-pair" transform="translate(1302 704) scale(.72)"/>
+    <use href="#love-day-spark-pair" transform="translate(1258 798) scale(.56)"/>
+    <use href="#love-day-spark" transform="translate(405 72) scale(.42)" opacity=".72"/>
+    <use href="#love-day-spark" transform="translate(1194 72) scale(.42)" opacity=".72"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiZGMwNWZjMy1lZGJiLTQ1OWQtYTI5NC05MTdhNDMwZjk0MmUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaPf4+1jhquIYwhCkOOoYbQoAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkZmY4ZDViNy00NjRhLTQyYzctOWQ5OS1kOGQ5ZDBmYzVkMTJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoD146DQ8eVoJcZEWa0o+s6wAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggkIHmJdXynKNVBM2EejnyU1r7pB8N4kt0auKVpzm0YrCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJEI07GLzcdLHHniA0ft1OwAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIARauywu1FPaTx/zAF9kMlt3QabBvDK0NaDaGidcG7MEZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GYHXZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmJkYzA1ZmMzLWVkYmItNDU5ZC1hMjk0LTkxN2E0MzBmOTQyZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmZmMDAzNDgyLWViYmQtNGFmOC1hMWFjLWQwMzEzYWVhYjM5MnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCQgeYl1fKco1UEzYR6OfJTWvukHw3iS3Rq4pWnObRisKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggF+X/BaYh2QnlHRuMpFfU8rUFGCPQizOmqmm7969FL2WiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggTr+JW5tEs1CyQynCgRT3VxYC524INlZ23rIUIxvJptB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNQm9RNXN11ixrKBtBv0HX/ZCBjcj/IdvGxsZ16n9O+SVgQdiS3kSasZiIJCojrEQzp9NZfjB82ISkDnkzSFrfE=</c2pa:manifest></metadata></svg>

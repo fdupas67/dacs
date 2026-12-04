@@ -8,6 +8,7 @@ import { fullDataUrl } from '../../lib/thumbs';
 import { useGalleryUi } from '../../lib/galleryUi';
 import { Icon } from '../../components/Icon';
 import { ThemePicker } from '../../components/ThemePicker';
+import { themeById } from '../../lib/themes';
 import { Segmented, SettingRow, Slider, Switch } from '../../components/ui';
 import { useT } from '../../i18n';
 import { idb, storageEstimate } from '../../lib/db';
@@ -60,6 +61,73 @@ export function AppearanceTab() {
         <SettingRow label={t('Décorations')} desc={t('Motifs de fond, ornements des coins, bordure d’en-tête et petite animation du thème. Désactivez-les pour un affichage plus sobre ou plus léger.')}>
           <Switch checked={a.decorations !== false} onChange={(v) => set('decorations', v)} />
         </SettingRow>
+        {/* Particules de premier plan (feuilles, pollen…) : seulement pour les thèmes qui en ont */}
+        {themeById(a.decorTheme).grand?.particles?.length ? (
+          <div data-field="decor-particles-rows">
+            <SettingRow label={t('Densité des décorations')} desc={t('Nombre de feuilles, pollen et autres éléments animés au premier plan.')}>
+              <div className="row" style={{ gap: 8 }}>
+                <input
+                  type="range"
+                  min={10}
+                  max={150}
+                  step={10}
+                  value={Math.round((a.decorDensity ?? 0.6) * 100)}
+                  onChange={(e) => set('decorDensity', Number(e.target.value) / 100)}
+                  aria-label={t('Densité des décorations')}
+                  data-field="decor-density"
+                  style={{ accentColor: 'var(--accent)' }}
+                />
+                <span className="small muted" style={{ minWidth: 42, textAlign: 'right' }}>{Math.round((a.decorDensity ?? 0.6) * 100)} %</span>
+              </div>
+            </SettingRow>
+            <SettingRow label={t('Taille des décorations')} desc={t('Dimension de ces éléments animés.')}>
+              <div className="row" style={{ gap: 8 }}>
+                <input
+                  type="range"
+                  min={50}
+                  max={200}
+                  step={10}
+                  value={Math.round((a.decorScale ?? 1) * 100)}
+                  onChange={(e) => set('decorScale', Number(e.target.value) / 100)}
+                  aria-label={t('Taille des décorations')}
+                  data-field="decor-scale"
+                  style={{ accentColor: 'var(--accent)' }}
+                />
+                <span className="small muted" style={{ minWidth: 42, textAlign: 'right' }}>{Math.round((a.decorScale ?? 1) * 100)} %</span>
+              </div>
+            </SettingRow>
+          </div>
+        ) : null}
+        {/* Musique d'ambiance du thème : grisée si le thème actif n'en a pas */}
+        {(() => {
+          const hasMusic = !!themeById(a.decorTheme).ambient;
+          const vol = Math.round((a.themeMusicVolume ?? 0.2) * 100);
+          const note = hasMusic ? '' : ' ' + t('Ce thème n’a pas encore de musique.');
+          return (
+            <div className={hasMusic ? '' : 'setting-disabled'} data-field="theme-music-rows" aria-disabled={!hasMusic || undefined}>
+              <SettingRow label={t('Musique d’ambiance')} desc={t('Joue une musique de fond propre au thème, en boucle et à faible volume. À activer ou couper d’un clic.') + note}>
+                <Switch checked={!!a.themeMusic && hasMusic} disabled={!hasMusic} onChange={(v) => set('themeMusic', v)} />
+              </SettingRow>
+              <SettingRow label={t('Volume de la musique')} desc={hasMusic ? undefined : t('Ce thème n’a pas encore de musique.')}>
+                <div className="row" style={{ gap: 8 }}>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    step={5}
+                    value={vol}
+                    disabled={!hasMusic || !a.themeMusic}
+                    onChange={(e) => set('themeMusicVolume', Number(e.target.value) / 100)}
+                    aria-label={t('Volume de la musique')}
+                    data-field="theme-music-volume"
+                    style={{ accentColor: 'var(--accent)' }}
+                  />
+                  <span className="small muted" style={{ minWidth: 38, textAlign: 'right' }}>{vol} %</span>
+                </div>
+              </SettingRow>
+            </div>
+          );
+        })()}
       </div>
       <div className="card">
         <SettingRow label={t('Mode')} desc={t('« Système » suit le réglage clair/sombre de votre appareil.')}>

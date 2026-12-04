@@ -1,0 +1,516 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="go-title go-desc" overflow="hidden" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="go-title">Cathédrale gothique au clair de lune</title>
+  <desc id="go-desc">Une rosace originale domine une nef sombre et dégagée. Des fenêtres en ogive, des piliers sculptés et des cierges encadrent la composition frontale. La lune éclaire les vitraux et les bougies réchauffent les dalles.</desc>
+
+  <style>
+    .go-flame { animation: go-flame-sway 8s ease-in-out infinite alternate; }
+    .go-flame-slow { animation-delay: -3.6s; }
+    .go-warm-light { animation: go-candle-breathe 25s ease-in-out infinite alternate; }
+    .go-glass-gleam { animation: go-moon-glimmer 31s ease-in-out infinite alternate; }
+    .go-glass-gleam-slow { animation-delay: -12s; animation-duration: 39s; }
+
+    @keyframes go-flame-sway {
+      0% { transform: skewX(-2.5deg) scaleY(.96); opacity: .91; }
+      48% { transform: skewX(2deg) scaleY(1.025); opacity: 1; }
+      100% { transform: skewX(-.5deg) scaleY(.985); opacity: .96; }
+    }
+    @keyframes go-candle-breathe {
+      from { opacity: .69; }
+      to { opacity: .90; }
+    }
+    @keyframes go-moon-glimmer {
+      from { opacity: .36; }
+      to { opacity: .63; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .go-motion { animation: none !important; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="go-nave" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2427"/>
+      <stop offset=".43" stop-color="#1a1518"/>
+      <stop offset=".78" stop-color="#1a1518"/>
+      <stop offset="1" stop-color="#241c20"/>
+    </linearGradient>
+
+    <radialGradient id="go-nave-veil" cx="50%" cy="51%" r="57%">
+      <stop offset="0" stop-color="#1a1518" stop-opacity=".78"/>
+      <stop offset=".64" stop-color="#1a1518" stop-opacity=".41"/>
+      <stop offset="1" stop-color="#1a1518" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="go-moon-halo">
+      <stop offset="0" stop-color="#9fb4d6" stop-opacity=".36"/>
+      <stop offset=".41" stop-color="#9fb4d6" stop-opacity=".21"/>
+      <stop offset=".71" stop-color="#9fb4d6" stop-opacity=".069"/>
+      <stop offset="1" stop-color="#9fb4d6" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="go-glass-light">
+      <stop offset="0" stop-color="#c4d1e4" stop-opacity=".55"/>
+      <stop offset=".46" stop-color="#9fb4d6" stop-opacity=".21"/>
+      <stop offset="1" stop-color="#9fb4d6" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="go-candle-light">
+      <stop offset="0" stop-color="#fff2d4" stop-opacity=".64"/>
+      <stop offset=".22" stop-color="#ffdca0" stop-opacity=".34"/>
+      <stop offset=".53" stop-color="#ffdca0" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#ffdca0" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="go-floor-reflection">
+      <stop offset="0" stop-color="#ffdca0" stop-opacity=".43"/>
+      <stop offset=".42" stop-color="#b89a5e" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#b89a5e" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="go-stone" x1="0" y1="0" x2="1" y2=".35">
+      <stop offset="0" stop-color="#1a1518"/>
+      <stop offset=".26" stop-color="#2b2427"/>
+      <stop offset=".46" stop-color="#3a3236"/>
+      <stop offset=".65" stop-color="#2b2427"/>
+      <stop offset="1" stop-color="#1a1518"/>
+    </linearGradient>
+
+    <linearGradient id="go-vault-stone" x1="0" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#3a3236"/>
+      <stop offset=".46" stop-color="#2b2427"/>
+      <stop offset="1" stop-color="#1a1518"/>
+    </linearGradient>
+
+    <linearGradient id="go-warm-metal" x1="0" y1="0" x2=".88" y2="1">
+      <stop offset="0" stop-color="#594a37"/>
+      <stop offset=".32" stop-color="#8a7a55"/>
+      <stop offset=".49" stop-color="#d4bd7e"/>
+      <stop offset=".64" stop-color="#b89a5e"/>
+      <stop offset="1" stop-color="#615138"/>
+    </linearGradient>
+
+    <linearGradient id="go-burgundy-glass" x1="0" y1="0" x2=".83" y2="1">
+      <stop offset="0" stop-color="#9c2436"/>
+      <stop offset=".48" stop-color="#7a1526"/>
+      <stop offset="1" stop-color="#3e1b31"/>
+    </linearGradient>
+
+    <linearGradient id="go-blue-glass" x1="0" y1="0" x2="1" y2=".91">
+      <stop offset="0" stop-color="#5874a4"/>
+      <stop offset=".41" stop-color="#2a3a6a"/>
+      <stop offset="1" stop-color="#23304d"/>
+    </linearGradient>
+
+    <linearGradient id="go-green-glass" x1="0" y1="0" x2="1" y2=".9">
+      <stop offset="0" stop-color="#4e7865"/>
+      <stop offset=".43" stop-color="#1f5a44"/>
+      <stop offset="1" stop-color="#213f39"/>
+    </linearGradient>
+
+    <linearGradient id="go-amber-glass" x1="0" y1="0" x2="1" y2=".9">
+      <stop offset="0" stop-color="#d4bd7e"/>
+      <stop offset=".49" stop-color="#b89a5e"/>
+      <stop offset="1" stop-color="#8a7a55"/>
+    </linearGradient>
+
+    <linearGradient id="go-glass-sheen" x1="0" y1="0" x2="1" y2=".3">
+      <stop offset="0" stop-color="#9fb4d6" stop-opacity="0"/>
+      <stop offset=".46" stop-color="#9fb4d6" stop-opacity=".29"/>
+      <stop offset=".69" stop-color="#9fb4d6" stop-opacity=".091"/>
+      <stop offset="1" stop-color="#9fb4d6" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="go-flame-tone" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#b89a5e"/>
+      <stop offset=".28" stop-color="#ffdca0"/>
+      <stop offset="1" stop-color="#fff2d4"/>
+    </linearGradient>
+
+    <linearGradient id="go-wax" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a69269"/>
+      <stop offset=".45" stop-color="#f0deb8"/>
+      <stop offset=".73" stop-color="#fff2d4"/>
+      <stop offset="1" stop-color="#aa9569"/>
+    </linearGradient>
+
+    <linearGradient id="go-floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#211b1e"/>
+      <stop offset=".44" stop-color="#2b2427"/>
+      <stop offset="1" stop-color="#1a1518"/>
+    </linearGradient>
+
+    <pattern id="go-stone-grain" width="73" height="52" patternUnits="userSpaceOnUse">
+      <path d="M3 11l7-1m21 9 9-1m21-7h4M16 33l9-1m18 12 6-1m11-10 9-1M6 48l6-1"
+            fill="none" stroke="#8a7a55" stroke-width=".69" opacity=".25" stroke-linecap="round"/>
+      <path d="M10 22l6 1m12-15 7 1m9 19 6 1m10 20 8 1M5 38l7 1"
+            fill="none" stroke="#141116" stroke-width=".62" opacity=".52" stroke-linecap="round"/>
+    </pattern>
+
+    <pattern id="go-floor-grain" width="136" height="35" patternUnits="userSpaceOnUse" x="13" y="777">
+      <path d="M0 1H136M0 18H136M27 1v17m65 0v17" fill="none" stroke="#0f0d11" stroke-width="1.1" opacity=".7"/>
+      <path d="M8 3h50m79 17H64M31 4v12m64 5v11" fill="none" stroke="#8a7a55" stroke-width=".68" opacity=".17"/>
+      <path d="M13 12l30-2m19 15h16m28-13 19-1" fill="none" stroke="#3a3236" stroke-width=".82" opacity=".71"/>
+    </pattern>
+
+    <path id="go-rose-disc" d="M0-117a117 117 0 1 1 0 234 117 117 0 1 1 0-234Z"/>
+    <clipPath id="go-rose-clip">
+      <use href="#go-rose-disc" xlink:href="#go-rose-disc"/>
+    </clipPath>
+
+    <g id="go-quatrefoil">
+      <path d="M0-3C-7-6-5-14 0-14S7-6 3-3C6-7 14-5 14 0S6 7 3 3
+               C7 6 5 14 0 14S-7 6-3 3C-6 7-14 5-14 0S-6-7-3-3Z"
+            fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>
+      <circle r="2.1" fill="currentColor"/>
+    </g>
+
+    <g id="go-rose-petal">
+      <path d="M0-108C11-104 22-94 22-81 22-70 18-64 13-58
+               13-47 7-39 0-34-7-39-13-47-13-58-18-64-22-70-22-81-22-94-11-104 0-108Z"
+            fill="currentColor" stroke="#151217" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M0-103C10-98 17-90 17-80 17-68 9-67 9-57 10-49 5-43 0-39
+               -5-43-10-49-9-57-9-67-17-68-17-80-17-90-10-98 0-103Z"
+            fill="none" stroke="#b89a5e" stroke-width=".95" opacity=".79"/>
+      <path d="M0-105V-36M-20-80Q-8-82 0-92 8-82 20-80
+               M-15-69Q-7-68 0-74 7-68 15-69M-11-55 0-62 11-55"
+            fill="none" stroke="#151217" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M0-99Q5-94 8-87L0-92-8-87Q-5-94 0-99Z"
+            fill="url(#go-amber-glass)" stroke="#151217" stroke-width="1.04"/>
+      <path d="M-12-85Q-12-76-6-72M8-66Q12-66 15-72M3-53Q7-51 5-46"
+            fill="none" stroke="#9fb4d6" stroke-width=".79" opacity=".60" stroke-linecap="round"/>
+      <path d="M0-69 5-61 0-53-5-61Z" fill="#b89a5e" stroke="#151217" stroke-width="1.2"/>
+    </g>
+
+    <g id="go-rose-sixth">
+      <use href="#go-rose-petal" xlink:href="#go-rose-petal" color="#7a1526"/>
+      <use href="#go-rose-petal" xlink:href="#go-rose-petal" color="#2a3a6a" transform="rotate(30)"/>
+      <path d="M0-113V-107M0-33V-26M15-108Q30-107 37-89 27-90 21-100Z"
+            fill="none" stroke="#8a7a55" stroke-width="1.1" opacity=".63"/>
+      <path d="M0-112Q6-115 10-109L6-105Z" fill="#1f5a44" stroke="#151217" stroke-width="1.2"/>
+      <path d="M15-104Q20-102 22-96 18-96 16-99Z" fill="#1f5a44" stroke="#151217" stroke-width="1"/>
+      <path d="M0-122v-5m30 9 2-5m28 18 3-4" fill="none" stroke="#d4bd7e" stroke-width="1" opacity=".67"/>
+    </g>
+
+    <g id="go-rose">
+      <circle r="137" fill="#1a1518" stroke="#3a3236" stroke-width="5"/>
+      <circle r="133" fill="url(#go-stone)" stroke="#8a7a55" stroke-width="1.35"/>
+      <circle r="129" fill="none" stroke="#b89a5e" stroke-width=".69" stroke-dasharray=".9 4.6" stroke-linecap="round" opacity=".68"/>
+      <circle r="124" fill="#1a1518" stroke="#8a7a55" stroke-width="2.7"/>
+      <use href="#go-rose-disc" xlink:href="#go-rose-disc" fill="url(#go-blue-glass)" stroke="#141116" stroke-width="3.2"/>
+      <circle r="112" fill="none" stroke="#8a7a55" stroke-width="1.04"/>
+      <circle r="78" fill="url(#go-green-glass)" stroke="#151217" stroke-width="2.3"/>
+      <use href="#go-rose-sixth" xlink:href="#go-rose-sixth"/>
+      <use href="#go-rose-sixth" xlink:href="#go-rose-sixth" transform="rotate(60)"/>
+      <use href="#go-rose-sixth" xlink:href="#go-rose-sixth" transform="rotate(120)"/>
+      <use href="#go-rose-sixth" xlink:href="#go-rose-sixth" transform="rotate(180)"/>
+      <use href="#go-rose-sixth" xlink:href="#go-rose-sixth" transform="rotate(240)"/>
+      <use href="#go-rose-sixth" xlink:href="#go-rose-sixth" transform="rotate(300)"/>
+      <circle r="29" fill="url(#go-green-glass)" stroke="#151217" stroke-width="3.8"/>
+      <circle r="25.5" fill="none" stroke="#d4bd7e" stroke-width=".96"/>
+      <path d="M0-23 8-8 23 0 8 8 0 23-8 8-23 0-8-8Z" fill="url(#go-amber-glass)" stroke="#151217" stroke-width="1.7"/>
+      <path d="M0-10 4-4 10 0 4 4 0 10-4 4-10 0-4-4Z" fill="#7a1526" stroke="#151217" stroke-width="1.45"/>
+      <circle r="2.8" fill="#d4bd7e"/>
+      <g clip-path="url(#go-rose-clip)" opacity=".53" class="go-motion go-glass-gleam">
+        <ellipse cy="-35" rx="123" ry="69" fill="url(#go-glass-light)"/>
+        <ellipse cy="67" rx="93" ry="44" fill="url(#go-glass-light)" opacity=".34"/>
+      </g>
+      <circle r="117" fill="none" stroke="#8a7a55" stroke-width="2.15"/>
+      <circle r="121" fill="none" stroke="#d4bd7e" stroke-width=".63" opacity=".53"/>
+    </g>
+
+    <g id="go-vault-half">
+      <path d="M0 0H800C682 19 559 57 470 126 390 188 338 267 305 376
+               L245 400C280 266 344 167 448 94 489 65 538 39 594 18
+               460 43 336 108 248 191 163 274 110 361 75 468L0 479Z"
+            fill="url(#go-vault-stone)" fill-opacity=".88"/>
+      <path d="M800 7C673 23 562 65 475 131 390 196 343 278 310 383
+               M794 15C676 30 569 72 486 138 411 197 361 274 331 358
+               M600 19C457 47 334 111 244 197 158 278 106 370 77 478"
+            fill="none" stroke="#161216" stroke-width="8" stroke-linecap="round"/>
+      <path d="M800 7C673 23 562 65 475 131 390 196 343 278 310 383
+               M794 15C676 30 569 72 486 138 411 197 361 274 331 358
+               M600 19C457 47 334 111 244 197 158 278 106 370 77 478"
+            fill="none" stroke="#3a3236" stroke-width="4.9" stroke-linecap="round"/>
+      <path d="M800 5C677 19 562 62 472 130 397 187 350 270 321 346
+               M588 23C453 50 332 115 244 200 164 277 110 369 81 466"
+            fill="none" stroke="#8a7a55" stroke-width=".96" stroke-opacity=".64" stroke-linecap="round"/>
+      <path d="M399 171 424 187M373 204l24 17m-48 16 23 15M458 116l17 20
+               M502 88l15 22M554 59l12 22M610 37l10 23M665 23l8 16"
+            fill="none" stroke="#1a1518" stroke-width="1.03" opacity=".83"/>
+      <path d="M121 215Q251 77 433 23M22 229Q122 100 273 42"
+            fill="none" stroke="#3a3236" stroke-width="1.25" opacity=".78"/>
+    </g>
+
+    <path id="go-window-arch" d="M-100 422V136C-100 77-54 36 0 0 54 36 100 77 100 136V422Z"/>
+    <clipPath id="go-window-clip">
+      <use href="#go-window-arch" xlink:href="#go-window-arch"/>
+    </clipPath>
+
+    <path id="go-lancet-shape" d="M-24 252V55C-24 35-11 15 0 0 11 15 24 35 24 55V252Z"/>
+
+    <g id="go-lancet">
+      <use href="#go-lancet-shape" xlink:href="#go-lancet-shape" fill="currentColor" stroke="#151217" stroke-width="3.25"/>
+      <path d="M-20 244V55C-20 36-11 20 0 7 11 20 20 36 20 55V244Z"
+            fill="none" stroke="#8a7a55" stroke-width=".95"/>
+      <path d="M0 17 15 47 0 75-15 47ZM0 80 16 107 0 135-16 107Z
+               M0 141 16 168 0 193-16 168ZM0 198 16 221 0 244-16 221Z"
+            fill="url(#go-green-glass)" stroke="#151217" stroke-width="1.55"/>
+      <path d="M0 35 7 47 0 60-7 47ZM0 97 6 107 0 117-6 107Z
+               M0 156 6 168 0 179-6 168ZM0 211 6 221 0 232-6 221Z"
+            fill="url(#go-amber-glass)" stroke="#151217" stroke-width="1.15"/>
+      <path d="M-22 63 0 75 22 63M-22 120 0 135 22 120M-22 181 0 193 22 181
+               M-22 229 0 244 22 229M0 76v4m0 55v6m0 52v5"
+            fill="none" stroke="#151217" stroke-width="1.35"/>
+      <path d="M-16 60v21m0 50v15m0 48v12M15 62v18m0 55v12m0 48v11"
+            fill="none" stroke="#9fb4d6" stroke-width=".68" opacity=".44" stroke-linecap="round"/>
+    </g>
+
+    <g id="go-window">
+      <use href="#go-window-arch" xlink:href="#go-window-arch" fill="#17141b" stroke="#171217" stroke-width="22"/>
+      <use href="#go-window-arch" xlink:href="#go-window-arch" fill="url(#go-blue-glass)" stroke="#3a3236" stroke-width="15"/>
+      <g clip-path="url(#go-window-clip)">
+        <path d="M0 8Q-19 27-30 46-57 59-75 92L-63 125Q-28 112 0 137
+                 28 112 63 125L75 92Q57 59 30 46 19 27 0 8Z"
+              fill="url(#go-burgundy-glass)" stroke="#151217" stroke-width="2.5"/>
+        <path d="M0 20Q-43 53-43 82A43 43 0 0 0 43 82Q43 53 0 20Z"
+              fill="url(#go-green-glass)" stroke="#8a7a55" stroke-width="2"/>
+        <path d="M0 34-18 58-35 83-16 104 0 119 16 104 35 83 18 58Z"
+              fill="url(#go-blue-glass)" stroke="#151217" stroke-width="2.05"/>
+        <use href="#go-quatrefoil" xlink:href="#go-quatrefoil" transform="translate(0 80) scale(1.65)" color="#d4bd7e"/>
+        <circle cy="80" r="6.2" fill="#7a1526" stroke="#151217" stroke-width="1.37"/>
+        <path d="M-92 124Q-77 88-57 76-56 91-44 107-73 107-80 136ZM92 124Q77 88 57 76 56 91 44 107 73 107 80 136Z"
+              fill="url(#go-amber-glass)" stroke="#151217" stroke-width="2.1"/>
+        <path d="M-79 119Q-80 152-84 178m168 0q-4-26-5-59M-25 108Q-29 125-37 143M25 108Q29 125 37 143"
+              fill="none" stroke="#151217" stroke-width="2.15"/>
+        <use href="#go-lancet" xlink:href="#go-lancet" transform="translate(-59 136) scale(1 1.11)" color="#7a1526"/>
+        <use href="#go-lancet" xlink:href="#go-lancet" transform="translate(0 126) scale(1 1.15)" color="#2a3a6a"/>
+        <use href="#go-lancet" xlink:href="#go-lancet" transform="translate(59 136) scale(1 1.11)" color="#7a1526"/>
+        <path d="M-100 188Q-87 153-59 129-32 150-29 190v232
+                 M-29 181Q-26 147 0 118 26 147 29 181v241
+                 M29 190Q32 150 59 129 87 153 100 188"
+              fill="none" stroke="#151217" stroke-width="5.2" stroke-linejoin="round"/>
+        <path d="M-98 186Q-85 150-59 131-33 151-30 189v231
+                 M-28 181Q-24 149 0 120 24 149 28 181v239
+                 M30 189Q33 151 59 131 85 150 98 186"
+              fill="none" stroke="#b89a5e" stroke-width="1.28" stroke-opacity=".77" stroke-linejoin="round"/>
+        <path d="M-109 172 32 31 63 42-106 230ZM-87 320 107 131 107 178-90 369Z"
+              fill="url(#go-glass-sheen)" opacity=".43" class="go-motion go-glass-gleam go-glass-gleam-slow"/>
+      </g>
+      <use href="#go-window-arch" xlink:href="#go-window-arch" fill="none" stroke="#8a7a55" stroke-width="2.35"/>
+      <path d="M-94 415V137C-94 84-50 41 0 8 50 41 94 84 94 137V415Z"
+            fill="none" stroke="#b89a5e" stroke-width=".83" opacity=".55"/>
+      <path d="M-107 425V137C-107 75-57 30 0-9 57 30 107 75 107 137V425"
+            fill="none" stroke="#8a7a55" stroke-width="1.02" opacity=".61"/>
+      <path d="M-113 418H113L108 426H-108ZM-104 426H104V437H-104Z"
+            fill="url(#go-stone)" stroke="#8a7a55" stroke-width=".81"/>
+    </g>
+
+    <g id="go-pier">
+      <path d="M-30 40H30V519H-30Z" fill="url(#go-stone)" stroke="#151217" stroke-width="2"/>
+      <path d="M-26 44H26V517H-26Z" fill="url(#go-stone-grain)" opacity=".66"/>
+      <path d="M-28 44V515M-21 44V515M-13 44V515M0 44V515M13 44V515M21 44V515M28 44V515"
+            fill="none" stroke="#171217" stroke-width="1.25" opacity=".86"/>
+      <path d="M-23 45V515M-10 45V515M3 45V515M16 45V515M24 45V515"
+            fill="none" stroke="#8a7a55" stroke-width=".71" opacity=".48"/>
+      <path d="M-29 95 29 96m-58 71 58 1m-58 88 58 1m-58 85 58 1m-58 78 58 1m-58 72 58 1"
+            fill="none" stroke="#1a1518" stroke-width=".9" opacity=".56"/>
+      <path d="M-41 3H41L37 13 33 31 27 41H-27L-33 31-37 13Z"
+            fill="url(#go-stone)" stroke="#151217" stroke-width="1.45"/>
+      <path d="M-43-3H43V4H-43ZM-35 28H35V34H-35ZM-31 38H31V43H-31Z"
+            fill="url(#go-vault-stone)" stroke="#8a7a55" stroke-width=".76"/>
+      <path d="M-28 9Q-16 18-8 16L0 8 8 16Q16 18 28 9
+               M-26 13Q-22 24-11 24M26 13Q22 24 11 24"
+            fill="none" stroke="#b89a5e" stroke-width="1.0" opacity=".70" stroke-linecap="round"/>
+      <use href="#go-quatrefoil" xlink:href="#go-quatrefoil" transform="translate(0 23) scale(.49)" color="#8a7a55"/>
+      <path d="M-33 514H33L36 524H-36ZM-39 524H39V536H-39ZM-44 539H44V550H-44Z"
+            fill="url(#go-stone)" stroke="#8a7a55" stroke-width=".79"/>
+      <path d="M-37 526H37M-42 541H42" fill="none" stroke="#b89a5e" stroke-width=".66" opacity=".68"/>
+    </g>
+
+    <g id="go-pinnacle">
+      <path d="M-14 43V25L-10 18-8 5-4 0 0-23 4 0 8 5 10 18 14 25V43Z"
+            fill="url(#go-vault-stone)" stroke="#181417" stroke-width="1.13"/>
+      <path d="M0-17V36M-7 33V26L0 12 7 26V33ZM-15 41H15M-12 24H12"
+            fill="none" stroke="#8a7a55" stroke-width=".89" opacity=".78"/>
+      <path d="M-10 17l-6-3 8-4m18 7 6-3-8-4M-5 3l-5-3 7-5m8 8 5-3-7-5"
+            fill="none" stroke="#8a7a55" stroke-width=".76" stroke-linecap="round"/>
+    </g>
+
+    <g id="go-grotesque">
+      <path d="M-28 13H-5L3 7-5 1 0-5 13-9 20-20 28-24 26-15 35-17
+               32-9Q43-6 44-1L35 2 29 0 26 7 11 10 7 17H-28Z"
+            fill="#2b2427" stroke="#171217" stroke-width="1.15"/>
+      <path d="M1 5Q14 1 23-7L27-14M-17 12H9M31-6l4 1"
+            fill="none" stroke="#8a7a55" stroke-width=".7" opacity=".56" stroke-linecap="round"/>
+    </g>
+
+    <g id="go-side-wall">
+      <path d="M0 190H347L373 295V767H0Z" fill="#1a1518" opacity=".79"/>
+      <path d="M0 277H355V764H0Z" fill="url(#go-stone-grain)" opacity=".58"/>
+      <path d="M0 248H348M0 317H349M0 381H344M0 449H349M0 515H353M0 583H358M0 651H362M0 717H364"
+            fill="none" stroke="#3a3236" stroke-width="1.07" opacity=".53"/>
+      <path d="M93 251v65m186 2v64m-204 2v64m190 2v64m-207 4v64m217 4v63m-184 5v61m191 4v45"
+            fill="none" stroke="#3a3236" stroke-width=".86" opacity=".57"/>
+      <path d="M0 651Q30 629 51 644L52 731 0 746Z"
+            fill="url(#go-burgundy-glass)" stroke="#8a7a55" stroke-width=".85" opacity=".61"/>
+      <path d="M9 650Q13 678 6 734M30 645Q26 681 26 732M43 646Q38 682 45 729"
+            fill="none" stroke="#9c2436" stroke-width=".94" opacity=".55"/>
+      <use href="#go-window" xlink:href="#go-window" transform="translate(186 238) scale(1.03 1.08)"/>
+      <use href="#go-pier" xlink:href="#go-pier" transform="translate(43 209) scale(1.05 1)"/>
+      <use href="#go-pier" xlink:href="#go-pier" transform="translate(329 242) scale(.9 .95)"/>
+      <use href="#go-pinnacle" xlink:href="#go-pinnacle" transform="translate(327 207) scale(.82)"/>
+      <use href="#go-pinnacle" xlink:href="#go-pinnacle" transform="translate(44 171) scale(.85)"/>
+      <use href="#go-grotesque" xlink:href="#go-grotesque" transform="translate(340 265) scale(.72)"/>
+      <path d="M0 726H85M284 732H373M0 758H373" fill="none" stroke="#8a7a55" stroke-width=".88" opacity=".54"/>
+    </g>
+
+    <g id="go-flame-shape">
+      <path d="M0 0C-6 1-8-5-5-10-3-15 0-19 1-25 2-19 5-15 7-10 9-5 6 0 0 0Z"
+            fill="url(#go-flame-tone)"/>
+      <path d="M0-2Q-3-3-2-8 0-12 2-16 2-10 4-7 5-3 0-2Z" fill="#fff2d4"/>
+      <path d="M-3-2Q0 0 3-2" fill="none" stroke="#ffdca0" stroke-width=".84"/>
+    </g>
+
+    <g id="go-candle-body">
+      <path d="M-4.7 0Q0-2 4.7 0L4.4 32Q0 34-4.4 32Z" fill="url(#go-wax)" stroke="#8a7a55" stroke-width=".66"/>
+      <path d="M-3 2V14Q-3 17-1.8 14L-1.6 8M2.8 4v6" fill="none" stroke="#fff2d4" stroke-width=".79" opacity=".75"/>
+      <path d="M0 1 1-2" fill="none" stroke="#49382d" stroke-width="1" stroke-linecap="round"/>
+      <path d="M-9 32Q0 34 9 32L6 36H-6Z" fill="url(#go-warm-metal)" stroke="#8a7a55" stroke-width=".73"/>
+    </g>
+
+    <g id="go-candle">
+      <ellipse cy="-11" rx="34" ry="38" fill="url(#go-candle-light)" opacity=".79" class="go-motion go-warm-light"/>
+      <use href="#go-candle-body" xlink:href="#go-candle-body"/>
+      <g class="go-motion go-flame">
+        <use href="#go-flame-shape" xlink:href="#go-flame-shape"/>
+      </g>
+    </g>
+
+    <g id="go-candle-alt">
+      <ellipse cy="-11" rx="34" ry="38" fill="url(#go-candle-light)" opacity=".74" class="go-motion go-warm-light"/>
+      <use href="#go-candle-body" xlink:href="#go-candle-body"/>
+      <g class="go-motion go-flame go-flame-slow">
+        <use href="#go-flame-shape" xlink:href="#go-flame-shape"/>
+      </g>
+    </g>
+
+    <g id="go-sconce">
+      <ellipse cy="-28" rx="73" ry="92" fill="url(#go-candle-light)" opacity=".28" class="go-motion go-warm-light"/>
+      <path d="M0-33Q11-24 12-10V16L0 38-12 16V-10Q-11-24 0-33Z"
+            fill="url(#go-warm-metal)" stroke="#1a1518" stroke-width="1.24"/>
+      <path d="M0-25Q6-18 6-9V15L0 28-6 15V-9Q-6-18 0-25Z"
+            fill="#2b2427" stroke="#b89a5e" stroke-width=".78"/>
+      <use href="#go-quatrefoil" xlink:href="#go-quatrefoil" transform="translate(0 2) scale(.48)" color="#b89a5e"/>
+      <path d="M0 22Q-24 31-33 7L-36-10M0 22Q24 31 33 7L36-10
+               M-4 18Q-17 18-18 8-18 1-11 2M4 18Q17 18 18 8 18 1 11 2"
+            fill="none" stroke="#8a7a55" stroke-width="3.3" stroke-linecap="round"/>
+      <path d="M-2 21Q-24 28-32 7M2 21Q24 28 32 7" fill="none" stroke="#d4bd7e" stroke-width=".8" stroke-linecap="round"/>
+      <use href="#go-candle" xlink:href="#go-candle" transform="translate(-36 -34) scale(.72)"/>
+      <use href="#go-candle" xlink:href="#go-candle" transform="translate(36 -34) scale(.72)"/>
+      <path d="M0 35l5 8-5 9-5-9Z" fill="url(#go-warm-metal)" stroke="#8a7a55" stroke-width=".81"/>
+    </g>
+
+    <g id="go-candelabrum">
+      <ellipse cy="-109" rx="108" ry="118" fill="url(#go-candle-light)" opacity=".38" class="go-motion go-warm-light"/>
+      <ellipse cy="6" rx="53" ry="10" fill="#151217" opacity=".61"/>
+      <path d="M-43-2Q-23-10-8-19L-5-76-9-97 0-107 9-97 5-76 8-19Q23-10 43-2L34 4H-34Z"
+            fill="url(#go-warm-metal)" stroke="#8a7a55" stroke-width="1.15"/>
+      <path d="M-38-2H38M-8-18H8M-6-31H6M-6-85H6M0-18V-78"
+            fill="none" stroke="#d4bd7e" stroke-width=".88" opacity=".81" stroke-linecap="round"/>
+      <path d="M-4-78Q-39-66-54-89-62-100-61-113M4-78Q39-66 54-89 62-100 61-113
+               M-4-89Q-25-81-33-97-36-105-35-120M4-89Q25-81 33-97 36-105 35-120"
+            fill="none" stroke="#8a7a55" stroke-width="3.9" stroke-linecap="round"/>
+      <path d="M-6-78Q-39-68-52-88M6-78Q39-68 52-88M-7-90Q-28-85-33-101M7-90Q28-85 33-101"
+            fill="none" stroke="#d4bd7e" stroke-width=".86" opacity=".78" stroke-linecap="round"/>
+      <path d="M-7-70Q-27-66-31-77-31-83-25-84M7-70Q27-66 31-77 31-83 25-84"
+            fill="none" stroke="#b89a5e" stroke-width="1.42" stroke-linecap="round"/>
+      <use href="#go-candle" xlink:href="#go-candle" transform="translate(-61 -140) scale(.80)"/>
+      <use href="#go-candle-alt" xlink:href="#go-candle-alt" transform="translate(-35 -151) scale(.88)"/>
+      <use href="#go-candle" xlink:href="#go-candle" transform="translate(0 -163) scale(.95)"/>
+      <use href="#go-candle-alt" xlink:href="#go-candle-alt" transform="translate(35 -151) scale(.88)"/>
+      <use href="#go-candle" xlink:href="#go-candle" transform="translate(61 -140) scale(.80)"/>
+    </g>
+
+    <g id="go-rail-bay">
+      <path d="M0 51V1M54 51V1M4 42V20Q4 10 27 0 50 10 50 20V42Z"
+            fill="none" stroke="#8a7a55" stroke-width="1.1"/>
+      <path d="M11 40V23Q11 16 27 8 43 16 43 23V40M27 8V42"
+            fill="none" stroke="#b89a5e" stroke-width=".78" opacity=".67"/>
+      <use href="#go-quatrefoil" xlink:href="#go-quatrefoil" transform="translate(27 28) scale(.54)" color="#8a7a55"/>
+      <path d="M-3 50H57M-4 54H58" fill="none" stroke="#3a3236" stroke-width="2"/>
+    </g>
+
+    <g id="go-rail-side">
+      <path d="M0 0H275V7H0Z" fill="url(#go-stone)" stroke="#8a7a55" stroke-width=".76"/>
+      <path d="M0 3H275" fill="none" stroke="#b89a5e" stroke-width=".65" opacity=".62"/>
+      <use href="#go-rail-bay" xlink:href="#go-rail-bay" transform="translate(3 7)"/>
+      <use href="#go-rail-bay" xlink:href="#go-rail-bay" transform="translate(57 7)"/>
+      <use href="#go-rail-bay" xlink:href="#go-rail-bay" transform="translate(111 7)"/>
+      <use href="#go-rail-bay" xlink:href="#go-rail-bay" transform="translate(165 7)"/>
+      <use href="#go-rail-bay" xlink:href="#go-rail-bay" transform="translate(219 7)"/>
+      <path d="M270-5H281V64H270Z" fill="url(#go-stone)" stroke="#8a7a55" stroke-width=".85"/>
+      <path d="M268-7H283V-3H268ZM268 61H283V65H268Z" fill="url(#go-warm-metal)" opacity=".73"/>
+    </g>
+  </defs>
+
+  <g id="go-background">
+    <rect width="1600" height="900" fill="url(#go-nave)"/>
+    <rect width="1600" height="900" fill="url(#go-nave-veil)"/>
+    <ellipse cx="800" cy="171" rx="338" ry="246" fill="url(#go-moon-halo)" opacity=".61"/>
+    <ellipse cx="800" cy="171" rx="192" ry="169" fill="url(#go-moon-halo)" opacity=".77" class="go-motion go-glass-gleam"/>
+  </g>
+
+  <g id="go-vault">
+    <use href="#go-vault-half" xlink:href="#go-vault-half"/>
+    <use href="#go-vault-half" xlink:href="#go-vault-half" transform="translate(1600 0) scale(-1 1)"/>
+    <path d="M618 230V168C618 106 688 48 800 12 912 48 982 106 982 168V230
+             Q958 244 942 265 873 294 800 304 727 294 658 265 642 244 618 230Z"
+          fill="#211d24" fill-opacity=".69" stroke="#3a3236" stroke-width="4"/>
+    <path d="M628 229V168C628 111 693 56 800 20 907 56 972 111 972 168V229
+             M643 226V169C643 120 703 68 800 34 897 68 957 120 957 169V226"
+          fill="none" stroke="#8a7a55" stroke-width="1.16" opacity=".64"/>
+    <path d="M636 218Q644 234 661 241M964 218Q956 234 939 241M661 261Q735 298 800 300 865 298 939 261"
+          fill="none" stroke="#b89a5e" stroke-width=".78" opacity=".46"/>
+    <use href="#go-quatrefoil" xlink:href="#go-quatrefoil" transform="translate(655 223) scale(.54)" color="#8a7a55"/>
+    <use href="#go-quatrefoil" xlink:href="#go-quatrefoil" transform="translate(945 223) scale(.54)" color="#8a7a55"/>
+    <use href="#go-rose" xlink:href="#go-rose" transform="translate(800 157)"/>
+  </g>
+
+  <g id="go-side-architecture">
+    <use href="#go-side-wall" xlink:href="#go-side-wall"/>
+    <use href="#go-side-wall" xlink:href="#go-side-wall" transform="translate(1600 0) scale(-1 1)"/>
+    <use href="#go-sconce" xlink:href="#go-sconce" transform="translate(332 535) scale(.82)"/>
+    <use href="#go-sconce" xlink:href="#go-sconce" transform="translate(1268 535) scale(-.82 .82)"/>
+  </g>
+
+  <g id="go-paving">
+    <path d="M0 768H1600V900H0Z" fill="url(#go-floor)"/>
+    <path d="M0 771H1600V900H0Z" fill="url(#go-floor-grain)" opacity=".69"/>
+    <path d="M0 768H1600M0 800H1600M0 840H1600M0 882H1600"
+          fill="none" stroke="#151217" stroke-width="1.4" opacity=".82"/>
+    <path d="M0 770H1600M0 803H1600M0 843H1600M0 884H1600"
+          fill="none" stroke="#8a7a55" stroke-width=".8" opacity=".23"/>
+    <path d="M108 768 81 900m259-132-21 132m250-132-12 132m243-132v132
+             m231-132 12 132m217-132 21 132m211-132 27 132"
+          fill="none" stroke="#151217" stroke-width="1.15" opacity=".51"/>
+    <g opacity=".78" class="go-motion go-warm-light">
+      <ellipse cx="156" cy="853" rx="192" ry="36" fill="url(#go-floor-reflection)"/>
+      <ellipse cx="1444" cy="853" rx="192" ry="36" fill="url(#go-floor-reflection)"/>
+      <ellipse cx="332" cy="785" rx="102" ry="21" fill="url(#go-floor-reflection)" opacity=".53"/>
+      <ellipse cx="1268" cy="785" rx="102" ry="21" fill="url(#go-floor-reflection)" opacity=".53"/>
+      <path d="M62 850Q149 839 228 849M1538 850Q1451 839 1372 849
+               M94 867Q161 856 221 865M1506 867Q1439 856 1379 865"
+            fill="none" stroke="#ffdca0" stroke-width=".9" stroke-linecap="round" opacity=".31"/>
+    </g>
+  </g>
+
+  <g id="go-balustrades" opacity=".74">
+    <use href="#go-rail-side" xlink:href="#go-rail-side" transform="translate(0 735)"/>
+    <use href="#go-rail-side" xlink:href="#go-rail-side" transform="translate(1600 735) scale(-1 1)"/>
+  </g>
+
+  <g id="go-candelabra">
+    <use href="#go-candelabrum" xlink:href="#go-candelabrum" transform="translate(148 857)"/>
+    <use href="#go-candelabrum" xlink:href="#go-candelabrum" transform="translate(1452 857) scale(-1 1)"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToyYmMxMmQ2Ny05YzBlLTRkNTUtYWYwNS04ZDdhZjIwODA3NDYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLA+O2qz4szt7K3qw1pl0a0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozYjk5MzFjYi02ODQxLTQ1YTEtYjIwNy1iZmI1YWE5NTM5MDVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNomfCRAnyjqpGFcqsAgp9/+AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggkQ0LEJCSU2I/OOrqa6jBqHkzc7eAUi1usQgs7F/QoTSkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaK9jV3WdDXjh/OHn8ZR84EEAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFa9/WlchoicJcBo4JG+wTXMYEGs1al+2pi9x5XpvOVwZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GXcsZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjJiYzEyZDY3LTljMGUtNGQ1NS1hZjA1LThkN2FmMjA4MDc0Ni9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjU2YTIwNjUzLTAwM2ItNDIzZi1hMjY4LTdiOThhZWUzNTNmOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCRDQsQkJJTYj846uprqMGoeTNzt4BSLW6xCCzsX9ChNKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggkTWjLtVL62PER5KXwCGHwr2oLdxhQW7HipThzU5fWVuiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggQvOnkhQMpzRJHwIwcVKyh5zxxR6YFb/sYDkmzL4Q/Hh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJ0YCfrjq4xQbHq0cn7k0JhnN+OA4WdidIoxb2g88bKR5sqc2vWXTpaxDlFwWaNmeLeg9gFAEU8WxtdS+7Eg7yo=</c2pa:manifest></metadata></svg>

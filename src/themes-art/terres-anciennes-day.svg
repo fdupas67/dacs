@@ -1,0 +1,468 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="terres-day-art" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="terres-day-title terres-day-desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="terres-day-title">Carte des terres anciennes à la lumière du jour</title>
+  <desc id="terres-day-desc">Un cadre doré d’entrelacs et de runes entoure la carte d’un royaume imaginaire. Des côtes, des montagnes, des forêts et des îles bordent une mer claire. Une rose des vents, de petits voiliers et un serpent marin ornent les marges.</desc>
+  <style>
+    .terres-day-compass-glint { animation: terres-day-compass-shimmer 29s ease-in-out infinite; }
+    .terres-day-paper-shadow { animation: terres-day-paper-breathe 68s ease-in-out infinite alternate; }
+    .terres-day-dust-west { animation: terres-day-drift-west 48s ease-in-out infinite alternate; }
+    .terres-day-dust-east { animation: terres-day-drift-east 63s ease-in-out -24s infinite alternate; }
+    @keyframes terres-day-compass-shimmer {
+      0%, 100% { opacity: .52; }
+      53% { opacity: .83; }
+    }
+    @keyframes terres-day-paper-breathe {
+      from { opacity: .7; }
+      to { opacity: .83; }
+    }
+    @keyframes terres-day-drift-west {
+      from { transform: translate(-7px, 2px); opacity: .17; }
+      to { transform: translate(6px, -13px); opacity: .36; }
+    }
+    @keyframes terres-day-drift-east {
+      from { transform: translate(8px, 4px); opacity: .2; }
+      to { transform: translate(-8px, -11px); opacity: .34; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <defs>
+    <radialGradient id="terres-day-paper" cx=".5" cy=".46" r=".71">
+      <stop stop-color="#f1e7cf"/>
+      <stop offset=".55" stop-color="#f1e7cf"/>
+      <stop offset=".75" stop-color="#e8d9b7"/>
+      <stop offset=".89" stop-color="#c7a86b"/>
+      <stop offset=".96" stop-color="#a08354"/>
+      <stop offset="1" stop-color="#614d35"/>
+    </radialGradient>
+    <radialGradient id="terres-day-edge-shadow" cx=".48" cy=".43" r=".72">
+      <stop stop-color="#614d35" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#614d35" stop-opacity="0"/>
+      <stop offset=".88" stop-color="#614d35" stop-opacity=".13"/>
+      <stop offset=".96" stop-color="#3b2f1e" stop-opacity=".39"/>
+      <stop offset="1" stop-color="#3b2f1e" stop-opacity=".72"/>
+    </radialGradient>
+    <radialGradient id="terres-day-age-stain">
+      <stop stop-color="#a08354" stop-opacity=".19"/>
+      <stop offset=".52" stop-color="#c7a86b" stop-opacity=".12"/>
+      <stop offset=".8" stop-color="#a08354" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#a08354" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="terres-day-land-wash" cx=".4" cy=".33" r=".84">
+      <stop stop-color="#c7a86b" stop-opacity=".43"/>
+      <stop offset=".67" stop-color="#c7a86b" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#a08354" stop-opacity=".19"/>
+    </radialGradient>
+    <linearGradient id="terres-day-coast-wash" x1="0" y1="0" x2="1" y2=".84">
+      <stop stop-color="#a08354" stop-opacity=".48"/>
+      <stop offset=".5" stop-color="#c7a86b" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#a08354" stop-opacity=".36"/>
+    </linearGradient>
+    <linearGradient id="terres-day-gold" x1="0" y1="0" x2=".86" y2="1">
+      <stop stop-color="#d3b775"/>
+      <stop offset=".36" stop-color="#b99a4b"/>
+      <stop offset=".73" stop-color="#9c7b3e"/>
+      <stop offset="1" stop-color="#765830"/>
+    </linearGradient>
+    <linearGradient id="terres-day-frame-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#b99a4b"/>
+      <stop offset=".28" stop-color="#7e6636"/>
+      <stop offset=".51" stop-color="#b99a4b"/>
+      <stop offset=".79" stop-color="#6f5934"/>
+      <stop offset="1" stop-color="#b99a4b"/>
+    </linearGradient>
+    <radialGradient id="terres-day-dust-halo">
+      <stop stop-color="#f1e7cf" stop-opacity=".93"/>
+      <stop offset=".33" stop-color="#b99a4b" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#b99a4b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="terres-day-rhumb-fade" gradientUnits="userSpaceOnUse" cx="1419" cy="193" r="285">
+      <stop stop-color="#3b2f1e" stop-opacity=".22"/>
+      <stop offset=".58" stop-color="#3b2f1e" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#3b2f1e" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="terres-day-fiber" width="89" height="71" patternUnits="userSpaceOnUse">
+      <path d="M3 5l4-1m15 8 6-1m-15 13 4-1m13 4 3-.7M4 17l3-.4m40-10 5-1m16 15 6-.5m-27 13 3-.7M6 38l4-1m7 16 5-.6m48-6 5-1m8 17 3 .1m-45 4 6-1m-10-9 4 .3" fill="none" stroke="#a08354" stroke-width=".56" opacity=".32"/>
+      <path d="M12 7l3-.9m5 14 5-.9m4-16 4-.4M4 25l3-.7m29 13 4-.5m16 7 4-1m4 14 5-1m-34 5 2.5-.6M83 32l4-1" fill="none" stroke="#f1e7cf" stroke-width=".78" opacity=".66"/>
+      <path d="M56 17q1.5-.6 2-.3m21 32 1.4-.3M9 68l1.5-.4" fill="none" stroke="#614d35" stroke-width=".5" opacity=".3"/>
+    </pattern>
+    <pattern id="terres-day-engraving" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+      <path d="M1 0v6.5" stroke="#3b2f1e" stroke-width=".55" opacity=".33"/>
+    </pattern>
+    <path id="terres-day-sheet" d="M-6 10 30 7 44 10 69 6 116 8 171 4 211 8 270 5 329 8 365 5 403 7 452 4 509 7 555 4 619 7 674 4 717 7 775 4 846 7 911 4 960 8 1021 4 1074 8 1146 5 1208 8 1267 4 1314 8 1382 5 1455 8 1479 6 1521 10 1553 7 1571 13 1605 9v883l-29-4-23 5-40-3-24 5-53-4-53 4-57-3-42 4-71-2-48 4-47-4-57 3-56-3-70 4-52-4-69 3-46-3-69 5-46-5-75 3-56-4-39 4-69-4-57 2-50-4-62 4-55-4-40 3-42-4-20 3-31-6-19 5z"/>
+    <clipPath id="terres-day-sheet-clip"><use href="#terres-day-sheet"/></clipPath>
+
+    <path id="terres-day-lands-west" d="M-12-9H570l12 29-31 17-8 19-37 8-9 14-33 2-28 13-36-6-22 12-17-2-18 23-22 6-5 19-27 18-14 23 6 14-22 18-9 20 14 20-6 18 20 12-7 22-21 10-17 27 3 18-27 19-24-8-20 18-9 23 19 14-6 19-34-5-20 18-18-4-23 24-29-6-15 19-35 9-18 20-22-4z"/>
+    <path id="terres-day-lands-east" d="M1609 219l-35 5-19 24-29-3-19 22-30 8-7 24-29 8-21 24-31-1-15 17-38 14-10 19-17 10 5 15-22 26 8 19-16 23 16 13-3 18 24 3 16 24 24 4 12 20 25-7 23 22 19-5 17 19 39-1 22 17 35-8 25 20 42 3z"/>
+    <path id="terres-day-lands-south" d="M319 909l27-43 31-13 9-24 30-3 15-15 33 2 11-17 36 6 24-12 32 11 33-12 29 8 22-9 36 16 26-8 21 12 32-13 23 14 30-6 26 14 29-8 31 16 22-7 30 21 18-3 23 17 35-3 9 19 36 8 21 29z"/>
+    <clipPath id="terres-day-west-clip"><use href="#terres-day-lands-west"/></clipPath>
+    <clipPath id="terres-day-east-clip"><use href="#terres-day-lands-east"/></clipPath>
+    <clipPath id="terres-day-south-clip"><use href="#terres-day-lands-south"/></clipPath>
+
+    <path id="terres-day-knot-strand-a" d="M0 13C10 13 13 3 22 3s13 20 23 20S55 3 66 3s14 10 24 10"/>
+    <path id="terres-day-knot-strand-b" d="M0 13c10 0 13 10 22 10S35 3 45 3s10 20 21 20 14-10 24-10"/>
+    <g id="terres-day-knot">
+      <g fill="none" stroke-linecap="round">
+        <use href="#terres-day-knot-strand-a" stroke="#614d35" stroke-width="3.55"/>
+        <use href="#terres-day-knot-strand-a" stroke="#b99a4b" stroke-width="1.45"/>
+        <use href="#terres-day-knot-strand-b" stroke="#614d35" stroke-width="3.55"/>
+        <use href="#terres-day-knot-strand-b" stroke="url(#terres-day-gold)" stroke-width="1.45"/>
+        <path d="M29.5 7.25c3.15 3.8 5.85 9 9.1 12.29m11.94-.26c3.5-3.9 5.94-9.65 9.49-13.16" stroke="#614d35" stroke-width="3.55"/>
+        <path d="M29.5 7.25c3.15 3.8 5.85 9 9.1 12.29m11.94-.26c3.5-3.9 5.94-9.65 9.49-13.16" stroke="#b99a4b" stroke-width="1.35"/>
+        <path d="m21 13 1.35-1.55L23.7 13l-1.35 1.55zm44 0 1.35-1.55L67.7 13l-1.35 1.55z" fill="#c45a2c" opacity=".7"/>
+      </g>
+    </g>
+    <g id="terres-day-knot-run">
+      <use href="#terres-day-knot"/>
+      <use href="#terres-day-knot" x="90"/>
+      <use href="#terres-day-knot" x="180"/>
+      <use href="#terres-day-knot" x="270"/>
+      <use href="#terres-day-knot" x="360"/>
+      <use href="#terres-day-knot" x="450"/>
+    </g>
+    <g id="terres-day-side-braid">
+      <path d="M0-1.5h540M0 27.5h540" fill="none" stroke="#b99a4b" stroke-width=".65" opacity=".79"/>
+      <use href="#terres-day-knot-run"/>
+    </g>
+    <g id="terres-day-corner-joint">
+      <path d="M0-22 20 0 0 22-20 0z" fill="#614d35" stroke="#b99a4b" stroke-width="1.1"/>
+      <path d="M0-15 13.6 0 0 15-13.6 0z" fill="none" stroke="#b99a4b" stroke-width=".65"/>
+      <path d="M-8 0q8-13 16 0-8 13-16 0zm8-8q13 8 0 16-13-8 0-16z" fill="none" stroke="#b99a4b" stroke-width=".8"/>
+      <circle r="1.9" fill="#c45a2c"/>
+    </g>
+    <g id="terres-day-rune-tiles">
+      <path d="m-119 0 11-13 11 13-11 13zm36 0 11-13 11 13-11 13zm36 0 11-13 11 13-11 13zm36 0L0-13 11 0 0 13zm36 0 11-13 11 13-11 13zm36 0 11-13 11 13-11 13zm36 0 11-13 11 13-11 13z" fill="#614d35" stroke="#b99a4b" stroke-width=".6" stroke-opacity=".86"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-108 7V-7m0 4 4-4m-4 8 4-4M-72 7V-7m-4 1 4 6 4-6M-40-6l8 12m0-12-8 12M0-7v14m-4-10 4-4 4 4M32 7l4-4-4-4 4-5 4 5-4 4 4 4M72-7V7M104 6l8-5-8-3 8-5" stroke="#3b2f1e" stroke-width="1.6" transform="translate(.3 .8)"/>
+        <path d="M-108 7V-7m0 4 4-4m-4 8 4-4M-72 7V-7m-4 1 4 6 4-6M-40-6l8 12m0-12-8 12M0-7v14m-4-10 4-4 4 4M32 7l4-4-4-4 4-5 4 5-4 4 4 4M72-7V7M104 6l8-5-8-3 8-5" stroke="#b99a4b" stroke-width="1"/>
+      </g>
+    </g>
+
+    <path id="terres-day-windpoint-cardinal" d="M0-100 7-22 0-9-7-22z"/>
+    <path id="terres-day-windpoint-diagonal" d="M0-76 5-19 0-7-5-19z"/>
+    <g id="terres-day-compass">
+      <circle r="71" fill="#f1e7cf" fill-opacity=".28" stroke="#3b2f1e" stroke-width=".85"/>
+      <circle r="66.5" fill="none" stroke="#b99a4b" stroke-width="1.65"/>
+      <circle r="61" fill="none" stroke="#3b2f1e" stroke-width=".95" stroke-dasharray=".86 4.46" opacity=".76"/>
+      <circle r="56.4" fill="none" stroke="#3b2f1e" stroke-width=".5" opacity=".56"/>
+      <circle r="44" fill="none" stroke="#b99a4b" stroke-width=".65" opacity=".7"/>
+      <g fill="url(#terres-day-gold)" stroke="#3b2f1e" stroke-width=".75" stroke-linejoin="round">
+        <use href="#terres-day-windpoint-diagonal" transform="rotate(45)"/>
+        <use href="#terres-day-windpoint-diagonal" transform="rotate(135)"/>
+        <use href="#terres-day-windpoint-diagonal" transform="rotate(225)"/>
+        <use href="#terres-day-windpoint-diagonal" transform="rotate(315)"/>
+        <use href="#terres-day-windpoint-cardinal"/>
+        <use href="#terres-day-windpoint-cardinal" transform="rotate(90)"/>
+        <use href="#terres-day-windpoint-cardinal" transform="rotate(180)"/>
+        <use href="#terres-day-windpoint-cardinal" transform="rotate(270)"/>
+      </g>
+      <path d="M0-98 0-10 6.2-22zm98 98L10 0 22 6.2zM0 98V10l-6.2 12zM-98 0h88l-12-6.2z" fill="#3b2f1e" opacity=".64"/>
+      <path class="terres-day-compass-glint" d="M0-95-4.7-25M95 0 25-4.7M0 95l4.7-70M-95 0l70 4.7M-54-35a64 64 0 0 1 30-25m78 95a64 64 0 0 1-30 25" fill="none" stroke="#f1e7cf" stroke-width="1" stroke-linecap="round" opacity=".67"/>
+      <path d="M-6-11q6-14 12 0M11-6q14 6 0 12M6 11q-6 14-12 0M-11 6q-14-6 0-12" fill="none" stroke="#3b2f1e" stroke-width=".8"/>
+      <circle r="10.5" fill="url(#terres-day-gold)" stroke="#3b2f1e" stroke-width="1"/>
+      <circle r="4.1" fill="#c45a2c" stroke="#614d35" stroke-width=".8"/>
+      <path d="m-2.8 0 2.8-2.8L2.8 0 0 2.8z" fill="#f1e7cf" opacity=".72"/>
+    </g>
+
+    <g id="terres-day-peak">
+      <path d="M-28 17c9-11 12-10 18-24l3 3L1-24l8 12 4-4c5 17 10 23 17 34-13-2-18-1-27 2-9 3-20-3-31-3z" fill="#f1e7cf" fill-opacity=".49"/>
+      <path d="M-28 17c9-11 12-10 18-24l3 3L1-24l8 12 4-4c5 17 10 23 17 34M1-24c1 9 2 13-2 20l5-2c0 9 6 17 9 23m-19-20c-1 7-5 13-11 18" fill="none" stroke="#3b2f1e" stroke-width="1.03" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="m4 2 9 9M3 6l9 7m-7-1 10 5m-8-24 8 11m-3-12 7 12m-1 2 5 7m-39-5-4 4" fill="none" stroke="#3b2f1e" stroke-width=".64" opacity=".73" stroke-linecap="round"/>
+    </g>
+    <g id="terres-day-peak-low">
+      <path d="M-20 12c5-5 7-10 12-15l3 2 7-14 8 12 3-2c4 5 6 11 12 17" fill="#c7a86b" fill-opacity=".2" stroke="#3b2f1e" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M2-15 2-4 6 1 4 4l7 7m-3-9 7 6m-4-6 7 7" fill="none" stroke="#3b2f1e" stroke-width=".62" opacity=".8" stroke-linecap="round"/>
+    </g>
+    <g id="terres-day-tree">
+      <path d="M0-16c-1 5-4 8-7 11l3-1c-1 3-3 6-6 8l4-1c-1 2-4 5-7 7 6 .6 8 .3 12-.8l-1 6h3l-.5-6c4 1 8 1 12 0-4-3-6-5-7-7l4 1c-3-2-5-4-7-8l4 1c-3-3-6-7-7-11z" fill="#3b2f1e" fill-opacity=".17" stroke="#3b2f1e" stroke-width=".78" stroke-linejoin="round"/>
+      <path d="M0-7v14m0-5 4 2m-4 0-5 2" fill="none" stroke="#3b2f1e" stroke-width=".57" opacity=".76"/>
+    </g>
+    <g id="terres-day-woodland">
+      <use href="#terres-day-tree" transform="translate(9 0) scale(.83)"/>
+      <use href="#terres-day-tree" transform="translate(28 -5) scale(.94)"/>
+      <use href="#terres-day-tree" transform="translate(49 -2) scale(.77)"/>
+      <use href="#terres-day-tree" transform="translate(67 -5) scale(.93)"/>
+      <use href="#terres-day-tree" transform="translate(84 1) scale(.75)"/>
+      <use href="#terres-day-tree" transform="translate(0 19) scale(.83)"/>
+      <use href="#terres-day-tree" transform="translate(20 17) scale(.93)"/>
+      <use href="#terres-day-tree" transform="translate(39 15) scale(.99)"/>
+      <use href="#terres-day-tree" transform="translate(60 20) scale(.85)"/>
+      <use href="#terres-day-tree" transform="translate(78 19) scale(.94)"/>
+      <use href="#terres-day-tree" transform="translate(15 34) scale(.89)"/>
+      <use href="#terres-day-tree" transform="translate(34 35) scale(.84)"/>
+      <use href="#terres-day-tree" transform="translate(54 34) scale(.86)"/>
+      <use href="#terres-day-tree" transform="translate(71 36) scale(.69)"/>
+      <path d="M-4 39h5m18 10h8m15-2h5m28-1h9m4-15h8" stroke="#3b2f1e" stroke-width=".55" stroke-linecap="round" opacity=".63"/>
+    </g>
+    <g id="terres-day-place">
+      <circle r="5.1" fill="#f1e7cf" stroke="#c45a2c" stroke-width=".75"/>
+      <path d="M0-3.15v6.3m-3.15-3.15h6.3" fill="none" stroke="#c45a2c" stroke-width="1.03" stroke-linecap="round"/>
+      <circle r="1" fill="#c45a2c"/>
+    </g>
+    <path id="terres-day-ink-marks" d="M0 0c6 2 11-4 16-2 3 2-6 5 0 5 4 0 9-4 14-2 3 1 4 2 7 1m-31 3c4-1 8 2 12 1 6-1 12-3 17-1m-4 4 8 1" fill="none" stroke="#3b2f1e" stroke-width=".75" stroke-linecap="round"/>
+    <g id="terres-day-wave">
+      <path d="M-25 2c6-1 8-4 14-4 6 0 8 3 15 3 7 0 10-3 16-3m-29 8c6 0 8-2 14-2 5 0 7 2 12 2m9-4h7" fill="none" stroke="#3b2f1e" stroke-width=".63" stroke-linecap="round"/>
+    </g>
+    <g id="terres-day-ship">
+      <g stroke="#3b2f1e" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-23 8c14 3 37 3 53-1l-6 8c-13 5-31 5-43 0z" fill="#a08354" stroke-width="1.05"/>
+        <path d="M-19 13c14 3 29 3 43-1M-6 7l2-31m16 32 2-38m-14 0 14-3 8 3-9 3" fill="none" stroke-width=".79"/>
+        <path d="M13-26c-4 8-9 13-15 19 6 1 12 1 17-1-2-7-1-14-2-18zM-5-20c-5 5-8 8-12 14 4 0 8 1 13 0-2-5-1-10-1-14zm23 2 11 9-12 2c2-4 2-7 1-11z" fill="#f1e7cf" fill-opacity=".85" stroke-width=".89"/>
+        <path d="m-15 1 10-16m21-4 9 19M-14 10l2 5m2-4 2 5m11-5 1 5m14-5-1 4" fill="none" stroke-width=".55" opacity=".76"/>
+      </g>
+      <use href="#terres-day-wave" transform="translate(0 22) scale(.91 .81)" opacity=".71"/>
+    </g>
+    <g id="terres-day-serpent">
+      <g fill="none" stroke="#3b2f1e" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-66 12c11-10 20-25 33-26 14-2 22 13 23 25M1 12C8-4 15-14 26-13c8 1 11 9 12 20m7 4c12-8 15-18 14-30-1-9 4-15 11-19l9-4 3-7 6 9 13 2-1 5-9 3-12-2c-7 4-8 10-7 17 2 13-4 23-17 30" stroke-width="1.6"/>
+        <path d="M-62 12c15-11 20-20 29-21 9-1 15 8 16 20m23 1c8-13 13-19 20-19 6 0 7 8 10 14m15 4c9-7 14-17 13-29-1-11 4-17 15-22m11 7 8 1" stroke-width=".75" opacity=".79"/>
+        <path d="m-37-13 3-6 4 5 5-4 3 7m40-1 3-6 4 4 5-3 3 6m25-44 1-8 5 3 1-7 5 3 7-4m-9 36 7-7 3 6" stroke-width=".85"/>
+        <path d="M-83 15c10 0 14 2 22 2 10 0 17-3 25-3m10 5c9 0 17-3 25-3 10 0 17 3 26 3m10-4c8 0 13 2 21 2 7 0 13-2 20-2m5 4 11-1" stroke-width=".75" opacity=".69"/>
+        <path d="M-48 2l4 1m3-7 4 1m6-4 3 2m33 11 3 2m7-10 4 1m7-3 3 2m31-13 5 2m-5-8 4 1m-3-8 4 2" stroke-width=".6" opacity=".7"/>
+      </g>
+      <circle cx="87" cy="-37" r="1.12" fill="#3b2f1e"/>
+      <use href="#terres-day-wave" transform="translate(-26 29) scale(.8 .7)" opacity=".51"/>
+      <use href="#terres-day-wave" transform="translate(49 26) scale(.69 .7)" opacity=".53"/>
+    </g>
+    <g id="terres-day-dust">
+      <circle r="8" fill="url(#terres-day-dust-halo)"/>
+      <circle r="1.05" fill="#b99a4b"/>
+      <circle cx="-.25" cy="-.3" r=".5" fill="#f1e7cf"/>
+    </g>
+  </defs>
+
+  <!-- Parchemin et traces d’âge -->
+  <rect width="1600" height="900" fill="#3b2f1e"/>
+  <use href="#terres-day-sheet" fill="url(#terres-day-paper)" stroke="#3b2f1e" stroke-width="5"/>
+  <g clip-path="url(#terres-day-sheet-clip)">
+    <rect width="1600" height="900" fill="url(#terres-day-fiber)" opacity=".58"/>
+    <rect class="terres-day-paper-shadow" width="1600" height="900" fill="url(#terres-day-edge-shadow)" opacity=".77"/>
+    <g fill="url(#terres-day-age-stain)">
+      <ellipse cx="140" cy="138" rx="114" ry="77" opacity=".8"/>
+      <ellipse cx="294" cy="526" rx="93" ry="66" transform="rotate(-13 294 526)" opacity=".41"/>
+      <ellipse cx="43" cy="613" rx="162" ry="133" opacity=".72"/>
+      <ellipse cx="1488" cy="71" rx="117" ry="104" opacity=".64"/>
+      <ellipse cx="1521" cy="589" rx="149" ry="113" opacity=".77"/>
+      <ellipse cx="1413" cy="824" rx="119" ry="55" opacity=".66"/>
+      <ellipse cx="415" cy="841" rx="177" ry="60" opacity=".52"/>
+      <ellipse cx="605" cy="191" rx="116" ry="41" opacity=".26"/>
+    </g>
+    <path d="M4 80c25-8 37 7 33 24-2 11-15 17-12 26 3 10 26 14 22 30-3 10-16 14-32 11m1557 418c-13 6-17 19-9 27 8 9 24 1 29 12 4 8-5 17-12 21M51 849c18-16 45-21 55-6 6 9 12 18 35 20" fill="none" stroke="#a08354" stroke-width="1.15" opacity=".47"/>
+    <path d="M22 17l13-3 13 2m128 2 19-5 15 3m1329 2 16 3 13-2 14 7M21 756l-7 14 4 18m1555 42 10 14-6 10M22 871l13 10 19 2m1455-4 20-3 15 4 22-9" fill="none" stroke="#3b2f1e" stroke-width="1.2" opacity=".46"/>
+  </g>
+
+  <!-- Rhumbs et mer ouverte -->
+  <g fill="none" stroke="url(#terres-day-rhumb-fade)" stroke-width=".7">
+    <path d="M1419 10v478m-285-295h466m-403-222 403 403m0-362-403 403m222-222-288-119m288 119-123-297m123 297 117-283m-117 283 205-85m-205 85 205 85m-205-85 123 297m-123-297-116 283m116-283-288 119"/>
+    <path d="M1419 193 1182 169m237 24-216 149m216-149 52-237m-52 237 188 156" stroke-dasharray="2 4" opacity=".56"/>
+  </g>
+  <g opacity=".16">
+    <use href="#terres-day-wave" transform="translate(542 215) scale(1.14 .84)"/>
+    <use href="#terres-day-wave" transform="translate(735 166) scale(.91 .8)"/>
+    <use href="#terres-day-wave" transform="translate(962 232) scale(.96 .76)"/>
+    <use href="#terres-day-wave" transform="translate(411 425) scale(.96 .78)"/>
+    <use href="#terres-day-wave" transform="translate(1109 371) scale(.83 .74)"/>
+    <use href="#terres-day-wave" transform="translate(514 649) scale(.87 .76)"/>
+    <use href="#terres-day-wave" transform="translate(727 714) scale(1.02 .79)"/>
+    <use href="#terres-day-wave" transform="translate(942 682) scale(.97 .69)"/>
+    <use href="#terres-day-wave" transform="translate(1058 565) scale(.72 .65)"/>
+  </g>
+
+  <!-- Rivages et contour des hauts-fonds -->
+  <g clip-path="url(#terres-day-sheet-clip)" stroke-linejoin="round">
+    <g fill="url(#terres-day-land-wash)" stroke="#3b2f1e" stroke-width="1.52">
+      <use href="#terres-day-lands-west"/>
+      <use href="#terres-day-lands-east"/>
+      <use href="#terres-day-lands-south"/>
+    </g>
+    <g fill="none" stroke="#3b2f1e">
+      <path d="m583 25 8 13-34 16-7 15-42 6-7 13-36 3-28 13-36-6-24 12-12-3-18 23-18 5-6 17-27 19-10 18 7 12-25 19-6 16 13 20-5 15 18 14-8 27-23 12-13 22 4 21-33 23-25-8-15 15-8 17 18 14-9 27-38-4-17 17-17-4-23 24-29-6-16 18-33 10-14 16-24 3" stroke-width=".87" opacity=".68"/>
+      <path d="m597 38-34 21-7 15-41 7-9 13-37 3-30 13-37-6-25 13m-26 21-17 5-6 16-24 20-9 12 7 12-25 21-5 13 13 20-6 14 18 14-9 31-24 12-10 19 3 22-39 27m-40 3-8 15 17 14-10 31-40-3-18 16-16-3-21 23-31-5-15 15-32 10" stroke-width=".58" opacity=".43"/>
+      <path d="m1607 209-38 6-18 23-30-3-20 23-32 9-7 23-26 10-19 22-31-1-17 18-40 13-10 19-20 11 5 18-21 25 5 23-14 25 15 16-3 20 29 4 15 22 26 5 10 20 26-6 23 21 20-5 17 18 38-1 23 18 35-8 24 19 44 4" stroke-width=".87" opacity=".67"/>
+      <path d="m1562 215-15 16-29-3-22 24-32 8-8 24-25 10-20 21-27-1m-59 32-13 20-21 14 5 18-21 26 4 23-15 27 15 18-5 23 34 5 15 22 25 6 11 22 28-6m49 19 19 19h37l22 17 35-8 21 17" stroke-width=".56" opacity=".46"/>
+      <path d="m314 903 25-43 31-13 8-25 32-4 19-16 33 3 9-18 40 6 23-12 39 10 28-12 28 9 22-9 36 16 27-7 21 11 32-13 23 15 29-7 28 14 28-8 31 17 23-8 29 21 17-3 27 18 36-2 9 18 38 9 20 28" stroke-width=".82" opacity=".64"/>
+    </g>
+    <g fill="url(#terres-day-coast-wash)" stroke="#3b2f1e" stroke-width="1.18">
+      <path d="M297 206l10-8 16 2 10-6 14 5-7 11-16 4-11 8-17-3-4-8z"/>
+      <path d="m318 243 8-8 19-2 10 6-5 11-15 4-13 7-8-7z"/>
+      <path d="m296 269 8-5 13 4-2 8-11 4-11-2zM361 218l6-4 9 2 2 6-7 6-10-3z"/>
+      <path d="m238 526 15-12 16 1 11-9 20 1 10 10-10 9-13 1-13 13-18 2-12-6z"/>
+      <path d="m280 561 8-7 15 1 6 7-8 8-17 3-6-6z"/>
+      <path d="m1353 291 14-12 18 1 6-5 15 5-4 10-19 6-12 11-15-2-6-7z"/>
+      <path d="m1318 322 12-10 15-2 8 7-8 11-19 6-10-4z"/>
+      <path d="m1225 411 11-13 14 1 10-12 16 4-3 11-11 10-9 18-16-2-10-7z"/>
+      <path d="m1234 456 11-10 15 2 6 8-12 9-16 3-7-7z"/>
+      <path d="m1229 605 19-6 13 6 16-4 17 11-5 10-20 5-10 9-9-4-19 2-12-13z"/>
+      <path d="m1468 656 16-4 8 11 15 3v11l-12 7-20-4-9-11z"/>
+      <path d="m1394 681 12-6 17 4 7 8-9 7-20 1-10-6z"/>
+    </g>
+    <g fill="none" stroke="#3b2f1e" stroke-width=".65" opacity=".61">
+      <path d="m300 191 21 2 11-6 20 6 4 8-7 11-19 8-13 8-23-4m30 42 15-6 18-6 6-13-9-11m-119 292 9-12 23-2 11-8 24 1 13 13-5 13-19 5-15 13-21 3m1025-166-19-5-12 9-15 2-14 16 1 14 14 11 17 3m-21 172 14-7 17 6 16-3 21 13-2 12m62-340 17-5 9-8 18 4m19 410-17-5-13 7m92-21 12 14 17 4"/>
+    </g>
+    <g fill="#3b2f1e" opacity=".61">
+      <circle cx="348" cy="225" r="1.05"/><circle cx="285" cy="258" r="1.3"/>
+      <circle cx="326" cy="283" r=".92"/><circle cx="271" cy="577" r="1.23"/>
+      <circle cx="316" cy="539" r="1.11"/><circle cx="1304" cy="337" r="1.19"/>
+      <circle cx="1217" cy="440" r="1.15"/><circle cx="1269" cy="474" r="1.08"/>
+      <circle cx="1213" cy="611" r=".94"/><circle cx="1304" cy="619" r="1.09"/>
+      <circle cx="1444" cy="675" r="1.11"/><circle cx="1518" cy="653" r=".93"/>
+    </g>
+  </g>
+
+  <!-- Reliefs et cours d’eau de la côte occidentale -->
+  <g clip-path="url(#terres-day-west-clip)">
+    <path d="M-9 149c99 19 180-33 270-63 72-23 147-40 229-24l-21 25c-82-3-151 45-211 64-111 36-171 81-267 58zM-1 394c52-19 88-34 142-59 41-20 84-33 125-22l-12 23c-70 4-107 45-139 59-37 16-71 36-116 36z" fill="url(#terres-day-engraving)" opacity=".54"/>
+    <g fill="none" stroke="#3b2f1e" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M142 185c15 16 3 28 21 46 15 14 38 16 43 38 5 18-8 30 3 45 10 14 29 9 49 11m-72-119c4 11 20 15 27 22 6 8 5 22-7 41m-80-29c11 19 33 15 45 24 14 11 19 14 34 13m-53 28c9-9 19-7 29-10 11-3 13-11 25-12" stroke-width="1.05" opacity=".81"/>
+      <path d="M144 188c14 18 3 27 20 44 16 15 37 16 42 37 5 19-9 30 2 46 10 14 30 10 48 12" stroke-width=".52" transform="translate(-1.5 1)" opacity=".49"/>
+      <path d="M209 113c29 4 50-13 71-7s23 28 47 27m-70-34c-5 8-5 10-12 16m36-8c14-9 29-11 43-13" stroke-width=".83" opacity=".71"/>
+      <path d="M75 461c27-10 29-36 46-45 15-8 26-5 35-17m-52 36c-2-11-7-18-19-20" stroke-width=".88" opacity=".72"/>
+    </g>
+    <g opacity=".89">
+      <use href="#terres-day-peak-low" transform="translate(78 159) scale(.91)"/>
+      <use href="#terres-day-peak" transform="translate(107 141) scale(.99)"/>
+      <use href="#terres-day-peak" transform="translate(144 132) scale(1.12)"/>
+      <use href="#terres-day-peak-low" transform="translate(175 120) scale(.83)"/>
+      <use href="#terres-day-peak" transform="translate(202 111) scale(.99)"/>
+      <use href="#terres-day-peak-low" transform="translate(234 96) scale(.8)"/>
+      <use href="#terres-day-peak" transform="translate(262 87) scale(.78)"/>
+      <use href="#terres-day-peak-low" transform="translate(292 85) scale(.72)"/>
+      <use href="#terres-day-peak-low" transform="translate(105 179) scale(.75)"/>
+      <use href="#terres-day-peak" transform="translate(137 171) scale(.85)"/>
+      <use href="#terres-day-peak-low" transform="translate(169 160) scale(.76)"/>
+      <use href="#terres-day-peak" transform="translate(189 151) scale(.81)"/>
+      <use href="#terres-day-peak-low" transform="translate(225 136) scale(.72)"/>
+    </g>
+    <use href="#terres-day-woodland" transform="translate(77 204) rotate(-9) scale(.94)" opacity=".91"/>
+    <use href="#terres-day-woodland" transform="translate(236 126) rotate(-7) scale(.71)" opacity=".85"/>
+    <use href="#terres-day-woodland" transform="translate(74 356) rotate(-15) scale(.94)" opacity=".86"/>
+    <use href="#terres-day-woodland" transform="translate(137 344) rotate(-10) scale(.69)" opacity=".76"/>
+    <path d="M84 331c16-17 31-18 53-31 19-12 26-30 53-39 20-6 29-28 38-44 10-19 5-33 24-43m-168 157c-7 21 8 41 10 58s-3 22-15 38m173-253c14-20 37-17 58-27" fill="none" stroke="#3b2f1e" stroke-width="1" stroke-linecap="round" stroke-dasharray=".85 4.4" opacity=".74"/>
+    <use href="#terres-day-place" x="84" y="331"/>
+    <use href="#terres-day-place" x="190" y="261"/>
+    <use href="#terres-day-place" x="252" y="174"/>
+    <use href="#terres-day-place" x="310" y="147" transform="translate(62 29.4) scale(.8)"/>
+    <use href="#terres-day-place" x="79" y="427"/>
+    <use href="#terres-day-ink-marks" transform="translate(101 322) rotate(-12) scale(.91)" opacity=".74"/>
+    <use href="#terres-day-ink-marks" transform="translate(164 247) rotate(8) scale(.84)" opacity=".74"/>
+    <use href="#terres-day-ink-marks" transform="translate(263 174) rotate(-14) scale(.78)" opacity=".68"/>
+    <use href="#terres-day-ink-marks" transform="translate(88 437) scale(.7)" opacity=".63"/>
+  </g>
+
+  <!-- Côtes orientales et méridionales -->
+  <g clip-path="url(#terres-day-east-clip)">
+    <path d="M1311 388c58-36 84-31 128-56 46-25 88-57 172-62v36c-56 2-106 28-149 54-37 23-87 28-130 58zm24 138c51-11 110-8 157 14 33 15 83 19 125 13l-1 30c-49 5-87-5-124-19-52-19-95-14-140-12z" fill="url(#terres-day-engraving)" opacity=".46"/>
+    <path d="M1512 345c-11 13-10 28-24 38-14 9-20 19-27 39-8 22-38 18-53 37-10 13-9 34-39 47-14 6-23 17-32 29m68-151c10 21 16 23 30 29l26 9m-24 17c10 26 21 45 53 57 17 7 43 4 61 10 13 4 18 10 33 14m-40-96c-20 17-9 34-20 49-8 11-18 12-26 24" fill="none" stroke="#3b2f1e" stroke-width="1.04" opacity=".78" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1511 347c-11 13-11 27-25 36-15 10-21 20-28 39-8 22-36 16-52 37-10 13-9 35-39 47-14 6-23 18-31 29" fill="none" stroke="#3b2f1e" stroke-width=".48" opacity=".5"/>
+    <use href="#terres-day-peak-low" transform="translate(1384 374) scale(.74)"/>
+    <use href="#terres-day-peak" transform="translate(1412 364) scale(.78)"/>
+    <use href="#terres-day-peak" transform="translate(1443 352) scale(.94)"/>
+    <use href="#terres-day-peak-low" transform="translate(1472 345) scale(.74)"/>
+    <use href="#terres-day-peak" transform="translate(1499 328) scale(.99)"/>
+    <use href="#terres-day-peak" transform="translate(1531 318) scale(.9)"/>
+    <use href="#terres-day-peak-low" transform="translate(1564 307) scale(.8)"/>
+    <use href="#terres-day-peak-low" transform="translate(1431 382) scale(.61)"/>
+    <use href="#terres-day-peak" transform="translate(1462 375) scale(.71)"/>
+    <use href="#terres-day-peak-low" transform="translate(1536 351) scale(.64)"/>
+    <use href="#terres-day-woodland" transform="translate(1350 425) rotate(-7) scale(.83)" opacity=".87"/>
+    <use href="#terres-day-woodland" transform="translate(1482 423) rotate(7) scale(.89)" opacity=".85"/>
+    <use href="#terres-day-woodland" transform="translate(1476 530) rotate(11) scale(.77)" opacity=".82"/>
+    <path d="M1347 481c18 4 43 7 57 1 15-7 21-14 40-15 20-2 36-12 54-16 12-2 28 6 41 2m-95 14c-5 22 7 49 22 67 18 21 57 21 88 28" fill="none" stroke="#3b2f1e" stroke-width=".97" stroke-linecap="round" stroke-dasharray=".85 4.4" opacity=".72"/>
+    <use href="#terres-day-place" x="1347" y="481"/>
+    <use href="#terres-day-place" x="1444" y="467"/>
+    <use href="#terres-day-place" x="1539" y="453"/>
+    <use href="#terres-day-place" x="1466" y="534"/>
+    <use href="#terres-day-ink-marks" transform="translate(1339 495) rotate(9) scale(.8)" opacity=".7"/>
+    <use href="#terres-day-ink-marks" transform="translate(1458 475) rotate(-9) scale(.88)" opacity=".72"/>
+    <use href="#terres-day-ink-marks" transform="translate(1534 463) rotate(8) scale(.72)" opacity=".69"/>
+    <use href="#terres-day-ink-marks" transform="translate(1438 547) rotate(11) scale(.68)" opacity=".68"/>
+  </g>
+  <g clip-path="url(#terres-day-south-clip)">
+    <path d="M350 871c80-30 132-40 206-35 66 3 110 30 166 33 58 3 119-14 170-14s117 12 158 32v20H330z" fill="url(#terres-day-engraving)" opacity=".71"/>
+    <use href="#terres-day-peak-low" transform="translate(398 854) scale(.61)"/>
+    <use href="#terres-day-peak" transform="translate(418 849) scale(.64)"/>
+    <use href="#terres-day-peak" transform="translate(449 840) scale(.67)"/>
+    <use href="#terres-day-peak-low" transform="translate(470 838) scale(.57)"/>
+    <use href="#terres-day-peak-low" transform="translate(494 837) scale(.52)"/>
+    <use href="#terres-day-woodland" transform="translate(542 816) scale(.57)" opacity=".75"/>
+    <use href="#terres-day-woodland" transform="translate(715 823) scale(.52)" opacity=".75"/>
+    <use href="#terres-day-woodland" transform="translate(914 843) rotate(10) scale(.58)" opacity=".72"/>
+    <path d="M484 867c32-9 45-24 70-24s49 17 71 11c14-3 27-17 48-19" fill="none" stroke="#3b2f1e" stroke-width=".78" stroke-linecap="round" stroke-dasharray=".8 3.7" opacity=".65"/>
+    <use href="#terres-day-place" x="673" y="835"/>
+    <use href="#terres-day-ink-marks" transform="translate(684 825) scale(.61)" opacity=".64"/>
+  </g>
+
+  <!-- Vignettes marines -->
+  <g opacity=".31">
+    <use href="#terres-day-wave" transform="translate(354 289) scale(.79 .68)"/>
+    <use href="#terres-day-wave" transform="translate(387 320) scale(.62 .62)"/>
+    <use href="#terres-day-wave" transform="translate(237 419) scale(.73 .68)"/>
+    <use href="#terres-day-wave" transform="translate(294 477) scale(.71 .63)"/>
+    <use href="#terres-day-wave" transform="translate(182 559) scale(.72 .68)"/>
+    <use href="#terres-day-wave" transform="translate(367 588) scale(.87 .74)"/>
+    <use href="#terres-day-wave" transform="translate(169 737) scale(.91 .7)"/>
+    <use href="#terres-day-wave" transform="translate(374 738) scale(.82 .65)"/>
+    <use href="#terres-day-wave" transform="translate(1224 359) scale(.66 .65)"/>
+    <use href="#terres-day-wave" transform="translate(1191 485) scale(.8 .71)"/>
+    <use href="#terres-day-wave" transform="translate(1147 631) scale(.71 .66)"/>
+    <use href="#terres-day-wave" transform="translate(1364 626) scale(.83 .63)"/>
+    <use href="#terres-day-wave" transform="translate(1481 722) scale(.74 .71)"/>
+    <use href="#terres-day-wave" transform="translate(1331 783) scale(.83 .64)"/>
+  </g>
+  <use href="#terres-day-compass" transform="translate(1419 193)"/>
+  <use href="#terres-day-ship" transform="translate(364 189) rotate(-7) scale(.75)" opacity=".83"/>
+  <use href="#terres-day-ship" transform="translate(1279 557) rotate(7) scale(-.69 .69)" opacity=".81"/>
+  <use href="#terres-day-ship" transform="translate(1376 745) rotate(-5) scale(.87)" opacity=".83"/>
+  <use href="#terres-day-serpent" transform="translate(249 677) rotate(-9) scale(1.03)" opacity=".87"/>
+
+  <!-- Poussière dans la lumière -->
+  <g class="terres-day-dust-west" opacity=".28">
+    <use href="#terres-day-dust" transform="translate(113 184) scale(.85)"/>
+    <use href="#terres-day-dust" transform="translate(274 104) scale(.59)"/>
+    <use href="#terres-day-dust" transform="translate(315 377) scale(.75)"/>
+    <use href="#terres-day-dust" transform="translate(157 500) scale(.61)"/>
+    <use href="#terres-day-dust" transform="translate(394 635) scale(.59)"/>
+    <use href="#terres-day-dust" transform="translate(113 751) scale(.74)"/>
+  </g>
+  <g class="terres-day-dust-east" opacity=".26">
+    <use href="#terres-day-dust" transform="translate(1279 158) scale(.75)"/>
+    <use href="#terres-day-dust" transform="translate(1549 263) scale(.61)"/>
+    <use href="#terres-day-dust" transform="translate(1363 393) scale(.56)"/>
+    <use href="#terres-day-dust" transform="translate(1232 537) scale(.66)"/>
+    <use href="#terres-day-dust" transform="translate(1503 636) scale(.84)"/>
+    <use href="#terres-day-dust" transform="translate(1267 812) scale(.66)"/>
+  </g>
+
+  <!-- Bordure d’entrelacs, fermoirs et glyphes -->
+  <path d="M36 14h1528l22 22v828l-22 22H36l-22-22V36z" fill="none" stroke="#3b2f1e" stroke-width="9" opacity=".57"/>
+  <path d="M36 14h1528l22 22v828l-22 22H36l-22-22V36z" fill="none" stroke="url(#terres-day-frame-gold)" stroke-width="1.4"/>
+  <path d="M42 22h1516l20 20v816l-20 20H42l-20-20V42z" fill="none" stroke="#b99a4b" stroke-width=".64" opacity=".8"/>
+  <path d="M58 31h1484l27 27v784l-27 27H58l-27-27V58z" fill="none" stroke="#b99a4b" stroke-width=".8" opacity=".66"/>
+  <g opacity=".9">
+    <use href="#terres-day-side-braid" transform="translate(231 32) scale(1.01 .76)"/>
+    <use href="#terres-day-side-braid" transform="translate(1369 32) scale(-1.01 .76)"/>
+    <use href="#terres-day-side-braid" transform="translate(231 868) scale(1.01 -.76)"/>
+    <use href="#terres-day-side-braid" transform="translate(1369 868) scale(-1.01 -.76)"/>
+    <use href="#terres-day-side-braid" transform="translate(44 180) rotate(90) scale(1 .75)"/>
+    <use href="#terres-day-side-braid" transform="translate(1556 180) rotate(90) scale(1 -.75)"/>
+  </g>
+  <use href="#terres-day-corner-joint" transform="translate(218 42) scale(.66)"/>
+  <use href="#terres-day-corner-joint" transform="translate(1382 42) scale(.66)"/>
+  <use href="#terres-day-corner-joint" transform="translate(218 858) scale(.66)"/>
+  <use href="#terres-day-corner-joint" transform="translate(1382 858) scale(.66)"/>
+  <use href="#terres-day-corner-joint" transform="translate(34 180) scale(.66)"/>
+  <use href="#terres-day-corner-joint" transform="translate(1566 180) scale(.66)"/>
+  <use href="#terres-day-corner-joint" transform="translate(34 720) scale(.66)"/>
+  <use href="#terres-day-corner-joint" transform="translate(1566 720) scale(.66)"/>
+  <use href="#terres-day-corner-joint" transform="translate(800 42) scale(1.02 .89)"/>
+  <use href="#terres-day-corner-joint" transform="translate(800 858) scale(.86 .77)"/>
+  <use href="#terres-day-rune-tiles" transform="translate(800 78)" opacity=".88"/>
+  <use href="#terres-day-rune-tiles" transform="translate(626 836) scale(.78)" opacity=".87"/>
+  <use href="#terres-day-rune-tiles" transform="translate(974 836) scale(.78)" opacity=".87"/>
+  <path d="M626 78h46m256 0h46m-461 758h-48m670 0h-48m-310 0h46" fill="none" stroke="#b99a4b" stroke-width=".7" opacity=".68"/>
+  <g fill="#c45a2c" opacity=".83">
+    <circle cx="623" cy="78" r="1.45"/><circle cx="977" cy="78" r="1.45"/>
+    <circle cx="462" cy="836" r="1.4"/><circle cx="1138" cy="836" r="1.4"/>
+    <circle cx="800" cy="836" r="1.35"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplNWY5MTYxOS1mOTcwLTQwYjQtOTE0YS1hNjMxMDRlMTY4OWUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaCG48m3R99dD3ga+xjS8jgoAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjNTU3YTk0Zi0wOTVmLTRkMDgtOTE5ZS04YjU1M2NmYTdkODFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoFEqazG7cB9TkqSDMKqPANAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggxEPxPkEW2SvKGIBXzsV5RCyG7EbAwxM0FTusQ7+cTeykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPv+csXVNc1IHnXh4+VkUjAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBwVDnpg6imAQ84+LksHWbvlREfbQzBucUqhxl2KS0zUZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GY2QZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU1ZjkxNjE5LWY5NzAtNDBiNC05MTRhLWE2MzEwNGUxNjg5ZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmEzYTQxZjRjLTUxMWItNDI2Ny1iYWE4LTYzYzFiYjc3NDEzN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDEQ/E+QRbZK8oYgFfOxXlELIbsRsDDEzQVO6xDv5xN7KJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggtSMb1Uebin22H9AQ801VowHQiahBojM1TckC6Kffv3OiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggNG/Qotdmwkp0a2z/0fu+CFYcdbzeSnswGIdS3CUliuJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQD80u+bwgp8FV5hHQOu8c2m7fIsSpJqe6rTn29FTSGvLnMlVOutUMtsW6DP6waDGHfWaneYTHWVtEdgW8ySblZo=</c2pa:manifest></metadata></svg>

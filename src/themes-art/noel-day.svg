@@ -1,0 +1,555 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="noel-day-art" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="noel-day-title noel-day-desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="noel-day-title">Matin de Noël sous la neige</title>
+  <desc id="noel-day-desc">Un sapin décoré et une fenêtre à meneaux encadrent un ciel d’hiver clair. Au-dessus, une guirlande de houx et une étoile dorée. En bas, des cadeaux et des pommes de pin reposent sur la neige.</desc>
+  <style>
+    .noel-day-light { animation: noel-day-glint 14s ease-in-out infinite alternate; }
+    .noel-day-light-slow { animation: noel-day-glint 17s ease-in-out -6s infinite alternate; }
+    .noel-day-light-late { animation: noel-day-glint 15s ease-in-out -8s infinite alternate; }
+    .noel-day-hanging-star {
+      transform-box: view-box;
+      transform-origin: 0px -75px;
+      animation: noel-day-sway 27s ease-in-out infinite;
+    }
+    .noel-day-flakes-far { animation: noel-day-fall-far 340s linear infinite; }
+    .noel-day-flakes-near { animation: noel-day-fall-near 245s linear -61s infinite; }
+    @keyframes noel-day-glint {
+      0%, 20% { opacity: .83; }
+      57% { opacity: 1; }
+      100% { opacity: .91; }
+    }
+    @keyframes noel-day-sway {
+      0%, 100% { transform: rotate(-.32deg); }
+      50% { transform: rotate(.32deg); }
+    }
+    @keyframes noel-day-fall-far {
+      from { transform: translateY(0); }
+      to { transform: translateY(900px); }
+    }
+    @keyframes noel-day-fall-near {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(6px, 225px); }
+      50% { transform: translate(0, 450px); }
+      75% { transform: translate(-6px, 675px); }
+      100% { transform: translate(0, 900px); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <defs>
+    <linearGradient id="noel-day-sky" x1="0" y1="0" x2=".62" y2="1">
+      <stop stop-color="#8fb4d6"/>
+      <stop offset=".48" stop-color="#bcd4e8"/>
+      <stop offset=".79" stop-color="#d3e3ef"/>
+      <stop offset="1" stop-color="#e2e6e3"/>
+    </linearGradient>
+    <radialGradient id="noel-day-sky-depth" cx=".51" cy=".43" r=".73">
+      <stop stop-color="#e9f0f2" stop-opacity=".3"/>
+      <stop offset=".68" stop-color="#e9f0f2" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#8fb4d6" stop-opacity=".17"/>
+    </radialGradient>
+    <linearGradient id="noel-day-cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f5efe3" stop-opacity="0"/>
+      <stop offset=".47" stop-color="#f5efe3" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#e2e6e3" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="noel-day-sun-halo">
+      <stop stop-color="#fff8e5" stop-opacity=".54"/>
+      <stop offset=".46" stop-color="#fff8e5" stop-opacity=".33"/>
+      <stop offset=".75" stop-color="#f5efe3" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#f5efe3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="noel-day-sun-light" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff9e8"/>
+      <stop offset="1" stop-color="#f5efe3"/>
+    </linearGradient>
+    <radialGradient id="noel-day-star-halo">
+      <stop stop-color="#fff5d0" stop-opacity=".28"/>
+      <stop offset=".35" stop-color="#f5efe3" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#f5efe3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="noel-day-window-halo">
+      <stop stop-color="#f5efe3" stop-opacity=".39"/>
+      <stop offset=".48" stop-color="#f5efe3" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#f5efe3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="noel-day-gold" x1=".15" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fff3c9"/>
+      <stop offset=".38" stop-color="#e8c25a"/>
+      <stop offset=".72" stop-color="#c9a227"/>
+      <stop offset="1" stop-color="#9f712f"/>
+    </linearGradient>
+    <linearGradient id="noel-day-holly-green" x1="0" y1="0" x2=".93" y2="1">
+      <stop stop-color="#3fae68"/>
+      <stop offset=".53" stop-color="#2b8d50"/>
+      <stop offset="1" stop-color="#1e6b3a"/>
+    </linearGradient>
+    <linearGradient id="noel-day-fir-green" x1="0" y1="0" x2=".68" y2="1">
+      <stop stop-color="#3fae68"/>
+      <stop offset=".45" stop-color="#2e8754"/>
+      <stop offset="1" stop-color="#19523b"/>
+    </linearGradient>
+    <linearGradient id="noel-day-fir-deep" x1=".06" y1="0" x2=".8" y2="1">
+      <stop stop-color="#35885a"/>
+      <stop offset=".52" stop-color="#1e6b3a"/>
+      <stop offset="1" stop-color="#164734"/>
+    </linearGradient>
+    <radialGradient id="noel-day-red-glass" cx=".32" cy=".25" r=".82">
+      <stop stop-color="#ffb7a1"/>
+      <stop offset=".25" stop-color="#e04b55"/>
+      <stop offset=".66" stop-color="#b3202f"/>
+      <stop offset="1" stop-color="#7e2634"/>
+    </radialGradient>
+    <radialGradient id="noel-day-gold-glass" cx=".31" cy=".25" r=".8">
+      <stop stop-color="#fff6d5"/>
+      <stop offset=".31" stop-color="#e8c25a"/>
+      <stop offset=".66" stop-color="#c9a227"/>
+      <stop offset="1" stop-color="#a27633"/>
+    </radialGradient>
+    <linearGradient id="noel-day-snow" x1="0" y1="0" x2=".22" y2="1">
+      <stop stop-color="#f5efe3"/>
+      <stop offset=".32" stop-color="#edf0ec"/>
+      <stop offset=".75" stop-color="#e2e6e3"/>
+      <stop offset="1" stop-color="#c5d6e1"/>
+    </linearGradient>
+    <linearGradient id="noel-day-drift" x1="0" y1="0" x2=".5" y2="1">
+      <stop stop-color="#f5efe3"/>
+      <stop offset=".36" stop-color="#e2e6e3"/>
+      <stop offset="1" stop-color="#b7cbdc"/>
+    </linearGradient>
+    <linearGradient id="noel-day-snow-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fffaf0"/>
+      <stop offset=".41" stop-color="#f5efe3"/>
+      <stop offset="1" stop-color="#e2e6e3"/>
+    </linearGradient>
+    <linearGradient id="noel-day-wood" x1="0" y1="0" x2=".95" y2="1">
+      <stop stop-color="#c5a17c"/>
+      <stop offset=".26" stop-color="#a98461"/>
+      <stop offset=".58" stop-color="#86634b"/>
+      <stop offset="1" stop-color="#695144"/>
+    </linearGradient>
+    <linearGradient id="noel-day-wood-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e3c7a4"/>
+      <stop offset=".44" stop-color="#b69270"/>
+      <stop offset="1" stop-color="#81634d"/>
+    </linearGradient>
+    <linearGradient id="noel-day-clear-glass" x1=".18" y1="0" x2=".78" y2="1">
+      <stop stop-color="#bcd4e8"/>
+      <stop offset=".28" stop-color="#d9e7ed"/>
+      <stop offset=".58" stop-color="#e5edf0"/>
+      <stop offset=".84" stop-color="#e2e6e3"/>
+      <stop offset="1" stop-color="#bdcdd5"/>
+    </linearGradient>
+    <radialGradient id="noel-day-glass-core" cx=".48" cy=".62" r=".68">
+      <stop stop-color="#ffe4ae" stop-opacity=".41"/>
+      <stop offset=".55" stop-color="#f1d9a7" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#f1d9a7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="noel-day-pane-reflection" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fffaf0" stop-opacity=".82"/>
+      <stop offset=".62" stop-color="#f5efe3" stop-opacity=".43"/>
+      <stop offset="1" stop-color="#f5efe3" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="noel-day-red-paper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e04b55"/>
+      <stop offset=".69" stop-color="#c73243"/>
+      <stop offset="1" stop-color="#b3202f"/>
+    </linearGradient>
+    <linearGradient id="noel-day-green-paper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#3fae68"/>
+      <stop offset=".56" stop-color="#2d8850"/>
+      <stop offset="1" stop-color="#1e6b3a"/>
+    </linearGradient>
+    <linearGradient id="noel-day-cone-scale" x1=".1" y1="0" x2=".9" y2="1">
+      <stop stop-color="#cfaa82"/>
+      <stop offset=".58" stop-color="#a27852"/>
+      <stop offset="1" stop-color="#765438"/>
+    </linearGradient>
+    <pattern id="noel-day-wrap-pattern" width="20" height="17" patternUnits="userSpaceOnUse">
+      <path d="m4 4 2 3-2 3-2-3zm10 9 1 2-1 2-1-2z" fill="none" stroke="#e8c25a" stroke-width=".6" opacity=".7"/>
+      <circle cx="15" cy="4" r=".75" fill="#fae2a0" opacity=".74"/>
+    </pattern>
+
+    <path id="noel-day-holly-leaf" d="M0 0C7-5 11-12 11-19 19-15 29-18 32-28 38-22 48-24 53-33 58-28 66-29 77-35 71-25 70-19 76-16 68-14 63-8 65-1 57-4 50-1 47 6 42 1 33 1 28 7 23 2 13 1 0 0z"/>
+    <g id="noel-day-leaf">
+      <use href="#noel-day-holly-leaf" fill="url(#noel-day-holly-green)" stroke="#1f6641" stroke-width="1.2"/>
+      <path d="M0 0C29-3 48-12 69-29" fill="none" stroke="#9cc58b" stroke-width="1" opacity=".84"/>
+      <path d="m18-4 1-9m12 5 4-12m10 6 9-10m-22 16 12 6m4-13 12 1m0-8 9-1" fill="none" stroke="#90bf84" stroke-width=".68" stroke-linecap="round" opacity=".75"/>
+      <path d="M15-18c7 2 14 0 17-9m9 4c5 0 9-3 12-9m9 4 12-5" fill="none" stroke="#c6d9a6" stroke-width=".74" stroke-linecap="round" opacity=".64"/>
+    </g>
+    <g id="noel-day-berries">
+      <circle cx="-6.7" cy="-2" r="6.25" fill="url(#noel-day-red-glass)" stroke="#98303c" stroke-width=".8"/>
+      <circle cx="6.1" cy="-3.3" r="6.2" fill="url(#noel-day-red-glass)" stroke="#98303c" stroke-width=".8"/>
+      <circle cy="5.3" r="6.9" fill="url(#noel-day-red-glass)" stroke="#98303c" stroke-width=".8"/>
+      <path d="M-9-4.5l1.5-.8M3.3-5.7l1.4-.8M-2.8 2.6l1.6-.9" fill="none" stroke="#ffdbc0" stroke-width="1" stroke-linecap="round" opacity=".9"/>
+    </g>
+    <g id="noel-day-holly">
+      <use href="#noel-day-leaf" transform="rotate(-15) scale(.88)"/>
+      <use href="#noel-day-leaf" transform="rotate(64) scale(.77)"/>
+      <use href="#noel-day-leaf" transform="rotate(154) scale(.94)"/>
+      <use href="#noel-day-leaf" transform="rotate(223) scale(.71)"/>
+      <use href="#noel-day-berries"/>
+    </g>
+    <g id="noel-day-fir-sprig">
+      <path d="M0 0C24-12 42-15 60-19 81-23 102-23 134-34 115-20 104-19 96-16l24-1-25 7 19 1-29 5 17 3-26 2 15 6-21-2 9 7-19-3 5 7-21-6 5 7-18-6 3 6L0 0z" fill="url(#noel-day-fir-deep)"/>
+      <path d="M1 0C34-8 86-11 132-33" fill="none" stroke="#a49c72" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M12-3q8-9 16-13m-11 12q14-13 25-16m-18 15q17-16 31-19M34-7q14-13 32-18M44-9q20-13 36-17M55-11q20-14 40-18M69-14q15-12 34-17M83-18q15-11 34-15M99-22l29-13M16-4q11 6 20 10M23-5Q39 4 47 8M33-7Q48 2 62 6M44-9Q63 0 74 3M55-11q18 6 33 8M67-14q17 4 32 5M80-17q17 3 30 0M96-21q16 1 25-3" fill="none" stroke="#65b57a" stroke-width="1.05" stroke-linecap="round" opacity=".88"/>
+      <path d="M29-7q10-10 18-13m10 8q18-12 27-14m-37 16q14 6 21 7m7-13q16 2 22 3m6-11 21-9" fill="none" stroke="#c5d5a0" stroke-width=".7" stroke-linecap="round" opacity=".66"/>
+    </g>
+    <g id="noel-day-lamp">
+      <path d="M-2.2-.8v3.6h4.4V-.8z" fill="#997845" stroke="#625135" stroke-width=".65"/>
+      <path d="M-1.8 2.3c-1.1 1.4-1.9 3.1-1.2 4.8.9 2.1 5.1 2.1 6 0 .7-1.7-.1-3.4-1.2-4.8z" fill="url(#noel-day-gold-glass)" stroke="#c39443" stroke-width=".6"/>
+      <path d="M-.65 3.7c-.6 1-1 2-.7 2.9" fill="none" stroke="#fff5d6" stroke-width="1.1" stroke-linecap="round"/>
+    </g>
+    <g id="noel-day-garland-left">
+      <path d="M-30 18C35 35 75 82 139 99c60 16 120-4 185-26 60-20 105-6 160 17 79 33 174 22 245-13 36-17 53-22 71-22" fill="none" stroke="#284e3b" stroke-width="26" opacity=".72"/>
+      <path d="M-30 18C35 35 75 82 139 99c60 16 120-4 185-26 60-20 105-6 160 17 79 33 174 22 245-13 36-17 53-22 71-22" fill="none" stroke="#286543" stroke-width="19"/>
+      <use href="#noel-day-fir-sprig" transform="translate(-30 22) rotate(41) scale(1.05)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(23 44) rotate(39) scale(.83)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(168 101) rotate(201) scale(.78)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(113 81) rotate(29) scale(1.03)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(195 98) rotate(-19) scale(1.08)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(291 80) rotate(191) scale(.85)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(290 80) rotate(-11) scale(1.08)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(396 67) rotate(194) scale(.76)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(372 66) rotate(30) scale(.96)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(516 99) rotate(211) scale(.85)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(461 79) rotate(34) scale(.99)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(569 105) rotate(3) scale(.91)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(637 99) rotate(172) scale(.87)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(645 98) rotate(-14) scale(1.03)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(756 66) rotate(170) scale(.73)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(739 70) rotate(-8) scale(.63)"/>
+      <use href="#noel-day-holly" transform="translate(36 48) rotate(-12) scale(.79)"/>
+      <use href="#noel-day-holly" transform="translate(157 93) rotate(56) scale(.81)"/>
+      <use href="#noel-day-holly" transform="translate(265 83) rotate(137) scale(.68)"/>
+      <use href="#noel-day-holly" transform="translate(368 66) rotate(82) scale(.84)"/>
+      <use href="#noel-day-holly" transform="translate(473 85) rotate(37) scale(.66)"/>
+      <use href="#noel-day-holly" transform="translate(571 101) rotate(116) scale(.8)"/>
+      <use href="#noel-day-holly" transform="translate(681 86) rotate(160) scale(.67)"/>
+      <use href="#noel-day-holly" transform="translate(753 64) rotate(99) scale(.61)"/>
+      <path d="M-16 44C82 75 110 127 205 112c54-9 108-44 165-36 49 7 91 37 139 45 67 11 120 0 175-19 49-17 78-42 116-38" fill="none" stroke="#786243" stroke-width="2"/>
+      <path d="M-16 44C82 75 110 127 205 112c54-9 108-44 165-36 49 7 91 37 139 45 67 11 120 0 175-19 49-17 78-42 116-38" fill="none" stroke="#e8c25a" stroke-width=".75" opacity=".85"/>
+      <g class="noel-day-light">
+        <use href="#noel-day-lamp" x="16" y="55"/>
+        <use href="#noel-day-lamp" x="147" y="113"/>
+        <use href="#noel-day-lamp" x="318" y="79"/>
+        <use href="#noel-day-lamp" x="481" y="114"/>
+        <use href="#noel-day-lamp" x="635" y="116"/>
+        <use href="#noel-day-lamp" x="756" y="73"/>
+      </g>
+      <g class="noel-day-light-slow">
+        <use href="#noel-day-lamp" x="59" y="74"/>
+        <use href="#noel-day-lamp" x="200" y="112"/>
+        <use href="#noel-day-lamp" x="371" y="76"/>
+        <use href="#noel-day-lamp" x="539" y="124"/>
+        <use href="#noel-day-lamp" x="681" y="102"/>
+      </g>
+      <g class="noel-day-light-late">
+        <use href="#noel-day-lamp" x="101" y="98"/>
+        <use href="#noel-day-lamp" x="259" y="94"/>
+        <use href="#noel-day-lamp" x="426" y="93"/>
+        <use href="#noel-day-lamp" x="586" y="124"/>
+        <use href="#noel-day-lamp" x="718" y="87"/>
+      </g>
+    </g>
+    <path id="noel-day-ray-star" d="M0-32 5-8 20-19 11-4 35 0 11 4 20 19 5 8 0 32-5 8-20 19-11 4-35 0-11-4-20-19-5-8z"/>
+    <g id="noel-day-bauble-red">
+      <path d="M0-21v5q-3 0-3 3" fill="none" stroke="#e8c25a" stroke-width="1" stroke-linecap="round"/>
+      <rect x="-3.3" y="-15.3" width="6.6" height="4.2" rx="1" fill="url(#noel-day-gold)"/>
+      <circle r="12.5" fill="url(#noel-day-red-glass)" stroke="#a23646" stroke-width="1"/>
+      <path d="M-9 4q9-7 18 0M-7 7q7-4 14 0" fill="none" stroke="#e8c25a" stroke-width=".65" opacity=".91"/>
+      <path d="M-8-4q1-4 5-5" fill="none" stroke="#ffe4c9" stroke-width="1.15" stroke-linecap="round" opacity=".93"/>
+    </g>
+    <g id="noel-day-bauble-gold">
+      <path d="M0-20v5q-3 0-3 3" fill="none" stroke="#e8c25a" stroke-width="1" stroke-linecap="round"/>
+      <rect x="-3" y="-14" width="6" height="4" rx=".9" fill="url(#noel-day-gold)"/>
+      <circle r="11.5" fill="url(#noel-day-gold-glass)" stroke="#a87933" stroke-width=".9"/>
+      <path d="M-10 0c3-3 5-3 8 0s6 3 9 0l3-2m-17 7q7-2 14 0" fill="none" stroke="#fff1b7" stroke-width=".75" opacity=".82"/>
+      <path class="noel-day-light-slow" d="M-7-4q1-4 5-5" fill="none" stroke="#fff9e8" stroke-width="1.3" stroke-linecap="round" opacity=".94"/>
+    </g>
+
+    <path id="noel-day-pane-opening" d="M-85 360V110C-85 53-55 22 0 17c55 5 85 36 85 93v250z"/>
+    <clipPath id="noel-day-pane-clip"><use href="#noel-day-pane-opening"/></clipPath>
+    <g id="noel-day-frost">
+      <path d="M0 0q13-11 13-24M6-8q11-1 19-11m-12 8 5-10M10-16l-2-10m15 9 4-8M2-5l-1-10m10 3 10-1" fill="none" stroke="#fff9f0" stroke-width=".8" stroke-linecap="round" opacity=".85"/>
+      <path d="M3-6q10-3 18-12M9-14l1-8" fill="none" stroke="#fff9f0" stroke-width=".55" opacity=".74"/>
+    </g>
+    <g id="noel-day-bow">
+      <path d="M-2 2c-8 3-16 9-24 17l10-1 1 6C-9 13-3 9 2 7m0-5c9 2 17 9 23 17l-9-1-2 6C10 14 4 10-2 7" fill="url(#noel-day-gold)" stroke="#a4752b" stroke-width=".8"/>
+      <path d="M0 1C-11-5-16-15-26-14c-8 0-6 11 0 15C-21 5-10 6 0 4m0-3c11-6 16-16 26-15 8 0 6 11 0 15C21 5 10 6 0 4" fill="url(#noel-day-gold)" stroke="#a4752b" stroke-width=".8"/>
+      <path d="M-3 2C-10-2-18-7-24-8c-3-1-3 3-1 5 4 4 12 5 22 5M3 2C10-2 18-7 24-8c3-1 3 3 1 5-4 4-12 5-22 5" fill="#ac7c34" opacity=".76"/>
+      <path class="noel-day-light-late" d="M-28-10q6-3 13 2m30 0q8-5 13-2" fill="none" stroke="#fff5d6" stroke-width="1" stroke-linecap="round"/>
+      <rect x="-4.5" y="-3.3" width="9" height="9" rx="3" fill="url(#noel-day-gold)" stroke="#a4752b" stroke-width=".8"/>
+    </g>
+    <path id="noel-day-cone-petal" d="M-8 0Q0-5 8 0L5 4Q0 9-5 4z"/>
+    <g id="noel-day-pinecone">
+      <path d="M0-31c12 2 21 19 20 36-1 15-9 25-20 25S-19 20-20 5c-1-17 8-34 20-36z" fill="#735339" stroke="#624633" stroke-width="1.4"/>
+      <g fill="url(#noel-day-cone-scale)" stroke="#765438" stroke-width=".75" stroke-linejoin="round">
+        <use href="#noel-day-cone-petal" transform="translate(0 -24) scale(.71)"/>
+        <use href="#noel-day-cone-petal" transform="translate(-5 -17) scale(.82)"/>
+        <use href="#noel-day-cone-petal" transform="translate(6 -17) scale(.82)"/>
+        <use href="#noel-day-cone-petal" transform="translate(-9 -9) scale(.9)"/>
+        <use href="#noel-day-cone-petal" transform="translate(0 -10) scale(.94)"/>
+        <use href="#noel-day-cone-petal" transform="translate(10 -9) scale(.9)"/>
+        <use href="#noel-day-cone-petal" transform="translate(-12 -1)"/>
+        <use href="#noel-day-cone-petal" transform="translate(0 -2)"/>
+        <use href="#noel-day-cone-petal" transform="translate(12 -1)"/>
+        <use href="#noel-day-cone-petal" transform="translate(-12 7)"/>
+        <use href="#noel-day-cone-petal" transform="translate(0 6)"/>
+        <use href="#noel-day-cone-petal" transform="translate(12 7)"/>
+        <use href="#noel-day-cone-petal" transform="translate(-9 14)"/>
+        <use href="#noel-day-cone-petal" transform="translate(3 14)"/>
+        <use href="#noel-day-cone-petal" transform="translate(12 15) scale(.71)"/>
+        <use href="#noel-day-cone-petal" transform="translate(-5 21) scale(.8)"/>
+        <use href="#noel-day-cone-petal" transform="translate(5 21) scale(.8)"/>
+      </g>
+      <path d="M-10-6q3-2 7-1m8-1q5-1 8 1M-14 1q4-2 8-1m7 9q6-2 10 0m-21 7q4-2 8-1" fill="none" stroke="#efdbbd" stroke-width=".85" stroke-linecap="round" opacity=".8"/>
+    </g>
+
+    <g id="noel-day-far-snow" fill="#f7f8f4">
+      <g opacity=".57">
+        <circle cx="32" cy="94" r="1"/><circle cx="83" cy="168" r="1.2"/>
+        <circle cx="226" cy="73" r=".92"/><circle cx="267" cy="178" r="1.1"/>
+        <circle cx="337" cy="54" r=".76"/><circle cx="429" cy="159" r=".9"/>
+        <circle cx="579" cy="41" r=".95"/><circle cx="694" cy="140" r="1"/>
+        <circle cx="856" cy="85" r=".83"/><circle cx="1016" cy="120" r=".93"/>
+        <circle cx="1143" cy="42" r=".88"/><circle cx="1241" cy="115" r=".98"/>
+        <circle cx="1375" cy="54" r=".88"/><circle cx="1531" cy="124" r="1"/>
+        <circle cx="44" cy="345" r="1.1"/><circle cx="331" cy="375" r=".82"/>
+        <circle cx="1216" cy="309" r=".8"/><circle cx="1299" cy="241" r=".9"/>
+        <circle cx="1504" cy="388" r="1.08"/><circle cx="1578" cy="312" r="1.3"/>
+        <circle cx="62" cy="554" r=".94"/><circle cx="252" cy="482" r="1"/>
+        <circle cx="310" cy="601" r="1.2"/><circle cx="1190" cy="551" r=".83"/>
+        <circle cx="1301" cy="506" r="1.03"/><circle cx="1548" cy="566" r="1"/>
+        <circle cx="34" cy="698" r="1.14"/><circle cx="209" cy="754" r="1.21"/>
+        <circle cx="427" cy="771" r=".94"/><circle cx="596" cy="831" r="1"/>
+        <circle cx="765" cy="754" r=".9"/><circle cx="959" cy="863" r=".96"/>
+        <circle cx="1120" cy="781" r=".95"/><circle cx="1268" cy="757" r="1.2"/>
+        <circle cx="1441" cy="696" r="1.12"/><circle cx="1566" cy="836" r="1.2"/>
+      </g>
+      <g opacity=".29">
+        <circle cx="388" cy="265" r=".84"/><circle cx="521" cy="334" r=".75"/>
+        <circle cx="640" cy="217" r=".9"/><circle cx="768" cy="431" r=".8"/>
+        <circle cx="889" cy="293" r=".76"/><circle cx="1047" cy="381" r=".91"/>
+        <circle cx="1159" cy="455" r=".83"/><circle cx="451" cy="489" r=".75"/>
+        <circle cx="578" cy="742" r=".9"/><circle cx="668" cy="582" r=".81"/>
+        <circle cx="792" cy="646" r=".86"/><circle cx="928" cy="502" r=".9"/>
+        <circle cx="1017" cy="680" r=".75"/><circle cx="1116" cy="606" r=".89"/>
+      </g>
+    </g>
+    <g id="noel-day-near-snow" fill="#fffdf5">
+      <g opacity=".67">
+        <circle cx="53" cy="252" r="1.75"/><circle cx="116" cy="186" r="1.47"/>
+        <circle cx="227" cy="291" r="1.58"/><circle cx="303" cy="223" r="1.14"/>
+        <circle cx="28" cy="422" r="1.65"/><circle cx="200" cy="449" r="1.3"/>
+        <circle cx="289" cy="506" r="1.58"/><circle cx="89" cy="620" r="1.42"/>
+        <circle cx="45" cy="860" r="1.72"/><circle cx="277" cy="799" r="1.5"/>
+        <circle cx="439" cy="859" r="1.35"/><circle cx="808" cy="881" r="1.34"/>
+        <circle cx="1107" cy="833" r="1.42"/><circle cx="1308" cy="722" r="1.7"/>
+        <circle cx="1501" cy="813" r="1.57"/><circle cx="1570" cy="694" r="1.77"/>
+        <circle cx="1436" cy="530" r="1.28"/><circle cx="1575" cy="467" r="1.53"/>
+        <circle cx="1282" cy="402" r="1.48"/><circle cx="1335" cy="305" r="1.42"/>
+        <circle cx="1529" cy="222" r="1.65"/><circle cx="1283" cy="96" r="1.25"/>
+      </g>
+      <g opacity=".22">
+        <circle cx="407" cy="122" r="1.1"/><circle cx="565" cy="483" r="1.1"/>
+        <circle cx="754" cy="259" r="1.05"/><circle cx="906" cy="719" r="1.06"/>
+        <circle cx="1088" cy="278" r="1.14"/><circle cx="1193" cy="632" r="1.11"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- Ciel hivernal et zone de lecture -->
+  <rect width="1600" height="900" fill="url(#noel-day-sky)"/>
+  <rect width="1600" height="900" fill="url(#noel-day-sky-depth)"/>
+  <path d="M15 207V15h1570v192M15 689v196h1570V689" fill="none" stroke="#c9a227" stroke-width=".75" opacity=".32"/>
+  <path d="M22 161V22h1556v139m0 593v124H22V754" fill="none" stroke="#e8c25a" stroke-width=".6" opacity=".24"/>
+  <g fill="url(#noel-day-cloud)">
+    <path d="M287 208c53-23 103-19 144-23 49-4 84-15 137-8 45 6 70 17 106 19-62 9-111-3-150 1-66 5-132 21-237 11z" opacity=".43"/>
+    <path d="M814 221c47-16 84-11 111-13 48-2 87-19 140-12 54 6 80 18 130 19-53 10-104-6-162 1-55 6-130 14-219 5z" opacity=".34"/>
+    <path d="M1233 245c59-14 99-17 146-12 37 4 68 12 103 9-48 16-101 5-151 7-36 2-63 4-98-4z" opacity=".46"/>
+  </g>
+  <g transform="translate(1246 181)">
+    <circle r="92" fill="url(#noel-day-sun-halo)"/>
+    <circle r="37" fill="url(#noel-day-sun-light)" opacity=".9"/>
+    <circle r="36.4" fill="none" stroke="#fff9e8" stroke-width=".8" opacity=".44"/>
+  </g>
+
+  <!-- Congères et fenêtre -->
+  <path d="M0 748c116-20 207-17 302 30 70 34 139 53 228 57 104 4 168-13 269-12 127 0 224 22 320 3 98-19 153-63 247-78 93-16 167 2 234-20v172H0z" fill="url(#noel-day-drift)"/>
+  <path d="M0 801c98-6 157 10 251 31 150 33 205 18 330 12 145-7 249 31 393 25 134-5 255-48 380-44 94 3 163-8 246-32v107H0z" fill="url(#noel-day-snow)"/>
+  <path d="M0 804c100-5 162 13 249 30 154 29 218 18 331 12 122-7 246 30 394 25 147-5 257-49 386-43 86 4 164-10 240-33" fill="none" stroke="#fff9ee" stroke-width="1.2" opacity=".72"/>
+  <path d="M0 866c88-25 161-1 236 7 120 13 199-8 309-8 94 0 167 29 265 29 81 0 148-17 226-19 100-3 190 16 280 4 115-15 199-25 284-21v42H0z" fill="url(#noel-day-drift)" opacity=".73"/>
+  <g transform="translate(1418 257)">
+    <ellipse cy="532" rx="180" ry="51" fill="url(#noel-day-window-halo)" opacity=".54"/>
+    <path d="M-120 384V109C-120 43-76-8 0-15c76 7 120 58 120 124v275z" fill="#526b83" stroke="#526b83" stroke-width="15" opacity=".29" transform="translate(4 8)"/>
+    <path d="M-118 384V109C-118 41-75-8 0-15c75 7 118 56 118 124v275z" fill="url(#noel-day-wood)" stroke="#765743" stroke-width="3.5"/>
+    <path d="M-106 371V109C-106 49-68 5 0-3c68 8 106 52 106 112v262z" fill="none" stroke="url(#noel-day-wood-edge)" stroke-width="4.8"/>
+    <path d="M-99 367V109C-99 51-64 12 0 4c64 8 99 47 99 105v258z" fill="#7d604c" stroke="#d0ab83" stroke-width="1"/>
+    <use href="#noel-day-pane-opening" fill="url(#noel-day-clear-glass)"/>
+    <g clip-path="url(#noel-day-pane-clip)">
+      <rect x="-85" y="16" width="170" height="345" fill="url(#noel-day-glass-core)" opacity=".69"/>
+      <path d="M-113 169-24 41 3 47l-110 161zm74 88 119-165 13 16-111 167zm53 97 98-149 13 25-86 138z" fill="url(#noel-day-pane-reflection)" opacity=".58"/>
+      <path d="M-84 344c28-23 59 5 87-6 28-10 51-4 82-25v48H-85z" fill="#f5efe3" opacity=".48"/>
+      <use href="#noel-day-frost" transform="translate(-83 356) scale(1.3)"/>
+      <use href="#noel-day-frost" transform="translate(83 357) scale(-1.32 1.1)"/>
+      <use href="#noel-day-frost" transform="translate(-82 242) scale(.82)"/>
+      <use href="#noel-day-frost" transform="translate(82 246) scale(-.8 .9)"/>
+      <use href="#noel-day-frost" transform="translate(-79 111) rotate(65) scale(.66)"/>
+      <use href="#noel-day-frost" transform="translate(80 109) rotate(-65) scale(-.66 .66)"/>
+      <path d="M0 17v344m-86-243H86M-86 238H86M-85 118c31-7 62-34 85-96 23 62 54 89 85 96" fill="none" stroke="#80614a" stroke-width="10"/>
+      <path d="M-2 22v337m-83-243H84m-169 120H84M-83 114C-51 106-22 76-1 22m2 0c23 56 51 85 82 92" fill="none" stroke="#cba47e" stroke-width="2.1"/>
+      <path d="M3 30v130m0 90v66m-83-194h69m20 0h70m-156 121h65m21 0h69" fill="none" stroke="#f5efe3" stroke-width=".86" opacity=".72"/>
+    </g>
+    <use href="#noel-day-pane-opening" fill="none" stroke="#8e6a4e" stroke-width="4"/>
+    <path d="M-88 357V109c0-56 31-91 88-96 57 5 88 40 88 96v248" fill="none" stroke="#e3c7a4" stroke-width="1.15" opacity=".82"/>
+    <path d="M-110 128v216m7-174v184m210-216v207m-8-177v142M-94 62c11-27 37-50 58-56M95 63C83 35 63 19 43 11" fill="none" stroke="#e0c19d" stroke-width=".79" opacity=".61"/>
+    <path d="M-135 365H135l11 14-13 14h-266l-13-14z" fill="url(#noel-day-wood)" stroke="#765743" stroke-width="2.4"/>
+    <path d="M-139 378h278m-266 7h254" stroke="#c9a47e" stroke-width="1.05" opacity=".78"/>
+    <path d="M-141 366c8-8 17-6 28-10s30 4 44 2c17-3 29-4 44-1 15 4 27 2 45-1 18-2 30 4 46 3 17-1 27-7 42-4 11 2 21 2 30 8l4 8c-11 1-13 7-25 6-12-1-18-4-31 0-8 2-9 13-15 13-4 0-4-13-12-13-15 0-28 4-41 1-12-2-33-2-45 0-12 3-21-2-34-2-13-1-20 3-31 2-6-1-9-4-16-3-9 0-16 3-24 1z" fill="url(#noel-day-snow-rim)"/>
+    <path d="M-134 365c19-8 34-4 56-3 25 1 31-7 57-1 20 5 36-4 55-1 23 4 46 1 62-3 15-3 30 3 39 6" fill="none" stroke="#fffaf0" stroke-width="1" opacity=".91"/>
+  </g>
+
+  <!-- Sapin et ornements -->
+  <g transform="translate(145 201)">
+    <ellipse cx="-3" cy="568" rx="155" ry="27" fill="#697f92" opacity=".29"/>
+    <path d="M-15 453h29l9 118c-13 6-30 6-43 0z" fill="url(#noel-day-wood)" stroke="#715743" stroke-width="2"/>
+    <path d="M0 0c-8 29-19 51-41 67l16-3c-13 24-34 41-60 56l23-4c-18 27-45 46-68 59l30-5c-21 32-45 55-71 67l34-4c-23 32-48 54-80 71l34-5c-25 32-47 52-72 62l34-5c-15 23-36 43-62 58l31-4c-18 27-41 51-67 65l33-3c-17 24-32 42-64 57 55 12 106 10 149-1 46 12 98 13 147 2-17-9-37-27-52-49l38 7c-34-19-56-40-70-65l33 7c-32-18-55-38-69-62l34 4c-33-17-58-42-73-68l32 6c-35-20-59-42-72-70l28 5c-31-19-54-43-66-66l25 5c-27-14-48-33-60-56l20 3C16 50 7 27 0 0z" fill="url(#noel-day-fir-deep)" transform="translate(0 13) scale(.67 1.06)"/>
+    <path d="M0 1c-10 42-37 78-61 97l26-5c-15 34-37 49-75 76l32-2c24-8 49-17 76-19 25 2 49 17 77 18l24 3C62 138 40 123 27 88l24 9C24 74 10 39 0 1z" fill="url(#noel-day-fir-green)"/>
+    <path d="M-9 102c-27 66-61 106-113 138l36-6-17 16c34-5 66-17 97-23 35 5 73 20 116 20l-22-16 31 4C69 201 29 154-9 102z" fill="url(#noel-day-fir-green)"/>
+    <path d="M-9 194c-26 75-77 135-130 166l43-9-18 19c40-8 77-18 113-20 40 4 80 19 121 21l-24-20 37 7C80 325 34 268-9 194z" fill="url(#noel-day-fir-green)"/>
+    <path d="M-11 307c-34 83-82 137-153 181l45-6-17 17c49-3 92-19 136-23 51 7 89 21 143 20l-23-18 41 5C98 449 44 384-11 307z" fill="url(#noel-day-fir-green)"/>
+    <path d="M-12 416c-42 65-92 108-158 138 55 8 115 2 166-12 62 13 116 20 172 11-65-30-125-80-180-137z" fill="url(#noel-day-fir-deep)"/>
+    <g opacity=".9">
+      <use href="#noel-day-fir-sprig" transform="translate(4 114) rotate(165) scale(.57)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(-7 117) rotate(29) scale(.65)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(-24 184) rotate(170) scale(.72)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(15 195) rotate(33) scale(.8)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(6 235) rotate(167) scale(.99)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(-13 253) rotate(28) scale(1.05)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(-19 312) rotate(166) scale(.94)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(3 327) rotate(32) scale(1.04)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(-5 386) rotate(153) scale(1.29)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(3 394) rotate(41) scale(1.2)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(-20 459) rotate(164) scale(1.15)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(-2 475) rotate(26) scale(1.23)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(-16 523) rotate(181) scale(1.07)"/>
+      <use href="#noel-day-fir-sprig" transform="translate(16 514) rotate(27) scale(1.19)"/>
+    </g>
+    <g fill="url(#noel-day-snow-rim)">
+      <path d="M-8 58c-10 17-28 27-48 37 16-2 34-7 45-16 7-6 7-3 15-1 6 1 12 1 19 0C9 73 0 67-8 58z" opacity=".98"/>
+      <path d="M-78 161c16-9 33-18 48-19 7 0 14 3 22 2 28-5 54 7 76 17-26-2-44-11-65-8-21 4-24-6-41-2-14 3-21 10-40 10z" opacity=".95"/>
+      <path d="M-107 234c24-15 48-15 73-20 9-2 18-8 28-7 11 0 20 6 31 7 17 1 34 8 49 17-21-2-33-9-48-9-14 0-22-7-34-7-9 0-15 5-24 7-23 4-51 5-75 12z" opacity=".94"/>
+      <path d="M-122 351c27-16 50-18 81-18 17 0 26-9 44-7 14 2 23 7 39 8 22 3 41 8 61 19-24-3-40-10-63-11-17-1-25-9-39-9-16-1-24 7-44 7-26 0-47 2-79 11z" opacity=".94"/>
+      <path d="M-143 477c24-16 50-13 72-19 21-6 31-17 48-15 15 2 24 11 38 12 13 0 23-2 39 5l27 15c-29-5-51-11-68-11-17 0-23-10-38-12-13-1-24 10-43 16-23 7-50 4-75 9z" opacity=".91"/>
+      <path d="M-157 547c21-11 39-12 63-12 18 0 37-7 48-6 27 0 48 12 74 6 28-8 50 4 79 12-30 0-52-12-78-6-25 7-49-5-75-5-15 1-33 8-48 7-26-2-42 5-63 4z" opacity=".88"/>
+    </g>
+    <g fill="none" stroke-linecap="round">
+      <path d="M-33 119C-2 143 26 141 59 148M-69 205c48 37 101 26 142 14M-104 306c51 40 152 45 209 3M-128 411c69 62 172 54 247 22M-151 513c65 63 205 61 296 9" stroke="#9a8141" stroke-width="1.05"/>
+      <path d="M-33 119C-2 143 26 141 59 148M-69 205c48 37 101 26 142 14M-104 306c51 40 152 45 209 3M-128 411c69 62 172 54 247 22M-151 513c65 63 205 61 296 9" stroke="#e8c25a" stroke-width="1.65" stroke-dasharray=".8 6" opacity=".92"/>
+    </g>
+    <use href="#noel-day-bauble-red" transform="translate(-28 133) scale(.82)"/>
+    <use href="#noel-day-bauble-gold" transform="translate(44 160) scale(.79)"/>
+    <use href="#noel-day-bauble-gold" transform="translate(-59 224) scale(.94)"/>
+    <use href="#noel-day-bauble-red" transform="translate(15 251) scale(.96)"/>
+    <use href="#noel-day-bauble-red" transform="translate(78 237) scale(.82)"/>
+    <use href="#noel-day-bauble-red" transform="translate(-96 334) scale(.97)"/>
+    <use href="#noel-day-bauble-gold" transform="translate(-21 318) scale(.86)"/>
+    <use href="#noel-day-bauble-gold" transform="translate(60 347) scale(1.05)"/>
+    <use href="#noel-day-bauble-gold" transform="translate(-117 443)"/>
+    <use href="#noel-day-bauble-red" transform="translate(-43 424) scale(1.12)"/>
+    <use href="#noel-day-bauble-gold" transform="translate(27 452) scale(.87)"/>
+    <use href="#noel-day-bauble-red" transform="translate(102 419) scale(1.03)"/>
+    <use href="#noel-day-bauble-red" transform="translate(-132 523) scale(.91)"/>
+    <use href="#noel-day-bauble-gold" transform="translate(-68 550) scale(1.05)"/>
+    <use href="#noel-day-bauble-red" transform="translate(63 530) scale(1.08)"/>
+    <use href="#noel-day-bauble-gold" transform="translate(126 536) scale(.87)"/>
+    <g class="noel-day-light-slow">
+      <use href="#noel-day-lamp" transform="translate(0 140) scale(.69)"/>
+      <use href="#noel-day-lamp" transform="translate(-30 226) scale(.71)"/>
+      <use href="#noel-day-lamp" transform="translate(44 332) scale(.74)"/>
+      <use href="#noel-day-lamp" transform="translate(-69 447) scale(.77)"/>
+      <use href="#noel-day-lamp" transform="translate(88 551) scale(.75)"/>
+    </g>
+    <g class="noel-day-light-late">
+      <use href="#noel-day-lamp" transform="translate(42 226) scale(.73)"/>
+      <use href="#noel-day-lamp" transform="translate(-67 327) scale(.71)"/>
+      <use href="#noel-day-lamp" transform="translate(84 448) scale(.79)"/>
+      <use href="#noel-day-lamp" transform="translate(-24 557) scale(.76)"/>
+    </g>
+  </g>
+
+  <!-- Guirlande haute et étoile suspendue -->
+  <use href="#noel-day-garland-left"/>
+  <use href="#noel-day-garland-left" transform="translate(1600) scale(-1 1)"/>
+  <use href="#noel-day-holly" transform="translate(800 55) rotate(48) scale(.79)"/>
+  <g transform="translate(107 146)">
+    <g class="noel-day-hanging-star">
+      <path d="M0-75v43" fill="none" stroke="#947843" stroke-width=".85" opacity=".82"/>
+      <ellipse rx="78" ry="73" fill="url(#noel-day-star-halo)" opacity=".56"/>
+      <use href="#noel-day-ray-star" fill="url(#noel-day-gold)" stroke="#bc9137" stroke-width=".95" stroke-linejoin="round"/>
+      <path class="noel-day-light" d="M0-29V0l18-17L0 0l31 0L0 1v27L-1 1l-28-1 28-1-17-16L0 0z" fill="#fff1b7" opacity=".8"/>
+      <path d="M-2-46h4M-2 46h4M-45-2v4m90-4v4m-75-34 3 3m55 58 3 3m-61 1 3-3m55-58 3-3" fill="none" stroke="#c9a227" stroke-width="1.1" stroke-linecap="round" opacity=".77"/>
+      <circle r="2.45" fill="#fff7da"/>
+    </g>
+  </g>
+
+  <!-- Cadeaux, branchages et pommes de pin -->
+  <g transform="translate(233 805)">
+    <ellipse cx="8" cy="38" rx="133" ry="24" fill="#8299ae" opacity=".32"/>
+    <path d="m-77-39 89 10v66l-89-14z" fill="url(#noel-day-red-paper)" stroke="#a33745" stroke-width="1"/>
+    <path d="m12-29 31-21v66L12 37z" fill="#b3202f" stroke="#92303e" stroke-width="1"/>
+    <path d="m-77-39 31-21 89 10-31 21z" fill="#e04b55" stroke="#b23d4b" stroke-width="1"/>
+    <path d="m-77-39 89 10v66l-89-14z" fill="url(#noel-day-wrap-pattern)" opacity=".65"/>
+    <path d="m-40-35 14 1v65l-14-2zM-40-35l31-21 14 2-31 20z" fill="url(#noel-day-gold)"/>
+    <path d="m-77-39 89 10 31-21" fill="none" stroke="#ffc3ab" stroke-width="1" opacity=".77"/>
+    <use href="#noel-day-bow" transform="translate(-17 -45) scale(.79)"/>
+    <path d="m-2-12 73 9v53l-73-13z" fill="url(#noel-day-green-paper)" stroke="#22613f" stroke-width="1"/>
+    <path d="m71-3 23-16v51L71 50z" fill="#1e6b3a" stroke="#235c40" stroke-width="1"/>
+    <path d="m-2-12 23-16 73 9L71-3z" fill="#3fae68" stroke="#2d8653" stroke-width="1"/>
+    <path d="m-2-12 73 9v53l-73-13z" fill="url(#noel-day-wrap-pattern)" opacity=".71"/>
+    <path d="m29-8 12 1v52l-12-2zM29-8l23-16 12 1L41-7z" fill="url(#noel-day-gold)"/>
+    <path d="m-2-12 73 9 23-16" fill="none" stroke="#bdd9a6" stroke-width="1" opacity=".79"/>
+    <use href="#noel-day-bow" transform="translate(46 -17) scale(.66)"/>
+  </g>
+  <g transform="translate(1352 797)">
+    <ellipse cx="38" cy="41" rx="121" ry="20" fill="#8299ae" opacity=".31"/>
+    <path d="m-58-20 71 12v55l-71-11z" fill="url(#noel-day-green-paper)" stroke="#22613f" stroke-width="1"/>
+    <path d="m13-8 25-17v55L13 47z" fill="#1e6b3a" stroke="#235c40" stroke-width="1"/>
+    <path d="m-58-20 25-17 71 12-25 17z" fill="#3fae68" stroke="#2d8653" stroke-width="1"/>
+    <path d="m-58-20 71 12v55l-71-11z" fill="url(#noel-day-wrap-pattern)" opacity=".73"/>
+    <path d="m-28-15 12 2v55l-12-2zM-28-15l25-17 12 2-25 17z" fill="url(#noel-day-gold)"/>
+    <use href="#noel-day-bow" transform="translate(-9 -22) scale(.7)"/>
+    <path d="m16-37 79 9v67L16 29z" fill="url(#noel-day-red-paper)" stroke="#a33745" stroke-width="1"/>
+    <path d="m95-28 31-23v66L95 39z" fill="#b3202f" stroke="#92303e" stroke-width="1"/>
+    <path d="m16-37 31-23 79 9-31 23z" fill="#e04b55" stroke="#b23d4b" stroke-width="1"/>
+    <path d="m16-37 79 9v67L16 29z" fill="url(#noel-day-wrap-pattern)" opacity=".72"/>
+    <path d="m50-33 14 2v66l-14-2zM50-33l31-23 14 2-31 23z" fill="url(#noel-day-gold)"/>
+    <path d="m16-37 79 9 31-23" fill="none" stroke="#ffc3ab" stroke-width="1" opacity=".75"/>
+    <use href="#noel-day-bow" transform="translate(73 -45) scale(.83)"/>
+  </g>
+  <g id="noel-day-ground-foliage" transform="translate(70 875)">
+    <ellipse cx="39" cy="7" rx="116" ry="13" fill="#8299ae" opacity=".36"/>
+    <use href="#noel-day-fir-sprig" transform="translate(1 4) rotate(171) scale(.73)"/>
+    <use href="#noel-day-fir-sprig" transform="translate(4 5) rotate(-57) scale(.88)"/>
+    <use href="#noel-day-fir-sprig" transform="translate(2 7) rotate(5) scale(1.06)"/>
+    <use href="#noel-day-fir-sprig" transform="translate(2 8) rotate(30) scale(.83)"/>
+    <use href="#noel-day-fir-sprig" transform="translate(33 4) rotate(-3) scale(.91)"/>
+    <use href="#noel-day-pinecone" transform="translate(23 -14) rotate(-42) scale(.92)"/>
+    <use href="#noel-day-pinecone" transform="translate(57 0) rotate(67) scale(.74)"/>
+    <use href="#noel-day-berries" transform="translate(3 -2) scale(.66)"/>
+    <path d="M67-25q13-7 27-7m-28 22q16-8 29-8m-82-14 8-9" fill="none" stroke="#f5efe3" stroke-width="1.35" stroke-linecap="round" opacity=".91"/>
+  </g>
+  <use href="#noel-day-ground-foliage" transform="translate(1600 -4) scale(-1 1)"/>
+  <path d="M108 854c20 3 34 3 44 0m167-12c16 3 29 3 41 0m894-4c18 4 31 3 42 0m144 25c22 4 41 4 53 0" fill="none" stroke="#fff9ee" stroke-width="1.05" stroke-linecap="round" opacity=".71"/>
+
+  <!-- Neige fine sur deux couches continues -->
+  <g class="noel-day-flakes-far">
+    <use href="#noel-day-far-snow"/>
+    <use href="#noel-day-far-snow" y="-900"/>
+  </g>
+  <g class="noel-day-flakes-near">
+    <use href="#noel-day-near-snow"/>
+    <use href="#noel-day-near-snow" y="-900"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmOWUzMDdhZS0yOWI5LTQ0ZTctYTlmYS0zOGU2Yjg0ZjU4MGYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIn8QRDXvTe9JJ0r/J7YAVMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1MDkxOTYwOC1lMGQ1LTRiMDEtYTRmYi0yZTFjNmE5MDZlOTBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoHMe5HJROkkjceCkxjfWDUgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggJ9XADDojo7hYdHa6X+/bp7GqNGK7poBiFegqSbhycO2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaK5lx3YubXf8RRfm/K+SzKcAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIM3wlIRBEWM/Q9stzxC74vbTkEsoqcQEyevswU443Yz3ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GZrDZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmY5ZTMwN2FlLTI5YjktNDRlNy1hOWZhLTM4ZTZiODRmNTgwZi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmY0MjVlMDRlLTgxZTEtNGMzZi05OTM3LTFkYjA4NmNjOWM0YXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAn1cAMOiOjuFh0drpf79unsao0YrumgGIV6CpJuHJw7aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggHw563AdZfFB4qJgYVOQwb7XgYYbNSC5xQ8EwA4ZGp5eiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggTuWtGYr5uqT4wtsOk65wCyxkZ52G3PlW72YvDUb63Jl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQIuAxA84pcVkM17Aw5mp8/OFDkHEfVAkhi9q10XGZucpFhztISbqe4RICeOjhym8ktDWnuHUXdoPO7TyCqE5LEg=</c2pa:manifest></metadata></svg>

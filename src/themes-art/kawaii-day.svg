@@ -1,0 +1,461 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="kawaii-day-art" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="kawaii-day-title kawaii-day-desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="kawaii-day-title">Jour pastel — Chats sur les nuages</title>
+  <desc id="kawaii-day-desc">Quatre petits chats aux yeux brillants sont pelotonnés sur des nuages pastel. Un soleil souriant, des étoiles, des cœurs flottants et un petit arc-en-ciel bordent un ciel bleu pâle et rose poudré.</desc>
+  <style>
+    .kawaii-day-cloud-drift { animation: kawaii-day-cloud-float 57s ease-in-out infinite alternate; }
+    .kawaii-day-cloud-late {
+      animation-duration: 71s;
+      animation-delay: -26s;
+      animation-direction: alternate-reverse;
+    }
+    .kawaii-day-breath {
+      transform-box: view-box;
+      transform-origin: 0px 34px;
+      animation: kawaii-day-breathe 9.6s ease-in-out infinite;
+    }
+    .kawaii-day-breath-late { animation-duration: 11.3s; animation-delay: -4.7s; }
+    .kawaii-day-breath-soft { animation-duration: 10.8s; animation-delay: -2.8s; }
+    .kawaii-day-stars { animation: kawaii-day-twinkle 17s ease-in-out infinite alternate; }
+    .kawaii-day-stars-late { animation: kawaii-day-twinkle 26s ease-in-out -11s infinite alternate-reverse; }
+    .kawaii-day-bokeh { animation: kawaii-day-halo-breathe 33s ease-in-out infinite alternate; }
+    .kawaii-day-bokeh-late { animation-delay: -13s; animation-duration: 47s; }
+    .kawaii-day-sunlight { animation: kawaii-day-halo-breathe 31s ease-in-out infinite alternate; }
+    .kawaii-day-hearts { animation: kawaii-day-heart-rise 29s ease-in-out infinite; }
+    .kawaii-day-hearts-late { animation-duration: 37s; animation-delay: -17s; }
+    @keyframes kawaii-day-cloud-float {
+      from { transform: translate(-7px, 1px); }
+      to { transform: translate(9px, -5px); }
+    }
+    @keyframes kawaii-day-breathe {
+      0%, 100% { transform: scale(1, .992); }
+      51% { transform: scale(1.009, 1.018); }
+    }
+    @keyframes kawaii-day-twinkle {
+      0%, 18% { opacity: .59; }
+      57% { opacity: .91; }
+      100% { opacity: .73; }
+    }
+    @keyframes kawaii-day-halo-breathe {
+      from { opacity: .65; }
+      to { opacity: .9; }
+    }
+    @keyframes kawaii-day-heart-rise {
+      0% { transform: translate(0, 10px); opacity: 0; }
+      25% { opacity: .6; }
+      58% { transform: translate(6px, -16px); opacity: .75; }
+      83% { opacity: .52; }
+      100% { transform: translate(2px, -29px); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <defs>
+    <linearGradient id="kawaii-day-sky" x1=".17" y1="0" x2=".72" y2="1">
+      <stop stop-color="#eaf4fb"/>
+      <stop offset=".37" stop-color="#f1f7fc"/>
+      <stop offset=".71" stop-color="#fff7fa"/>
+      <stop offset="1" stop-color="#fadfe9"/>
+    </linearGradient>
+    <radialGradient id="kawaii-day-sky-light" cx=".51" cy=".48" r=".6">
+      <stop stop-color="#fff7fa" stop-opacity=".57"/>
+      <stop offset=".6" stop-color="#fff7fa" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#fff7fa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="kawaii-day-vignette" cx=".5" cy=".43" r=".72">
+      <stop offset=".57" stop-color="#c2aeea" stop-opacity="0"/>
+      <stop offset="1" stop-color="#c2aeea" stop-opacity=".21"/>
+    </radialGradient>
+    <radialGradient id="kawaii-day-pink-halo">
+      <stop stop-color="#fff7fa" stop-opacity=".82"/>
+      <stop offset=".34" stop-color="#f7c9db" stop-opacity=".59"/>
+      <stop offset=".64" stop-color="#f4a0bd" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#f4a0bd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="kawaii-day-mint-halo">
+      <stop stop-color="#fbfff4" stop-opacity=".8"/>
+      <stop offset=".34" stop-color="#bdedd9" stop-opacity=".56"/>
+      <stop offset=".62" stop-color="#93d8bf" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#93d8bf" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="kawaii-day-lavender-halo">
+      <stop stop-color="#fff9ff" stop-opacity=".88"/>
+      <stop offset=".34" stop-color="#dbcdf4" stop-opacity=".62"/>
+      <stop offset=".65" stop-color="#c2aeea" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#c2aeea" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="kawaii-day-cream-halo">
+      <stop stop-color="#fffbe3" stop-opacity=".94"/>
+      <stop offset=".37" stop-color="#fff0bf" stop-opacity=".57"/>
+      <stop offset=".67" stop-color="#ffe3a0" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="kawaii-day-bokeh-rim">
+      <stop stop-color="#fff7fa" stop-opacity=".24"/>
+      <stop offset=".68" stop-color="#c2aeea" stop-opacity=".17"/>
+      <stop offset=".83" stop-color="#c2aeea" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#c2aeea" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="kawaii-day-sun-color" cx=".33" cy=".25" r=".86">
+      <stop stop-color="#fff9d9"/>
+      <stop offset=".47" stop-color="#ffedb1"/>
+      <stop offset=".79" stop-color="#f8d98d"/>
+      <stop offset="1" stop-color="#edbb79"/>
+    </radialGradient>
+    <linearGradient id="kawaii-day-sun-ray" x1="0" y1="0" x2=".83" y2="1">
+      <stop stop-color="#fff0bc"/>
+      <stop offset="1" stop-color="#efc77f"/>
+    </linearGradient>
+    <linearGradient id="kawaii-day-cloud-lavender" x1=".18" y1="0" x2=".76" y2="1">
+      <stop stop-color="#fffaf1"/>
+      <stop offset=".32" stop-color="#f7effd"/>
+      <stop offset=".71" stop-color="#e4d6f8"/>
+      <stop offset="1" stop-color="#c2aeea"/>
+    </linearGradient>
+    <linearGradient id="kawaii-day-cloud-pink" x1=".13" y1="0" x2=".77" y2="1">
+      <stop stop-color="#fffaf1"/>
+      <stop offset=".31" stop-color="#fff1f3"/>
+      <stop offset=".7" stop-color="#f9d6e5"/>
+      <stop offset="1" stop-color="#f4a0bd"/>
+    </linearGradient>
+    <linearGradient id="kawaii-day-cloud-mint" x1=".12" y1="0" x2=".72" y2="1">
+      <stop stop-color="#fffaf1"/>
+      <stop offset=".33" stop-color="#f0faef"/>
+      <stop offset=".72" stop-color="#cfeddf"/>
+      <stop offset="1" stop-color="#93d8bf"/>
+    </linearGradient>
+    <linearGradient id="kawaii-day-cloud-distance" x1="0" y1="0" x2=".17" y2="1">
+      <stop stop-color="#fff9f0"/>
+      <stop offset=".51" stop-color="#eee3fa"/>
+      <stop offset="1" stop-color="#ddd0f2"/>
+    </linearGradient>
+    <linearGradient id="kawaii-day-cloud-shadow" x1=".11" y1="0" x2=".8" y2="1">
+      <stop stop-color="#a68cce" stop-opacity="0"/>
+      <stop offset=".54" stop-color="#a68cce" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#a68cce" stop-opacity=".28"/>
+    </linearGradient>
+    <radialGradient id="kawaii-day-fur-shade" cx=".33" cy=".22" r=".79">
+      <stop stop-color="#fffaf1" stop-opacity=".55"/>
+      <stop offset=".41" stop-color="#fffaf1" stop-opacity=".17"/>
+      <stop offset=".71" stop-color="#a783ae" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#9b7ba4" stop-opacity=".19"/>
+    </radialGradient>
+    <linearGradient id="kawaii-day-ear" x1="0" y1="0" x2=".79" y2="1">
+      <stop stop-color="#ffdee7"/>
+      <stop offset=".63" stop-color="#f4a0bd"/>
+      <stop offset="1" stop-color="#e198b7"/>
+    </linearGradient>
+    <radialGradient id="kawaii-day-blush">
+      <stop stop-color="#f4a0bd" stop-opacity=".95"/>
+      <stop offset=".75" stop-color="#f4a0bd" stop-opacity=".71"/>
+      <stop offset="1" stop-color="#f4a0bd" stop-opacity=".24"/>
+    </radialGradient>
+    <linearGradient id="kawaii-day-eye-color" x1="0" y1="0" x2=".22" y2="1">
+      <stop stop-color="#513850"/>
+      <stop offset=".64" stop-color="#654961"/>
+      <stop offset="1" stop-color="#907193"/>
+    </linearGradient>
+    <linearGradient id="kawaii-day-heart-pink" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#ffe9f0"/>
+      <stop offset=".43" stop-color="#f4a0bd"/>
+      <stop offset="1" stop-color="#d78eaf"/>
+    </linearGradient>
+    <linearGradient id="kawaii-day-heart-mint" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#eefbec"/>
+      <stop offset=".52" stop-color="#93d8bf"/>
+      <stop offset="1" stop-color="#80b8a8"/>
+    </linearGradient>
+    <linearGradient id="kawaii-day-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f4a0bd" stop-opacity=".55"/>
+      <stop offset=".46" stop-color="#c2aeea" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#93d8bf" stop-opacity=".61"/>
+    </linearGradient>
+
+    <path id="kawaii-day-cloud-shape" d="M-141 19c-13-16-4-39 15-49 10-6 22-7 34-4 3-18 19-32 39-35 21-4 39 3 51 18 11-21 35-33 60-29 24 4 38 17 44 38 15-3 33 1 45 11 17 13 21 33 10 48-12 18-39 23-62 18-18 10-41 11-63 4-25 8-55 8-80 0-22 8-48 7-67-2-13 1-21-8-26-18z"/>
+    <g id="kawaii-day-cloud">
+      <use href="#kawaii-day-cloud-shape" fill="#ad96cb" opacity=".13" transform="translate(3 8) scale(1.025 1)"/>
+      <use href="#kawaii-day-cloud-shape" stroke="#b8a0d1" stroke-width="1.47"/>
+      <path d="M-145 7c12 9 33 12 53 5 16 13 46 16 73 3 24 15 63 15 90 1 30 10 67 4 87-8-6 23-34 33-63 27-18 10-41 11-63 4-25 8-55 8-80 0-22 8-48 7-67-2-14 0-25-12-30-30z" fill="url(#kawaii-day-cloud-shadow)"/>
+      <path d="M-132-22q19-18 39-8m8-6q9-25 33-29 28-5 47 14m14-1q17-24 45-24 26 1 40 24m14 14q22-4 35 10" fill="none" stroke="#fffdf4" stroke-width="2.05" stroke-linecap="round" opacity=".93"/>
+      <path d="M-112 25q10 3 22 0m129 4q16 4 29-1m46-2q15-1 25-7" fill="none" stroke="#ab8fc9" stroke-width="1.17" stroke-linecap="round" opacity=".36"/>
+    </g>
+
+    <path id="kawaii-day-cat-body" d="M-13 13c-12-15-5-45 14-62 23-21 63-25 93-9 28 15 37 44 25 68-12 25-46 32-81 30C16 39-1 31-13 13z"/>
+    <path id="kawaii-day-cat-head" d="M-110-50c0-12 3-23 10-32-3-13-6-26-1-40 4-9 15-3 22 1 10 6 17 12 23 20 9-2 18-2 27 0 7-9 15-16 24-21 8-5 18-7 20 2 4 14 1 27-3 38 8 11 11 24 10 37-2 35-30 54-68 55-38 0-64-20-64-60z"/>
+    <path id="kawaii-day-tail" d="M100-20c17-4 30 9 27 24-4 25-41 37-75 37-25 0-47-5-50-15-4-12 12-18 25-13 18 7 43 6 57 0 15-6 18-16 16-33z"/>
+    <g id="kawaii-day-eye">
+      <circle r="10.5" fill="url(#kawaii-day-eye-color)" stroke="#66485f" stroke-width="1"/>
+      <circle cx="-3.25" cy="-4.05" r="3.45" fill="#fff9ef"/>
+      <circle cx="3.7" cy="3.35" r="1.65" fill="#ffe5ee"/>
+      <path d="M-4.6 6.1q4.1 2.7 7.8 1" fill="none" stroke="#d0b1d7" stroke-width=".78" stroke-linecap="round" opacity=".72"/>
+    </g>
+    <g id="kawaii-day-cat">
+      <ellipse cx="9" cy="36" rx="110" ry="13.8" fill="#9b86b8" opacity=".16"/>
+      <use href="#kawaii-day-cat-body" fill="currentColor" stroke="#9e7dae" stroke-width="2.15"/>
+      <use href="#kawaii-day-cat-body" fill="url(#kawaii-day-fur-shade)"/>
+      <path d="M21-57c20-6 42-6 60 2" fill="none" stroke="#fff8ef" stroke-width="2.25" stroke-linecap="round" opacity=".83"/>
+      <path d="M82-23q18 6 20 22m-6-25q14 6 16 17" fill="none" stroke="#a080a7" stroke-width="1.45" stroke-linecap="round" opacity=".4"/>
+      <use href="#kawaii-day-cat-head" fill="currentColor" stroke="#9e7dae" stroke-width="2.15" stroke-linejoin="round"/>
+      <use href="#kawaii-day-cat-head" fill="url(#kawaii-day-fur-shade)"/>
+      <path d="M-96-86c-2-9-4-19-1-28 2-4 11 1 17 5 5 4 9 7 11 11-10 1-19 5-27 12zm65-11c8-9 20-18 29-20 5-1 7 2 7 7 .8 8-1 17-3 24-10-6-21-10-33-11z" fill="url(#kawaii-day-ear)" opacity=".91"/>
+      <path d="M-93-75c13-14 33-21 51-19m-50 19-6 9" fill="none" stroke="#fff9f0" stroke-width="2.25" stroke-linecap="round" opacity=".91"/>
+      <path d="M-58-96q4 6 5 12m9-14q1 8 2 12m11-11q-2 6-2 9" fill="none" stroke="#9e7ca8" stroke-width="1.6" stroke-linecap="round" opacity=".4"/>
+      <use href="#kawaii-day-eye" x="-73" y="-50"/>
+      <use href="#kawaii-day-eye" x="-33" y="-51"/>
+      <path d="M-56-38q3-1.9 6-.2l-2.7 3.7z" fill="#b5749c"/>
+      <path d="M-53-32q-5 5-9 1m9-1q4 5 9 1" fill="none" stroke="#705472" stroke-width="1.95" stroke-linecap="round"/>
+      <ellipse cx="-88" cy="-36" rx="11" ry="6.9" fill="url(#kawaii-day-blush)"/>
+      <ellipse cx="-17" cy="-37" rx="11" ry="6.7" fill="url(#kawaii-day-blush)"/>
+      <path d="m-93-39 2.7-.9m68 .3 2.5-.8" fill="none" stroke="#fff5ed" stroke-width="1.25" stroke-linecap="round" opacity=".86"/>
+      <path d="M-105-34l-7-1m8 6-6 1m96-6 8-2m-7 7 6 .8" fill="none" stroke="#967995" stroke-width="1.02" stroke-linecap="round" opacity=".67"/>
+      <path d="M-46 7c0-11 12-17 22-16 12 1 18 9 16 17-2 8-12 10-23 9-7 0-15-2-15-10z" fill="currentColor" stroke="#a786b1" stroke-width="1.46"/>
+      <path d="M-20 7q-3 3-1 7m-6-5q-2 2-1 5" fill="none" stroke="#a386ad" stroke-width="1.07" stroke-linecap="round"/>
+      <use href="#kawaii-day-tail" fill="currentColor" stroke="#9e7dae" stroke-width="1.98"/>
+      <use href="#kawaii-day-tail" fill="url(#kawaii-day-fur-shade)"/>
+      <path d="M22 16c13 8 43 9 61 1 11-4 17-10 20-17" fill="none" stroke="#fff8ef" stroke-width="1.78" stroke-linecap="round" opacity=".82"/>
+      <path d="M109-12q5 8 4 14m7-8q4 7 1 13" fill="none" stroke="#9f80aa" stroke-width="1.46" stroke-linecap="round" opacity=".42"/>
+    </g>
+
+    <path id="kawaii-day-ray" d="M-3.7-87c-1.5-6-1.1-15 3.7-20 4.8 5 5.2 14 3.7 20-1 4-6.4 4-7.4 0z"/>
+    <g id="kawaii-day-sun">
+      <g class="kawaii-day-sunlight" opacity=".8">
+        <circle r="152" fill="url(#kawaii-day-cream-halo)"/>
+        <circle cx="-5" cy="5" r="107" fill="url(#kawaii-day-pink-halo)" opacity=".22"/>
+        <g fill="url(#kawaii-day-sun-ray)" stroke="#eac78a" stroke-width=".7" stroke-opacity=".67">
+          <use href="#kawaii-day-ray"/><use href="#kawaii-day-ray" transform="rotate(30)"/>
+          <use href="#kawaii-day-ray" transform="rotate(60)"/><use href="#kawaii-day-ray" transform="rotate(90)"/>
+          <use href="#kawaii-day-ray" transform="rotate(120)"/><use href="#kawaii-day-ray" transform="rotate(150)"/>
+          <use href="#kawaii-day-ray" transform="rotate(180)"/><use href="#kawaii-day-ray" transform="rotate(210)"/>
+          <use href="#kawaii-day-ray" transform="rotate(240)"/><use href="#kawaii-day-ray" transform="rotate(270)"/>
+          <use href="#kawaii-day-ray" transform="rotate(300)"/><use href="#kawaii-day-ray" transform="rotate(330)"/>
+        </g>
+      </g>
+      <circle cx="3" cy="5" r="77" fill="#d9ad97" opacity=".18"/>
+      <circle r="77" fill="url(#kawaii-day-sun-color)" stroke="#ddba88" stroke-width="1.76"/>
+      <path d="M-67-29c9-19 25-33 43-41m9-3q15-4 28-1" fill="none" stroke="#fff9e2" stroke-width="2.9" stroke-linecap="round" opacity=".93"/>
+      <path d="M-67 31c9 20 27 34 47 40 25 8 51 2 68-13" fill="none" stroke="#d8a87d" stroke-width="1.46" stroke-linecap="round" opacity=".53"/>
+      <use href="#kawaii-day-eye" transform="translate(-23 4) scale(.75)"/>
+      <use href="#kawaii-day-eye" transform="translate(23 4) scale(.75)"/>
+      <path d="M-8 19q8 11 16 0" fill="none" stroke="#886274" stroke-width="2.3" stroke-linecap="round"/>
+      <ellipse cx="-37" cy="18" rx="10.7" ry="6.4" fill="url(#kawaii-day-blush)"/>
+      <ellipse cx="37" cy="18" rx="10.7" ry="6.4" fill="url(#kawaii-day-blush)"/>
+      <path d="m-41 17 3.1-1.3m73 1.1 3.1-1.3" fill="none" stroke="#fff5e7" stroke-width="1.34" stroke-linecap="round"/>
+      <circle cx="-37" cy="-36" r="3.4" fill="#dfb48a" opacity=".33"/>
+      <circle cx="-47" cy="-28" r="2.2" fill="#dfb48a" opacity=".27"/>
+      <circle cx="27" cy="59" r="3" fill="#dfb48a" opacity=".37"/>
+      <circle cx="37" cy="54" r="1.65" fill="#dfb48a" opacity=".33"/>
+    </g>
+
+    <path id="kawaii-day-star-five-shape" d="M0-16q1.2 0 2 1.8l3.8 8.3 9.2 1q3 .3 1 2.6L9.2 4 11 13q.6 2.8-1.9 1.6L0 9.9-9.1 14.6q-2.5 1.2-1.9-1.6l1.8-9L-16-2.3q-2-2.3 1-2.6l9.2-1 3.8-8.3Q-1.2-16 0-16z"/>
+    <g id="kawaii-day-star-five">
+      <circle r="28" fill="url(#kawaii-day-cream-halo)" opacity=".49"/>
+      <use href="#kawaii-day-star-five-shape" fill="currentColor" stroke="#bc9bc4" stroke-width=".88" stroke-opacity=".49" stroke-linejoin="round"/>
+      <path d="m-3-9-2.4 4.6-5 .6" fill="none" stroke="#fff9ef" stroke-width="1.28" stroke-linecap="round" opacity=".93"/>
+      <circle cx="-1" cy="-11" r=".8" fill="#fff9ef"/>
+    </g>
+    <g id="kawaii-day-twinkle">
+      <circle r="13.3" fill="url(#kawaii-day-lavender-halo)" opacity=".56"/>
+      <path d="M0-7.5c.7 5.05 2.45 6.8 7.5 7.5-5.05.7-6.8 2.45-7.5 7.5-.7-5.05-2.45-6.8-7.5-7.5 5.05-.7 6.8-2.45 7.5-7.5z" fill="currentColor"/>
+      <circle r=".8" fill="#fff9ed"/>
+    </g>
+    <g id="kawaii-day-little-stars">
+      <use href="#kawaii-day-twinkle" transform="translate(0 0) scale(.45)" color="#f4a0bd"/>
+      <use href="#kawaii-day-twinkle" transform="translate(17 -20) scale(.66)" color="#c2aeea"/>
+      <use href="#kawaii-day-star-five" transform="translate(36 -49) rotate(12) scale(.47)" color="#f2d38e"/>
+      <circle cx="3" cy="-22" r="1.2" fill="#c2aeea" opacity=".76"/>
+      <circle cx="29" cy="-32" r="1.08" fill="#f4a0bd" opacity=".69"/>
+    </g>
+    <path id="kawaii-day-heart-shape" d="M0 12C-4 9-16 2-16-6c0-5 4-8 8-8 3 0 6 1 8 5 2-4 5-5 8-5 4 0 8 3 8 8C16 2 4 9 0 12z"/>
+    <g id="kawaii-day-heart">
+      <use href="#kawaii-day-heart-shape" stroke="#be9bbf" stroke-width=".76" stroke-opacity=".61"/>
+      <path d="M-12-5c0-3.4 1.6-5 4.7-5.5" fill="none" stroke="#fff9ed" stroke-width="1.28" stroke-linecap="round" opacity=".91"/>
+    </g>
+    <g id="kawaii-day-pip">
+      <circle r="3.7" fill="url(#kawaii-day-lavender-halo)"/>
+      <circle r=".98" fill="#ab93ca" opacity=".66"/>
+    </g>
+
+    <g id="kawaii-day-rainbow" fill="none" stroke-linecap="round">
+      <path d="M-40 3a40 40 0 0 1 80 0" stroke="#f4a0bd" stroke-width="6.1"/>
+      <path d="M-33.7 3a33.7 33.7 0 0 1 67.4 0" stroke="#f4ce9d" stroke-width="6.1"/>
+      <path d="M-27.4 3a27.4 27.4 0 0 1 54.8 0" stroke="#f8e4ad" stroke-width="6.1"/>
+      <path d="M-21.1 3a21.1 21.1 0 0 1 42.2 0" stroke="#93d8bf" stroke-width="6.1"/>
+      <path d="M-14.8 3a14.8 14.8 0 0 1 29.6 0" stroke="#c2aeea" stroke-width="6.1"/>
+      <path d="M-36-10c4-14 18-25 31-27m14 1q11 3 17 11" stroke="#fff7fa" stroke-width="1.32" opacity=".85"/>
+      <path d="M-45 9c-5-1-7-5-6-9 1-3 5-5 9-4 1-5 5-8 10-8 6 0 10 4 10 8 5-1 9 1 10 5 1 5-3 8-8 9zm70 0c-4-1-7-4-6-8 0-4 4-6 8-5 2-5 6-8 11-8 6 0 10 4 11 8 5-1 9 1 10 5 1 5-3 8-8 9z" fill="url(#kawaii-day-cloud-lavender)" stroke="#c1a9d8" stroke-width=".82"/>
+    </g>
+  </defs>
+
+  <!-- Ciel clair, reflets pastel et filet -->
+  <rect width="1600" height="900" fill="url(#kawaii-day-sky)"/>
+  <rect width="1600" height="900" fill="url(#kawaii-day-sky-light)"/>
+  <rect width="1600" height="900" fill="url(#kawaii-day-vignette)"/>
+  <g class="kawaii-day-bokeh" opacity=".76">
+    <g fill="url(#kawaii-day-lavender-halo)">
+      <circle cx="103" cy="172" r="117" opacity=".46"/>
+      <circle cx="266" cy="222" r="72" opacity=".38"/>
+      <circle cx="159" cy="439" r="92" opacity=".34"/>
+      <circle cx="113" cy="651" r="104" opacity=".44"/>
+      <circle cx="281" cy="709" r="82" opacity=".42"/>
+      <circle cx="1374" cy="351" r="76" opacity=".39"/>
+      <circle cx="1486" cy="463" r="113" opacity=".4"/>
+      <circle cx="1441" cy="658" r="106" opacity=".49"/>
+      <circle cx="1302" cy="720" r="91" opacity=".39"/>
+    </g>
+    <g fill="url(#kawaii-day-bokeh-rim)">
+      <circle cx="91" cy="393" r="33" opacity=".61"/>
+      <circle cx="230" cy="445" r="27" opacity=".72"/>
+      <circle cx="72" cy="559" r="26" opacity=".6"/>
+      <circle cx="1454" cy="395" r="30" opacity=".67"/>
+      <circle cx="1337" cy="502" r="37" opacity=".52"/>
+      <circle cx="1488" cy="586" r="27" opacity=".59"/>
+      <circle cx="1365" cy="643" r="31" opacity=".55"/>
+    </g>
+  </g>
+  <g class="kawaii-day-bokeh kawaii-day-bokeh-late" opacity=".74">
+    <g fill="url(#kawaii-day-pink-halo)">
+      <circle cx="148" cy="306" r="72" opacity=".39"/>
+      <circle cx="269" cy="361" r="53" opacity=".34"/>
+      <circle cx="118" cy="529" r="79" opacity=".47"/>
+      <circle cx="231" cy="620" r="54" opacity=".33"/>
+      <circle cx="1497" cy="172" r="72" opacity=".45"/>
+      <circle cx="1424" cy="531" r="74" opacity=".42"/>
+      <circle cx="1548" cy="710" r="89" opacity=".42"/>
+    </g>
+    <g fill="url(#kawaii-day-mint-halo)">
+      <circle cx="75" cy="256" r="48" opacity=".38"/>
+      <circle cx="179" cy="477" r="43" opacity=".4"/>
+      <circle cx="279" cy="571" r="49" opacity=".37"/>
+      <circle cx="1370" cy="287" r="69" opacity=".42"/>
+      <circle cx="1496" cy="372" r="48" opacity=".37"/>
+      <circle cx="1339" cy="589" r="49" opacity=".42"/>
+    </g>
+  </g>
+  <rect x="24" y="24" width="1552" height="852" rx="46" fill="none" stroke="url(#kawaii-day-edge)" stroke-width="1.18"/>
+  <path d="M38 94V73q0-35 35-35h115m1224 0h115q35 0 35 35v21M38 805v22q0 35 35 35h115m1224 0h115q35 0 35-35v-22" fill="none" stroke="#c2aeea" stroke-width=".72" opacity=".36"/>
+  <g fill="#ab95ce" opacity=".25">
+    <circle cx="402" cy="96" r="1.22"/><circle cx="517" cy="136" r=".91"/>
+    <circle cx="608" cy="83" r="1.15"/><circle cx="738" cy="145" r=".9"/>
+    <circle cx="854" cy="97" r="1.3"/><circle cx="933" cy="158" r=".82"/>
+    <circle cx="1051" cy="105" r="1.08"/><circle cx="1158" cy="143" r="1.1"/>
+    <circle cx="453" cy="269" r=".83"/><circle cx="689" cy="245" r=".78"/>
+    <circle cx="899" cy="328" r=".83"/><circle cx="1084" cy="255" r=".89"/>
+    <circle cx="529" cy="477" r=".78"/><circle cx="992" cy="510" r=".78"/>
+    <circle cx="699" cy="628" r=".81"/><circle cx="1139" cy="608" r=".9"/>
+  </g>
+
+  <!-- Étoiles et scintillements -->
+  <g class="kawaii-day-stars" opacity=".71">
+    <use href="#kawaii-day-star-five" transform="translate(319 97) rotate(-13) scale(.76)" color="#f2d38e"/>
+    <use href="#kawaii-day-star-five" transform="translate(93 314) rotate(17) scale(.62)" color="#93d8bf"/>
+    <use href="#kawaii-day-star-five" transform="translate(254 501) rotate(-12) scale(.68)" color="#f2d38e"/>
+    <use href="#kawaii-day-star-five" transform="translate(84 591) rotate(12) scale(.56)" color="#c2aeea"/>
+    <use href="#kawaii-day-star-five" transform="translate(1286 96) rotate(11) scale(.69)" color="#c2aeea"/>
+    <use href="#kawaii-day-star-five" transform="translate(1493 221) rotate(-21) scale(.57)" color="#f4a0bd"/>
+    <use href="#kawaii-day-star-five" transform="translate(1344 451) rotate(14) scale(.65)" color="#93d8bf"/>
+    <use href="#kawaii-day-star-five" transform="translate(1508 558) rotate(-11) scale(.69)" color="#f2d38e"/>
+    <use href="#kawaii-day-twinkle" transform="translate(481 107) scale(.43)" color="#f2d38e"/>
+    <use href="#kawaii-day-twinkle" transform="translate(1127 87) scale(.46)" color="#c2aeea"/>
+  </g>
+  <g class="kawaii-day-stars-late" opacity=".69">
+    <use href="#kawaii-day-twinkle" transform="translate(77 92) scale(.78)" color="#93d8bf"/>
+    <use href="#kawaii-day-twinkle" transform="translate(284 182) scale(.66)" color="#f4a0bd"/>
+    <use href="#kawaii-day-twinkle" transform="translate(185 317) scale(.77)" color="#c2aeea"/>
+    <use href="#kawaii-day-twinkle" transform="translate(278 399) scale(.77)" color="#93d8bf"/>
+    <use href="#kawaii-day-twinkle" transform="translate(102 465) scale(.7)" color="#f4a0bd"/>
+    <use href="#kawaii-day-twinkle" transform="translate(191 584) scale(.74)" color="#f4a0bd"/>
+    <use href="#kawaii-day-twinkle" transform="translate(271 655) scale(.58)" color="#c2aeea"/>
+    <use href="#kawaii-day-twinkle" transform="translate(1459 81) scale(.79)" color="#93d8bf"/>
+    <use href="#kawaii-day-twinkle" transform="translate(1281 254) scale(.81)" color="#f4a0bd"/>
+    <use href="#kawaii-day-twinkle" transform="translate(1537 411) scale(.67)" color="#c2aeea"/>
+    <use href="#kawaii-day-twinkle" transform="translate(1437 466) scale(.63)" color="#f4a0bd"/>
+    <use href="#kawaii-day-twinkle" transform="translate(1310 537) scale(.7)" color="#f2d38e"/>
+    <use href="#kawaii-day-twinkle" transform="translate(1448 615) scale(.9)" color="#93d8bf"/>
+    <use href="#kawaii-day-twinkle" transform="translate(1528 641) scale(.61)" color="#f4a0bd"/>
+    <use href="#kawaii-day-pip" x="227" y="277"/>
+    <use href="#kawaii-day-pip" x="69" y="367"/>
+    <use href="#kawaii-day-pip" x="220" y="542"/>
+    <use href="#kawaii-day-pip" x="1292" y="384"/>
+    <use href="#kawaii-day-pip" x="1494" y="496"/>
+    <use href="#kawaii-day-pip" x="1381" y="564"/>
+  </g>
+
+  <!-- Soleil et chats dans les angles hauts -->
+  <use href="#kawaii-day-sun" transform="translate(1414 158) rotate(7) scale(.94)"/>
+  <g transform="translate(158 224) rotate(-5) scale(.82)">
+    <g class="kawaii-day-cloud-drift">
+      <use href="#kawaii-day-cloud" fill="url(#kawaii-day-cloud-lavender)"/>
+      <g transform="translate(0 -51)">
+        <g class="kawaii-day-breath kawaii-day-breath-soft"><use href="#kawaii-day-cat" color="#f6e0c8"/></g>
+      </g>
+      <g class="kawaii-day-stars-late" opacity=".74">
+        <use href="#kawaii-day-little-stars" transform="translate(65 -117) rotate(8) scale(.85)"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(1451 355) rotate(6) scale(-.63 .63)">
+    <g class="kawaii-day-cloud-drift kawaii-day-cloud-late">
+      <use href="#kawaii-day-cloud" fill="url(#kawaii-day-cloud-mint)"/>
+      <g transform="translate(0 -51)">
+        <g class="kawaii-day-breath kawaii-day-breath-late"><use href="#kawaii-day-cat" color="#c2aeea"/></g>
+      </g>
+      <g class="kawaii-day-stars" opacity=".72">
+        <use href="#kawaii-day-little-stars" transform="translate(66 -119) rotate(6) scale(.87)"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Nuages bas et petit arc-en-ciel -->
+  <path d="M-25 746c44-18 79-9 108 16 27-18 68-16 92 5 22-17 69-19 98 4 44-10 92 5 121 38 42-13 93-7 120 22 36-15 75-13 102 8 53-20 116-14 153 11 44-14 84-9 118 8 40-17 83-25 132-10 44-28 99-34 149-15 28-31 69-43 114-29 24-36 70-48 107-29 31-23 65-24 98-4 36-29 82-34 138-12v165H-25z" fill="url(#kawaii-day-cloud-distance)" opacity=".73"/>
+  <g class="kawaii-day-cloud-drift" opacity=".78">
+    <use href="#kawaii-day-cloud" transform="translate(39 856) scale(1.12 .87)" fill="url(#kawaii-day-cloud-lavender)"/>
+    <use href="#kawaii-day-cloud" transform="translate(285 888) scale(.89 .61)" fill="url(#kawaii-day-cloud-pink)"/>
+    <use href="#kawaii-day-cloud" transform="translate(1518 859) scale(-1.28 .76)" fill="url(#kawaii-day-cloud-lavender)"/>
+  </g>
+  <g class="kawaii-day-cloud-drift kawaii-day-cloud-late" opacity=".64">
+    <use href="#kawaii-day-cloud" transform="translate(405 901) scale(1.02 .54)" fill="url(#kawaii-day-cloud-mint)"/>
+    <use href="#kawaii-day-cloud" transform="translate(1194 898) scale(-1.07 .59)" fill="url(#kawaii-day-cloud-pink)"/>
+  </g>
+  <path d="M0 894c155-15 284-9 405 1 102 8 198 3 285 0 108-4 183 1 258 5H0zm1600 0c-132-18-261-13-390 0-81 8-157 7-221 6h611z" fill="#e8d9f3" opacity=".74"/>
+  <use href="#kawaii-day-rainbow" transform="translate(332 727) rotate(-6) scale(.81)" opacity=".86"/>
+
+  <!-- Chats pelotonnés au premier plan -->
+  <g transform="translate(198 795) rotate(-4) scale(1.1)">
+    <g class="kawaii-day-cloud-drift kawaii-day-cloud-late">
+      <use href="#kawaii-day-cloud" fill="url(#kawaii-day-cloud-pink)"/>
+      <g transform="translate(-2 -51)">
+        <g class="kawaii-day-breath"><use href="#kawaii-day-cat" color="#93d8bf"/></g>
+      </g>
+      <g class="kawaii-day-stars" opacity=".79">
+        <use href="#kawaii-day-little-stars" transform="translate(72 -116) rotate(8) scale(.89)"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(1405 798) rotate(4) scale(-1.12 1.05)">
+    <g class="kawaii-day-cloud-drift">
+      <use href="#kawaii-day-cloud" fill="url(#kawaii-day-cloud-lavender)"/>
+      <g transform="translate(-1 -51)">
+        <g class="kawaii-day-breath kawaii-day-breath-late"><use href="#kawaii-day-cat" color="#f4a0bd"/></g>
+      </g>
+      <g class="kawaii-day-stars-late" opacity=".77">
+        <use href="#kawaii-day-little-stars" transform="translate(64 -117) rotate(10) scale(.91)"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Cœurs flottants sur le pourtour -->
+  <g class="kawaii-day-hearts" opacity=".65">
+    <use href="#kawaii-day-heart" transform="translate(118 376) rotate(-16) scale(.57)" fill="url(#kawaii-day-heart-pink)"/>
+    <use href="#kawaii-day-heart" transform="translate(239 460) rotate(19) scale(.59)" fill="url(#kawaii-day-heart-mint)"/>
+    <use href="#kawaii-day-heart" transform="translate(135 625) rotate(-22) scale(.48)" fill="url(#kawaii-day-heart-mint)"/>
+    <use href="#kawaii-day-heart" transform="translate(1392 449) rotate(18) scale(.59)" fill="url(#kawaii-day-heart-pink)"/>
+    <use href="#kawaii-day-heart" transform="translate(1506 629) rotate(-15) scale(.51)" fill="url(#kawaii-day-heart-mint)"/>
+  </g>
+  <g class="kawaii-day-hearts kawaii-day-hearts-late" opacity=".59">
+    <use href="#kawaii-day-heart" transform="translate(225 342) rotate(15) scale(.46)" fill="url(#kawaii-day-heart-pink)"/>
+    <use href="#kawaii-day-heart" transform="translate(89 517) rotate(-17) scale(.52)" fill="url(#kawaii-day-heart-pink)"/>
+    <use href="#kawaii-day-heart" transform="translate(275 596) rotate(14) scale(.53)" fill="url(#kawaii-day-heart-pink)"/>
+    <use href="#kawaii-day-heart" transform="translate(1306 299) rotate(-16) scale(.48)" fill="url(#kawaii-day-heart-mint)"/>
+    <use href="#kawaii-day-heart" transform="translate(1485 514) rotate(19) scale(.54)" fill="url(#kawaii-day-heart-pink)"/>
+    <use href="#kawaii-day-heart" transform="translate(1358 611) rotate(-19) scale(.47)" fill="url(#kawaii-day-heart-pink)"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphMjU5OWM2OC1hMzM5LTRmNWEtYTQ4Zi1kYjg0NDkxOTA2ZTYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaALVxMKWDFz2ubjx/Rrjzx0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoxMDFiYzU5My1jNDJjLTQ5NWMtOTk0ZC0zNTMzNDk4NmEzMzBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo0RxrIMAFtCB5bcDZp2LSfwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgglHXVZoUaX/2ZCTbdOakj1xMGdeCV3SrgBsotIueOa3ekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEwi1Rn1wwGKYTqw12yPpioAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIHjPIZK+nO/rie7SksSkv4oYpQPa4q9QkLarM1Kwklk3ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GXQ9Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmEyNTk5YzY4LWEzMzktNGY1YS1hNDhmLWRiODQ0OTE5MDZlNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmMzNmNjYTQyLTNlNzYtNDc3OC1iODVjLTA4ZDEzMTcwODliM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCUddVmhRpf/ZkJNt05qSPXEwZ14JXdKuAGyi0i545rd6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggUw1rz6qM9loGQzfUUQnBux03Bk8buyS64g/dtcztRKKiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggtBPQ6FTeNLbDLMRdhMiA783XHKvhHgoyfsvuqJK4t2B0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMGpYWrLGBs2aGiB4y/lM7vZxlwOfkkTGP7vMNm8I7RV66s7t0WcboM0pTX/3GaZe4sMQ/JoCUPkBJ5Vb7YE1zY=</c2pa:manifest></metadata></svg>

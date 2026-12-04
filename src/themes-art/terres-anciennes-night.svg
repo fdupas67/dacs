@@ -1,0 +1,422 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="terres-art" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="terres-title terres-desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="terres-title">Terres anciennes sous la lune</title>
+  <desc id="terres-desc">Une lune bleu acier éclaire les crêtes d’un royaume imaginaire. Des lucioles dorées flottent au pied des sapins. Un cadre d’entrelacs et de glyphes gravés, orné de fragments de cartes anciennes, entoure un ciel nocturne dégagé.</desc>
+  <style>
+    .terres-moon-aura { animation: terres-moon-breathe 29s ease-in-out infinite; }
+    .terres-mist-east { animation: terres-fog-east 78s ease-in-out infinite alternate; }
+    .terres-mist-west { animation: terres-fog-west 96s ease-in-out -24s infinite alternate; }
+    .terres-fly-amber { animation: terres-fly-drift 31s ease-in-out infinite alternate; }
+    .terres-fly-gold { animation: terres-fly-drift 43s ease-in-out -17s infinite alternate-reverse; }
+    .terres-fly-soft { animation: terres-fly-drift 37s ease-in-out -11s infinite alternate; }
+    @keyframes terres-moon-breathe {
+      0%, 100% { opacity: .76; }
+      53% { opacity: .96; }
+    }
+    @keyframes terres-fog-east {
+      from { transform: translate(-12px, 0); opacity: .6; }
+      to { transform: translate(17px, -5px); opacity: .82; }
+    }
+    @keyframes terres-fog-west {
+      from { transform: translate(15px, 0); opacity: .74; }
+      to { transform: translate(-19px, 4px); opacity: .52; }
+    }
+    @keyframes terres-fly-drift {
+      0% { transform: translate(0, 0); opacity: .47; }
+      37% { transform: translate(4px, -6px); opacity: .8; }
+      70% { transform: translate(8px, -4px); opacity: .64; }
+      100% { transform: translate(5px, -9px); opacity: .83; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <defs>
+    <linearGradient id="terres-sky" x1="0" y1="0" x2=".62" y2="1">
+      <stop stop-color="#0f1a14"/>
+      <stop offset=".39" stop-color="#0b140f"/>
+      <stop offset=".73" stop-color="#111c29"/>
+      <stop offset="1" stop-color="#1a2b3d"/>
+    </linearGradient>
+    <radialGradient id="terres-sky-depth" cx=".5" cy=".44" r=".72">
+      <stop stop-color="#0b140f" stop-opacity=".4"/>
+      <stop offset=".64" stop-color="#0b140f" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#08100e" stop-opacity=".52"/>
+    </radialGradient>
+    <radialGradient id="terres-horizon">
+      <stop stop-color="#53697a" stop-opacity=".21"/>
+      <stop offset="1" stop-color="#53697a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="terres-moon-halo">
+      <stop stop-color="#aebfc9" stop-opacity=".36"/>
+      <stop offset=".33" stop-color="#aebfc9" stop-opacity=".17"/>
+      <stop offset=".63" stop-color="#8098ae" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#8098ae" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="terres-moon-face" cx=".34" cy=".29" r=".84">
+      <stop stop-color="#e0e4e2"/>
+      <stop offset=".48" stop-color="#c3d0d5"/>
+      <stop offset=".75" stop-color="#aebfc9"/>
+      <stop offset="1" stop-color="#7d94a8"/>
+    </radialGradient>
+    <linearGradient id="terres-ridge-far" x1="0" y1="0" x2=".15" y2="1">
+      <stop stop-color="#455c69"/>
+      <stop offset=".52" stop-color="#344752"/>
+      <stop offset="1" stop-color="#27394b"/>
+    </linearGradient>
+    <linearGradient id="terres-ridge-middle" x1="0" y1="0" x2=".18" y2="1">
+      <stop stop-color="#2e4551"/>
+      <stop offset=".51" stop-color="#253944"/>
+      <stop offset="1" stop-color="#192b35"/>
+    </linearGradient>
+    <linearGradient id="terres-ridge-near" x1="0" y1="0" x2=".18" y2="1">
+      <stop stop-color="#22383a"/>
+      <stop offset=".58" stop-color="#16282b"/>
+      <stop offset="1" stop-color="#0e1c20"/>
+    </linearGradient>
+    <radialGradient id="terres-mist">
+      <stop stop-color="#aebfc9" stop-opacity=".27"/>
+      <stop offset=".53" stop-color="#aebfc9" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#aebfc9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="terres-mist-thread" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#aebfc9" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#aebfc9" stop-opacity=".16"/>
+      <stop offset=".56" stop-color="#aebfc9" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#aebfc9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="terres-fir-tone" x1="0" y1="0" x2=".9" y2="1">
+      <stop stop-color="#244139"/>
+      <stop offset=".43" stop-color="#192e29"/>
+      <stop offset="1" stop-color="#0b140f"/>
+    </linearGradient>
+    <linearGradient id="terres-ground" x1="0" y1="0" x2=".12" y2="1">
+      <stop stop-color="#142421"/>
+      <stop offset="1" stop-color="#0b140f"/>
+    </linearGradient>
+    <linearGradient id="terres-gold" x1="0" y1="0" x2=".86" y2="1">
+      <stop stop-color="#d3b775"/>
+      <stop offset=".36" stop-color="#b99a4b"/>
+      <stop offset=".73" stop-color="#9c7b3e"/>
+      <stop offset="1" stop-color="#765830"/>
+    </linearGradient>
+    <linearGradient id="terres-frame-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#b99a4b"/>
+      <stop offset=".28" stop-color="#7e6636"/>
+      <stop offset=".51" stop-color="#b99a4b"/>
+      <stop offset=".79" stop-color="#6f5934"/>
+      <stop offset="1" stop-color="#b99a4b"/>
+    </linearGradient>
+    <linearGradient id="terres-parchment" x1="0" y1="0" x2=".87" y2="1">
+      <stop stop-color="#92764c"/>
+      <stop offset=".48" stop-color="#a08354"/>
+      <stop offset="1" stop-color="#614d35"/>
+    </linearGradient>
+    <radialGradient id="terres-parchment-wash" cx=".3" cy=".32" r=".78">
+      <stop stop-color="#c7a86b" stop-opacity=".39"/>
+      <stop offset=".56" stop-color="#ad8c54" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#3b2f1e" stop-opacity=".3"/>
+    </radialGradient>
+    <radialGradient id="terres-firefly-halo">
+      <stop stop-color="#f1d98a" stop-opacity=".81"/>
+      <stop offset=".23" stop-color="#d7b95e" stop-opacity=".39"/>
+      <stop offset=".56" stop-color="#b99a4b" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#b99a4b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="terres-fiber" width="37" height="29" patternUnits="userSpaceOnUse">
+      <path d="M3 5l4-1m15 8 6-1m-15 13 4-1m13 4 3-.7M4 17l3-.4" fill="none" stroke="#3b2f1e" stroke-width=".55" opacity=".51"/>
+      <path d="M12 7l3-.9m5 14 5-.9m4-16 4-.4M4 25l3-.7" fill="none" stroke="#d3b775" stroke-width=".55" opacity=".64"/>
+    </pattern>
+    <clipPath id="terres-moon-clip"><circle r="62"/></clipPath>
+    <clipPath id="terres-valley-clip"><path d="M0 597C350 647 514 720 800 714c283-6 489-105 800-113v299H0z"/></clipPath>
+
+    <path id="terres-map-outline" d="M24 25l20-5 12 3 16-2 13 4 25-4 17 4 23-4 21 5 29-5 24 7-8 13-15 4-4 13-21 6-12 15-16 1-12 14-19 3-13 17-15 3-11 14-16 4-7 14-15 6-3 15-17 9-8 22-11-10 3-24-5-15 5-20-4-17 5-26-4-25 5-23-5-22z"/>
+    <clipPath id="terres-map-clip"><use href="#terres-map-outline"/></clipPath>
+    <g id="terres-compass">
+      <circle r="25.7" fill="none" stroke="#3b2f1e" stroke-width=".8"/>
+      <circle r="22.4" fill="none" stroke="#3b2f1e" stroke-width=".5" stroke-dasharray="1.3 2.75" opacity=".8"/>
+      <path d="M0-34 4-8 16-16 8-4 34 0 8 4 16 16 4 8 0 34-4 8-16 16-8 4-34 0-8-4-16-16-4-8z" fill="#bc9c62" stroke="#3b2f1e" stroke-width=".75" stroke-linejoin="round"/>
+      <path d="M0-34 0 0 4-8zM34 0H0l8 4zM0 34V0l-4 8zM-34 0H0l-8-4z" fill="#3b2f1e"/>
+      <path d="M0-34 0 0-4-8z" fill="#c45a2c" opacity=".8"/>
+      <circle r="2.35" fill="#c1a26b" stroke="#3b2f1e" stroke-width=".85"/>
+    </g>
+    <g id="terres-map">
+      <use href="#terres-map-outline" fill="#080f0c" opacity=".6" transform="translate(2 3)"/>
+      <use href="#terres-map-outline" fill="url(#terres-parchment)" stroke="#3b2f1e" stroke-width="1.25"/>
+      <use href="#terres-map-outline" fill="url(#terres-parchment-wash)"/>
+      <g clip-path="url(#terres-map-clip)">
+        <rect x="11" y="13" width="220" height="189" fill="url(#terres-fiber)" opacity=".64"/>
+        <g fill="none" stroke="#3b2f1e">
+          <path d="M21 130c16-16 32-11 42-26 5-8 15-6 18-16 5-14 11-5 18-17 4-7 15-4 22-11 10-8 9-18 24-21 13-3 25 4 39-10 6-6 14-9 21-10" stroke-width="1.35" opacity=".9"/>
+          <path d="M20 137c19-20 31-12 45-27 8-9 15-6 22-18 5-9 12-9 17-16 7-8 13-3 22-12 11-9 10-18 24-22 13-3 25 2 36-9 8-8 15-8 23-11" stroke-width=".63" opacity=".76"/>
+          <path d="M16 146c14-13 22-16 32-19 8-2 16-9 22-15m15-9c10-7 10-16 19-18m15-7c12-5 17-18 24-23 12-8 20-4 27-6m11-4 12-9" stroke-width=".55" opacity=".5"/>
+          <path d="M38 81c3-5 7-2 9-9 2-4 7-5 12-7 3 1 1 6-2 8-4 2-4 7-7 8-4 2-10 5-12 0zm28-30 5-6 8 2-5 5-6 4zm40 2 7-5 4 1-4 4-5 2z" stroke-width=".85" opacity=".77"/>
+          <path d="M26 160 160 37M38 23l86 110M20 65l184 10M76 21 44 163m81-142 25 83" stroke-width=".55" opacity=".33"/>
+          <path d="M51 151c18-31 34-44 61-48 19-3 34-17 48-42" stroke-width=".85" stroke-linecap="round" stroke-dasharray=".8 3.2" opacity=".72"/>
+          <path d="m39 102 4-3 4 1m5-9 4-3 5 1m-34 25 4-3 5 1m55-66 4-3 5 1m40 23 4-3 5 1m13-11 4-3 5 1" stroke-width=".65" stroke-linecap="round" opacity=".73"/>
+        </g>
+        <circle cx="114" cy="102" r="2.7" fill="#c45a2c" stroke="#3b2f1e" stroke-width=".67"/>
+        <circle cx="160" cy="61" r="1.9" fill="#c45a2c" opacity=".78"/>
+        <use href="#terres-compass" transform="translate(59 57) scale(.77) rotate(-13)"/>
+      </g>
+      <path d="m24 25 20-5 12 3 16-2 13 4 25-4 17 4 23-4 21 5 29-5 24 7m-200 2-5 23 5 22-5 23 4 25-5 26 4 17-5 20 5 15" fill="none" stroke="#c3a469" stroke-width=".75" opacity=".67"/>
+    </g>
+
+    <path id="terres-knot-strand-a" d="M0 13C10 13 13 3 22 3s13 20 23 20S55 3 66 3s14 10 24 10"/>
+    <path id="terres-knot-strand-b" d="M0 13c10 0 13 10 22 10S35 3 45 3s10 20 21 20 14-10 24-10"/>
+    <g id="terres-knot">
+      <g fill="none" stroke-linecap="round">
+        <use href="#terres-knot-strand-a" stroke="#0b140f" stroke-width="3.55"/>
+        <use href="#terres-knot-strand-a" stroke="#9b7d43" stroke-width="1.45"/>
+        <use href="#terres-knot-strand-b" stroke="#0b140f" stroke-width="3.55"/>
+        <use href="#terres-knot-strand-b" stroke="url(#terres-gold)" stroke-width="1.45"/>
+        <path d="M29.5 7.25c3.15 3.8 5.85 9 9.1 12.29m11.94-.26c3.5-3.9 5.94-9.65 9.49-13.16" stroke="#0b140f" stroke-width="3.55"/>
+        <path d="M29.5 7.25c3.15 3.8 5.85 9 9.1 12.29m11.94-.26c3.5-3.9 5.94-9.65 9.49-13.16" stroke="#b99a4b" stroke-width="1.35"/>
+        <path d="m21 13 1.35-1.55L23.7 13l-1.35 1.55zm44 0 1.35-1.55L67.7 13l-1.35 1.55z" fill="#c45a2c" opacity=".7"/>
+      </g>
+    </g>
+    <g id="terres-knot-run">
+      <use href="#terres-knot"/>
+      <use href="#terres-knot" x="90"/>
+      <use href="#terres-knot" x="180"/>
+      <use href="#terres-knot" x="270"/>
+      <use href="#terres-knot" x="360"/>
+      <use href="#terres-knot" x="450"/>
+    </g>
+    <g id="terres-side-braid">
+      <path d="M0-1.5h540M0 27.5h540" fill="none" stroke="#b99a4b" stroke-width=".65" opacity=".47"/>
+      <use href="#terres-knot-run"/>
+    </g>
+    <g id="terres-corner-joint">
+      <path d="M0-22 20 0 0 22-20 0z" fill="#101c16" stroke="#b99a4b" stroke-width="1.1"/>
+      <path d="M0-15 13.6 0 0 15-13.6 0z" fill="none" stroke="#b99a4b" stroke-width=".65"/>
+      <path d="M-8 0q8-13 16 0-8 13-16 0zm8-8q13 8 0 16-13-8 0-16z" fill="none" stroke="#b99a4b" stroke-width=".8"/>
+      <circle r="1.9" fill="#c45a2c"/>
+    </g>
+    <g id="terres-rune-tiles">
+      <g fill="#131d16" stroke="#b99a4b" stroke-width=".6" stroke-opacity=".5">
+        <path d="m-119 0 11-13 11 13-11 13zm36 0 11-13 11 13-11 13zm36 0 11-13 11 13-11 13zm36 0L0-13 11 0 0 13zm36 0 11-13 11 13-11 13zm36 0 11-13 11 13-11 13zm36 0 11-13 11 13-11 13z"/>
+      </g>
+      <g fill="none" stroke="#3b2f1e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(.3 .8)">
+        <path d="M-108 7V-7m0 4 4-4m-4 8 4-4M-72 7V-7m-4 1 4 6 4-6M-40-6l8 12m0-12-8 12M0-7v14m-4-10 4-4 4 4M32 7l4-4-4-4 4-5 4 5-4 4 4 4M72-7V7M104 6l8-5-8-3 8-5"/>
+      </g>
+      <g fill="none" stroke="#b99a4b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-108 7V-7m0 4 4-4m-4 8 4-4M-72 7V-7m-4 1 4 6 4-6M-40-6l8 12m0-12-8 12M0-7v14m-4-10 4-4 4 4M32 7l4-4-4-4 4-5 4 5-4 4 4 4M72-7V7M104 6l8-5-8-3 8-5"/>
+      </g>
+    </g>
+
+    <path id="terres-fir" d="M0 0c-3 17-7 28-15 38l8-2c-3 11-10 23-19 31l11-4c-4 12-11 23-23 34l15-4c-6 15-18 29-28 38l18-5c-8 15-17 27-30 38l22-5c-8 15-16 21-31 31l24-3c13 2 23 3 41-1l-2 21H7l-3-21c18 3 34 1 51-2-12-6-21-15-30-27l21 4c-12-10-21-19-28-34l16 4c-11-11-20-24-25-37l15 4C15 85 9 74 5 63l12 3C10 57 5 47 2 36l8 3C5 28 2 14 0 0z"/>
+    <path id="terres-fir-slender" d="M0 0c-2 15-6 29-12 40l6-2c-5 12-8 21-15 30l8-3c-4 15-10 24-17 33l12-4c-6 16-13 29-21 38l11-3c-7 15-19 30-27 37l15-2c-7 11-15 19-24 25 18 3 34 2 58-4l-2 23H6l-2-23c18 4 36 4 48 1-9-7-20-19-25-28l16 4c-10-10-18-21-24-36l12 4c-9-11-16-25-20-38l12 4C15 82 10 73 6 62l9 4C8 56 4 45 1 34l7 4C4 29 1 14 0 0z"/>
+    <g id="terres-fir-front">
+      <use href="#terres-fir" fill="url(#terres-fir-tone)"/>
+      <path d="M-.5 13C0 74-.5 141-3 189m2-139c-3 8-7 13-11 17m11 15c-5 12-12 20-20 25m20-5c6 9 10 13 19 19m-19-.5c-8 17-17 23-30 31m29-3c9 13 16 19 32 25m-32-4c-9 11-22 17-40 20" fill="none" stroke="#507064" stroke-width=".9" stroke-linecap="round" opacity=".45"/>
+    </g>
+    <g id="terres-fir-narrow">
+      <use href="#terres-fir-slender" fill="url(#terres-fir-tone)"/>
+      <path d="M0 31v155m0-115c-4 7-7 12-11 16m11 21c-5 11-11 17-18 23m18-6c5 14 11 20 22 28m-22 7c-6 12-15 19-27 24" fill="none" stroke="#648072" stroke-width=".8" stroke-linecap="round" opacity=".39"/>
+    </g>
+    <g id="terres-firefly">
+      <circle r="12" fill="url(#terres-firefly-halo)"/>
+      <circle r="1.55" fill="#b99a4b"/>
+      <circle cx="-.3" cy="-.3" r=".8" fill="#f2df9f"/>
+    </g>
+    <g id="terres-sky-star">
+      <path d="M0-3.9.68-.68 3.9 0 .68.68 0 3.9-.68.68-3.9 0-.68-.68z" fill="#aebfc9"/>
+      <circle r=".7" fill="#dce1de"/>
+    </g>
+  </defs>
+
+  <!-- La zone centrale reste ouverte -->
+  <rect width="1600" height="900" fill="url(#terres-sky)"/>
+  <rect width="1600" height="900" fill="url(#terres-sky-depth)"/>
+  <ellipse cx="810" cy="735" rx="704" ry="174" fill="url(#terres-horizon)"/>
+  <g fill="#aebfc9">
+    <g opacity=".42">
+      <circle cx="181" cy="223" r="1.15"/><circle cx="267" cy="159" r=".95"/>
+      <circle cx="333" cy="115" r=".85"/><circle cx="404" cy="197" r="1.04"/>
+      <circle cx="552" cy="145" r="1.15"/><circle cx="653" cy="117" r=".86"/>
+      <circle cx="734" cy="186" r=".8"/><circle cx="881" cy="123" r=".87"/>
+      <circle cx="965" cy="186" r="1.04"/><circle cx="1064" cy="135" r=".98"/>
+      <circle cx="1157" cy="207" r=".92"/><circle cx="1193" cy="145" r=".98"/>
+      <circle cx="1268" cy="205" r=".87"/><circle cx="1356" cy="119" r="1.1"/>
+      <circle cx="1429" cy="164" r=".88"/><circle cx="1478" cy="236" r="1"/>
+      <circle cx="1542" cy="269" r=".87"/><circle cx="1439" cy="344" r=".89"/>
+    </g>
+    <g opacity=".22">
+      <circle cx="323" cy="283" r=".92"/><circle cx="464" cy="308" r=".74"/>
+      <circle cx="580" cy="256" r=".83"/><circle cx="677" cy="376" r=".72"/>
+      <circle cx="821" cy="285" r=".8"/><circle cx="934" cy="339" r=".75"/>
+      <circle cx="1025" cy="268" r=".83"/><circle cx="1168" cy="397" r=".88"/>
+      <circle cx="1260" cy="359" r=".78"/><circle cx="390" cy="438" r=".82"/>
+    </g>
+  </g>
+  <use href="#terres-sky-star" transform="translate(245 243) scale(.73)" opacity=".53"/>
+  <use href="#terres-sky-star" transform="translate(1117 157) scale(.64)" opacity=".45"/>
+  <use href="#terres-sky-star" transform="translate(1441 197) scale(.74)" opacity=".63"/>
+  <use href="#terres-sky-star" transform="translate(1272 283) scale(.59)" opacity=".52"/>
+
+  <!-- Lune bleu acier -->
+  <g transform="translate(1361 236)">
+    <g class="terres-moon-aura" opacity=".84">
+      <circle r="179" fill="url(#terres-moon-halo)"/>
+      <circle r="102" fill="url(#terres-moon-halo)" opacity=".55"/>
+    </g>
+    <circle r="62" fill="url(#terres-moon-face)"/>
+    <g clip-path="url(#terres-moon-clip)">
+      <path d="M-47-35c17-14 25-6 32-14 9-11 20-9 32-5L11-43 21-30 8-16-6-19-15-3l-18 2-6-10-13-4zM11-2c13-9 26-2 36-13l15 4 8 19-16 18-15-2-9 10-15-6-5-14zM-50 14c9-6 22-5 29 3l7 11-4 11-15 8-13-5-8-14z" fill="#6f879a" opacity=".23"/>
+      <path d="M-51-21c13-2 25 2 27 12s-8 18-20 19m74-36c7-6 17-4 22 3 5 9 1 16-7 19M-10 39c6-5 16-4 20 3s-1 13-7 15" fill="none" stroke="#8199aa" stroke-width="1.5" opacity=".44"/>
+      <path d="M-43 7C-30 6-26-4-29-10m67-16c8-1 13 5 13 11m-58 58c5-4 10-3 14 0" fill="none" stroke="#dce2df" stroke-width="1.25" stroke-linecap="round" opacity=".64"/>
+      <g fill="#8499aa" opacity=".36">
+        <circle cx="-15" cy="-36" r="4.2"/><circle cx="16" cy="-38" r="3.2"/>
+        <circle cx="5" cy="10" r="5.2"/><circle cx="-29" cy="30" r="3.7"/>
+        <circle cx="36" cy="44" r="4.5"/><circle cx="27" cy="12" r="2.2"/>
+        <circle cx="-6" cy="-13" r="2.4"/><circle cx="9" cy="-23" r="1.8"/>
+      </g>
+      <path d="M-57 24c20 3 23-9 45-4 13 3 22 1 35-4 14-6 27-2 39-8" fill="none" stroke="#d4ddde" opacity=".21" stroke-width="2"/>
+    </g>
+    <circle r="61.4" fill="none" stroke="#e2e7e3" stroke-width=".9" opacity=".55"/>
+  </g>
+
+  <!-- Crêtes, de la plus lointaine à la plus proche -->
+  <path d="M0 526 56 466l38-15 42-71 21 13 36-62 31 49 26 9 46 60 28 8 52 77 25-15 29 47 41 39 46 12 42 38 45 11 51 24 61 1 33 9 67-4 57 8 55-15 43-27 49-15 62-51 38-15 51-66 24 5 53-65 27-11 34-48 18 10 48-67 24 26 20-24 26 35 23 12 35 48 41 16 43 41v411H0z" fill="url(#terres-ridge-far)" opacity=".88"/>
+  <path d="m53 470 41-19 42-71 21 13 36-62 31 49 26 9 46 60m57 53 23 32 25-15 29 47m732 18 47-53 24 5 53-65 27-11 34-48 18 10 48-67 24 26 20-24 26 35 23 12 35 48 41 16" fill="none" stroke="#aebfc9" stroke-width="1.02" stroke-linejoin="round" opacity=".3"/>
+  <path d="m193 331-14 75-25 24-9 38 49-33 17-3-10-23 23-29zm57 58-3 34 49 26-28-33zm151 130-9 38 38 9zm1012-164-11 44-26 30-18 53 30-23 34-49 15-29zm44 2-7 36 33 4zm-144 103-3 32-41 18 17-39z" fill="#aebfc9" opacity=".1"/>
+  <path d="M0 576 53 543l39 4 31-32 33 20 57-63 27 29 39 14 31 50 39 10 43 48 52 18 51 39 76 23 60 15 49 4 53 13 87 6 56-10 61 3 90-27 55-40 44-11 57-50 31 4 56-67 32-10 27-48 32 12 34-42 30 20 25-18 38 47 51 26 31 6v364H0z" fill="url(#terres-ridge-middle)"/>
+  <path d="m123 515 33 20 57-63 27 29 39 14 31 50 39 10m828 17 56-67 32-10 27-48 32 12 34-42 30 20 25-18 38 47 51 26" fill="none" stroke="#aebfc9" stroke-width=".81" opacity=".21"/>
+  <path d="m213 472-13 56-36 36 29-6 38-38 9-19zm1069-5-5 50-27 35 43-24 31-49zm76-30-8 47 38-27zm55 2-8 36 46 11z" fill="#7e98a4" opacity=".1"/>
+  <path d="M0 636 54 596l51 5 29-24 37 26 60-22 33 45 31 9 32 32 54 22 31 31 66 11 56 21 83 1 60 12 94 9 101-5 72-11 66-10 56-29 74-19 32-28 48-8 46-47 30-6 39-43 29 9 28-25 47 33 31-6 50 39 50 9v263H0z" fill="url(#terres-ridge-near)"/>
+  <path d="m52 596 53 5 29-24 37 26 60-22 33 45 31 9 32 32m809 33 37-28 48-8 46-47 30-6 39-43 29 9 28-25 47 33 31-6 49 39" fill="none" stroke="#78939f" stroke-width=".85" opacity=".29"/>
+  <path d="M0 709c72-27 145-27 208-13 49 10 111 42 160 57 121 38 252 42 380 41 150 0 303 2 438-39 74-22 142-64 214-72 68-7 128 29 200 20v197H0z" fill="#142426"/>
+
+  <!-- Brume contenue dans la vallée -->
+  <g clip-path="url(#terres-valley-clip)">
+    <g class="terres-mist-east" opacity=".7">
+      <ellipse cx="441" cy="748" rx="444" ry="45" fill="url(#terres-mist)"/>
+      <ellipse cx="1204" cy="729" rx="456" ry="40" fill="url(#terres-mist)"/>
+      <path d="M-31 737c144-18 200-1 294 12 125 18 189 3 275 5 68 2 108 15 196 11-91 17-167 4-250 9-111 6-158 4-257-10-115-16-183-10-258-6zm896 35c84-9 143-7 208-22 91-21 147-43 258-41 95 2 151 16 295 5v25c-131 2-217-14-299-9-92 6-164 27-240 39-75 12-138 8-222 3z" fill="url(#terres-mist-thread)"/>
+    </g>
+    <g class="terres-mist-west" opacity=".63">
+      <ellipse cx="785" cy="771" rx="642" ry="27" fill="url(#terres-mist)" opacity=".59"/>
+      <path d="M109 782c111-6 196 5 280 8 86 3 155-9 252-8 59 1 144 16 217 14 96-2 161-16 264-17 116-1 212 19 348 2-125 23-236 9-349 12-108 3-174 14-260 12-88-2-146-13-221-12-94 1-167 14-252 10-101-4-191-15-279-11z" fill="url(#terres-mist-thread)"/>
+    </g>
+  </g>
+
+  <!-- Forêt en trois plans -->
+  <g fill="#203536" opacity=".88">
+    <use href="#terres-fir-slender" transform="translate(0 624) scale(.7 .75)"/>
+    <use href="#terres-fir" transform="translate(46 653) scale(.58 .66)"/>
+    <use href="#terres-fir-slender" transform="translate(85 634) scale(.61 .77)"/>
+    <use href="#terres-fir" transform="translate(126 660) scale(.56 .65)"/>
+    <use href="#terres-fir-slender" transform="translate(169 648) scale(.54 .75)"/>
+    <use href="#terres-fir" transform="translate(205 679) scale(.56 .63)"/>
+    <use href="#terres-fir-slender" transform="translate(243 688) scale(.5 .61)"/>
+    <use href="#terres-fir" transform="translate(280 710) scale(.46 .56)"/>
+    <use href="#terres-fir-slender" transform="translate(319 714) scale(.44 .57)"/>
+    <use href="#terres-fir" transform="translate(355 742) scale(.38 .45)"/>
+    <use href="#terres-fir-slender" transform="translate(397 749) scale(.39 .43)"/>
+    <use href="#terres-fir" transform="translate(432 759) scale(.3 .4)"/>
+    <use href="#terres-fir-slender" transform="translate(473 765) scale(.3 .34)"/>
+    <use href="#terres-fir" transform="translate(521 777) scale(.28 .3)"/>
+    <use href="#terres-fir-slender" transform="translate(574 785) scale(.21 .24)"/>
+    <use href="#terres-fir" transform="translate(1008 774) scale(-.28 .29)"/>
+    <use href="#terres-fir-slender" transform="translate(1054 767) scale(-.3 .35)"/>
+    <use href="#terres-fir" transform="translate(1102 748) scale(-.38 .44)"/>
+    <use href="#terres-fir-slender" transform="translate(1142 752) scale(-.39 .45)"/>
+    <use href="#terres-fir" transform="translate(1181 726) scale(-.43 .51)"/>
+    <use href="#terres-fir-slender" transform="translate(1217 717) scale(-.45 .56)"/>
+    <use href="#terres-fir" transform="translate(1258 693) scale(-.53 .63)"/>
+    <use href="#terres-fir-slender" transform="translate(1302 676) scale(-.58 .71)"/>
+    <use href="#terres-fir" transform="translate(1347 655) scale(-.65 .77)"/>
+    <use href="#terres-fir-slender" transform="translate(1388 673) scale(-.58 .68)"/>
+    <use href="#terres-fir" transform="translate(1434 647) scale(-.59 .78)"/>
+    <use href="#terres-fir-slender" transform="translate(1492 627) scale(-.71 .87)"/>
+    <use href="#terres-fir" transform="translate(1542 657) scale(-.73 .77)"/>
+    <use href="#terres-fir-slender" transform="translate(1596 627) scale(-.7 .83)"/>
+  </g>
+  <path d="M0 770c98-22 155-16 243 7 95 25 172 43 264 39 109-4 167 14 286 11 102-3 179-9 276-12 128-3 193-58 301-62 96-3 164 24 230 14v133H0z" fill="url(#terres-ground)"/>
+  <g opacity=".91">
+    <use href="#terres-fir-narrow" transform="translate(52 494) scale(.94 1.62)"/>
+    <use href="#terres-fir-front" transform="translate(103 583) scale(.99 1.13)"/>
+    <use href="#terres-fir-narrow" transform="translate(143 554) scale(.72 1.33)"/>
+    <use href="#terres-fir-front" transform="translate(181 633) scale(.84 .97)"/>
+    <use href="#terres-fir-narrow" transform="translate(237 636) scale(.61 1.01)"/>
+    <use href="#terres-fir-front" transform="translate(276 686) scale(.59 .79)"/>
+    <use href="#terres-fir-narrow" transform="translate(316 725) scale(.44 .59)"/>
+    <use href="#terres-fir-front" transform="translate(361 755) scale(.34 .4)"/>
+    <use href="#terres-fir-front" transform="translate(1219 756) scale(-.4 .47)"/>
+    <use href="#terres-fir-narrow" transform="translate(1265 719) scale(-.47 .64)"/>
+    <use href="#terres-fir-front" transform="translate(1312 687) scale(-.62 .81)"/>
+    <use href="#terres-fir-narrow" transform="translate(1355 628) scale(-.65 1.05)"/>
+    <use href="#terres-fir-front" transform="translate(1411 594) scale(-.83 1.2)"/>
+    <use href="#terres-fir-narrow" transform="translate(1464 526) scale(-.79 1.5)"/>
+    <use href="#terres-fir-front" transform="translate(1514 588) scale(-.89 1.24)"/>
+    <use href="#terres-fir-narrow" transform="translate(1567 478) scale(-1.05 1.78)"/>
+  </g>
+  <g fill="#0b140f">
+    <use href="#terres-fir-slender" transform="translate(5 545) scale(1.14 1.61)"/>
+    <use href="#terres-fir" transform="translate(83 673) scale(.98 1.04)"/>
+    <use href="#terres-fir-slender" transform="translate(156 701) scale(.72 .87)"/>
+    <use href="#terres-fir" transform="translate(217 734) scale(.61 .7)"/>
+    <use href="#terres-fir-slender" transform="translate(268 781) scale(.46 .46)"/>
+    <use href="#terres-fir" transform="translate(1320 770) scale(-.47 .52)"/>
+    <use href="#terres-fir-slender" transform="translate(1379 723) scale(-.62 .74)"/>
+    <use href="#terres-fir" transform="translate(1438 672) scale(-.88 1.02)"/>
+    <use href="#terres-fir-slender" transform="translate(1492 709) scale(-.67 .88)"/>
+    <use href="#terres-fir" transform="translate(1588 580) scale(-1.23 1.45)"/>
+  </g>
+  <path d="M0 840c132-24 245-7 378 16 118 21 207 1 325 5 81 2 123 6 194 1 146-11 222 13 348-10 124-22 237-39 355-21v69H0z" fill="#0b140f"/>
+  <path d="M208 839c70 4 123 17 171 22m866-9c55-9 101-17 155-20" fill="none" stroke="#55736a" stroke-width=".86" opacity=".25"/>
+
+  <!-- Lucioles au ras des sapins -->
+  <g transform="translate(115 699)"><g class="terres-fly-gold" opacity=".68"><use href="#terres-firefly" transform="scale(.7)"/></g></g>
+  <g transform="translate(172 772)"><g class="terres-fly-amber" opacity=".59"><use href="#terres-firefly" transform="scale(.78)"/></g></g>
+  <g transform="translate(209 690)"><g class="terres-fly-soft" opacity=".64"><use href="#terres-firefly" transform="scale(.59)"/></g></g>
+  <g transform="translate(257 741)"><g class="terres-fly-gold" opacity=".7"><use href="#terres-firefly" transform="scale(.94)"/></g></g>
+  <g transform="translate(316 785)"><g class="terres-fly-amber" opacity=".62"><use href="#terres-firefly" transform="scale(.68)"/></g></g>
+  <g transform="translate(369 809)"><g class="terres-fly-soft" opacity=".54"><use href="#terres-firefly" transform="scale(.56)"/></g></g>
+  <g transform="translate(445 825)"><g class="terres-fly-gold" opacity=".6"><use href="#terres-firefly" transform="scale(.43)"/></g></g>
+  <g transform="translate(1155 825)"><g class="terres-fly-soft" opacity=".54"><use href="#terres-firefly" transform="scale(.47)"/></g></g>
+  <g transform="translate(1214 794)"><g class="terres-fly-amber" opacity=".66"><use href="#terres-firefly" transform="scale(.62)"/></g></g>
+  <g transform="translate(1281 753)"><g class="terres-fly-gold" opacity=".69"><use href="#terres-firefly" transform="scale(.88)"/></g></g>
+  <g transform="translate(1326 786)"><g class="terres-fly-soft" opacity=".59"><use href="#terres-firefly" transform="scale(.71)"/></g></g>
+  <g transform="translate(1374 718)"><g class="terres-fly-amber" opacity=".53"><use href="#terres-firefly" transform="scale(.58)"/></g></g>
+  <g transform="translate(1422 758)"><g class="terres-fly-gold" opacity=".65"><use href="#terres-firefly" transform="scale(.83)"/></g></g>
+  <g transform="translate(1486 684)"><g class="terres-fly-soft" opacity=".57"><use href="#terres-firefly" transform="scale(.56)"/></g></g>
+
+  <!-- Cadre gravé et fragments de carte -->
+  <path d="M36 14h1528l22 22v828l-22 22H36l-22-22V36z" fill="none" stroke="#070d0a" stroke-width="9" opacity=".8"/>
+  <path d="M36 14h1528l22 22v828l-22 22H36l-22-22V36z" fill="none" stroke="url(#terres-frame-gold)" stroke-width="1.4"/>
+  <path d="M42 22h1516l20 20v816l-20 20H42l-20-20V42z" fill="none" stroke="#b99a4b" stroke-width=".64" opacity=".57"/>
+  <path d="M58 31h1484l27 27v784l-27 27H58l-27-27V58z" fill="none" stroke="#b99a4b" stroke-width=".8" opacity=".32"/>
+
+  <use href="#terres-map"/>
+  <use href="#terres-map" transform="translate(1600) scale(-1 1)"/>
+  <use href="#terres-map" transform="translate(0 900) scale(1 -1)" opacity=".85"/>
+  <use href="#terres-map" transform="translate(1600 900) scale(-1 -1)" opacity=".85"/>
+
+  <g opacity=".79">
+    <use href="#terres-side-braid" transform="translate(231 32) scale(1.01 .76)"/>
+    <use href="#terres-side-braid" transform="translate(1369 32) scale(-1.01 .76)"/>
+    <use href="#terres-side-braid" transform="translate(231 868) scale(1.01 -.76)"/>
+    <use href="#terres-side-braid" transform="translate(1369 868) scale(-1.01 -.76)"/>
+    <use href="#terres-side-braid" transform="translate(44 180) rotate(90) scale(1 .75)"/>
+    <use href="#terres-side-braid" transform="translate(1556 180) rotate(90) scale(1 -.75)"/>
+  </g>
+  <use href="#terres-corner-joint" transform="translate(218 42) scale(.66)"/>
+  <use href="#terres-corner-joint" transform="translate(1382 42) scale(.66)"/>
+  <use href="#terres-corner-joint" transform="translate(218 858) scale(.66)"/>
+  <use href="#terres-corner-joint" transform="translate(1382 858) scale(.66)"/>
+  <use href="#terres-corner-joint" transform="translate(34 180) scale(.66)"/>
+  <use href="#terres-corner-joint" transform="translate(1566 180) scale(.66)"/>
+  <use href="#terres-corner-joint" transform="translate(34 720) scale(.66)"/>
+  <use href="#terres-corner-joint" transform="translate(1566 720) scale(.66)"/>
+  <use href="#terres-corner-joint" transform="translate(800 42) scale(1.02 .89)"/>
+  <use href="#terres-corner-joint" transform="translate(800 858) scale(.86 .77)"/>
+  <use href="#terres-rune-tiles" transform="translate(800 78)" opacity=".8"/>
+  <use href="#terres-rune-tiles" transform="translate(626 836) scale(.78)" opacity=".58"/>
+  <use href="#terres-rune-tiles" transform="translate(974 836) scale(.78)" opacity=".58"/>
+  <path d="M626 78h46m256 0h46m-461 758h-48m670 0h-48m-310 0h46" fill="none" stroke="#b99a4b" stroke-width=".7" opacity=".42"/>
+  <g fill="#c45a2c" opacity=".83">
+    <circle cx="623" cy="78" r="1.45"/><circle cx="977" cy="78" r="1.45"/>
+    <circle cx="462" cy="836" r="1.4"/><circle cx="1138" cy="836" r="1.4"/>
+    <circle cx="800" cy="836" r="1.35"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkZjMzMjk3ZC1lNGNmLTQ3NzEtYmI1ZC03N2M0ZWU3NTcyOWUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaDV4ACMt7iLacY0mbfMaTQwAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyZWQ3YjM5ZC1lYjBlLTRjYjktOTMwMy03NjkyN2Y4NmUwMjBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoRdSUkZPT72+PcRdvTHIS0wAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggBnODhqezl9gvBAOvFDbVUuwpMfgjZcPZUwlnS3Xq40KkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNMklzOQEhukIGVII9zxGDAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMYDognchG7uxBSbA59tYRi8freQa1E+nv1vTOmwLEdoZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GXcOZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmRmMzMyOTdkLWU0Y2YtNDc3MS1iYjVkLTc3YzRlZTc1NzI5ZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjRjOWJjNDkzLWJmZDUtNDkwZi05MmU4LTk0N2VkZjk1MjY5NXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAGc4OGp7OX2C8EA68UNtVS7Ckx+CNlw9lTCWdLderjQqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggo9aCAKxezX0svK/fnrDaT9dmuR9hRidJ9APyIhNn3PKiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg8ncvPOAMhN2m2zPNA40YKOXrHEbLLgPIz5luS04nfBl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDBz7VRQ/Yi89Ko3yiMgoaQTjmAsTfYxYDAarVgf9oZDHI8CC9ai6VPH12Wk3r3JvcOb5WM5Wk0OmzV4ud99vJQ=</c2pa:manifest></metadata></svg>

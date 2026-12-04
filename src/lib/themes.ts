@@ -78,6 +78,11 @@ export interface DecorTheme {
   images?: { background?: string; banner?: string };
   /** « Grande collection » : scène en couches, ornements des composants, vignette, écran vide (lib/themesGrand.ts). */
   grand?: GrandDecor;
+  /**
+   * Musique d'ambiance : sa présence indique que le thème a une musique, public/themes/<id>/ambient.mp3
+   * (même convention que les images). `volume` = volume par défaut du thème (0–1, 1 si absent).
+   */
+  ambient?: { volume?: number };
 }
 
 /** Emplacement d'une couche de la scène de fond (styles/grand.css). */
@@ -94,9 +99,30 @@ export interface GrandLayer {
   dense?: boolean;
 }
 
+/** Particule de premier plan d'un thème « grand » (feuilles, pollen…), générée dynamiquement par ThemeDecor. */
+export interface GrandParticle {
+  /** SVG unitaire dans un carré 0 0 24 24, avec les jetons de couleur. */
+  svg: string;
+  /** Nombre à densité 100 %. */
+  count: number;
+  /** Taille de base en px (échelle 100 %). */
+  size: number;
+  /** Classe d'animation (g-leaf, g-drift…). */
+  anim?: string;
+  /** Durée d'animation de base (s). */
+  dur?: number;
+  /** Opacité de base (0–1). */
+  opacity?: number;
+}
+
 export interface GrandDecor {
   /** Scène de fond en plusieurs couches, propre à chaque mode. */
   scene: { light: GrandLayer[]; dark: GrandLayer[] };
+    /** Illustration de fond plein cadre (SVG complet, ex. généré par GPT-Image) par mode.
+   *  Si présente, elle remplace les couches `scene` du mode affiché (ses animations internes sont conservées). */
+  sceneArt?: { light?: string; dark?: string };
+  /** Particules de premier plan (densité et taille réglables dans Apparence). */
+  particles?: GrandParticle[];
   /** Vignette du sélecteur : mini-scène SVG 160×92. */
   thumb: string;
   /** Dessins posés sur les composants : nom → SVG, disponibles en CSS sous --g-<nom>. */
@@ -210,6 +236,39 @@ function catFace(x: number, y: number, s: number, fill: string) {
 const svg = (w: number, h: number, body: string, extra = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" ${extra}>${body}</svg>`;
 
 import { GRAND_THEMES } from './themesGrand';
+import { FANTASY_THEMES } from './themesFantasy';
+// Illustrations plein cadre du thème Halloween (SVG vectoriels GPT-Image-2.6), inlinées comme fond.
+import halloweenNight from '../themes-art/halloween-night.svg?raw';
+import halloweenDay from '../themes-art/halloween-day.svg?raw';
+// Illustrations plein cadre du thème Léonard de Vinci : codex de jour / codex à la chandelle la nuit.
+import vinciNight from '../themes-art/vinci-night.svg?raw';
+import vinciDay from '../themes-art/vinci-day.svg?raw';
+// Illustrations plein cadre du thème Belle Époque : cadre Art nouveau au gaz la nuit / en ivoire le jour.
+import belleEpoqueNight from '../themes-art/belle-epoque-night.svg?raw';
+import belleEpoqueDay from '../themes-art/belle-epoque-day.svg?raw';
+// Illustrations plein cadre du thème Gothique : cathédrale à la chandelle la nuit / vitraux au soleil le jour.
+import gothiqueNight from '../themes-art/gothique-night.svg?raw';
+import gothiqueDay from '../themes-art/gothique-day.svg?raw';
+
+import steampunkNight from '../themes-art/steampunk-night.svg?raw';
+import steampunkDay from '../themes-art/steampunk-day.svg?raw';
+
+import noelNight from '../themes-art/noel-night.svg?raw';
+import noelDay from '../themes-art/noel-day.svg?raw';
+
+import roseGlamNight from '../themes-art/rose-glam-night.svg?raw';
+import roseGlamDay from '../themes-art/rose-glam-day.svg?raw';
+
+import kawaiiNight from '../themes-art/kawaii-night.svg?raw';
+import kawaiiDay from '../themes-art/kawaii-day.svg?raw';
+
+import techNight from '../themes-art/tech-night.svg?raw';
+import techDay from '../themes-art/tech-day.svg?raw';
+
+import futurNight from '../themes-art/futur-night.svg?raw';
+import futurDay from '../themes-art/futur-day.svg?raw';
+import loveNight from '../themes-art/love-forever-night.svg?raw';
+import loveDay from '../themes-art/love-forever-day.svg?raw';
 
 // ——— Classique (modes clair / sombre actuels, sans décoration) ———
 
@@ -245,6 +304,42 @@ const HALLOWEEN: DecorTheme = {
     bullet: svg(32, 32, pumpkin(16, 18, 1.05)),
     animation: { name: 'sway', on: 'top' },
   },
+  // Musique d'ambiance (volume doux) : public/themes/halloween/ambient.mp3
+  ambient: { volume: 0.2 },
+  grand: {
+    // Couches `scene` vides : l'illustration plein cadre (sceneArt) les remplace ; elles servent de repli.
+    scene: { light: [], dark: [] },
+    // Fond illustré jour/nuit (généré avec GPT-Image-2.6).
+    sceneArt: { dark: halloweenNight, light: halloweenDay },
+    particles: [
+      // Feuilles mortes d'automne qui tombent par-dessus l'illustration.
+      {
+        svg: svg(
+          24,
+          24,
+          `<path d="M12 2C7 7 5 12 7 18A6 7 0 0 0 17 18C19 12 17 7 12 2Z" fill="{1}"/><path d="M12 5V17" stroke="{2}" stroke-width="0.9" fill="none" stroke-linecap="round"/><path d="M12 9L8.5 7M12 9L15.5 7M12 12.5L8.5 10.5M12 12.5L15.5 10.5" stroke="{2}" stroke-width="0.6" fill="none"/>`,
+        ),
+        count: 10,
+        size: 26,
+        anim: 'g-fall',
+        dur: 16,
+        opacity: 0.9,
+      },
+      // Quelques chauves-souris qui dérivent lentement.
+      { svg: svg(24, 24, bat(2, 8, 0.6, '{1}')), count: 4, size: 32, anim: 'g-drift', dur: 18, opacity: 0.5 },
+    ],
+    thumb: halloweenNight,
+    parts: {
+      send: svg(40, 40, pumpkin(20, 22, 1.15)),
+      'send-hover': svg(56, 56, `<circle cx="28" cy="28" r="20" fill="{1}" opacity="0.35"/>`),
+      'typing-1': svg(20, 20, pumpkin(10, 12, 0.5)),
+      'typing-2': svg(20, 20, pumpkin(10, 12, 0.5)),
+      'typing-3': svg(20, 20, pumpkin(10, 12, 0.5)),
+      'scroll-thumb': svg(10, 100, `<rect x="2" y="0" width="6" height="100" rx="3" fill="{1}"/>`, 'preserveAspectRatio="none"'),
+      'scroll-cap': svg(10, 10, `<circle cx="5" cy="5" r="3.2" fill="{1}"/>`),
+    },
+    empty: { art: '', title: 'Nuit d’Halloween', subtitle: 'Sous la lune, le cimetière s’éveille' },
+  },
 };
 
 // ——— 2. Noël ———
@@ -269,6 +364,28 @@ const NOEL: DecorTheme = {
     bullet: svg(32, 32, `<rect x="13" y="5" width="6" height="5" rx="1" fill="{3}"/><circle cx="16" cy="19" r="10" fill="{1}"/><path d="M8 17Q16 21 24 17" stroke="{3}" stroke-width="1.6" fill="none"/><circle cx="12.5" cy="15" r="2" fill="#ffffff" opacity="0.6"/>`),
     animation: { name: 'twinkle', on: 'bottom' },
   },
+  // Musique d'ambiance (berceuse de Noël, boîte à musique) : public/themes/noel/ambient.mp3
+  ambient: { volume: 0.2 },
+  grand: {
+    // Couches `scene` vides : la veillée illustrée (sceneArt) les remplace ; repli sinon.
+    scene: { light: [], dark: [] },
+    sceneArt: { dark: noelNight, light: noelDay },
+    particles: [
+      // Flocons de neige qui tombent doucement.
+      { svg: svg(24, 24, `<path d="${flake(12, 12, 9)}" stroke="#eef4f6" stroke-width="1.1" fill="none" stroke-linecap="round"/>`), count: 11, size: 14, anim: 'g-fall', dur: 22, opacity: 0.5 },
+    ],
+    thumb: noelNight,
+    parts: {
+      send: svg(40, 40, `<path d="M20 32C12 30 11 20 16 13 19 8 20 4 20 0 21 6 26 10 28 17 30 25 26 32 20 32Z" fill="{2}"/><circle cx="20" cy="22" r="3" fill="{1}"/>`),
+      'send-hover': svg(56, 56, `<circle cx="28" cy="28" r="18" fill="{2}" opacity="0.3"/>`),
+      'typing-1': svg(20, 20, `<circle cx="10" cy="10" r="3" fill="{1}"/>`),
+      'typing-2': svg(20, 20, `<circle cx="10" cy="10" r="3" fill="{2}"/>`),
+      'typing-3': svg(20, 20, `<circle cx="10" cy="10" r="3" fill="{3}"/>`),
+      'scroll-thumb': svg(10, 100, `<rect x="2" y="0" width="6" height="100" rx="3" fill="{2}"/>`, 'preserveAspectRatio="none"'),
+      'scroll-cap': svg(10, 10, `<circle cx="5" cy="5" r="3" fill="{1}"/>`),
+    },
+    empty: { art: '', title: 'Noël', subtitle: 'Veillée sous la neige' },
+  },
 };
 
 // ——— 3. Kawaii ———
@@ -292,6 +409,28 @@ const KAWAII: DecorTheme = {
     headerHeight: 10,
     bullet: svg(32, 32, catFace(16, 19, 1.15, '{1}')),
     animation: { name: 'float', on: 'bottom' },
+  },
+  // Musique d'ambiance (berceuse mignonne) : public/themes/kawaii/ambient.mp3
+  ambient: { volume: 0.2 },
+  grand: {
+    // Couches `scene` vides : les chats sur les nuages illustrés (sceneArt) les remplacent ; repli sinon.
+    scene: { light: [], dark: [] },
+    sceneArt: { dark: kawaiiNight, light: kawaiiDay },
+    particles: [
+      // Petits cœurs pastel qui flottent doucement.
+      { svg: svg(24, 24, `<path d="M12 18C8 15 5 12 5 9C5 7 7 6 9 7C10.5 7.8 12 9 12 10C12 9 13.5 7.8 15 7C17 6 19 7 19 9C19 12 16 15 12 18Z" fill="{1}"/>`), count: 12, size: 13, anim: 'g-drift', dur: 16, opacity: 0.5 },
+    ],
+    thumb: kawaiiNight,
+    parts: {
+      send: svg(40, 40, `<path d="M20 31C13 25 8 20 8 15C8 11 11 9 15 10.5C17.5 11.5 20 14 20 16.5C20 14 22.5 11.5 25 10.5C29 9 32 11 32 15C32 20 27 25 20 31Z" fill="{s}"/>`),
+      'send-hover': svg(56, 56, `<circle cx="28" cy="28" r="18" fill="{1}" opacity="0.3"/>`),
+      'typing-1': svg(20, 20, `<circle cx="10" cy="10" r="3" fill="{1}"/>`),
+      'typing-2': svg(20, 20, `<circle cx="10" cy="10" r="3" fill="{2}"/>`),
+      'typing-3': svg(20, 20, `<circle cx="10" cy="10" r="3" fill="{3}"/>`),
+      'scroll-thumb': svg(10, 100, `<rect x="2" y="0" width="6" height="100" rx="3" fill="{1}"/>`, 'preserveAspectRatio="none"'),
+      'scroll-cap': svg(10, 10, `<circle cx="5" cy="5" r="3" fill="{1}"/>`),
+    },
+    empty: { art: '', title: 'Kawaii', subtitle: 'Doux rêves' },
   },
 };
 
@@ -318,6 +457,28 @@ const ROSE_GLAM: DecorTheme = {
     animation: { name: 'twinkle', on: 'top' },
     gradient: 'radial-gradient(ellipse at 92% 0%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 55%), radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 50%)',
   },
+  // Musique d'ambiance (glam romantique) : public/themes/rose-glam/ambient.mp3
+  ambient: { volume: 0.2 },
+  grand: {
+    // Couches `scene` vides : le boudoir illustré (sceneArt) les remplace ; repli sinon.
+    scene: { light: [], dark: [] },
+    sceneArt: { dark: roseGlamNight, light: roseGlamDay },
+    particles: [
+      // Étincelles dorées qui scintillent et dérivent doucement.
+      { svg: svg(24, 24, `<path d="M12 3C12.6 9 15 11.4 21 12C15 12.6 12.6 15 12 21C11.4 15 9 12.6 3 12C9 11.4 11.4 9 12 3Z" fill="{3}"/>`), count: 13, size: 13, anim: 'g-drift', dur: 16, opacity: 0.5 },
+    ],
+    thumb: roseGlamNight,
+    parts: {
+      send: svg(40, 40, `<path d="M20 31C8 22 8 13 14 10C17.2 8.4 20 10.4 20 13.4C20 10.4 22.8 8.4 26 10C32 13 32 22 20 31Z" fill="{1}"/>`),
+      'send-hover': svg(56, 56, `<circle cx="28" cy="28" r="18" fill="{1}" opacity="0.3"/>`),
+      'typing-1': svg(20, 20, `<circle cx="10" cy="10" r="3" fill="{1}"/>`),
+      'typing-2': svg(20, 20, `<circle cx="10" cy="10" r="3" fill="{2}"/>`),
+      'typing-3': svg(20, 20, `<circle cx="10" cy="10" r="3" fill="{3}"/>`),
+      'scroll-thumb': svg(10, 100, `<rect x="2" y="0" width="6" height="100" rx="3" fill="{1}"/>`, 'preserveAspectRatio="none"'),
+      'scroll-cap': svg(10, 10, `<circle cx="5" cy="5" r="3" fill="{1}"/>`),
+    },
+    empty: { art: '', title: 'Rose Glam', subtitle: 'Boudoir rosé' },
+  },
 };
 
 // ——— 5. Tech ———
@@ -342,6 +503,28 @@ const TECH: DecorTheme = {
     headerHeight: 8,
     bullet: svg(32, 32, `<rect x="9" y="9" width="14" height="14" fill="{1}"/><path d="M12 9V5M16 9V5M20 9V5M12 23V27M16 23V27M20 23V27M9 12H5M9 16H5M9 20H5M23 12H27M23 16H27M23 20H27" stroke="{1}" stroke-width="1.6"/>`),
     animation: { name: 'blink', on: 'bottom' },
+  },
+  // Musique d'ambiance (lo-fi tech) : public/themes/tech/ambient.mp3
+  ambient: { volume: 0.2 },
+  grand: {
+    // Couches `scene` vides : le circuit imprimé illustré (sceneArt) les remplace ; repli sinon.
+    scene: { light: [], dark: [] },
+    sceneArt: { dark: techNight, light: techDay },
+    particles: [
+      // Petits nœuds de données qui dérivent le long du circuit.
+      { svg: svg(24, 24, `<rect x="9" y="9" width="6" height="6" fill="{1}" opacity="0.14"/><rect x="11" y="11" width="2" height="2" fill="{1}"/>`), count: 13, size: 12, anim: 'g-drift', dur: 15, opacity: 0.5 },
+    ],
+    thumb: techNight,
+    parts: {
+      send: svg(40, 40, `<path d="M12 8L28 20L12 32Z" fill="{s}"/>`),
+      'send-hover': svg(56, 56, `<rect x="10" y="10" width="36" height="36" fill="{1}" opacity="0.28"/>`),
+      'typing-1': svg(20, 20, `<rect x="7" y="7" width="6" height="6" fill="{1}"/>`),
+      'typing-2': svg(20, 20, `<rect x="7" y="7" width="6" height="6" fill="{2}"/>`),
+      'typing-3': svg(20, 20, `<rect x="7" y="7" width="6" height="6" fill="{3}"/>`),
+      'scroll-thumb': svg(10, 100, `<rect x="2" y="0" width="6" height="100" fill="{1}"/>`, 'preserveAspectRatio="none"'),
+      'scroll-cap': svg(10, 10, `<rect x="2" y="2" width="6" height="6" fill="{1}"/>`),
+    },
+    empty: { art: '', title: 'Tech', subtitle: 'Système prêt' },
   },
 };
 
@@ -378,6 +561,28 @@ const FUTUR: DecorTheme = {
     animation: { name: 'pulse', on: 'top' },
     gradient: 'radial-gradient(ellipse at 50% -12%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 62%)',
   },
+  // Musique d'ambiance (SF cinématique) : public/themes/futur/ambient.mp3
+  ambient: { volume: 0.2 },
+  grand: {
+    // Couches `scene` vides : la cité orbitale illustrée (sceneArt) les remplace ; repli sinon.
+    scene: { light: [], dark: [] },
+    sceneArt: { dark: futurNight, light: futurDay },
+    particles: [
+      // Particules lumineuses qui dérivent dans le ciel.
+      { svg: svg(24, 24, `<circle cx="12" cy="12" r="4" fill="{1}" opacity="0.14"/><path d="M12 8L14 12 12 16 10 12Z" fill="{1}"/>`), count: 14, size: 12, anim: 'g-drift', dur: 16, opacity: 0.5 },
+    ],
+    thumb: futurNight,
+    parts: {
+      send: svg(40, 40, `<path d="M12 8L28 20L12 32Z" fill="{s}"/>`),
+      'send-hover': svg(56, 56, `<circle cx="28" cy="28" r="18" fill="{1}" opacity="0.3"/>`),
+      'typing-1': svg(20, 20, `<circle cx="10" cy="10" r="3" fill="{1}"/>`),
+      'typing-2': svg(20, 20, `<circle cx="10" cy="10" r="3" fill="{2}"/>`),
+      'typing-3': svg(20, 20, `<circle cx="10" cy="10" r="3" fill="{3}"/>`),
+      'scroll-thumb': svg(10, 100, `<rect x="2" y="0" width="6" height="100" rx="2" fill="{1}"/>`, 'preserveAspectRatio="none"'),
+      'scroll-cap': svg(10, 10, `<rect x="2" y="2" width="6" height="6" rx="1" fill="{1}"/>`),
+    },
+    empty: { art: '', title: 'Futur', subtitle: 'En orbite' },
+  },
 };
 
 // ——— 7. Léonard de Vinci ———
@@ -403,6 +608,29 @@ const VINCI: DecorTheme = {
     bullet: svg(32, 32, `<path d="${gear(16, 16, 12, 9)}" stroke="{1}" stroke-width="1.8" fill="none"/><circle cx="16" cy="16" r="4" stroke="{1}" stroke-width="1.6" fill="none"/>`),
     animation: { name: 'spin', on: 'top' },
   },
+  // Musique d'ambiance (Renaissance) : public/themes/vinci/ambient.mp3
+  ambient: { volume: 0.2 },
+  grand: {
+    // Couches `scene` vides : l'illustration de codex (sceneArt) les remplace ; repli sinon.
+    scene: { light: [], dark: [] },
+    // Fond illustré : codex de jour / codex à la chandelle la nuit (GPT-Image-2.6).
+    sceneArt: { dark: vinciNight, light: vinciDay },
+    particles: [
+      // Fines poussières chaudes qui dérivent dans la lumière.
+      { svg: svg(24, 24, `<circle cx="12" cy="12" r="3.5" fill="{1}" opacity="0.16"/><circle cx="12" cy="12" r="1.3" fill="{1}"/>`), count: 10, size: 10, anim: 'g-drift', dur: 18, opacity: 0.5 },
+    ],
+    thumb: vinciNight,
+    parts: {
+      send: svg(40, 40, `<circle cx="20" cy="12" r="2.4" fill="{1}"/><path d="M20 12L12 30M20 12L28 30" stroke="{1}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`),
+      'send-hover': svg(56, 56, `<circle cx="28" cy="28" r="18" fill="{1}" opacity="0.3"/>`),
+      'typing-1': svg(20, 20, `<circle cx="10" cy="11" r="3" fill="{1}"/>`),
+      'typing-2': svg(20, 20, `<circle cx="10" cy="11" r="3" fill="{1}"/>`),
+      'typing-3': svg(20, 20, `<circle cx="10" cy="11" r="3" fill="{1}"/>`),
+      'scroll-thumb': svg(10, 100, `<rect x="2" y="0" width="6" height="100" rx="3" fill="{1}"/>`, 'preserveAspectRatio="none"'),
+      'scroll-cap': svg(10, 10, `<circle cx="5" cy="5" r="3" fill="{1}"/>`),
+    },
+    empty: { art: '', title: 'Le Codex', subtitle: 'Carnet d’études à la sanguine' },
+  },
 };
 
 // ——— 8. Love Forever ———
@@ -426,6 +654,29 @@ const LOVE: DecorTheme = {
     headerHeight: 10,
     bullet: svg(32, 32, heart(16, 15, 12, 'fill="{1}"')),
     animation: { name: 'pulse', on: 'top' },
+  },
+  ambient: { volume: 0.2 },
+  grand: {
+    // Couches `scene` vides : l'illustration (sceneArt) les remplace ; repli sinon.
+    scene: { light: [], dark: [] },
+    sceneArt: { dark: loveNight, light: loveDay },
+    particles: [
+      // Pluie de petits cœurs.
+      { svg: svg(26, 26, heart(13, 12, 8, 'fill="{1}"')), count: 14, size: 13, anim: 'g-fall', dur: 15, opacity: 0.5 },
+      // Étincelles d'or rosé qui dérivent.
+      { svg: svg(20, 20, `<path d="M10 4L11.5 8.5 16 10 11.5 11.5 10 16 8.5 11.5 4 10 8.5 8.5Z" fill="{3}"/><circle cx="10" cy="10" r="1.2" fill="{2}"/>`), count: 10, size: 10, anim: 'g-drift', dur: 18, opacity: 0.45 },
+    ],
+    thumb: loveNight,
+    parts: {
+      send: svg(40, 40, heart(20, 19, 15, 'fill="{s}"')),
+      'send-hover': svg(56, 56, `<circle cx="28" cy="28" r="18" fill="{1}" opacity="0.3"/>`),
+      'typing-1': svg(20, 20, heart(10, 9, 6, 'fill="{1}"')),
+      'typing-2': svg(20, 20, heart(10, 9, 6, 'fill="{2}"')),
+      'typing-3': svg(20, 20, heart(10, 9, 6, 'fill="{3}"')),
+      'scroll-thumb': svg(10, 100, `<rect x="2" y="0" width="6" height="100" rx="3" fill="{1}"/>`, 'preserveAspectRatio="none"'),
+      'scroll-cap': svg(10, 10, `<rect x="2" y="2" width="6" height="6" rx="2" fill="{1}"/>`),
+    },
+    empty: { art: '', title: 'Love Forever', subtitle: 'Pour toujours' },
   },
 };
 
@@ -484,6 +735,29 @@ const BELLE_EPOQUE: DecorTheme = {
     bullet: svg(32, 32, flower(16, 16, 14, '{2}', '{3}')),
     frameCorner: `<path d="M1.5 22V5.5Q1.5 1.5 5.5 1.5H22" stroke="{3}" stroke-width="1.3" fill="none"/><path d="M5 12Q5 5 12 5" stroke="{3}" stroke-width="0.9" fill="none"/><circle cx="5" cy="5" r="1.6" fill="{2}"/>`,
   },
+  // Musique d'ambiance (valse Belle Époque) : public/themes/belle-epoque/ambient.mp3
+  ambient: { volume: 0.2 },
+  grand: {
+    // Couches `scene` vides : le cadre Art nouveau illustré (sceneArt) les remplace ; repli sinon.
+    scene: { light: [], dark: [] },
+    // Fond illustré : cadre Art nouveau au gaz la nuit / en ivoire le jour (GPT-Image-2.6).
+    sceneArt: { dark: belleEpoqueNight, light: belleEpoqueDay },
+    particles: [
+      // Fines lucioles / poussières dorées qui flottent dans la lumière.
+      { svg: svg(24, 24, `<circle cx="12" cy="12" r="3.5" fill="{3}" opacity="0.18"/><circle cx="12" cy="12" r="1.4" fill="{3}"/>`), count: 12, size: 11, anim: 'g-drift', dur: 17, opacity: 0.6 },
+    ],
+    thumb: belleEpoqueNight,
+    parts: {
+      send: svg(40, 40, `<path d="M20 30C12 22 10 13 14 6 20 10 20 16 20 20 20 16 20 10 26 6 30 13 28 22 20 30Z" fill="{3}" stroke="{1}" stroke-width="0.8"/>`),
+      'send-hover': svg(56, 56, `<circle cx="28" cy="28" r="18" fill="{3}" opacity="0.3"/>`),
+      'typing-1': svg(20, 20, `<circle cx="10" cy="11" r="3" fill="{3}"/>`),
+      'typing-2': svg(20, 20, `<circle cx="10" cy="11" r="3" fill="{3}"/>`),
+      'typing-3': svg(20, 20, `<circle cx="10" cy="11" r="3" fill="{3}"/>`),
+      'scroll-thumb': svg(10, 100, `<rect x="2" y="0" width="6" height="100" rx="3" fill="{3}"/>`, 'preserveAspectRatio="none"'),
+      'scroll-cap': svg(10, 10, `<circle cx="5" cy="5" r="3" fill="{3}"/>`),
+    },
+    empty: { art: '', title: 'Belle Époque', subtitle: 'Sous les lampes à gaz' },
+  },
 };
 
 // ——— 10. Gothique / Château ———
@@ -507,6 +781,29 @@ const GOTHIQUE: DecorTheme = {
     headerHeight: 10,
     bullet: svg(32, 32, `<path d="M6 30V14Q6 5 16 2Q26 5 26 14V30Z" fill="{1}"/><g stroke="{3}" stroke-width="1.2" fill="none">${quatrefoil(16, 15, 9)}</g>`),
     animation: { name: 'flicker', on: 'bottom' },
+  },
+  // Musique d'ambiance (orgue de cathédrale) : public/themes/gothique/ambient.mp3
+  ambient: { volume: 0.2 },
+  grand: {
+    // Couches `scene` vides : la cathédrale illustrée (sceneArt) les remplace ; repli sinon.
+    scene: { light: [], dark: [] },
+    // Fond illustré : cathédrale à la chandelle la nuit / vitraux au soleil le jour (GPT-Image-2.6).
+    sceneArt: { dark: gothiqueNight, light: gothiqueDay },
+    particles: [
+      // Fines poussières chaudes qui flottent dans la lumière des cierges.
+      { svg: svg(24, 24, `<circle cx="12" cy="12" r="3.5" fill="{2}" opacity="0.16"/><circle cx="12" cy="12" r="1.3" fill="{2}"/>`), count: 10, size: 10, anim: 'g-drift', dur: 18, opacity: 0.5 },
+    ],
+    thumb: gothiqueNight,
+    parts: {
+      send: svg(40, 40, `<path d="M20 32C12 30 11 20 16 13 19 8 20 4 20 0 21 6 26 10 28 17 30 25 26 32 20 32Z" fill="{2}"/>`),
+      'send-hover': svg(56, 56, `<circle cx="28" cy="28" r="18" fill="{2}" opacity="0.3"/>`),
+      'typing-1': svg(20, 20, `<circle cx="10" cy="11" r="3" fill="{2}"/>`),
+      'typing-2': svg(20, 20, `<circle cx="10" cy="11" r="3" fill="{2}"/>`),
+      'typing-3': svg(20, 20, `<circle cx="10" cy="11" r="3" fill="{2}"/>`),
+      'scroll-thumb': svg(10, 100, `<rect x="2" y="0" width="6" height="100" rx="3" fill="{2}"/>`, 'preserveAspectRatio="none"'),
+      'scroll-cap': svg(10, 10, `<circle cx="5" cy="5" r="3" fill="{2}"/>`),
+    },
+    empty: { art: '', title: 'Gothique', subtitle: 'À la lueur des cierges' },
   },
 };
 
@@ -533,10 +830,32 @@ const STEAMPUNK: DecorTheme = {
     animation: { name: 'spin', on: 'top' },
     rivets: true,
   },
+  // Musique d'ambiance (vapeur et rouages) : public/themes/steampunk/ambient.mp3
+  ambient: { volume: 0.2 },
+  grand: {
+    // Couches `scene` vides : le cadre mécanique illustré (sceneArt) les remplace ; repli sinon.
+    scene: { light: [], dark: [] },
+    sceneArt: { dark: steampunkNight, light: steampunkDay },
+    particles: [
+      // Poussière de laiton / escarbilles chaudes qui flottent.
+      { svg: svg(24, 24, `<circle cx="12" cy="12" r="3" fill="{1}" opacity="0.14"/><circle cx="12" cy="12" r="1.2" fill="{1}"/>`), count: 12, size: 11, anim: 'g-drift', dur: 16, opacity: 0.55 },
+    ],
+    thumb: steampunkNight,
+    parts: {
+      send: svg(40, 40, `<path d="${gear(20, 20, 15, 10)}" fill="{1}"/><circle cx="20" cy="20" r="5" fill="{s}" stroke="{3}" stroke-width="1.4"/><path d="M20 9V31M9 20H31" stroke="{3}" stroke-width="1.6"/>`),
+      'send-hover': svg(56, 56, `<circle cx="28" cy="28" r="18" fill="{1}" opacity="0.3"/>`),
+      'typing-1': svg(20, 20, `<circle cx="10" cy="10" r="3" fill="{1}"/>`),
+      'typing-2': svg(20, 20, `<circle cx="10" cy="10" r="3" fill="{1}"/>`),
+      'typing-3': svg(20, 20, `<circle cx="10" cy="10" r="3" fill="{1}"/>`),
+      'scroll-thumb': svg(10, 100, `<rect x="2" y="0" width="6" height="100" rx="3" fill="{1}"/>`, 'preserveAspectRatio="none"'),
+      'scroll-cap': svg(10, 10, `<circle cx="5" cy="5" r="3" fill="{1}"/>`),
+    },
+    empty: { art: '', title: 'Steampunk', subtitle: 'Sous pression' },
+  },
 };
 
 /** Tous les thèmes, dans l'ordre du sélecteur (« Classique » en premier : c'est le défaut). */
-export const THEMES: DecorTheme[] = [CLASSIC, HALLOWEEN, NOEL, KAWAII, ROSE_GLAM, TECH, FUTUR, VINCI, LOVE, BELLE_EPOQUE, GOTHIQUE, STEAMPUNK, ...GRAND_THEMES];
+export const THEMES: DecorTheme[] = [CLASSIC, HALLOWEEN, NOEL, KAWAII, ROSE_GLAM, TECH, FUTUR, VINCI, LOVE, BELLE_EPOQUE, GOTHIQUE, STEAMPUNK, ...GRAND_THEMES, ...FANTASY_THEMES];
 
 export const themeById = (id: string | undefined): DecorTheme => THEMES.find((t) => t.id === id) || CLASSIC;
 

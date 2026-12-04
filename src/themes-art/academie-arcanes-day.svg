@@ -1,0 +1,519 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="arcanes-day-art" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="arcanes-day-title arcanes-day-desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="arcanes-day-title">Académie des arcanes — Le cabinet d’alchimiste</title>
+  <desc id="arcanes-day-desc">Sur un grimoire ouvert en pleine lumière, une roue zodiacale, un astrolabe et des planches botaniques entourent une double page de parchemin clair. Un alambic, des fioles, une plume, une bougie éteinte et un sceau de cire occupent les marges inférieures.</desc>
+  <style>
+    .arcanes-day-zodiac-moving {
+      transform-box: view-box;
+      transform-origin: 0 0;
+      animation: arcanes-day-zodiac-waver 42s ease-in-out infinite alternate;
+    }
+    .arcanes-day-astrolabe-moving {
+      transform-box: view-box;
+      transform-origin: 0 0;
+      animation: arcanes-day-astrolabe-waver 36s ease-in-out infinite alternate;
+    }
+    .arcanes-day-feather-moving {
+      transform-box: view-box;
+      transform-origin: 0 0;
+      animation: arcanes-day-feather-sway 24s ease-in-out infinite;
+    }
+    .arcanes-day-vapor {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: arcanes-day-vapor-sway 27s ease-in-out infinite alternate;
+    }
+    .arcanes-day-vapor-late { animation-delay: -12s; animation-duration: 34s; }
+    .arcanes-day-dust { animation: arcanes-day-dust-drift 48s ease-in-out infinite alternate; }
+    .arcanes-day-dust-late { animation-duration: 61s; animation-delay: -24s; animation-direction: alternate-reverse; }
+    @keyframes arcanes-day-zodiac-waver {
+      from { transform: rotate(-1.1deg); opacity: .76; }
+      to { transform: rotate(1.1deg); opacity: .92; }
+    }
+    @keyframes arcanes-day-astrolabe-waver {
+      from { transform: rotate(-1.6deg); }
+      to { transform: rotate(1.6deg); }
+    }
+    @keyframes arcanes-day-feather-sway {
+      0%, 100% { transform: rotate(-.7deg); }
+      50% { transform: rotate(.7deg); }
+    }
+    @keyframes arcanes-day-vapor-sway {
+      from { transform: skewX(-3deg) scale(1, .95); opacity: .34; }
+      to { transform: skewX(3deg) scale(.96, 1.025); opacity: .57; }
+    }
+    @keyframes arcanes-day-dust-drift {
+      from { transform: translate(-4px, 5px); opacity: .27; }
+      to { transform: translate(7px, -11px); opacity: .55; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <defs>
+    <radialGradient id="arcanes-day-paper" cx=".5" cy=".42" r=".73">
+      <stop stop-color="#f8f0db"/>
+      <stop offset=".44" stop-color="#f3ead3"/>
+      <stop offset=".71" stop-color="#f3ead3"/>
+      <stop offset=".86" stop-color="#e9d2a3"/>
+      <stop offset=".96" stop-color="#c9ab7b"/>
+      <stop offset="1" stop-color="#8b654b"/>
+    </radialGradient>
+    <linearGradient id="arcanes-day-gutter" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#f3ead3" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#f3ead3" stop-opacity=".28"/>
+      <stop offset=".495" stop-color="#8b654b" stop-opacity=".12"/>
+      <stop offset=".57" stop-color="#c9ab7b" stop-opacity=".035"/>
+      <stop offset="1" stop-color="#f3ead3" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="arcanes-day-page-edges" x1=".1" y1="0" x2=".77" y2="1">
+      <stop stop-color="#624932"/>
+      <stop offset=".16" stop-color="#c9ab7b"/>
+      <stop offset=".51" stop-color="#e9d2a3"/>
+      <stop offset=".82" stop-color="#c9ab7b"/>
+      <stop offset="1" stop-color="#624932"/>
+    </linearGradient>
+    <radialGradient id="arcanes-day-stain">
+      <stop stop-color="#c9ab7b" stop-opacity=".08"/>
+      <stop offset=".65" stop-color="#c9ab7b" stop-opacity=".14"/>
+      <stop offset=".85" stop-color="#a68157" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#a68157" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="arcanes-day-light">
+      <stop stop-color="#fdf5df" stop-opacity=".74"/>
+      <stop offset=".58" stop-color="#fdf5df" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#fdf5df" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="arcanes-day-dust-halo">
+      <stop stop-color="#f9e6ac" stop-opacity=".86"/>
+      <stop offset=".35" stop-color="#b08d33" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#b08d33" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arcanes-day-gold" x1=".1" y1="0" x2=".89" y2="1">
+      <stop stop-color="#e6ca7b"/>
+      <stop offset=".29" stop-color="#c6a550"/>
+      <stop offset=".5" stop-color="#b08d33"/>
+      <stop offset=".77" stop-color="#d6b867"/>
+      <stop offset="1" stop-color="#896637"/>
+    </linearGradient>
+    <linearGradient id="arcanes-day-copper" x1="0" y1="0" x2=".92" y2=".74">
+      <stop stop-color="#8b654b"/>
+      <stop offset=".24" stop-color="#c19a66"/>
+      <stop offset=".38" stop-color="#e0bd85"/>
+      <stop offset=".65" stop-color="#b28a5b"/>
+      <stop offset="1" stop-color="#7f655c"/>
+    </linearGradient>
+    <linearGradient id="arcanes-day-glass" x1="0" y1="0" x2="1" y2=".83">
+      <stop stop-color="#f7eed8" stop-opacity=".81"/>
+      <stop offset=".34" stop-color="#7fa18a" stop-opacity=".12"/>
+      <stop offset=".69" stop-color="#2f6e54" stop-opacity=".19"/>
+      <stop offset=".89" stop-color="#f3ead3" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#2f6e54" stop-opacity=".34"/>
+    </linearGradient>
+    <linearGradient id="arcanes-day-liquid" x1=".05" y1="0" x2=".82" y2="1">
+      <stop stop-color="#a0b296" stop-opacity=".55"/>
+      <stop offset=".37" stop-color="#60927a" stop-opacity=".73"/>
+      <stop offset="1" stop-color="#2f6e54" stop-opacity=".84"/>
+    </linearGradient>
+    <linearGradient id="arcanes-day-violet-liquid" x1="0" y1="0" x2=".84" y2="1">
+      <stop stop-color="#c5aecb"/>
+      <stop offset=".51" stop-color="#927da3"/>
+      <stop offset="1" stop-color="#4c3a73"/>
+    </linearGradient>
+    <linearGradient id="arcanes-day-leaf" x1=".06" y1=".21" x2=".79" y2="1">
+      <stop stop-color="#a7aa78" stop-opacity=".38"/>
+      <stop offset=".49" stop-color="#648c6e" stop-opacity=".51"/>
+      <stop offset="1" stop-color="#2f6e54" stop-opacity=".67"/>
+    </linearGradient>
+    <linearGradient id="arcanes-day-wax" x1="0" y1="0" x2="1" y2=".4">
+      <stop stop-color="#c9ab7b"/>
+      <stop offset=".33" stop-color="#f3ead3"/>
+      <stop offset=".68" stop-color="#e9d2a3"/>
+      <stop offset="1" stop-color="#bda27d"/>
+    </linearGradient>
+    <radialGradient id="arcanes-day-seal-color" cx=".34" cy=".23" r=".8">
+      <stop stop-color="#c96e73"/>
+      <stop offset=".32" stop-color="#b24958"/>
+      <stop offset=".68" stop-color="#8f2d3c"/>
+      <stop offset="1" stop-color="#652534"/>
+    </radialGradient>
+    <linearGradient id="arcanes-day-feather-color" x1=".14" y1="0" x2=".82" y2="1">
+      <stop stop-color="#fff6df"/>
+      <stop offset=".47" stop-color="#f3ead3"/>
+      <stop offset=".77" stop-color="#e9d2a3"/>
+      <stop offset="1" stop-color="#b99c85"/>
+    </linearGradient>
+    <linearGradient id="arcanes-day-steam-color" x1="0" y1="1" x2=".26" y2="0">
+      <stop stop-color="#2f6e54" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#2f6e54" stop-opacity=".39"/>
+      <stop offset=".54" stop-color="#7ba08d" stop-opacity=".37"/>
+      <stop offset=".83" stop-color="#4c3a73" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#4c3a73" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="arcanes-day-fibers" width="83" height="67" patternUnits="userSpaceOnUse">
+      <path d="M4 7l7-1m17 6 5-1m24-6 6-1m11 28 4-1m-57-6 7-1m10 22 4-.8m-36 8 6-1m39-9 6-1m-43 19 3-.8m43-3 7-1" fill="none" stroke="#8b654b" stroke-width=".51" opacity=".3"/>
+      <path d="M15 4l5-1m34 12 7-1m-57 16 13-2m19 8 7-1m20 13 9-1m-49 5 6-1m39 14 9-1" fill="none" stroke="#fff7e2" stroke-width=".78" opacity=".78"/>
+      <path d="M21 15h1.1m22 8h.9m18 12h1m-52 6h.9m26 19h.8" fill="none" stroke="#a7886c" stroke-width=".78" stroke-linecap="round" opacity=".41"/>
+    </pattern>
+    <pattern id="arcanes-day-etching" width="5.5" height="5.5" patternUnits="userSpaceOnUse" patternTransform="rotate(31)">
+      <path d="M1 0v5.5" stroke="#4c3a73" stroke-width=".59" opacity=".44"/>
+      <path d="M3.2 0v5.5" stroke="#4c3a73" stroke-width=".32" opacity=".24"/>
+    </pattern>
+
+    <path id="arcanes-day-sheet" d="M18 25C245 16 495 9 690 22c46 3 85 9 110 17 25-8 64-14 110-17 195-13 445-6 672 3l6 25-4 28 6 47-4 66 4 65-5 77 5 70-4 69 5 72-6 72 4 68-5 86 4 73-11 35c-237-16-462-16-656-3-56 4-95 9-121 19-26-10-65-15-121-19-194-13-419-13-656 3L12 843l4-73-5-86 4-68-6-72 5-72-4-69 5-70-5-77 4-65-4-66 6-47-4-28z"/>
+    <clipPath id="arcanes-day-sheet-clip"><use href="#arcanes-day-sheet"/></clipPath>
+    <path id="arcanes-day-diamond" d="M0-6 4.5 0 0 6-4.5 0z"/>
+    <g id="arcanes-day-spark">
+      <path d="M0-6c.46 4.23 1.77 5.54 6 6-4.23.46-5.54 1.77-6 6-.46-4.23-1.77-5.54-6-6 4.23-.46 5.54-1.77 6-6z" fill="#b08d33"/>
+      <circle r=".94" fill="#f3ead3"/>
+    </g>
+    <g id="arcanes-day-mote">
+      <circle r="7.5" fill="url(#arcanes-day-dust-halo)"/>
+      <circle r="1.08" fill="#b08d33"/>
+      <circle cx="-.25" cy="-.28" r=".47" fill="#fbf2d6"/>
+    </g>
+    <g id="arcanes-day-ornament" fill="none" stroke="#b08d33" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-76 0h31c10 0 16-4 23-9 8-5 16-1 15 5-.5 4-6 6-9 2M76 0H45c-10 0-16-4-23-9-8-5-16-1-15 5 .5 4 6 6 9 2" stroke-width=".89"/>
+      <path d="M-51 4q19 3 31-7m71 7Q32 7 20-3" stroke-width=".57"/>
+      <use href="#arcanes-day-diamond" fill="#b08d33" stroke-width=".7"/>
+    </g>
+    <g id="arcanes-day-corner" fill="none" stroke="#b08d33" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M44 116V75q0-31 31-31h58M50 96V76q0-26 26-26h38" stroke-width=".88"/>
+      <path d="M56 85c2-14 14-16 17-23 4-8-6-13-10-7-2 3-1 6 3 6m28-5c-14 2-16 14-23 17-8 4-13-6-7-10 3-2 6-1 6 3" stroke-width=".85"/>
+      <path d="M82 54q2 7-5 11M54 83q7 2 11-5" stroke-width=".62"/>
+      <use href="#arcanes-day-diamond" transform="translate(60 59) scale(.45)" fill="#b08d33" stroke="none"/>
+    </g>
+
+    <g id="arcanes-day-notes" fill="none" stroke="#4c3a73" stroke-linecap="round">
+      <path d="M0 2c7-3 12-6 15-2 1 2-8 5-7 2 2-4 10-5 15-3 3 1 4 2 8 1m5 1c9-4 16-5 21-3 4 2-7 5-6 3 0-2 9-6 15-3l5 2m7-1 9-2 8 1" stroke-width=".91"/>
+      <path d="M2 12c5-2 8 0 14-3 4-2 11-2 13 1 1 2-7 3-6 1 1-2 9-3 14-1m7 1c7-2 12-4 18-3m7 1q9-4 15-2" stroke-width=".72"/>
+      <path d="M1 21c6-1 9-3 13-2 4 1 6 0 10-2 7-2 10 2 15 1m6 1q10-4 17-3m6 1 9-1 8 1m7-1 5-1" stroke-width=".78"/>
+      <path d="M12 27q13-3 28-2" stroke-width=".57" opacity=".72"/>
+    </g>
+    <g id="arcanes-day-sigil" fill="none" stroke="#4c3a73" stroke-width=".86" stroke-linejoin="round" stroke-linecap="round">
+      <circle r="16"/>
+      <path d="M0-19 13 8h-26zm0 8v22m-5-5h10m-26-5h5m32 0h5"/>
+      <circle cy="-3" r="2" fill="#b08d33" stroke="none"/>
+    </g>
+    <g id="arcanes-day-ticks" fill="none" stroke="#4c3a73" stroke-linecap="round">
+      <path d="M0-117v7" stroke-width="1.13"/>
+      <path d="M10.2-116.55l-.34 3.9m10.46-2.58-.68 3.85m10.64-1.64-1.02 3.77m10.34-.7-1.33 3.68m10.9.18-1.65 3.55" stroke-width=".66"/>
+    </g>
+
+    <g id="arcanes-day-zodiac">
+      <circle r="132" fill="#f3ead3" fill-opacity=".34" stroke="#4c3a73" stroke-width="1.1"/>
+      <circle r="126" fill="none" stroke="#b08d33" stroke-width="1.45"/>
+      <circle r="120" fill="none" stroke="#4c3a73" stroke-width=".59"/>
+      <circle r="101" fill="none" stroke="#b08d33" stroke-width=".61" opacity=".68"/>
+      <circle r="81" fill="none" stroke="#4c3a73" stroke-width="1.02"/>
+      <circle r="76.7" fill="none" stroke="#b08d33" stroke-width="1.05"/>
+      <circle r="69" fill="none" stroke="#4c3a73" stroke-width="1.02" stroke-linecap="round" stroke-dasharray=".75 4.35" opacity=".65"/>
+      <g opacity=".78">
+        <use href="#arcanes-day-ticks"/><use href="#arcanes-day-ticks" transform="rotate(30)"/>
+        <use href="#arcanes-day-ticks" transform="rotate(60)"/><use href="#arcanes-day-ticks" transform="rotate(90)"/>
+        <use href="#arcanes-day-ticks" transform="rotate(120)"/><use href="#arcanes-day-ticks" transform="rotate(150)"/>
+        <use href="#arcanes-day-ticks" transform="rotate(180)"/><use href="#arcanes-day-ticks" transform="rotate(210)"/>
+        <use href="#arcanes-day-ticks" transform="rotate(240)"/><use href="#arcanes-day-ticks" transform="rotate(270)"/>
+        <use href="#arcanes-day-ticks" transform="rotate(300)"/><use href="#arcanes-day-ticks" transform="rotate(330)"/>
+      </g>
+      <path d="M21-78 26-97m31 40 14-14m7 50 19-5M78 21l19 5m-40 31 14 14M21 78l5 19m-47-19-5 19m-31-40-14 14m-7-50-19 5m19-47-19-5m40-31-14-14m50-7-5-19" fill="none" stroke="#4c3a73" stroke-width=".71" opacity=".58"/>
+      <g fill="none" stroke="#4c3a73" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round">
+        <path transform="translate(0 -91)" d="M0 6V1C0-8-10-9-7-2M0 1C0-8 10-9 7-2"/>
+        <path transform="translate(45.5 -78.8)" d="M-4-3a4 4 0 1 0 8 0 4 4 0 0 0-8 0zm0 0c-5-1-5-4-5-6m13 6c5-1 5-4 5-6"/>
+        <path transform="translate(78.8 -45.5)" d="M-6-6q6 3 12 0M-6 6q6-3 12 0M-3-5v10M3-5v10"/>
+        <path transform="translate(91 0)" d="M-9-4q8-6 15 0m3 8q-8 6-15 0m-1-8a2.6 2.6 0 1 0 5.2 0 2.6 2.6 0 0 0-5.2 0zm8 8a2.6 2.6 0 1 0 5.2 0 2.6 2.6 0 0 0-5.2 0z"/>
+        <path transform="translate(78.8 45.5)" d="M-8 1c-4-3-1-7 2-5 4 3-2 8 1 10 3 3 7-3 9-7 2-5-1-8-4-7-4 2 0 8 5 10"/>
+        <path transform="translate(45.5 78.8)" d="M-9 6V-5q4-1 4 3v7m0-7q4-6 5 0v7m0-7q5-6 6 0v4q0 5-5 7m5-11q7 3-3 9"/>
+        <path transform="translate(0 91)" d="M-9 5H9m-9-3c-6 0-6-7 0-7S6 2 0 2m-3 0h-5m11 0h5"/>
+        <path transform="translate(-45.5 78.8)" d="M-9 5V-5q4-1 4 3v7m0-7q4-6 5 0v7m0-7q5-6 6 0v4q0 5 5 3m-4-3 4 3-3 3"/>
+        <path transform="translate(-78.8 45.5)" d="M-7 7 7-7M0-7h7v7M-6-2l8 8"/>
+        <path transform="translate(-91 0)" d="m-10-3 5-3 5 3 5-3 5 3m-20 7 5-3 5 3 5-3 5 3"/>
+        <path transform="translate(-78.8 -45.5)" d="M-8-7c6 3 6 11 0 14M8-7C2-4 2 4 8 7M-9 0H9"/>
+        <path transform="translate(-45.5 -78.8)" d="M-10 4c4 0 5-6 7-8 4-4 8 0 4 4-3 2-5 1-5 4 0 5 12 5 12 0 0-3-4-4-6-1"/>
+      </g>
+      <g class="arcanes-day-zodiac-moving" fill="none" opacity=".84">
+        <circle r="58" stroke="#b08d33" stroke-width=".9"/>
+        <path d="M0-55 48 28h-96zm0 110 48-83h-96z" stroke="#4c3a73" stroke-width="1.12" stroke-linejoin="round"/>
+        <path d="M-34-4h68m-68 8h68" stroke="#b08d33" stroke-width=".85"/>
+        <circle r="19" stroke="#4c3a73" stroke-width=".62"/>
+        <use href="#arcanes-day-diamond" transform="scale(2.2)" stroke="#b08d33" stroke-width=".5"/>
+        <circle r="3.4" fill="#b08d33"/>
+        <circle r="1.2" fill="#f3ead3"/>
+      </g>
+      <path d="M0-141v-9m0 291v9m-141-150h-9m291 0h9" fill="none" stroke="#b08d33" stroke-width=".98"/>
+      <use href="#arcanes-day-spark" y="-144"/>
+      <use href="#arcanes-day-spark" y="144"/>
+    </g>
+
+    <path id="arcanes-day-alidade" d="M-96-3h71l12-8h26l12 8h71l7 3-7 3H25l-12 8h-26L-25 3h-71l-7-3z"/>
+    <g id="arcanes-day-astrolabe">
+      <ellipse cx="9" cy="13" rx="120" ry="117" fill="url(#arcanes-day-stain)" opacity=".58"/>
+      <path d="M-18-106-10-130h20l8 24z" fill="url(#arcanes-day-gold)" stroke="#8b654b" stroke-width="1.14"/>
+      <circle cy="-135" r="8.7" fill="none" stroke="#b08d33" stroke-width="4.6"/>
+      <circle cy="-135" r="8.7" fill="none" stroke="#4c3a73" stroke-width=".65"/>
+      <circle r="112" fill="url(#arcanes-day-gold)" stroke="#624932" stroke-width="1.25"/>
+      <circle r="107.5" fill="none" stroke="#f3ead3" stroke-width="1.04" opacity=".87"/>
+      <circle r="103" fill="none" stroke="#4c3a73" stroke-width="1.4" stroke-dasharray=".9 4.5" opacity=".75"/>
+      <circle r="96.5" fill="#ead8ae" stroke="#4c3a73" stroke-width="1.12"/>
+      <circle r="91" fill="none" stroke="#b08d33" stroke-width="1.06"/>
+      <path d="M-90 0H90M0-90V90m-64-64L64 64m0-128L-64 64" fill="none" stroke="#4c3a73" stroke-width=".57" opacity=".49"/>
+      <g fill="none" stroke="#4c3a73" opacity=".57">
+        <ellipse rx="88" ry="36" transform="rotate(-24)" stroke-width=".85"/>
+        <ellipse rx="80" ry="56" transform="rotate(-24)" stroke-width=".7"/>
+        <ellipse rx="64" ry="78" transform="rotate(-24)" stroke-width=".59"/>
+        <circle cy="20" r="62" stroke-width=".69"/>
+        <circle cy="28" r="47" stroke-width=".58"/>
+        <circle cy="33" r="32" stroke-width=".56"/>
+      </g>
+      <g fill="none" stroke="#b08d33" stroke-width="3.05">
+        <path d="M-78-32C-53-70-20-79 10-75 50-69 74-28 63 12 51 53 13 81-29 74-64 68-84 44-84 17m16 25c12 2 25-2 30-17 4-10-1-18-8-19L-68 3m90-78L13-47c-4 13 9 20 18 17 16-5 23 1 32 10m-18 65c-16-5-27-3-38 6-8 7-11 16-8 27" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <path d="M-50-59l4 14-10 9m82-35-8 12 4 10m39 19-15 4 1 9m-78 85 7-14-5-9m92-11-14-7-9 4" fill="none" stroke="#4c3a73" stroke-width=".8" opacity=".74"/>
+      <use href="#arcanes-day-spark" transform="translate(-72 -36) scale(.61)"/>
+      <use href="#arcanes-day-spark" transform="translate(11 -68) scale(.51)"/>
+      <use href="#arcanes-day-spark" transform="translate(53 55) scale(.61)"/>
+      <g class="arcanes-day-astrolabe-moving">
+        <g transform="rotate(-31)">
+          <use href="#arcanes-day-alidade" fill="url(#arcanes-day-gold)" stroke="#6c523e" stroke-width=".95"/>
+          <path d="M-91-1h74m34 0h74m-39-2v6m-104-6v6" fill="none" stroke="#f3ead3" stroke-width=".78" opacity=".89"/>
+        </g>
+      </g>
+      <circle r="8" fill="url(#arcanes-day-gold)" stroke="#624932" stroke-width="1"/>
+      <circle r="3.1" fill="#4c3a73"/>
+      <path d="M-1.65.7 1.65-.7" stroke="#ecd4a2" stroke-width=".82" stroke-linecap="round"/>
+    </g>
+
+    <path id="arcanes-day-leaf-outline" d="M0 0c9-11 17-20 31-23 10-2 24-1 31-7-1 9-7 19-16 24C31 2 15-4 0 0z"/>
+    <g id="arcanes-day-leaf">
+      <use href="#arcanes-day-leaf-outline" fill="url(#arcanes-day-leaf)" stroke="#2f6e54" stroke-width=".95"/>
+      <path d="M0 0c20-9 36-9 57-25M14-6l7-10m0 8 7 2m1-5 7-10m-3 9 7 1m1-5 6-8" fill="none" stroke="#2f6e54" stroke-width=".68" opacity=".79" stroke-linecap="round"/>
+      <path d="M18-8c16-1 22-5 32-10C44-9 31-4 18-8z" fill="url(#arcanes-day-etching)" opacity=".49"/>
+    </g>
+    <g id="arcanes-day-herb-flower">
+      <path d="M0 11V-3m0 8-5-5m5 2 5-6" fill="none" stroke="#2f6e54" stroke-width=".83"/>
+      <path d="M-1-2c-4 0-9-4-7-7 2-3 6 0 6 3-2-4-1-8 2-8 3 0 4 4 1 8 2-4 6-6 8-3 2 3-3 6-7 7z" fill="#a38caa" fill-opacity=".43" stroke="#4c3a73" stroke-width=".79"/>
+      <circle cy="-3" r="1.37" fill="#b08d33"/>
+    </g>
+    <g id="arcanes-day-herb">
+      <path d="M4 14C-17-41-2-109 9-155s17-93 12-122M2-35c16-34 41-45 57-73m-61 42c-17-28-35-46-58-59m63 35c15-31 37-51 65-64M9-131c-12-26-30-43-57-57m65 25c19-25 36-34 60-42m-57 10c-2-20-11-42-27-55m31 30c10-17 22-28 36-40" fill="none" stroke="#2f6e54" stroke-width="1.52" stroke-linecap="round"/>
+      <use href="#arcanes-day-leaf" transform="translate(2 -28) rotate(197) scale(.83)"/>
+      <use href="#arcanes-day-leaf" transform="translate(6 -48) rotate(-17) scale(.91)"/>
+      <use href="#arcanes-day-leaf" transform="translate(-1 -63) rotate(219) scale(.95)"/>
+      <use href="#arcanes-day-leaf" transform="translate(4 -88) rotate(-17) scale(.98)"/>
+      <use href="#arcanes-day-leaf" transform="translate(-22 -89) rotate(211) scale(.72)"/>
+      <use href="#arcanes-day-leaf" transform="translate(9 -126) rotate(224) scale(.93)"/>
+      <use href="#arcanes-day-leaf" transform="translate(16 -145) rotate(-15) scale(.82)"/>
+      <use href="#arcanes-day-leaf" transform="translate(21 -171) rotate(233) scale(.75)"/>
+      <use href="#arcanes-day-leaf" transform="translate(24 -196) rotate(-24) scale(.64)"/>
+      <use href="#arcanes-day-leaf" transform="translate(24 -221) rotate(246) scale(.58)"/>
+      <use href="#arcanes-day-herb-flower" transform="translate(20 -278) rotate(-9) scale(.9)"/>
+      <use href="#arcanes-day-herb-flower" transform="translate(60 -260) rotate(27) scale(.7)"/>
+      <use href="#arcanes-day-herb-flower" transform="translate(-7 -251) rotate(-38) scale(.72)"/>
+      <use href="#arcanes-day-herb-flower" transform="translate(76 -204) rotate(43) scale(.71)"/>
+      <use href="#arcanes-day-herb-flower" transform="translate(-48 -187) rotate(-35) scale(.67)"/>
+      <use href="#arcanes-day-herb-flower" transform="translate(66 -154) rotate(40) scale(.62)"/>
+    </g>
+
+    <path id="arcanes-day-flask-outline" d="M-12-65h24v28c0 7 7 13 14 19C36-8 38 2 34 13 30 25 17 30 0 30s-30-5-34-17c-4-11-2-21 8-31 7-6 14-12 14-19z"/>
+    <clipPath id="arcanes-day-flask-clip"><use href="#arcanes-day-flask-outline"/></clipPath>
+    <g id="arcanes-day-phial">
+      <path d="M-8-66H8v27c0 6 1 9 7 14l4 7v31q-19 8-38 0v-31l4-7c6-5 7-8 7-14z" fill="url(#arcanes-day-glass)" stroke="#4c3a73" stroke-width="1.03"/>
+      <path d="M-17-9c11 3 22-3 34-1v21q-17 7-34 0z" fill="currentColor" fill-opacity=".71"/>
+      <path d="M-17-9c11 3 22-3 34-1m-26-6 1 26m-4-22v19m2-44c0 4-1 6-4 10" fill="none" stroke="#f3ead3" stroke-width=".91" stroke-linecap="round" opacity=".84"/>
+      <path d="M-11-68h22v6h-22z" fill="url(#arcanes-day-copper)" stroke="#624932" stroke-width=".85"/>
+      <path d="M-7-68v-7H7v7" fill="#c9ab7b" stroke="#8b654b" stroke-width="1"/>
+      <path d="M-7-31h14" stroke="#b08d33" stroke-width=".75" opacity=".75"/>
+    </g>
+
+    <g id="arcanes-day-feather">
+      <path d="M4-15c10-35 32-56 47-85 14-27 31-40 66-53-10 20-17 41-34 56l-13 6 8-1-8 9-17 8 8-1-10 10-12 5 5 1C29-44 17-24 4-15z" fill="url(#arcanes-day-feather-color)" stroke="#8b654b" stroke-width="1.05" stroke-linejoin="round"/>
+      <path d="M0 0c16-44 39-66 61-97 17-25 33-41 55-55" fill="none" stroke="#8b654b" stroke-width="1.56" stroke-linecap="round"/>
+      <path d="M15-34q8-16 8-25m-1 16q10-14 12-26m-6 19q14-19 15-35m-8 26q16-22 20-41m-14 35q19-20 25-44m-19 36q20-19 27-46m-21 38q20-21 29-46m-22 37q19-19 29-44m-21 36q15-16 27-39m-18 30q16-17 24-32M20-40q5-7 14-10m-8 2q8-11 20-13m-14 7q12-12 24-16m-17 8q13-13 24-18m-19 9q13-13 26-19m-20 11q14-13 29-20m-22 11q14-12 32-22m-25 12q15-17 34-24m-24 12q15-16 31-22m-22 12q13-14 27-23" fill="none" stroke="#4c3a73" stroke-width=".66" stroke-linecap="round" opacity=".52"/>
+      <path d="M0 0c3-11 8-22 12-29" fill="none" stroke="#624932" stroke-width="1.45" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- Double page, fibres et tranches -->
+  <rect width="1600" height="900" fill="#624932"/>
+  <path d="M8 24C303 11 625 10 800 37c175-27 497-26 792-13v850c-215-17-627-17-792 22-165-39-577-39-792-22z" fill="url(#arcanes-day-page-edges)"/>
+  <use href="#arcanes-day-sheet" fill="url(#arcanes-day-paper)" stroke="#8b654b" stroke-width="2.1"/>
+  <g clip-path="url(#arcanes-day-sheet-clip)">
+    <rect width="1600" height="900" fill="url(#arcanes-day-fibers)" opacity=".69"/>
+    <ellipse cx="692" cy="242" rx="659" ry="329" fill="url(#arcanes-day-light)" opacity=".63"/>
+    <path d="M729 30q71 12 142 0c-26 253-26 551 0 839q-71 1-71 22-13-13-71-22c13-317 12-591 0-839z" fill="url(#arcanes-day-gutter)" opacity=".61"/>
+    <g fill="url(#arcanes-day-stain)">
+      <ellipse cx="108" cy="105" rx="121" ry="83" opacity=".62"/>
+      <ellipse cx="83" cy="505" rx="105" ry="176" opacity=".43"/>
+      <ellipse cx="226" cy="773" rx="208" ry="68" opacity=".58"/>
+      <ellipse cx="437" cy="819" rx="89" ry="43" opacity=".32"/>
+      <ellipse cx="1474" cy="76" rx="149" ry="72" opacity=".61"/>
+      <ellipse cx="1510" cy="424" rx="133" ry="89" opacity=".45"/>
+      <ellipse cx="1430" cy="803" rx="161" ry="96" opacity=".59"/>
+    </g>
+    <path d="M23 104c18 1 26 8 20 22-4 9-13 15-11 27s16 15 20 30m1511 267c-16 4-25 14-19 26 5 10 19 13 18 26m-1519 296c22-10 37-6 47 7s22 10 38 16" fill="none" stroke="#8b654b" stroke-width="1.13" opacity=".28"/>
+    <path d="M20 868c290-18 582-14 729 12m102 0c147-26 439-30 729-12m-1557 6c290-18 582-14 729 12m96 0c147-26 439-30 729-12" fill="none" stroke="#8b654b" stroke-width=".63" opacity=".4"/>
+  </g>
+  <path d="M32 39c249-10 530-10 683 3m170 0c153-13 434-13 683-3m-1537 804c222-13 477-14 683 4m172 0c206-18 461-17 683-4" fill="none" stroke="#f9edd2" stroke-width=".89" opacity=".82"/>
+
+  <!-- Cadre doré et axes presque effacés du feuillet -->
+  <path d="M716 51H78q-32 0-32 32v731q0 29 30 29h640m168 0h640q30 0 30-29V83q0-32-32-32H884" fill="none" stroke="url(#arcanes-day-gold)" stroke-width="1.45" opacity=".81"/>
+  <path d="M592 57H80q-28 0-28 28v278m0 79v370q0 25 27 25h504m434 0h504q27 0 27-25V442m0-79V85q0-28-28-28h-512" fill="none" stroke="#b08d33" stroke-width=".65" opacity=".48"/>
+  <use href="#arcanes-day-corner"/>
+  <use href="#arcanes-day-corner" transform="translate(1600 0) scale(-1 1)"/>
+  <use href="#arcanes-day-corner" transform="translate(0 895) scale(1 -1)"/>
+  <use href="#arcanes-day-corner" transform="translate(1600 895) scale(-1 -1)"/>
+  <use href="#arcanes-day-ornament" transform="translate(800 54)" opacity=".81"/>
+  <use href="#arcanes-day-ornament" transform="translate(800 843) scale(1 -1)" opacity=".78"/>
+  <use href="#arcanes-day-diamond" transform="translate(48 399) scale(.75)" fill="none" stroke="#b08d33" stroke-width="1.15"/>
+  <use href="#arcanes-day-diamond" transform="translate(1552 399) scale(.75)" fill="none" stroke="#b08d33" stroke-width="1.15"/>
+  <g transform="translate(800 456)" fill="none" stroke="#b08d33" opacity=".068">
+    <ellipse rx="237" ry="195" stroke-width=".9"/>
+    <ellipse rx="225" ry="185" stroke-width=".65"/>
+    <path d="M-247 0h31m432 0h31M0-202v24m0 356v24" stroke-width=".78"/>
+  </g>
+
+  <!-- Roue zodiacale et notes du coin gauche -->
+  <use href="#arcanes-day-zodiac" transform="translate(211 223)"/>
+  <path d="M82 211H68m14 24H68m286-24h14m-14 24h14M91 330l-15 14m260-15 15 13" fill="none" stroke="#4c3a73" stroke-width=".67" opacity=".55"/>
+  <use href="#arcanes-day-notes" transform="translate(337 110) rotate(-7) scale(1.02)" opacity=".77"/>
+  <use href="#arcanes-day-notes" transform="translate(354 145) rotate(-4) scale(.88)" opacity=".62"/>
+  <use href="#arcanes-day-sigil" transform="translate(433 190) rotate(9) scale(.77)" opacity=".68"/>
+  <use href="#arcanes-day-spark" transform="translate(382 190) scale(.68)" opacity=".78"/>
+  <use href="#arcanes-day-notes" transform="translate(88 374) rotate(-4) scale(1.1)" opacity=".73"/>
+  <path d="M98 405c36-3 61-2 89-5m-89 8 47-2" fill="none" stroke="#b08d33" stroke-width=".69" opacity=".63"/>
+
+  <!-- Études botaniques et tiges séchées -->
+  <use href="#arcanes-day-herb" transform="translate(171 684) rotate(-11) scale(.95)"/>
+  <use href="#arcanes-day-herb" transform="translate(246 676) rotate(19) scale(-.64 .72)" opacity=".84"/>
+  <path d="M147 674q39-17 74-12m-70 9q39-6 68-1" fill="none" stroke="#8b654b" stroke-width="1.11" opacity=".74"/>
+  <path d="M186 664c-9-5-10-12-4-13 7-2 9 8 4 13 10-8 16-5 14 0-2 4-9 3-14 0l-4 17m4-17 8 14" fill="none" stroke="#8b654b" stroke-width="1.07" stroke-linecap="round"/>
+  <path d="M106 443h-13v184h15m-18-137h8m-8 45h8m-8 45h8m191-71 30-23h20m-46 75 29 12h18" fill="none" stroke="#4c3a73" stroke-width=".68" stroke-linecap="round" opacity=".61"/>
+  <use href="#arcanes-day-notes" transform="translate(312 470) rotate(4) scale(.83)" opacity=".64"/>
+  <use href="#arcanes-day-notes" transform="translate(319 579) rotate(-3) scale(.77)" opacity=".62"/>
+  <g transform="translate(329 530)" fill="none" stroke="#2f6e54" stroke-width=".73" opacity=".77">
+    <circle r="15"/>
+    <path d="M-12 5C-5-7 6-12 12-6 8 2-1 7-12 5zm2-1L9-6m-13 8 2-6m4 4 3-6"/>
+  </g>
+  <use href="#arcanes-day-spark" transform="translate(98 634) scale(.67)" opacity=".72"/>
+  <use href="#arcanes-day-spark" transform="translate(302 641) scale(.56)" opacity=".68"/>
+
+  <!-- Astrolabe et diagrammes alchimiques -->
+  <use href="#arcanes-day-astrolabe" transform="translate(1384 229) rotate(8)"/>
+  <use href="#arcanes-day-notes" transform="translate(1164 133) rotate(6) scale(.99)" opacity=".72"/>
+  <use href="#arcanes-day-notes" transform="translate(1180 167) rotate(5) scale(.83)" opacity=".62"/>
+  <path d="M1250 206h-27l-27 22h-37m87 63h-26l-31 19" fill="none" stroke="#4c3a73" stroke-width=".66" stroke-linejoin="round" opacity=".52"/>
+  <use href="#arcanes-day-sigil" transform="translate(1184 264) scale(.84)" opacity=".72"/>
+  <use href="#arcanes-day-spark" transform="translate(1228 103) scale(.73)" opacity=".83"/>
+  <g transform="translate(1397 443)">
+    <circle r="63" fill="none" stroke="#4c3a73" stroke-width=".81" opacity=".75"/>
+    <circle r="57" fill="none" stroke="#b08d33" stroke-width=".82" stroke-dasharray="1.2 3.65" opacity=".79"/>
+    <path d="M0-49 42 25h-84zm0 98 42-74h-84z" fill="none" stroke="#4c3a73" stroke-width="1.03" stroke-linejoin="round" opacity=".81"/>
+    <circle r="17" fill="none" stroke="#b08d33" stroke-width=".99"/>
+    <path d="M0-13v26m-8-5H8M-8 0H8M-72 0h15m114 0h15" fill="none" stroke="#4c3a73" stroke-width=".75" opacity=".77"/>
+    <circle r="4.6" fill="none" stroke="#2f6e54" stroke-width="1.02"/>
+    <use href="#arcanes-day-spark" transform="translate(0 -63) scale(.61)"/>
+    <use href="#arcanes-day-spark" transform="translate(-55 31) scale(.45)"/>
+    <use href="#arcanes-day-spark" transform="translate(55 31) scale(.45)"/>
+  </g>
+  <use href="#arcanes-day-notes" transform="translate(1432 530) rotate(-5) scale(.95)" opacity=".66"/>
+  <use href="#arcanes-day-notes" transform="translate(1227 406) rotate(7) scale(.84)" opacity=".65"/>
+  <use href="#arcanes-day-sigil" transform="translate(1273 474) rotate(-8) scale(.79)" opacity=".74"/>
+
+  <!-- Bougie éteinte, encrier et plume -->
+  <g transform="translate(122 776)">
+    <ellipse cx="2" cy="12" rx="48" ry="9.8" fill="#8b654b" opacity=".18"/>
+    <path d="M-34 4h68l-8 13h-52z" fill="url(#arcanes-day-copper)" stroke="#624932" stroke-width="1.04"/>
+    <ellipse cy="3.6" rx="35" ry="7.35" fill="url(#arcanes-day-gold)" stroke="#8b654b" stroke-width="1"/>
+    <ellipse cy="3.6" rx="24" ry="3.8" fill="#b2955c"/>
+    <path d="M-12-69q12-5 24 0V4q-12 5-24 0z" fill="url(#arcanes-day-wax)" stroke="#8b654b" stroke-width="1"/>
+    <ellipse cy="-69" rx="12" ry="3.5" fill="#f3ead3" stroke="#a18365" stroke-width=".86"/>
+    <path d="M0-69q3-3 2-8" fill="none" stroke="#4c3a73" stroke-width="1.25" stroke-linecap="round"/>
+    <path d="M-10-66c4 5 1 19 2 25 1 4 3 2 3-1l1-13m10-11c-3 12 .5 19 2 17l2-10" fill="none" stroke="#fff4d9" stroke-width="1.05" stroke-linecap="round"/>
+    <path d="M-9-24v20m19-29v20M-27 10q27 5 54 0" fill="none" stroke="#8b654b" stroke-width=".71" opacity=".64"/>
+  </g>
+  <g transform="translate(263 787)">
+    <ellipse cx="6" cy="23" rx="66" ry="11" fill="#8b654b" opacity=".21"/>
+    <path d="M-23-15h46l16 22-7 21h-64l-7-21z" fill="url(#arcanes-day-violet-liquid)" stroke="#4c3a73" stroke-width="1.63"/>
+    <path d="M-39 7h78l-7 21h-64z" fill="url(#arcanes-day-etching)" opacity=".52"/>
+    <path d="m-22-14-6 21 4 17m47-38 6 21-4 17M-36 8h72m-66 14h60" fill="none" stroke="#dcc9e0" stroke-width=".89" opacity=".58"/>
+    <path d="M-19-18q19-6 38 0v7q-19 6-38 0z" fill="url(#arcanes-day-gold)" stroke="#624932" stroke-width=".85"/>
+    <ellipse cy="-18" rx="19" ry="5" fill="#b08d33" stroke="#624932" stroke-width=".9"/>
+    <ellipse cy="-18.2" rx="12.6" ry="3" fill="#4c3a73"/>
+    <g transform="translate(2 -18)">
+      <g class="arcanes-day-feather-moving"><use href="#arcanes-day-feather"/></g>
+    </g>
+    <path d="M-20 12h40v9h-40z" fill="#e9d2a3" stroke="#8b654b" stroke-width=".74"/>
+    <use href="#arcanes-day-diamond" transform="translate(0 16.5) scale(.53)" fill="#4c3a73"/>
+  </g>
+  <use href="#arcanes-day-notes" transform="translate(391 767) rotate(-5) scale(1.1)" opacity=".67"/>
+  <use href="#arcanes-day-sigil" transform="translate(434 727) scale(.74)" opacity=".68"/>
+
+  <!-- Alambic, liquide et verrerie -->
+  <g transform="translate(1397 698)">
+    <ellipse cx="8" cy="84" rx="161" ry="15.8" fill="#8b654b" opacity=".17"/>
+    <path d="M-66 80h135v6H-66zm21-46h90l-9 8h-72z" fill="url(#arcanes-day-copper)" stroke="#624932" stroke-width=".98"/>
+    <path d="M-33 42h8l-16 38h-7zm58 0h8l15 38h-7z" fill="url(#arcanes-day-copper)" stroke="#624932" stroke-width=".95"/>
+    <path d="M-21 70h42l5 10h-52z" fill="url(#arcanes-day-gold)" stroke="#8b654b" stroke-width=".94"/>
+    <path d="M-16 69q16-6 32 0" fill="#c9ab7b" stroke="#8b654b" stroke-width=".85"/>
+    <use href="#arcanes-day-flask-outline" fill="url(#arcanes-day-glass)" stroke="#4c3a73" stroke-width="1.18"/>
+    <g clip-path="url(#arcanes-day-flask-clip)">
+      <path d="M-39 1c16-6 22-4 38-1 17 3 26-4 40-3v35h-78z" fill="url(#arcanes-day-liquid)"/>
+      <path d="M-36 1C-20-5-16-3-1 0c17 3 26-4 37-3" fill="none" stroke="#2f6e54" stroke-width="1.05" opacity=".8"/>
+      <path d="M-35 12c20 3 47 2 70-4v22h-70z" fill="url(#arcanes-day-etching)" opacity=".31"/>
+      <path d="M-24-15c-6 5-8 11-7 17m6-14q-4 4-4 10m16 25c9 2 20 2 30 0m11-4 4-5m-42-66v15" fill="none" stroke="#f3ead3" stroke-width="1.02" stroke-linecap="round" opacity=".9"/>
+      <g fill="none" stroke="#f3ead3" stroke-width=".75" opacity=".71">
+        <circle cx="-13" cy="11" r="2.4"/><circle cx="3" cy="18" r="1.8"/>
+        <circle cx="16" cy="6" r="2.1"/><circle cx="6" cy="-6" r="1.2"/>
+      </g>
+    </g>
+    <path d="M-16-68h32v7h-32zm2 12h28v5h-28z" fill="url(#arcanes-day-copper)" stroke="#8b654b" stroke-width=".94"/>
+    <path d="M0-68v-21c2-21 14-33 36-32 28 1 24 23 44 36 14 9 30 6 30 25v13" fill="none" stroke="#624932" stroke-width="10.7" stroke-linecap="round"/>
+    <path d="M0-68v-21c2-21 14-33 36-32 28 1 24 23 44 36 14 9 30 6 30 25v13" fill="none" stroke="url(#arcanes-day-copper)" stroke-width="8.1" stroke-linecap="round"/>
+    <path d="M-1.5-70v-19c2-21 15-33 37-32 29 1 23 23 43 36 15 9 30 6 30 25v11" fill="none" stroke="#f0d9a9" stroke-width="1.03" stroke-linecap="round" opacity=".88"/>
+    <path d="M103-54h14v7h-14z" fill="url(#arcanes-day-copper)" stroke="#624932" stroke-width=".86"/>
+    <path d="M109-44c-4 5-2 8 0 8 3 0 3-4 0-8z" fill="#2f6e54" opacity=".68"/>
+    <use href="#arcanes-day-phial" transform="translate(108 49) scale(.91 1.03)" color="#2f6e54"/>
+    <use href="#arcanes-day-phial" transform="translate(-76 63) scale(.81 .94)" color="#4c3a73"/>
+    <use href="#arcanes-day-phial" transform="translate(-113 70) scale(.67 .75)" color="#2f6e54"/>
+    <path d="M68-1q16-8 27-6m-168 49q25-16 37-46" fill="none" stroke="#4c3a73" stroke-width=".62" stroke-dasharray="2 3" opacity=".61"/>
+  </g>
+  <g transform="translate(1286 716)">
+    <path class="arcanes-day-vapor" d="M-1 1c9-18-17-25-16-43 1-16 31-23 24-44-4-11-18-17-18-36 5 18 20 23 24 36 7 22-17 31-18 44C-7-27 18-20 5 1z" fill="url(#arcanes-day-steam-color)" opacity=".45"/>
+    <path class="arcanes-day-vapor arcanes-day-vapor-late" d="M1 0c9-17 22-23 22-38 0-12-15-16-12-29 3-10 16-16 17-31 6 15-10 24-10 32 0 12 17 16 15 29C29-21 12-16 8 0z" fill="url(#arcanes-day-steam-color)" opacity=".4"/>
+  </g>
+  <use href="#arcanes-day-notes" transform="translate(1164 576) rotate(-5) scale(.91)" opacity=".65"/>
+  <use href="#arcanes-day-notes" transform="translate(1355 803) rotate(2) scale(.89)" opacity=".65"/>
+
+  <!-- Sceau rouge et poussière dans le jour -->
+  <g transform="translate(1189 785) rotate(-11)">
+    <path d="M-62-12c43 4 75-10 101-6l18 18-8 22c-35-3-70 5-108 2l-11-12z" fill="#d8bf94" stroke="#8b654b" stroke-width="1.03"/>
+    <path d="M-64-7c38 6 63-8 102-7l15 13-7 17c-42-1-72 7-103 3l-8-8z" fill="#f3ead3" stroke="#c9ab7b" stroke-width=".75"/>
+    <path d="M-61 13c28 5 54-1 83-2m-58-15c10 1 22-4 31-3" fill="none" stroke="#8b654b" stroke-width=".68" opacity=".61"/>
+    <path d="M12 5C-3 3-12 1-25-9m34 15c-12 7-23 12-38 10" fill="none" stroke="#8f2d3c" stroke-width="1.65" stroke-linecap="round"/>
+    <path d="M9-12c5-4 12-4 16 0 7-1 12 2 13 8 7 3 8 10 4 15 0 7-8 13-15 10-6 5-13 3-16-2-8 0-13-6-12-11-5-5-2-13 4-15z" fill="url(#arcanes-day-seal-color)" stroke="#8f2d3c" stroke-width="1.15"/>
+    <circle cx="20" cy="5" r="13.4" fill="none" stroke="#682936" stroke-width="1.06"/>
+    <circle cx="20" cy="5" r="11.5" fill="none" stroke="#ed9b94" stroke-width=".69" opacity=".77"/>
+    <path d="M20-2 26 8H14zm0 2v12m-3-3h6" fill="none" stroke="#ecaa9d" stroke-width=".83" stroke-linejoin="round"/>
+  </g>
+  <g class="arcanes-day-dust" opacity=".42">
+    <use href="#arcanes-day-mote" transform="translate(87 259) scale(.64)"/>
+    <use href="#arcanes-day-mote" transform="translate(339 276) scale(.73)"/>
+    <use href="#arcanes-day-mote" transform="translate(408 319) scale(.55)"/>
+    <use href="#arcanes-day-mote" transform="translate(318 685) scale(.75)"/>
+    <use href="#arcanes-day-mote" transform="translate(416 803) scale(.62)"/>
+    <use href="#arcanes-day-mote" transform="translate(1269 128) scale(.61)"/>
+    <use href="#arcanes-day-mote" transform="translate(1487 335) scale(.69)"/>
+    <use href="#arcanes-day-mote" transform="translate(1231 555) scale(.57)"/>
+  </g>
+  <g class="arcanes-day-dust arcanes-day-dust-late" opacity=".37">
+    <use href="#arcanes-day-mote" transform="translate(111 417) scale(.73)"/>
+    <use href="#arcanes-day-mote" transform="translate(257 388) scale(.57)"/>
+    <use href="#arcanes-day-mote" transform="translate(85 665) scale(.57)"/>
+    <use href="#arcanes-day-mote" transform="translate(1211 344) scale(.62)"/>
+    <use href="#arcanes-day-mote" transform="translate(1347 524) scale(.57)"/>
+    <use href="#arcanes-day-mote" transform="translate(1479 592) scale(.78)"/>
+    <use href="#arcanes-day-mote" transform="translate(1262 746) scale(.65)"/>
+  </g>
+  <use href="#arcanes-day-spark" transform="translate(360 351) scale(.58)" opacity=".77"/>
+  <use href="#arcanes-day-spark" transform="translate(415 659) scale(.51)" opacity=".66"/>
+  <use href="#arcanes-day-spark" transform="translate(1255 308) scale(.55)" opacity=".72"/>
+  <use href="#arcanes-day-spark" transform="translate(1509 563) scale(.61)" opacity=".71"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkYTE1NTdlMS1kN2JkLTQ3YzItYWFhZS0yODNiNTk2YWEwNzkAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaCboyYTaXwj5QWToX3956mcAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3MDkwMzYzOS1lYjYzLTQxM2MtYjgwZC1jMjFiYjJiOWI4OTBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoJQKsQTXZF9E3LCCCD0siRQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggfUpLgIsCcVXu4uW2VjJTAYjl6QWbgJBFuQi58vKzDAakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaG0sk2EgxwCM+VMZ4hNLMRMAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDLKQDif3xawZ5AgKhy+FdsWa/sUoKfzm7EDVHh/c5Z0ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GZWyZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmRhMTU1N2UxLWQ3YmQtNDdjMi1hYWFlLTI4M2I1OTZhYTA3OS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjg2ZjZmNDZkLWM5YjgtNGFhNi04ZDc2LTI4YjY5YjQ2MDgzNnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB9SkuAiwJxVe7i5bZWMlMBiOXpBZuAkEW5CLny8rMMBqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggnnIMKFBa/dWfX/GoAHdYLl5ckuxdOF0knFO+YW+GhwOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggqK7Vdl88gx9IBHzyBQ0CIRW7glKnlCZ0KU/kRITE/gN0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQAdVFFRi+4baYLvYbmxLubXaucHNFZHXG+g9lPMw2unhUl0CNp8BHWiPpEJoYgqjqixIIx4Yyscx+Dz0xUmSMXA=</c2pa:manifest></metadata></svg>

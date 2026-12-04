@@ -1,0 +1,485 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="rose-day-art" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="rose-day-title rose-day-desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="rose-day-title">Rose glam — Boudoir en lumière de jour</title>
+  <desc id="rose-day-desc">Des roses rose bonbon et leurs boutons encadrent un fond blanc rosé dégagé. Du satin clair drape les angles supérieurs. Des pétales, de petits cœurs et des étincelles dorées flottent près d’un fin filet d’or.</desc>
+  <style>
+    .rose-day-sparkles { animation: rose-day-twinkle 19s ease-in-out infinite alternate; }
+    .rose-day-sparkles-late { animation: rose-day-twinkle 26s ease-in-out -11s infinite alternate-reverse; }
+    .rose-day-bokeh-warm { animation: rose-day-breathe 31s ease-in-out infinite alternate; }
+    .rose-day-bokeh-pink { animation: rose-day-breathe 43s ease-in-out -19s infinite alternate-reverse; }
+    .rose-day-petal-stream-left { animation: rose-day-fall-left 235s linear -38s infinite; }
+    .rose-day-petal-stream-right { animation: rose-day-fall-right 268s linear -89s infinite; }
+    .rose-day-heart-float { animation: rose-day-float 28s ease-in-out infinite; }
+    .rose-day-heart-late { animation: rose-day-float 36s ease-in-out -14s infinite; }
+    @keyframes rose-day-twinkle {
+      0%, 17% { opacity: .6; }
+      57% { opacity: .88; }
+      100% { opacity: .74; }
+    }
+    @keyframes rose-day-breathe {
+      from { opacity: .63; }
+      to { opacity: .85; }
+    }
+    @keyframes rose-day-fall-left {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(11px, 225px); }
+      50% { transform: translate(0, 450px); }
+      75% { transform: translate(-11px, 675px); }
+      100% { transform: translate(0, 900px); }
+    }
+    @keyframes rose-day-fall-right {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-9px, 225px); }
+      50% { transform: translate(0, 450px); }
+      75% { transform: translate(9px, 675px); }
+      100% { transform: translate(0, 900px); }
+    }
+    @keyframes rose-day-float {
+      0%, 100% { transform: translate(0, 0); opacity: .62; }
+      50% { transform: translate(4px, -7px); opacity: .79; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <defs>
+    <linearGradient id="rose-day-background" x1=".16" y1="0" x2=".74" y2="1">
+      <stop stop-color="#fff5f8"/>
+      <stop offset=".36" stop-color="#fff5f8"/>
+      <stop offset=".72" stop-color="#ffedf3"/>
+      <stop offset="1" stop-color="#ffe9f0"/>
+    </linearGradient>
+    <radialGradient id="rose-day-reading-glow" cx=".51" cy=".49" r=".58">
+      <stop stop-color="#ffd6e6" stop-opacity=".25"/>
+      <stop offset=".55" stop-color="#f7a8c8" stop-opacity=".071"/>
+      <stop offset="1" stop-color="#f7a8c8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rose-day-vignette" cx=".51" cy=".46" r=".71">
+      <stop offset=".58" stop-color="#f7a8c8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#f7a8c8" stop-opacity=".26"/>
+    </radialGradient>
+    <radialGradient id="rose-day-pink-halo">
+      <stop stop-color="#fff5f8" stop-opacity=".83"/>
+      <stop offset=".31" stop-color="#ffd6e6" stop-opacity=".71"/>
+      <stop offset=".62" stop-color="#f7a8c8" stop-opacity=".37"/>
+      <stop offset="1" stop-color="#f7a8c8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rose-day-amber-halo">
+      <stop stop-color="#fff2d4" stop-opacity=".87"/>
+      <stop offset=".26" stop-color="#f2c46d" stop-opacity=".47"/>
+      <stop offset=".63" stop-color="#f2c46d" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#d4a24c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rose-day-bokeh-rim">
+      <stop stop-color="#fff5f8" stop-opacity=".56"/>
+      <stop offset=".62" stop-color="#ffd6e6" stop-opacity=".41"/>
+      <stop offset=".83" stop-color="#f7a8c8" stop-opacity=".39"/>
+      <stop offset="1" stop-color="#f7a8c8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rose-day-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff0be"/>
+      <stop offset=".34" stop-color="#f2c46d"/>
+      <stop offset=".71" stop-color="#d4a24c"/>
+      <stop offset="1" stop-color="#b58141"/>
+    </linearGradient>
+    <linearGradient id="rose-day-frame-metal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d4a24c"/>
+      <stop offset=".24" stop-color="#f2c46d"/>
+      <stop offset=".49" stop-color="#c39048"/>
+      <stop offset=".72" stop-color="#d4a24c"/>
+      <stop offset="1" stop-color="#f2c46d"/>
+    </linearGradient>
+    <linearGradient id="rose-day-satin" x1=".06" y1=".2" x2=".78" y2=".89">
+      <stop stop-color="#e391b1"/>
+      <stop offset=".15" stop-color="#f7a8c8"/>
+      <stop offset=".28" stop-color="#ffe5ee"/>
+      <stop offset=".43" stop-color="#f4b0c9"/>
+      <stop offset=".6" stop-color="#d985a7"/>
+      <stop offset=".78" stop-color="#ffd6e6"/>
+      <stop offset="1" stop-color="#dd96b2"/>
+    </linearGradient>
+    <linearGradient id="rose-day-satin-shine" x1="0" y1="0" x2="1" y2=".92">
+      <stop stop-color="#fff5f8" stop-opacity=".28"/>
+      <stop offset=".4" stop-color="#fff5f8" stop-opacity=".88"/>
+      <stop offset=".64" stop-color="#ffe9f0" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#ffd6e6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rose-day-satin-shadow" x1="0" y1="0" x2=".83" y2="1">
+      <stop stop-color="#bf6f93" stop-opacity=".13"/>
+      <stop offset=".56" stop-color="#cb759a" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#bd6c90" stop-opacity=".63"/>
+    </linearGradient>
+    <linearGradient id="rose-day-leaf-light" x1=".15" y1="0" x2=".7" y2="1">
+      <stop stop-color="#c1d2a8"/>
+      <stop offset=".37" stop-color="#a1bc8f"/>
+      <stop offset=".7" stop-color="#7e9c78"/>
+      <stop offset="1" stop-color="#5f8069"/>
+    </linearGradient>
+    <linearGradient id="rose-day-leaf-shadow" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#99b28b"/>
+      <stop offset=".57" stop-color="#7e9d77"/>
+      <stop offset="1" stop-color="#67836c"/>
+    </linearGradient>
+    <linearGradient id="rose-day-stem" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#acbf92"/>
+      <stop offset=".54" stop-color="#849e76"/>
+      <stop offset="1" stop-color="#6b856c"/>
+    </linearGradient>
+    <radialGradient id="rose-day-bloom-base" cx=".39" cy=".32" r=".79">
+      <stop stop-color="#f7a8c8"/>
+      <stop offset=".63" stop-color="#e783aa"/>
+      <stop offset="1" stop-color="#bf668d"/>
+    </radialGradient>
+    <linearGradient id="rose-day-outer-color" x1=".18" y1="0" x2=".82" y2="1">
+      <stop stop-color="#ffe9f0"/>
+      <stop offset=".22" stop-color="#ffd6e6"/>
+      <stop offset=".51" stop-color="#f7a8c8"/>
+      <stop offset=".78" stop-color="#ed89b1"/>
+      <stop offset="1" stop-color="#cb638d"/>
+    </linearGradient>
+    <linearGradient id="rose-day-outer-deep" x1=".1" y1="0" x2=".82" y2="1">
+      <stop stop-color="#ffd6e6"/>
+      <stop offset=".2" stop-color="#f7a8c8"/>
+      <stop offset=".56" stop-color="#ec8fb2"/>
+      <stop offset="1" stop-color="#c46a93"/>
+    </linearGradient>
+    <linearGradient id="rose-day-cup-color" x1=".11" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fff5f8"/>
+      <stop offset=".23" stop-color="#ffd6e6"/>
+      <stop offset=".52" stop-color="#f7a8c8"/>
+      <stop offset=".81" stop-color="#ea86af"/>
+      <stop offset="1" stop-color="#d26e9a"/>
+    </linearGradient>
+    <linearGradient id="rose-day-inner-color" x1=".32" y1="0" x2=".65" y2="1">
+      <stop stop-color="#fff5f8"/>
+      <stop offset=".21" stop-color="#ffe9f0"/>
+      <stop offset=".54" stop-color="#ffd6e6"/>
+      <stop offset=".79" stop-color="#f7a8c8"/>
+      <stop offset="1" stop-color="#e18daf"/>
+    </linearGradient>
+    <linearGradient id="rose-day-lip" x1="0" y1="0" x2="1" y2=".37">
+      <stop stop-color="#ffd6e6" stop-opacity=".31"/>
+      <stop offset=".44" stop-color="#fff5f8" stop-opacity=".94"/>
+      <stop offset=".76" stop-color="#ffe9f0" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#ffd6e6" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="rose-day-bud-color" x1=".14" y1=".12" x2=".85" y2=".87">
+      <stop stop-color="#ffe9f0"/>
+      <stop offset=".29" stop-color="#ffd6e6"/>
+      <stop offset=".58" stop-color="#f7a8c8"/>
+      <stop offset="1" stop-color="#de7da6"/>
+    </linearGradient>
+    <linearGradient id="rose-day-falling-color" x1=".2" y1="0" x2=".86" y2="1">
+      <stop stop-color="#fff5f8"/>
+      <stop offset=".36" stop-color="#ffd6e6"/>
+      <stop offset=".69" stop-color="#f7a8c8"/>
+      <stop offset="1" stop-color="#ff4f9a"/>
+    </linearGradient>
+    <linearGradient id="rose-day-heart-color" x1=".15" y1="0" x2=".87" y2="1">
+      <stop stop-color="#ffe9f0"/>
+      <stop offset=".29" stop-color="#ffd6e6"/>
+      <stop offset=".77" stop-color="#f7a8c8"/>
+      <stop offset="1" stop-color="#ff4f9a"/>
+    </linearGradient>
+
+    <path id="rose-day-drape-outline" d="M0 0h552c-33 18-64 35-103 44-33 8-60 8-100 21-39 12-58 30-99 53-39 22-71 29-107 51-41 25-76 64-91 104 1-34 15-64 34-86-29 16-59 47-86 86z"/>
+    <clipPath id="rose-day-drape-clip"><use href="#rose-day-drape-outline"/></clipPath>
+    <g id="rose-day-drape">
+      <use href="#rose-day-drape-outline" fill="#c17698" opacity=".24" transform="translate(0 8)"/>
+      <use href="#rose-day-drape-outline" fill="url(#rose-day-satin)"/>
+      <g clip-path="url(#rose-day-drape-clip)">
+        <path d="M-21 173C124 57 294 1 507-13 324 7 157 75-12 209zm23 28C100 109 197 69 316 40 408 17 466 13 541-4c-56 29-117 37-179 52C208 84 115 136 2 231z" fill="url(#rose-day-satin-shine)" opacity=".76"/>
+        <path d="M-8 127C137 32 266 10 441-9 270 19 147 50-5 162zm52 54c83-63 157-90 239-118-93 40-160 69-239 118zm40 41c43-60 82-78 138-98 55-18 92-47 127-61-37 30-78 57-122 75-63 26-95 48-143 84z" fill="url(#rose-day-satin-shadow)" opacity=".7"/>
+        <path d="M3 240c35-48 80-78 143-112 44-24 88-41 132-56C151 125 74 186 52 273c9-23 16-45 32-64-20 13-39 32-58 56z" fill="url(#rose-day-satin-shine)" opacity=".74"/>
+        <path d="M-14 170C87 85 219 35 368 11M3 209C108 116 231 72 374 40c43-9 76-14 111-23M8 242c51-62 102-93 172-128m-90 98c50-53 82-60 147-87m33-21c43-31 72-39 109-49" fill="none" stroke="#fff5f8" stroke-width="1" stroke-linecap="round" opacity=".64"/>
+        <path d="M-5 114C58 69 124 47 198 30M9 228c91-85 180-115 262-141m-190 95c41-39 75-52 115-70m187-58c44-10 83-9 119-32" fill="none" stroke="#ba7492" stroke-width="1.13" stroke-linecap="round" opacity=".43"/>
+      </g>
+      <path d="M548 1c-31 19-59 34-99 43-33 8-60 8-100 21-39 12-58 30-99 53-39 22-71 29-107 51-41 25-76 64-91 104" fill="none" stroke="#fff5f8" stroke-width="1.1" opacity=".83"/>
+      <path d="M84 190C48 212 25 237 1 270" fill="none" stroke="#d4a24c" stroke-width=".72" opacity=".55"/>
+    </g>
+
+    <path id="rose-day-leaf-shape" d="M0 0c13-5 19-12 20-20l8 4 1-10 9 3 3-11 10 4 4-10 9 4 6-8 8 4 8-6 8 4 11-6 15 7-9 11-4 10-10-1-4 10-10-3-7 9-9-4-7 7-10-4-7 6-9-5C24 5 12 1 0 0z"/>
+    <g id="rose-day-leaf">
+      <use href="#rose-day-leaf-shape" fill="url(#rose-day-leaf-light)" stroke="#68836b" stroke-width="1.15" stroke-linejoin="round"/>
+      <path d="M0 0c41-4 79-16 120-41-21 24-42 33-64 40C37 6 17 2 0 0z" fill="url(#rose-day-leaf-shadow)" opacity=".75"/>
+      <path d="M0 0c42-6 82-18 115-40M19-3q8-6 11-15m3 12q10-9 14-19m1 15q13-10 17-22m-2 17q11-10 17-21m-2 15q13-13 19-15M24-4q10 4 19 5m-4-8q10 4 20 5m-7-9q13 4 22 3m-6-9q10 3 20 1m-4-8q10 1 17-2" fill="none" stroke="#e3e4bd" stroke-width=".68" stroke-linecap="round" opacity=".86"/>
+      <path d="m40-26 1-7 9 4m18-7 3-7 7 4m9-6 8 4 11-6" fill="none" stroke="#edf0cb" stroke-width=".7" stroke-linecap="round" opacity=".65"/>
+    </g>
+    <g id="rose-day-foliage">
+      <path d="M0 16c51-20 98-40 151-87M13 11c52-17 109-17 145-5M16 14c64 8 96 17 129 45" fill="none" stroke="url(#rose-day-stem)" stroke-width="2.15" stroke-linecap="round"/>
+      <use href="#rose-day-leaf" transform="translate(23 7) rotate(-33) scale(.76)"/>
+      <use href="#rose-day-leaf" transform="translate(48 -5) rotate(33) scale(.72)"/>
+      <use href="#rose-day-leaf" transform="translate(70 -24) rotate(-19) scale(.77)"/>
+      <use href="#rose-day-leaf" transform="translate(94 -43) rotate(-28) scale(.67)"/>
+      <use href="#rose-day-leaf" transform="translate(52 18) rotate(47) scale(.78)"/>
+      <use href="#rose-day-leaf" transform="translate(89 27) rotate(28) scale(.77)"/>
+      <use href="#rose-day-leaf" transform="translate(114 43) rotate(47) scale(.55)"/>
+      <use href="#rose-day-leaf" transform="translate(104 -5) rotate(23) scale(.6)"/>
+    </g>
+
+    <path id="rose-day-outer-shape" d="M0 15C-30 8-51-13-56-38c-4-20 2-36 16-44 9-5 16-5 23-5 11-1 17-9 31-7 13 2 20 11 30 15 11 5 18 14 19 24C66-30 33-2 0 15z"/>
+    <g id="rose-day-outer-petal">
+      <use href="#rose-day-outer-shape" stroke="#cf759d" stroke-width="1.25"/>
+      <path d="M-54-51c2-14 10-24 20-27 10-3 20-3 28-8 14-9 25-5 35 2 10 8 21 10 29 22-17-8-29-8-41-15-10-6-19-4-32-1-16 4-25 2-39 27z" fill="url(#rose-day-lip)"/>
+      <path d="M-47-41c7 18 18 29 29 36m-20-52c9 24 24 38 41 48m34-56c0 20-10 39-22 49" fill="none" stroke="#ffd6e6" stroke-width=".66" stroke-linecap="round" opacity=".49"/>
+      <path d="M-53-49c2-17 14-27 27-29M-12-84c17-9 29-7 43 4m7 4q12 5 20 14" fill="none" stroke="#fff5f8" stroke-width=".8" stroke-linecap="round" opacity=".86"/>
+    </g>
+    <g id="rose-day-cup-petal">
+      <path d="M-8 14c-30-3-47-20-50-44-3-19 8-32 25-39 14-6 29-2 46-8 12-4 25 1 34 10 9 10 12 24 7 39C47-6 19 12-8 14z" fill="url(#rose-day-cup-color)" stroke="#d987aa" stroke-width="1.07"/>
+      <path d="M-56-37c5-19 23-26 39-26 16-1 31-11 43-7 9 3 16 8 23 15-12-5-19-3-28-5-13-3-18 5-33 5-17-1-32 1-44 18z" fill="url(#rose-day-lip)" opacity=".88"/>
+      <path d="M-50-35c6 16 13 23 27 30m5-48c7 13 16 26 28 32m32-29c0 13-6 25-18 36" fill="none" stroke="#ffd6e6" stroke-width=".65" stroke-linecap="round" opacity=".57"/>
+      <path d="M-53-39c6-16 20-23 37-24m14-2c13-6 20-7 31-4m-9 58c7-4 14-10 19-17" fill="none" stroke="#fff5f8" stroke-width=".9" stroke-linecap="round" opacity=".79"/>
+    </g>
+    <g id="rose-day-inner-petal">
+      <path d="M-1 12c-17 1-38-10-42-24-5-18 7-31 24-35 13-3 19-5 30-9 14-4 28 2 32 14C50-23 33 3-1 12z" fill="url(#rose-day-inner-color)" stroke="#df91b0" stroke-width=".86"/>
+      <path d="M-42-18c.5-14 13-23 25-23 13-1 22-10 35-10 8 0 15 4 19 10-13-6-27 6-43 8-14 2-23 3-36 15z" fill="url(#rose-day-lip)" opacity=".89"/>
+      <path d="M-39-19c2-10 9-17 18-19m8-2c13-2 22-10 33-10" fill="none" stroke="#fff5f8" stroke-width=".82" stroke-linecap="round" opacity=".89"/>
+    </g>
+    <g id="rose-day-bloom">
+      <path d="M-91 14c-10-22-7-45 10-59 1-25 21-41 44-43 14-13 41-14 55-5 23-7 49 5 56 26 21 12 32 32 27 54 8 21 0 44-18 55-5 25-27 42-48 43-16 16-40 15-58 5-24 6-48-7-55-29-21-9-28-29-13-47z" fill="url(#rose-day-bloom-base)" stroke="#c16e94" stroke-width="2"/>
+      <use href="#rose-day-outer-petal" transform="rotate(-19) scale(1.04 1)" fill="url(#rose-day-outer-color)"/>
+      <use href="#rose-day-outer-petal" transform="rotate(32) scale(.93 1.02)" fill="url(#rose-day-outer-deep)"/>
+      <use href="#rose-day-outer-petal" transform="rotate(81) scale(.98 .99)" fill="url(#rose-day-outer-color)"/>
+      <use href="#rose-day-outer-petal" transform="rotate(134) scale(.97 1.04)" fill="url(#rose-day-outer-deep)"/>
+      <use href="#rose-day-outer-petal" transform="rotate(187) scale(1.03 .99)" fill="url(#rose-day-outer-color)"/>
+      <use href="#rose-day-outer-petal" transform="rotate(239) scale(.98 .96)" fill="url(#rose-day-outer-deep)"/>
+      <use href="#rose-day-outer-petal" transform="rotate(288) scale(.95 .98)" fill="url(#rose-day-outer-color)"/>
+      <use href="#rose-day-cup-petal" transform="rotate(-38) scale(.87 .94)"/>
+      <use href="#rose-day-cup-petal" transform="rotate(26) scale(.86 .91)"/>
+      <use href="#rose-day-cup-petal" transform="rotate(89) scale(.91 .85)"/>
+      <use href="#rose-day-cup-petal" transform="rotate(151) scale(.93 .89)"/>
+      <use href="#rose-day-cup-petal" transform="rotate(217) scale(.83 .88)"/>
+      <use href="#rose-day-cup-petal" transform="rotate(284) scale(.84 .84)"/>
+      <use href="#rose-day-inner-petal" transform="translate(-3 2) rotate(-11) scale(.83 .82)"/>
+      <use href="#rose-day-inner-petal" transform="translate(1 0) rotate(70) scale(.8 .79)"/>
+      <use href="#rose-day-inner-petal" transform="translate(1 3) rotate(150) scale(.76 .79)"/>
+      <use href="#rose-day-inner-petal" transform="translate(1 1) rotate(232) scale(.79 .73)"/>
+      <path d="M-25 13c-15-16-3-35 18-39 18-4 36 7 36 19 0 16-20 29-35 27-7-1-13-2-19-7z" fill="url(#rose-day-inner-color)" stroke="#da88a9" stroke-width=".85"/>
+      <path d="M21 1C18-11 6-19-7-14c-13 4-17 16-9 22 7 7 19 4 23-3-10 2-16-2-14-6 3-6 14-4 19 2 4 5 2 10-7 15C18 12 26 8 21 1z" fill="#f7a8c8" opacity=".94"/>
+      <path d="M-24 3c-4-11 8-22 21-24 13-2 23 4 27 13M-9 7c3 2 9 1 13-3m9-3c4 6 2 11-4 14" fill="none" stroke="#fff5f8" stroke-width="1.07" stroke-linecap="round" opacity=".93"/>
+      <path d="M-19 16c9 8 24 10 37 2m7-39c5 3 8 8 8 14" fill="none" stroke="#d282a6" stroke-width=".86" stroke-linecap="round" opacity=".76"/>
+    </g>
+
+    <g id="rose-day-bud">
+      <path d="M-3 69c5-28 7-43 3-64" fill="none" stroke="url(#rose-day-stem)" stroke-width="3.25" stroke-linecap="round"/>
+      <use href="#rose-day-leaf" transform="translate(-1 49) rotate(-42) scale(.32)"/>
+      <use href="#rose-day-leaf" transform="translate(-1 57) rotate(194) scale(.29)"/>
+      <path d="M-3 19c-15-4-24-21-24-37 0-11 8-22 20-27 11-4 26 1 31 12 7 14 2 38-10 47z" fill="url(#rose-day-bud-color)" stroke="#cf759c" stroke-width="1.3"/>
+      <path d="M-25-21c8-6 16-10 28-10 7-1 13-4 17-7 5 5 8 11 8 17-10-5-15 2-27 3-8 1-15-3-26-3z" fill="url(#rose-day-inner-color)" stroke="#d987aa" stroke-width=".78"/>
+      <path d="M-24-19C-14-10-10 4-3 15-17 9-23-3-24-19zm42-5c-6 9-10 23-12 38 12-7 16-22 12-38z" fill="#dd83a8" opacity=".57"/>
+      <path d="M-22-23c7-4 17-6 23-5m5 10c5-1 9-4 13-6" fill="none" stroke="#fff5f8" stroke-width="1" stroke-linecap="round" opacity=".91"/>
+      <path d="M0 25c-13-3-23-18-27-37-1 17 7 35 20 40L0 36l8-9c12-8 16-24 20-39C18 0 13 5 7 19c2-11 0-18-3-26-1 13-5 20-4 32z" fill="url(#rose-day-leaf-shadow)" stroke="#71896b" stroke-width="1"/>
+      <path d="M-22 2c6 12 10 19 19 25m12-8c6-9 11-14 15-21" fill="none" stroke="#e5e6bd" stroke-width=".77" stroke-linecap="round" opacity=".85"/>
+    </g>
+
+    <g id="rose-day-petal">
+      <path d="M-15-4c-1-8 6-14 14-12 5 1 8 3 13 3 4 0 8 4 7 8C18 5 8 12-1 15-9 12-14 5-15-4z" fill="url(#rose-day-falling-color)" stroke="#dc8eb0" stroke-width=".7"/>
+      <path d="M-14-4c3-6 9-8 17-5 6 2 10 0 14 2-4 4-7 6-14 4-6-2-11-3-17-1z" fill="url(#rose-day-lip)" opacity=".92"/>
+      <path d="M-11-1c4 7 7 11 11 15" fill="none" stroke="#fff5f8" stroke-width=".56" stroke-linecap="round" opacity=".68"/>
+    </g>
+    <g id="rose-day-petal-column">
+      <use href="#rose-day-petal" transform="translate(82 74) rotate(-38) scale(.46)" opacity=".57"/>
+      <use href="#rose-day-petal" transform="translate(253 139) rotate(42) scale(.4)" opacity=".52"/>
+      <use href="#rose-day-petal" transform="translate(289 203) rotate(-27) scale(.65)" opacity=".68"/>
+      <use href="#rose-day-petal" transform="translate(98 266) rotate(51) scale(.53)" opacity=".61"/>
+      <use href="#rose-day-petal" transform="translate(219 343) rotate(116) scale(.73)" opacity=".74"/>
+      <use href="#rose-day-petal" transform="translate(141 414) rotate(-21) scale(.43)" opacity=".63"/>
+      <use href="#rose-day-petal" transform="translate(275 465) rotate(44) scale(.51)" opacity=".65"/>
+      <use href="#rose-day-petal" transform="translate(76 483) rotate(55) scale(.7)" opacity=".66"/>
+      <use href="#rose-day-petal" transform="translate(187 540) rotate(-58) scale(.59)" opacity=".58"/>
+      <use href="#rose-day-petal" transform="translate(301 583) rotate(19) scale(.41)" opacity=".58"/>
+      <use href="#rose-day-petal" transform="translate(124 638) rotate(68) scale(.44)" opacity=".54"/>
+      <use href="#rose-day-petal" transform="translate(259 687) rotate(-13) scale(.69)" opacity=".65"/>
+      <use href="#rose-day-petal" transform="translate(77 762) rotate(108) scale(.51)" opacity=".53"/>
+      <use href="#rose-day-petal" transform="translate(182 829) rotate(38) scale(.47)" opacity=".62"/>
+    </g>
+    <g id="rose-day-heart">
+      <ellipse cy="2" rx="24" ry="21" fill="url(#rose-day-pink-halo)" opacity=".32"/>
+      <path d="M0 11c-4-4-16-11-16-19 0-6 5-9 10-8 3 1 5 3 6 6 1-3 4-5 7-6 5-1 9 3 9 8C16 0 4 7 0 11z" fill="url(#rose-day-heart-color)" stroke="#d486a8" stroke-width=".68" stroke-opacity=".63"/>
+      <path d="M-12-8c0-3 3-5 6-4m14 0q2-.2 3 2" fill="none" stroke="#fff5f8" stroke-width="1" stroke-linecap="round" opacity=".91"/>
+    </g>
+    <g id="rose-day-star">
+      <circle r="18" fill="url(#rose-day-amber-halo)" opacity=".69"/>
+      <path d="M0-8c.57 5.55 2.35 7.43 8 8-5.65.57-7.43 2.45-8 8-.57-5.55-2.35-7.43-8-8 5.65-.57 7.43-2.45 8-8z" fill="url(#rose-day-gold)" stroke="#d4a24c" stroke-width=".38"/>
+      <circle r="1.1" fill="#fff3ce"/>
+    </g>
+    <g id="rose-day-star-cluster">
+      <use href="#rose-day-star"/>
+      <use href="#rose-day-star" transform="translate(16 -13) scale(.43)"/>
+      <use href="#rose-day-star" transform="translate(-13 13) scale(.34)"/>
+      <circle cx="19" cy="7" r="1.05" fill="#d4a24c" opacity=".82"/>
+      <circle cx="-19" cy="-7" r=".78" fill="#d4a24c" opacity=".64"/>
+    </g>
+    <g id="rose-day-corner-filigree" fill="none" stroke="url(#rose-day-gold)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M31 117V77c0-24 12-36 36-36h51M38 93V76c0-19 12-28 30-28h24" stroke-width=".86"/>
+      <path d="M48 78c9-5 9-19 21-19 6 0 8 6 3 8-3 1-5-1-4-3M79 48c-5 9-19 9-19 21 0 6 6 8 8 3 1-3-1-5-3-4" stroke-width=".94"/>
+      <path d="M43 91c6-5 8-8 2-12m48-36c-5 6-8 8-12 2" stroke-width=".66"/>
+      <path d="m46 54 2.1 2.1L46 58.2l-2.1-2.1z" fill="#d4a24c" stroke="none"/>
+    </g>
+    <g id="rose-day-center-filigree" fill="none" stroke="#d4a24c" stroke-linecap="round">
+      <path d="M-63 0h26c9 0 11-6 19-7 6 0 9 4 7 8-2 4-8 4-10 0m84-1H37c-9 0-11-6-19-7-6 0-9 4-7 8 2 4 8 4 10 0" stroke-width=".78"/>
+      <path d="M0-7 5 0 0 7-5 0z" fill="#f2c46d" stroke-width=".67"/>
+      <circle cx="-68" r=".92" fill="#d4a24c" stroke="none"/>
+      <circle cx="68" r=".92" fill="#d4a24c" stroke="none"/>
+    </g>
+  </defs>
+
+  <!-- Fond blanc rosé et lumière diffuse -->
+  <rect width="1600" height="900" fill="url(#rose-day-background)"/>
+  <rect width="1600" height="900" fill="url(#rose-day-reading-glow)"/>
+  <rect width="1600" height="900" fill="url(#rose-day-vignette)"/>
+  <g class="rose-day-bokeh-pink" fill="url(#rose-day-pink-halo)" opacity=".74">
+    <circle cx="95" cy="278" r="111" opacity=".33"/>
+    <circle cx="204" cy="316" r="68" opacity=".3"/>
+    <circle cx="87" cy="433" r="86" opacity=".46"/>
+    <circle cx="174" cy="540" r="45" opacity=".39"/>
+    <circle cx="99" cy="673" r="114" opacity=".46"/>
+    <circle cx="283" cy="709" r="64" opacity=".25"/>
+    <circle cx="399" cy="847" r="81" opacity=".19"/>
+    <circle cx="1268" cy="805" r="62" opacity=".22"/>
+    <circle cx="1462" cy="648" r="102" opacity=".41"/>
+    <circle cx="1517" cy="484" r="72" opacity=".41"/>
+    <circle cx="1409" cy="394" r="66" opacity=".29"/>
+    <circle cx="1507" cy="268" r="107" opacity=".38"/>
+    <circle cx="1333" cy="175" r="67" opacity=".35"/>
+  </g>
+  <g class="rose-day-bokeh-warm" opacity=".73">
+    <g fill="url(#rose-day-amber-halo)">
+      <circle cx="205" cy="274" r="32" opacity=".55"/>
+      <circle cx="139" cy="356" r="47" opacity=".45"/>
+      <circle cx="77" cy="544" r="51" opacity=".39"/>
+      <circle cx="242" cy="613" r="28" opacity=".45"/>
+      <circle cx="328" cy="798" r="47" opacity=".37"/>
+      <circle cx="1165" cy="856" r="34" opacity=".29"/>
+      <circle cx="1307" cy="737" r="41" opacity=".4"/>
+      <circle cx="1464" cy="549" r="42" opacity=".44"/>
+      <circle cx="1538" cy="378" r="42" opacity=".42"/>
+      <circle cx="1421" cy="302" r="28" opacity=".48"/>
+      <circle cx="1305" cy="104" r="49" opacity=".33"/>
+    </g>
+    <g fill="url(#rose-day-bokeh-rim)">
+      <circle cx="88" cy="339" r="28" opacity=".41"/>
+      <circle cx="237" cy="386" r="25" opacity=".65"/>
+      <circle cx="213" cy="505" r="31" opacity=".5"/>
+      <circle cx="135" cy="566" r="19" opacity=".62"/>
+      <circle cx="1485" cy="355" r="26" opacity=".56"/>
+      <circle cx="1346" cy="462" r="34" opacity=".56"/>
+      <circle cx="1515" cy="606" r="32" opacity=".49"/>
+      <circle cx="1365" cy="687" r="20" opacity=".6"/>
+    </g>
+  </g>
+
+  <!-- Drapés de satin et filet doré -->
+  <use href="#rose-day-drape"/>
+  <use href="#rose-day-drape" transform="translate(1600 0) scale(-1 1)"/>
+  <path d="M718 25H79c-32 0-54 22-54 54v742c0 32 22 54 54 54h639m164 0h639c32 0 54-22 54-54V79c0-32-22-54-54-54H882" fill="none" stroke="url(#rose-day-frame-metal)" stroke-width="1.3" opacity=".76"/>
+  <path d="M516 33H87c-30 0-54 24-54 54v417m0 52v257c0 30 24 54 54 54h429m568 0h429c30 0 54-24 54-54V556m0-52V87c0-30-24-54-54-54h-429" fill="none" stroke="#d4a24c" stroke-width=".64" opacity=".47"/>
+  <use href="#rose-day-corner-filigree" opacity=".76"/>
+  <use href="#rose-day-corner-filigree" transform="translate(1600 0) scale(-1 1)" opacity=".76"/>
+  <use href="#rose-day-corner-filigree" transform="translate(0 900) scale(1 -1)" opacity=".76"/>
+  <use href="#rose-day-corner-filigree" transform="translate(1600 900) scale(-1 -1)" opacity=".76"/>
+  <use href="#rose-day-center-filigree" transform="translate(800 25)" opacity=".69"/>
+  <use href="#rose-day-center-filigree" transform="translate(800 875) scale(1 -1)" opacity=".69"/>
+  <path d="m26 525 6 7-6 7-6-7zm1548 0 6 7-6 7-6-7z" fill="none" stroke="#d4a24c" stroke-width=".83" opacity=".67"/>
+
+  <!-- Feuillages, tiges et boutons -->
+  <g>
+    <use href="#rose-day-foliage" transform="translate(103 136) rotate(-18) scale(1.12)" opacity=".93"/>
+    <use href="#rose-day-foliage" transform="translate(111 174) rotate(88) scale(.85)" opacity=".91"/>
+    <use href="#rose-day-leaf" transform="translate(223 102) rotate(5) scale(.68)" opacity=".92"/>
+    <use href="#rose-day-leaf" transform="translate(185 188) rotate(48) scale(.88)" opacity=".9"/>
+    <use href="#rose-day-bud" transform="translate(267 209) rotate(35) scale(.7)" opacity=".91"/>
+    <use href="#rose-day-bud" transform="translate(72 263) rotate(-34) scale(.6)" opacity=".86"/>
+    <use href="#rose-day-foliage" transform="translate(1490 140) rotate(13) scale(-1.09 1.09)" opacity=".93"/>
+    <use href="#rose-day-foliage" transform="translate(1497 183) rotate(-89) scale(-.87 .87)" opacity=".9"/>
+    <use href="#rose-day-leaf" transform="translate(1412 185) rotate(-48) scale(-.9 .9)" opacity=".87"/>
+    <use href="#rose-day-bud" transform="translate(1327 195) rotate(-36) scale(.69)" opacity=".9"/>
+    <use href="#rose-day-bud" transform="translate(1540 255) rotate(23) scale(.56)" opacity=".84"/>
+
+    <use href="#rose-day-foliage" transform="translate(126 784) rotate(-48) scale(1.09)" opacity=".92"/>
+    <use href="#rose-day-foliage" transform="translate(174 820) rotate(4) scale(1.14)" opacity=".91"/>
+    <use href="#rose-day-foliage" transform="translate(100 798) rotate(194) scale(.65)" opacity=".88"/>
+    <use href="#rose-day-leaf" transform="translate(89 768) rotate(-91) scale(.93)" opacity=".92"/>
+    <use href="#rose-day-bud" transform="translate(49 681) rotate(-29) scale(.67)" opacity=".85"/>
+    <use href="#rose-day-bud" transform="translate(224 653) rotate(26) scale(.81)" opacity=".97"/>
+    <use href="#rose-day-bud" transform="translate(355 812) rotate(62) scale(.57)" opacity=".79"/>
+
+    <use href="#rose-day-foliage" transform="translate(1481 788) rotate(49) scale(-1.09 1.09)" opacity=".9"/>
+    <use href="#rose-day-foliage" transform="translate(1437 826) rotate(-7) scale(-1.15 1.15)" opacity=".92"/>
+    <use href="#rose-day-leaf" transform="translate(1510 766) rotate(-94) scale(.88)" opacity=".9"/>
+    <use href="#rose-day-leaf" transform="translate(1455 806) rotate(202) scale(.79)" opacity=".92"/>
+    <use href="#rose-day-bud" transform="translate(1373 653) rotate(-25) scale(.77)" opacity=".9"/>
+    <use href="#rose-day-bud" transform="translate(1544 684) rotate(28) scale(.72)" opacity=".89"/>
+    <use href="#rose-day-bud" transform="translate(1246 832) rotate(-65) scale(.55)" opacity=".8"/>
+  </g>
+
+  <!-- Roses épanouies aux quatre angles -->
+  <g>
+    <use href="#rose-day-bloom" transform="translate(240 91) rotate(42) scale(.55 .53)" opacity=".89"/>
+    <use href="#rose-day-bloom" transform="translate(123 155) rotate(-18) scale(1.01 .95)"/>
+    <use href="#rose-day-bloom" transform="translate(86 237) rotate(51) scale(.38 .36)" opacity=".81"/>
+    <use href="#rose-day-bloom" transform="translate(1364 89) rotate(-30) scale(-.57 .51)" opacity=".91"/>
+    <use href="#rose-day-bloom" transform="translate(1476 153) rotate(14) scale(-1 .93)"/>
+    <use href="#rose-day-bloom" transform="translate(1512 230) rotate(-66) scale(.36 .34)" opacity=".84"/>
+
+    <use href="#rose-day-bloom" transform="translate(268 811) rotate(47) scale(.65 .61)" opacity=".92"/>
+    <use href="#rose-day-bloom" transform="translate(145 762) rotate(-19) scale(1.17 1.1)"/>
+    <use href="#rose-day-bloom" transform="translate(63 824) rotate(-41) scale(.45 .41)" opacity=".89"/>
+    <use href="#rose-day-bloom" transform="translate(1329 818) rotate(-35) scale(-.66 .6)" opacity=".92"/>
+    <use href="#rose-day-bloom" transform="translate(1450 761) rotate(29) scale(-1.13 1.09)"/>
+    <use href="#rose-day-bloom" transform="translate(1535 822) rotate(38) scale(.46 .43)" opacity=".88"/>
+  </g>
+
+  <!-- Cœurs et pétales flottants -->
+  <g class="rose-day-heart-float" opacity=".67">
+    <use href="#rose-day-heart" transform="translate(127 330) rotate(-19) scale(.82)"/>
+    <use href="#rose-day-heart" transform="translate(184 506) rotate(25) scale(.45)"/>
+    <use href="#rose-day-heart" transform="translate(287 660) rotate(-13) scale(.55)"/>
+    <use href="#rose-day-heart" transform="translate(1456 471) rotate(-17) scale(.67)"/>
+    <use href="#rose-day-heart" transform="translate(1517 577) rotate(23) scale(.53)"/>
+  </g>
+  <g class="rose-day-heart-late" opacity=".66">
+    <use href="#rose-day-heart" transform="translate(68 480) rotate(23) scale(.58)"/>
+    <use href="#rose-day-heart" transform="translate(136 616) rotate(-29) scale(.62)"/>
+    <use href="#rose-day-heart" transform="translate(1359 330) rotate(17) scale(.68)"/>
+    <use href="#rose-day-heart" transform="translate(1509 387) rotate(-13) scale(.49)"/>
+    <use href="#rose-day-heart" transform="translate(1314 658) rotate(-24) scale(.53)"/>
+  </g>
+  <g class="rose-day-petal-stream-left">
+    <use href="#rose-day-petal-column"/>
+    <use href="#rose-day-petal-column" y="-900"/>
+  </g>
+  <g transform="translate(1600 0) scale(-1 1)">
+    <g class="rose-day-petal-stream-right" opacity=".92">
+      <use href="#rose-day-petal-column"/>
+      <use href="#rose-day-petal-column" y="-900"/>
+    </g>
+  </g>
+
+  <!-- Étincelles dorées -->
+  <g class="rose-day-sparkles" opacity=".74">
+    <use href="#rose-day-star-cluster" transform="translate(329 123) scale(.65)"/>
+    <use href="#rose-day-star-cluster" transform="translate(167 289) scale(.78)"/>
+    <use href="#rose-day-star-cluster" transform="translate(93 391) scale(.91)"/>
+    <use href="#rose-day-star-cluster" transform="translate(239 570) scale(.65)"/>
+    <use href="#rose-day-star-cluster" transform="translate(110 650) scale(.69)"/>
+    <use href="#rose-day-star-cluster" transform="translate(369 773) scale(.56)"/>
+    <use href="#rose-day-star-cluster" transform="translate(1286 121) scale(.59)"/>
+    <use href="#rose-day-star-cluster" transform="translate(1476 316) scale(.81)"/>
+    <use href="#rose-day-star-cluster" transform="translate(1380 494) scale(.64)"/>
+    <use href="#rose-day-star-cluster" transform="translate(1477 611) scale(.76)"/>
+    <use href="#rose-day-star-cluster" transform="translate(1243 785) scale(.55)"/>
+  </g>
+  <g class="rose-day-sparkles-late" opacity=".71">
+    <use href="#rose-day-star-cluster" transform="translate(79 275) scale(.64)"/>
+    <use href="#rose-day-star-cluster" transform="translate(244 317) scale(.57)"/>
+    <use href="#rose-day-star-cluster" transform="translate(129 478) scale(.58)"/>
+    <use href="#rose-day-star-cluster" transform="translate(62 591) scale(.78)"/>
+    <use href="#rose-day-star-cluster" transform="translate(285 730) scale(.59)"/>
+    <use href="#rose-day-star-cluster" transform="translate(1351 262) scale(.64)"/>
+    <use href="#rose-day-star-cluster" transform="translate(1535 461) scale(.77)"/>
+    <use href="#rose-day-star-cluster" transform="translate(1439 574) scale(.53)"/>
+    <use href="#rose-day-star-cluster" transform="translate(1332 693) scale(.68)"/>
+    <use href="#rose-day-star-cluster" transform="translate(1534 732) scale(.53)"/>
+    <use href="#rose-day-star" transform="translate(423 82) scale(.43)" opacity=".66"/>
+    <use href="#rose-day-star" transform="translate(1168 82) scale(.43)" opacity=".66"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkYTUwYzhiYy1jYTY2LTRjNzQtYWZjZC00YWUxOWQyZmNjNzMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaM0DdMPIAqu6g0rLmxKEovUAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjYWU4NGMyOC01YmRlLTRmOTctYWUxYy0wMjgyYzdiNmViOTRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoiqIAajYrMkDACeECisTLLwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggqVtxzjxYb7sTqrDTo9zha98Vdj/UHVLMeq1C2ZzOwVakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIG2CSyLglyJvkm+u/3HqjkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIUsAuB2t0/I+zwJsOMmT/V2RcldtF+X86Vmt6WZIgOdZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GYN8Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmRhNTBjOGJjLWNhNjYtNGM3NC1hZmNkLTRhZTE5ZDJmY2M3My9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjE1Nzg3NTBhLWYzMmYtNDVlZi04MmI2LWQ2ZTkyYTVkOWYzOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCpW3HOPFhvuxOqsNOj3OFr3xV2P9QdUsx6rULZnM7BVqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggsgqEN1d5axOn5PcNi5r+/KGkYJ/8ntIcduHiNagHGh2iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggPshH70vevTLO7cRlpGt+fysnKA/9/ISzgLDDlD9Gcz50Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDZdpjRTVaHVefZ8mS1bcCdCuvG+bsioyGTvriuya9F7wpnKF2Vcx/YZMhEUPIJNS31ns7g1uGnAQYgqSWbyrlw=</c2pa:manifest></metadata></svg>

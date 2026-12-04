@@ -1,0 +1,594 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="arcanes-art" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="arcanes-title arcanes-desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="arcanes-title">Académie des arcanes — Bibliothèque à minuit</title>
+  <desc id="arcanes-desc">Deux hautes bibliothèques encadrent une pénombre indigo. Sous un croissant et de fines constellations, un grimoire repose sur un lutrin près d’un cercle magique. De l’autre côté, un alambic de cuivre laisse monter une vapeur émeraude à la lueur des bougies.</desc>
+  <style>
+    .arcanes-flame {
+      transform-box: view-box;
+      transform-origin: 0 0;
+      animation: arcanes-flicker 7.8s ease-in-out infinite alternate;
+    }
+    .arcanes-flame-late { animation-delay: -3.3s; animation-duration: 9.4s; }
+    .arcanes-candlelight { animation: arcanes-warmth 16s ease-in-out infinite alternate; }
+    .arcanes-stars { animation: arcanes-shimmer 21s ease-in-out infinite alternate; }
+    .arcanes-stars-late { animation: arcanes-shimmer 29s ease-in-out -13s infinite alternate-reverse; }
+    .arcanes-circle-light { animation: arcanes-warmth 28s ease-in-out -9s infinite alternate; }
+    .arcanes-vapor {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: arcanes-undulate 31s ease-in-out infinite alternate;
+    }
+    .arcanes-vapor-late { animation-duration: 38s; animation-delay: -15s; }
+    .arcanes-dust { animation: arcanes-drift 47s ease-in-out infinite alternate; }
+    .arcanes-dust-late { animation-duration: 58s; animation-delay: -23s; animation-direction: alternate-reverse; }
+    @keyframes arcanes-flicker {
+      0%, 100% { transform: skewX(-3deg) scale(.98, .96); opacity: .87; }
+      29% { transform: skewX(4deg) scale(.93, 1.038); opacity: .98; }
+      61% { transform: skewX(-1deg) scale(1, .985); opacity: .92; }
+      79% { transform: skewX(3deg) scale(.965, 1.02); opacity: .97; }
+    }
+    @keyframes arcanes-warmth {
+      from { opacity: .68; }
+      to { opacity: .92; }
+    }
+    @keyframes arcanes-shimmer {
+      0%, 18% { opacity: .57; }
+      59% { opacity: .93; }
+      100% { opacity: .74; }
+    }
+    @keyframes arcanes-undulate {
+      0% { transform: skewX(-2.5deg) scale(1, .96); opacity: .48; }
+      57% { transform: skewX(1.3deg) scale(.94, 1.025); opacity: .71; }
+      100% { transform: skewX(3deg) scale(1.04, 1); opacity: .59; }
+    }
+    @keyframes arcanes-drift {
+      from { transform: translate(-4px, 4px); opacity: .42; }
+      to { transform: translate(7px, -10px); opacity: .72; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <defs>
+    <linearGradient id="arcanes-night" x1=".11" y1="0" x2=".73" y2="1">
+      <stop stop-color="#17122b"/>
+      <stop offset=".4" stop-color="#120e23"/>
+      <stop offset=".74" stop-color="#181532"/>
+      <stop offset="1" stop-color="#211e43"/>
+    </linearGradient>
+    <radialGradient id="arcanes-distant-halo">
+      <stop stop-color="#d8a93f" stop-opacity=".135"/>
+      <stop offset=".42" stop-color="#b48a51" stop-opacity=".061"/>
+      <stop offset="1" stop-color="#b48a51" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="arcanes-vignette" cx=".5" cy=".43" r=".7">
+      <stop offset=".55" stop-color="#0d0a1b" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0d0a1b" stop-opacity=".59"/>
+    </radialGradient>
+    <linearGradient id="arcanes-silver" x1=".08" y1="0" x2=".84" y2="1">
+      <stop stop-color="#e6e6ed"/>
+      <stop offset=".42" stop-color="#b9c4da"/>
+      <stop offset="1" stop-color="#8995b3"/>
+    </linearGradient>
+    <radialGradient id="arcanes-lunar-halo">
+      <stop stop-color="#b9c4da" stop-opacity=".24"/>
+      <stop offset=".43" stop-color="#b9c4da" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#9c8ad6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arcanes-gold" x1=".12" y1="0" x2=".88" y2="1">
+      <stop stop-color="#efce80"/>
+      <stop offset=".29" stop-color="#d8a93f"/>
+      <stop offset=".6" stop-color="#926430"/>
+      <stop offset=".8" stop-color="#c49143"/>
+      <stop offset="1" stop-color="#583a30"/>
+    </linearGradient>
+    <radialGradient id="arcanes-candle-halo">
+      <stop stop-color="#ffe8b2" stop-opacity=".65"/>
+      <stop offset=".28" stop-color="#edb653" stop-opacity=".32"/>
+      <stop offset=".63" stop-color="#d8a93f" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#d8a93f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arcanes-fire" x1="0" y1="1" x2=".24" y2="0">
+      <stop stop-color="#fff2cc"/>
+      <stop offset=".36" stop-color="#ffd88b"/>
+      <stop offset=".74" stop-color="#eab050"/>
+      <stop offset="1" stop-color="#d88b40" stop-opacity=".66"/>
+    </linearGradient>
+    <linearGradient id="arcanes-wax" x1="0" y1="0" x2="1" y2=".47">
+      <stop stop-color="#957854"/>
+      <stop offset=".3" stop-color="#e7cca1"/>
+      <stop offset=".61" stop-color="#c7a77d"/>
+      <stop offset="1" stop-color="#786049"/>
+    </linearGradient>
+    <linearGradient id="arcanes-wood" x1="0" y1="0" x2=".78" y2="1">
+      <stop stop-color="#54383b"/>
+      <stop offset=".22" stop-color="#3b2833"/>
+      <stop offset=".57" stop-color="#291d2e"/>
+      <stop offset="1" stop-color="#191425"/>
+    </linearGradient>
+    <linearGradient id="arcanes-wood-edge" x1="0" y1="0" x2=".84" y2="1">
+      <stop stop-color="#79533f"/>
+      <stop offset=".28" stop-color="#563b35"/>
+      <stop offset=".48" stop-color="#654234"/>
+      <stop offset=".76" stop-color="#302230"/>
+      <stop offset="1" stop-color="#1c1728"/>
+    </linearGradient>
+    <linearGradient id="arcanes-shelf-shadow" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#100c1b"/>
+      <stop offset=".29" stop-color="#21182a"/>
+      <stop offset=".72" stop-color="#2c2031"/>
+      <stop offset="1" stop-color="#171221"/>
+    </linearGradient>
+    <linearGradient id="arcanes-leather" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#151421" stop-opacity=".57"/>
+      <stop offset=".24" stop-color="#e6bb8c" stop-opacity=".17"/>
+      <stop offset=".49" stop-color="#e6bb8c" stop-opacity=".04"/>
+      <stop offset=".83" stop-color="#120e23" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#120e23" stop-opacity=".61"/>
+    </linearGradient>
+    <linearGradient id="arcanes-paper" x1="0" y1="0" x2=".9" y2="1">
+      <stop stop-color="#e9d2a3"/>
+      <stop offset=".3" stop-color="#c9ab7b"/>
+      <stop offset=".66" stop-color="#b38d5d"/>
+      <stop offset="1" stop-color="#8b654b"/>
+    </linearGradient>
+    <linearGradient id="arcanes-folio-left" x1="0" y1="0" x2="1" y2=".32">
+      <stop stop-color="#b7956c"/>
+      <stop offset=".38" stop-color="#ebd5aa"/>
+      <stop offset=".76" stop-color="#dec091"/>
+      <stop offset="1" stop-color="#9a7450"/>
+    </linearGradient>
+    <linearGradient id="arcanes-folio-right" x1="0" y1="0" x2="1" y2=".29">
+      <stop stop-color="#a47e54"/>
+      <stop offset=".33" stop-color="#e3c69a"/>
+      <stop offset=".74" stop-color="#e8cea3"/>
+      <stop offset="1" stop-color="#bc9a6d"/>
+    </linearGradient>
+    <linearGradient id="arcanes-floor" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#171326" stop-opacity="0"/>
+      <stop offset=".32" stop-color="#20182d"/>
+      <stop offset=".68" stop-color="#2a2036"/>
+      <stop offset="1" stop-color="#151126"/>
+    </linearGradient>
+    <radialGradient id="arcanes-circle-halo">
+      <stop stop-color="#9c8ad6" stop-opacity=".09"/>
+      <stop offset=".48" stop-color="#9c8ad6" stop-opacity=".18"/>
+      <stop offset=".71" stop-color="#9c8ad6" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#9c8ad6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arcanes-circle-line" x1="0" y1="0" x2="1" y2=".85">
+      <stop stop-color="#d8a93f"/>
+      <stop offset=".37" stop-color="#e3c099"/>
+      <stop offset=".71" stop-color="#9c8ad6"/>
+      <stop offset="1" stop-color="#b9c4da"/>
+    </linearGradient>
+    <radialGradient id="arcanes-emerald-halo">
+      <stop stop-color="#81c69e" stop-opacity=".34"/>
+      <stop offset=".42" stop-color="#3f8e6b" stop-opacity=".26"/>
+      <stop offset=".72" stop-color="#3f8e6b" stop-opacity=".085"/>
+      <stop offset="1" stop-color="#3f8e6b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arcanes-glass" x1="0" y1="0" x2="1" y2=".85">
+      <stop stop-color="#aac5b4" stop-opacity=".43"/>
+      <stop offset=".29" stop-color="#719789" stop-opacity=".14"/>
+      <stop offset=".66" stop-color="#3f8e6b" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#97bcab" stop-opacity=".45"/>
+    </linearGradient>
+    <linearGradient id="arcanes-potion" x1=".16" y1="0" x2=".84" y2="1">
+      <stop stop-color="#85b58d"/>
+      <stop offset=".25" stop-color="#3f8e6b"/>
+      <stop offset=".74" stop-color="#28624c"/>
+      <stop offset="1" stop-color="#1a3940"/>
+    </linearGradient>
+    <linearGradient id="arcanes-vial-violet" x1="0" y1="0" x2="1" y2=".8">
+      <stop stop-color="#b7a9e1"/>
+      <stop offset=".29" stop-color="#9c8ad6"/>
+      <stop offset=".67" stop-color="#5f4f96"/>
+      <stop offset="1" stop-color="#343258"/>
+    </linearGradient>
+    <linearGradient id="arcanes-copper" x1="0" y1="0" x2=".94" y2=".73">
+      <stop stop-color="#583735"/>
+      <stop offset=".21" stop-color="#976143"/>
+      <stop offset=".37" stop-color="#d3a66a"/>
+      <stop offset=".51" stop-color="#b28250"/>
+      <stop offset=".78" stop-color="#754c3b"/>
+      <stop offset="1" stop-color="#413044"/>
+    </linearGradient>
+    <linearGradient id="arcanes-steam-color" x1="0" y1="1" x2=".23" y2="0">
+      <stop stop-color="#3f8e6b" stop-opacity=".08"/>
+      <stop offset=".24" stop-color="#7bb596" stop-opacity=".65"/>
+      <stop offset=".51" stop-color="#3f8e6b" stop-opacity=".41"/>
+      <stop offset=".81" stop-color="#9c8ad6" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#9c8ad6" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="arcanes-wax-seal" cx=".36" cy=".23" r=".83">
+      <stop stop-color="#c9807f"/>
+      <stop offset=".37" stop-color="#a04758"/>
+      <stop offset=".72" stop-color="#793247"/>
+      <stop offset="1" stop-color="#46253c"/>
+    </radialGradient>
+    <pattern id="arcanes-grain" width="93" height="23" patternUnits="userSpaceOnUse">
+      <path d="M-8 3c12-4 29 4 44 1 13-3 34-2 61 0M-6 12c19-5 32 4 49 1s32-2 56 0M-4 19c24 0 32-3 52-1 15 2 28-3 50-1" fill="none" stroke="#160e20" stroke-width=".7" opacity=".5"/>
+      <path d="M2 7q17-3 28 0m12 2q17-3 37-2M8 17q14-2 23-1m22 5q14-2 30-2" fill="none" stroke="#b98357" stroke-width=".53" opacity=".3"/>
+    </pattern>
+    <path id="arcanes-diamond" d="M0-5 4 0 0 5-4 0z"/>
+    <path id="arcanes-star-shape" d="M0-5.8C.58-1.72 1.72-.58 5.8 0 1.72.58.58 1.72 0 5.8-.58 1.72-1.72.58-5.8 0-1.72-.58-.58-1.72 0-5.8z"/>
+    <g id="arcanes-star">
+      <circle r="11.5" fill="url(#arcanes-lunar-halo)" opacity=".67"/>
+      <use href="#arcanes-star-shape" fill="#b9c4da"/>
+      <circle r=".82" fill="#e5e8ee"/>
+    </g>
+    <g id="arcanes-mote">
+      <circle r="7.1" fill="url(#arcanes-candle-halo)" opacity=".57"/>
+      <circle r="1.15" fill="#d8a93f"/>
+      <circle cx="-.25" cy="-.3" r=".56" fill="#ffe8ba"/>
+    </g>
+
+    <g id="arcanes-flame-shape">
+      <path d="M0 1c-5-1-8-7-6-12 2-6 7-11 7-19 1 6 6 11 6 18C8-5 5 0 0 1z" fill="url(#arcanes-fire)"/>
+      <path d="M0 0c-3-.7-3.7-4-2.3-7 1.3-2.8 3.5-5.1 3.7-8.4 2 4 3 8 1.8 11.2C2.7-1.8 1.5-.5 0 0z" fill="#fff2cc"/>
+    </g>
+    <g id="arcanes-candle-body">
+      <path d="M-7 0q7-3 14 0v37H-7z" fill="url(#arcanes-wax)" stroke="#735841" stroke-width=".74"/>
+      <ellipse cy=".1" rx="7" ry="2.3" fill="#e2c493"/>
+      <path d="M-6 1c2 6-.3 13 .9 18 1 2.2 2.4 1.5 2.5-.5l.6-13m6-4-.6 11c0 1.9 1.3 2.4 1.7.5" fill="none" stroke="#f0d9af" stroke-width=".96" stroke-linecap="round" opacity=".74"/>
+      <path d="M0 0v-4" stroke="#30232b" stroke-width="1" stroke-linecap="round"/>
+      <path d="M-13 35h26l-4 5H-9zm7 5H6v9l9 3v3h-30v-3l9-3z" fill="url(#arcanes-gold)" stroke="#6a4430" stroke-width=".9"/>
+      <path d="M-10 35h20m-22 18h24" fill="none" stroke="#e7ba6a" stroke-width=".85" opacity=".76"/>
+    </g>
+    <g id="arcanes-candle">
+      <g class="arcanes-candlelight" opacity=".8">
+        <ellipse cy="-10" rx="65" ry="69" fill="url(#arcanes-candle-halo)"/>
+      </g>
+      <use href="#arcanes-candle-body"/>
+      <g class="arcanes-flame"><use href="#arcanes-flame-shape"/></g>
+    </g>
+    <g id="arcanes-candle-alt">
+      <g class="arcanes-candlelight" opacity=".74">
+        <ellipse cy="-10" rx="61" ry="67" fill="url(#arcanes-candle-halo)"/>
+      </g>
+      <use href="#arcanes-candle-body"/>
+      <g class="arcanes-flame arcanes-flame-late"><use href="#arcanes-flame-shape"/></g>
+    </g>
+
+    <path id="arcanes-cabinet-shell" d="M-12 35h176c88 0 133 57 133 131v615H-12z"/>
+    <path id="arcanes-cabinet-inner" d="M24 71h140c66 0 105 38 105 103v542H24z"/>
+    <g id="arcanes-tome">
+      <path d="M1 3q11-5 24-1v92Q13 98 1 94z" fill="currentColor" stroke="#171122" stroke-width="1.14"/>
+      <path d="M1 3q11-5 24-1v92Q13 98 1 94z" fill="url(#arcanes-leather)"/>
+      <path d="M3 8q9-3 20-1m-20 6q9-3 20-1M3 83q9 3 20 0m-20 6q9 3 20 0" fill="none" stroke="#d8a93f" stroke-width="1" opacity=".62"/>
+      <path d="M6 21h14v53H6zm3 5h8m-8 43h8" fill="none" stroke="#d8a93f" stroke-width=".56" opacity=".51"/>
+      <path d="M13 36l4 7-4 7-4-7zm0 15v10m-3-7h6" fill="none" stroke="#d8a93f" stroke-width=".72" stroke-linecap="round" opacity=".68"/>
+      <path d="M4 17v62" stroke="#ded0a7" stroke-width=".55" opacity=".24"/>
+    </g>
+    <g id="arcanes-scroll">
+      <path d="M6-11c25 3 55 3 78 0v22c-25-2-51-2-78 0z" fill="url(#arcanes-paper)" stroke="#624932" stroke-width="1"/>
+      <ellipse cx="84" rx="7.7" ry="11" fill="#ae8f64" stroke="#7a5a41" stroke-width=".88"/>
+      <ellipse cx="6" rx="7.8" ry="11" fill="#d3b98e" stroke="#8a6a4e" stroke-width=".84"/>
+      <path d="M6 6c-4 0-5-9-1-11 3-2 5 4 3 6-1 1-2-.2-2-1m76 6c5-1 6-9 2-10M17-6c20 1 37 1 57 0m-57 10c17-1 36-1 55 0" fill="none" stroke="#6c503c" stroke-width=".73" opacity=".82"/>
+      <path d="M40-10q2 11 0 20m6-20q2 11 0 20m-3-11q-7 9-8 15m8-15 9 11" fill="none" stroke="#7d4255" stroke-width="1.35" stroke-linecap="round"/>
+    </g>
+    <g id="arcanes-bookend">
+      <path d="M0 0h43v-7H32v-55H20Q18-29 2-17z" fill="url(#arcanes-wood-edge)" stroke="#8a633c" stroke-width=".85"/>
+      <path d="M6-8h29m-5-49v45M8-15q16-10 16-27" fill="none" stroke="#d8a93f" stroke-width=".8" opacity=".59"/>
+      <path d="M20-23q5-5 10 0-5 5-10 0z" fill="url(#arcanes-gold)" opacity=".77"/>
+    </g>
+    <g id="arcanes-shelf-board">
+      <path d="M24-3h245v18H24z" fill="#120e20" opacity=".74" transform="translate(0 3)"/>
+      <path d="M20-4h254v7l-7 9H27l-7-9z" fill="url(#arcanes-wood-edge)" stroke="#211726" stroke-width="1.43"/>
+      <path d="M25-2h244M29 8h236" fill="none" stroke="#b58551" stroke-width=".72" opacity=".51"/>
+      <path d="M27 3h240" stroke="#d8a93f" stroke-width=".51" opacity=".3"/>
+    </g>
+    <g id="arcanes-shelf">
+      <use href="#arcanes-cabinet-shell" fill="#0e0b19" opacity=".79" transform="translate(10 7)"/>
+      <use href="#arcanes-cabinet-shell" fill="url(#arcanes-wood)" stroke="#231926" stroke-width="2"/>
+      <use href="#arcanes-cabinet-shell" fill="url(#arcanes-grain)" opacity=".59"/>
+      <use href="#arcanes-cabinet-inner" fill="url(#arcanes-shelf-shadow)" stroke="#100d1d" stroke-width="3"/>
+      <path d="M17 59h147c74 0 116 47 116 114v562M24 70h140c66 0 105 38 105 104v542M-5 47h169c84 0 125 55 125 120v590" fill="none" stroke="#aa7950" stroke-width="1.03" opacity=".6"/>
+      <path d="M32 83h132c60 0 95 38 95 94v526H33z" fill="none" stroke="#947452" stroke-width=".8" opacity=".44"/>
+      <path d="M64 185v510m49-508v511m49-513v506m49-507v512" fill="none" stroke="#180f21" stroke-width="1.25" opacity=".66"/>
+      <path d="M37 161h212v29H37z" fill="url(#arcanes-shelf-shadow)" opacity=".68"/>
+      <path d="M54 152q26-34 70-32 36 0 55 29m-115 4c29-25 83-24 106-2" fill="none" stroke="#c59c5b" stroke-width=".84" opacity=".43"/>
+      <circle cx="116" cy="116" r="24" fill="none" stroke="#d8a93f" stroke-width=".85" opacity=".46"/>
+      <circle cx="116" cy="116" r="19" fill="none" stroke="#9c8ad6" stroke-width=".62" opacity=".43"/>
+      <use href="#arcanes-diamond" transform="translate(116 116) scale(1.65)" fill="none" stroke="#d8a93f" stroke-width=".66" opacity=".73"/>
+      <path d="M116 87v58m-29-29h58" fill="none" stroke="#aa8a63" stroke-width=".56" opacity=".53"/>
+
+      <g transform="translate(36 221)">
+        <use href="#arcanes-tome" transform="scale(.87 1)" color="#65364f"/>
+        <use href="#arcanes-tome" transform="translate(24 -12) scale(1.02 1.12)" color="#3e5462"/>
+        <use href="#arcanes-tome" transform="translate(52 9) scale(.83 .91)" color="#746040"/>
+        <use href="#arcanes-tome" transform="translate(73 -4) scale(1.05 1.04)" color="#594465"/>
+        <use href="#arcanes-tome" transform="translate(101 6) scale(.88 .94)" color="#324c46"/>
+        <use href="#arcanes-tome" transform="translate(129 4) rotate(-7) scale(.92 .95)" color="#734357"/>
+        <use href="#arcanes-bookend" transform="translate(174 95) scale(.83 .82)"/>
+        <use href="#arcanes-scroll" transform="translate(160 78) scale(.55)" opacity=".89"/>
+      </g>
+      <use href="#arcanes-shelf-board" transform="translate(0 316)"/>
+
+      <g transform="translate(40 347)">
+        <use href="#arcanes-scroll" transform="translate(7 74) rotate(-5) scale(.97)"/>
+        <use href="#arcanes-scroll" transform="translate(12 54) rotate(3) scale(.82)"/>
+        <use href="#arcanes-scroll" transform="translate(23 39) rotate(-4) scale(.73)"/>
+        <use href="#arcanes-tome" transform="translate(105 9) rotate(-8) scale(.82 .84)" color="#55446c"/>
+        <use href="#arcanes-tome" transform="translate(127 -10) scale(.96 1.03)" color="#5b5039"/>
+        <use href="#arcanes-tome" transform="translate(151 2) scale(.88 .91)" color="#35524c"/>
+        <use href="#arcanes-tome" transform="translate(175 -4) scale(1 1)" color="#714157"/>
+        <use href="#arcanes-bookend" transform="translate(193 88) scale(.56 .54)"/>
+      </g>
+      <use href="#arcanes-shelf-board" transform="translate(0 436)"/>
+
+      <g transform="translate(37 467)">
+        <use href="#arcanes-tome" transform="translate(0 -7) scale(1.03 1.07)" color="#3c5160"/>
+        <use href="#arcanes-tome" transform="translate(27 4) scale(.68 .95)" color="#79513e"/>
+        <use href="#arcanes-tome" transform="translate(45 -1) scale(1.02 1)" color="#744354"/>
+        <use href="#arcanes-tome" transform="translate(72 -11) scale(.93 1.11)" color="#4b3b67"/>
+        <use href="#arcanes-tome" transform="translate(97 12) scale(.78 .88)" color="#31514a"/>
+        <use href="#arcanes-bookend" transform="translate(115 95) scale(.92 .79)"/>
+        <use href="#arcanes-scroll" transform="translate(156 86) scale(.62)"/>
+        <use href="#arcanes-scroll" transform="translate(162 70) rotate(-3) scale(.52)"/>
+      </g>
+      <use href="#arcanes-shelf-board" transform="translate(0 562)"/>
+
+      <g transform="translate(38 602)">
+        <use href="#arcanes-bookend" transform="translate(32 78) scale(-.7 .76)"/>
+        <use href="#arcanes-tome" transform="translate(34 4) scale(.77 .79)" color="#6b475a"/>
+        <use href="#arcanes-tome" transform="translate(54 -9) scale(.84 .94)" color="#354958"/>
+        <use href="#arcanes-tome" transform="translate(77 -2) scale(.9 .86)" color="#644e3c"/>
+        <use href="#arcanes-tome" transform="translate(108 8) rotate(-10) scale(.86 .77)" color="#514260"/>
+        <use href="#arcanes-scroll" transform="translate(135 69) scale(.73)" opacity=".85"/>
+      </g>
+      <use href="#arcanes-shelf-board" transform="translate(0 682)"/>
+      <path d="M8 111h22v610H8zM270 177h23v544h-23z" fill="url(#arcanes-wood-edge)" stroke="#201626" stroke-width="1.45"/>
+      <path d="M14 123v573m5-573v573m6-573v573m251-504v504m5-505v505m6-503v503" fill="none" stroke="#a67a4c" stroke-width=".69" opacity=".51"/>
+      <path d="M5 103h29v14H5zm260 62h33v17h-33zM4 705h34v30H4zm260 0h36v30h-36z" fill="url(#arcanes-wood-edge)" stroke="#281b29" stroke-width="1.3"/>
+      <path d="M8 106h23m238 63h25M7 709h29m232 0h29" stroke="#d8a93f" stroke-width=".88" opacity=".65"/>
+      <path d="M-7 730h310l-8 16H-7zm0 19h306v17H-7z" fill="url(#arcanes-wood-edge)" stroke="#271b2c" stroke-width="1.2"/>
+      <path d="M7 751h278m-283 9h287" stroke="#a77449" stroke-width=".78" opacity=".51"/>
+    </g>
+
+    <path id="arcanes-false-writing" d="M0 0c3 0 8-5 11-3 2 2-3 4-4 3 4 1 8-4 13-3 3 1-2 4 0 4s5-3 10-3c3 0 4 1 7 0m-35 6c4-3 9 0 13-2 3-1 6-1 8 0m3 1c4-2 7-2 11-1" fill="none" stroke="#5a3c42" stroke-width=".74" stroke-linecap="round"/>
+    <g id="arcanes-floor-sigil" fill="none" stroke="#e4cba0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0-7 4 0 0 7-4 0zm0 14v7m-4-2h8"/>
+      <circle cy="-10" r="1.15" fill="#d8a93f" stroke="none"/>
+    </g>
+    <path id="arcanes-flask-shape" d="M-13-85h26v31c0 10 8 14 19 23 15 12 21 28 16 45-5 18-22 27-48 27s-43-9-48-27c-5-17 1-33 16-45 11-9 19-13 19-23z"/>
+    <clipPath id="arcanes-flask-clip"><use href="#arcanes-flask-shape"/></clipPath>
+  </defs>
+
+  <!-- Pénombre centrale et plancher -->
+  <rect width="1600" height="900" fill="url(#arcanes-night)"/>
+  <ellipse cx="803" cy="448" rx="546" ry="350" fill="url(#arcanes-distant-halo)" opacity=".68"/>
+  <rect width="1600" height="900" fill="url(#arcanes-vignette)"/>
+  <path d="M0 681c297 43 486 47 800 47s503-4 800-47v219H0z" fill="url(#arcanes-floor)"/>
+  <path d="M0 788c283-19 485-19 800-19s517 0 800 19M0 838c245-30 507-28 800-28s555-2 800 28M0 892c283-39 503-35 800-35s517-4 800 35M427 741 256 900m334-157-83 157m293-160v160m210-157 83 157m80-159 171 159" fill="none" stroke="#8a6f87" stroke-width=".82" opacity=".17"/>
+  <g fill="#b9c4da" opacity=".25">
+    <circle cx="433" cy="185" r=".78"/><circle cx="569" cy="219" r=".83"/>
+    <circle cx="706" cy="167" r=".9"/><circle cx="837" cy="212" r=".76"/>
+    <circle cx="947" cy="182" r=".82"/><circle cx="1074" cy="245" r=".72"/>
+    <circle cx="450" cy="348" r=".75"/><circle cx="613" cy="382" r=".68"/>
+    <circle cx="777" cy="292" r=".69"/><circle cx="909" cy="344" r=".71"/>
+    <circle cx="1053" cy="402" r=".72"/><circle cx="1168" cy="307" r=".8"/>
+  </g>
+
+  <!-- Encadrement de bois et voûte astronomique -->
+  <path d="M0 30h1600M0 45h1600" fill="none" stroke="#211727" stroke-width="16"/>
+  <path d="M3 23h1594M3 34h1594M252 63c147-28 305-34 548-34s401 6 548 34M291 78c131-23 299-32 509-32s378 9 509 32" fill="none" stroke="url(#arcanes-gold)" stroke-width="1.08" opacity=".65"/>
+  <path d="M344 61c157-23 309-26 456-26s299 3 456 26" fill="none" stroke="#d8a93f" stroke-width="1.35" stroke-linecap="round" stroke-dasharray=".65 8.2" opacity=".5"/>
+  <path d="M764 44c12 0 19-7 36-22 17 15 24 22 36 22-13 3-21 8-36 20-15-12-23-17-36-20z" fill="#21172d" stroke="url(#arcanes-gold)" stroke-width="1.1"/>
+  <use href="#arcanes-diamond" transform="translate(800 43) scale(1.56)" fill="url(#arcanes-gold)" opacity=".86"/>
+
+  <g fill="none" stroke="#b9c4da" stroke-width=".75" opacity=".39">
+    <path d="m362 140 38-36 57 13 43-35 67 11 48 28m-158-4 31 32 53-21 26-35"/>
+    <path d="m885 103 48-27 48 19 44 39 52-17 36 21m-132-43 38-23 58 45"/>
+    <path d="m659 99 40-15 48 20 53-18 54 20" stroke-dasharray="2 5" opacity=".64"/>
+  </g>
+  <g class="arcanes-stars" opacity=".75">
+    <use href="#arcanes-star" transform="translate(362 140) scale(.55)"/>
+    <use href="#arcanes-star" transform="translate(400 104) scale(.66)"/>
+    <use href="#arcanes-star" transform="translate(457 117) scale(.78)"/>
+    <use href="#arcanes-star" transform="translate(500 82) scale(.55)"/>
+    <use href="#arcanes-star" transform="translate(567 93) scale(.69)"/>
+    <use href="#arcanes-star" transform="translate(615 121) scale(.51)"/>
+    <use href="#arcanes-star" transform="translate(541 128) scale(.43)"/>
+    <use href="#arcanes-star" transform="translate(747 104) scale(.48)"/>
+    <use href="#arcanes-star" transform="translate(854 106) scale(.45)"/>
+  </g>
+  <g class="arcanes-stars-late" opacity=".71">
+    <use href="#arcanes-star" transform="translate(488 149) scale(.47)"/>
+    <use href="#arcanes-star" transform="translate(699 84) scale(.49)"/>
+    <use href="#arcanes-star" transform="translate(800 86) scale(.51)"/>
+    <use href="#arcanes-star" transform="translate(885 103) scale(.44)"/>
+    <use href="#arcanes-star" transform="translate(933 76) scale(.53)"/>
+    <use href="#arcanes-star" transform="translate(981 95) scale(.71)"/>
+    <use href="#arcanes-star" transform="translate(1019 72) scale(.43)"/>
+    <use href="#arcanes-star" transform="translate(1025 134) scale(.62)"/>
+    <use href="#arcanes-star" transform="translate(1077 117) scale(.58)"/>
+    <use href="#arcanes-star" transform="translate(1113 138) scale(.46)"/>
+    <use href="#arcanes-star" transform="translate(1194 90) scale(.65)"/>
+  </g>
+  <g transform="translate(1213 139)">
+    <circle r="79" fill="url(#arcanes-lunar-halo)" opacity=".83"/>
+    <circle r="44" fill="none" stroke="#9c8ad6" stroke-width=".75" stroke-dasharray="1.2 6.7" opacity=".46"/>
+    <path d="M13-29A32 32 0 1 0 29 23C12 25-3 17-7 3c-3-13 6-27 20-32z" fill="url(#arcanes-silver)" opacity=".91"/>
+    <path d="M-23-6q-4 16 8 26m6 4q9 6 20 4" fill="none" stroke="#e4e7ee" stroke-width=".81" stroke-linecap="round" opacity=".67"/>
+  </g>
+  <g fill="none" stroke="#9c8ad6" stroke-width="1" stroke-linecap="round" opacity=".65">
+    <path d="M647 148c-8-3-11-12-6-15 6-4 10 2 10 8v11m0-11c0-6 4-12 10-8 5 3 2 12-6 15"/>
+    <path d="M768 142h15m-15 5h15m-12-12c4 4 4 17 0 21m9-21c-4 4-4 17 0 21"/>
+    <path d="M899 146q4-5 8 0t8 0 8 0m-24 6q4-5 8 0t8 0 8 0"/>
+  </g>
+  <path d="M625 148h7m43 0h69m54 0h84m43 0h30" fill="none" stroke="#d8a93f" stroke-width=".63" opacity=".36"/>
+
+  <use href="#arcanes-shelf"/>
+  <use href="#arcanes-shelf" transform="translate(1600 0) scale(-1 1)"/>
+  <use href="#arcanes-candle" transform="translate(239 388) scale(.86)"/>
+  <use href="#arcanes-candle-alt" transform="translate(55 510) scale(.87)"/>
+  <use href="#arcanes-candle-alt" transform="translate(1365 388) scale(.86)"/>
+  <use href="#arcanes-candle" transform="translate(1545 511) scale(.86)"/>
+
+  <!-- Cercle de projection, bas gauche -->
+  <g transform="translate(219 804)">
+    <ellipse class="arcanes-circle-light" rx="225" ry="83" fill="url(#arcanes-circle-halo)" opacity=".83"/>
+    <g transform="scale(1 .342)" fill="none">
+      <circle r="187" stroke="#9c8ad6" stroke-width="3.2" opacity=".23"/>
+      <circle r="182" stroke="url(#arcanes-circle-line)" stroke-width="1.45"/>
+      <circle r="169" stroke="#d8a93f" stroke-width="1.18" opacity=".75"/>
+      <circle r="154" stroke="#b9c4da" stroke-width="2" stroke-dasharray="1.1 7.3" stroke-linecap="round" opacity=".66"/>
+      <circle r="134" stroke="url(#arcanes-circle-line)" stroke-width="1.25" opacity=".79"/>
+      <circle r="118" stroke="#9c8ad6" stroke-width="1" opacity=".62"/>
+      <path d="M0-118 51 106-92-74 115 26H-115L92-74-51 106z" stroke="url(#arcanes-circle-line)" stroke-width="1.58" stroke-linejoin="round"/>
+      <path d="M0-183v13m0 340v13m-183-183h13m340 0h13" stroke="#e2c39c" stroke-width="1.45"/>
+      <g opacity=".88">
+        <use href="#arcanes-floor-sigil" transform="translate(0 -151)"/>
+        <use href="#arcanes-floor-sigil" transform="rotate(45) translate(0 -151)"/>
+        <use href="#arcanes-floor-sigil" transform="rotate(90) translate(0 -151)"/>
+        <use href="#arcanes-floor-sigil" transform="rotate(135) translate(0 -151)"/>
+        <use href="#arcanes-floor-sigil" transform="rotate(180) translate(0 -151)"/>
+        <use href="#arcanes-floor-sigil" transform="rotate(225) translate(0 -151)"/>
+        <use href="#arcanes-floor-sigil" transform="rotate(270) translate(0 -151)"/>
+        <use href="#arcanes-floor-sigil" transform="rotate(315) translate(0 -151)"/>
+      </g>
+    </g>
+    <g class="arcanes-circle-light" fill="#e9d6bc" opacity=".8">
+      <circle cx="-132" cy="22" r="1.5"/><circle cx="127" cy="28" r="1.65"/>
+      <circle cx="179" cy="-11" r="1.53"/><circle cx="-166" cy="-18" r="1.5"/>
+      <circle cx="0" cy="61" r="1.65"/>
+    </g>
+  </g>
+
+  <!-- Lutrin et grimoire ouvert -->
+  <g transform="translate(192 659)">
+    <ellipse cy="143" rx="117" ry="18" fill="#120e23" opacity=".59"/>
+    <path d="M-11 36h22l4 79 33 13 11 14-20 6-39-13-39 13-20-6 11-14 33-13z" fill="url(#arcanes-wood-edge)" stroke="#251729" stroke-width="2.1"/>
+    <path d="M-6 51v67l-34 15m45-82v67l34 15m-57-13 18 12 18-12" fill="none" stroke="#c19558" stroke-width="1" opacity=".66"/>
+    <path d="M-11 58Q-32 79-57 106m68-48q21 21 46 48" fill="none" stroke="#332331" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-13 58Q-34 79-57 106m70-48q21 21 44 48" fill="none" stroke="#a6774c" stroke-width="1" opacity=".77"/>
+    <path d="M-101 22-5 6l106 14v12L0 54l-101-20z" fill="url(#arcanes-wood-edge)" stroke="#291b2d" stroke-width="1.7"/>
+    <path d="M-96 29 0 47l97-20m-53 13 14-3" fill="none" stroke="#d8a93f" stroke-width="1.02" opacity=".76"/>
+    <use href="#arcanes-diamond" transform="translate(0 126) scale(1.34)" fill="url(#arcanes-gold)" opacity=".79"/>
+
+    <path d="M-113 17-82-53c23-4 62 3 82 16 20-13 59-20 82-16l31 70-19 12c-33-1-62 4-94 15-32-11-61-16-94-15z" fill="#4d314a" stroke="#23152a" stroke-width="2"/>
+    <path d="M-107 15-78-47c28-1 55 4 78 16 23-12 50-17 78-16l29 62-14 9c-36-2-67 3-93 14-26-11-57-16-93-14z" fill="url(#arcanes-paper)" stroke="#75543e" stroke-width="1.15"/>
+    <path d="M-101 17c32-3 68 1 101 17 33-16 69-20 101-17m-104 13c-29-12-63-17-93-15m99 15c29-12 63-17 93-15" fill="none" stroke="#7c5e4b" stroke-width=".77" opacity=".81"/>
+    <path d="M-103 11-77-48c31-5 59 4 77 18V29C-30 13-69 10-103 11z" fill="url(#arcanes-folio-left)" stroke="#98744f" stroke-width="1"/>
+    <path d="M0-30c18-14 46-23 77-18l26 59C69 10 30 13 0 29z" fill="url(#arcanes-folio-right)" stroke="#98744f" stroke-width="1"/>
+    <path d="M-95 6-74-42c26-3 50 4 68 15v48c-27-12-56-16-89-15zm190 0L74-42c-26-3-50 4-68 15v48C33 9 62 5 95 6z" fill="none" stroke="#956e55" stroke-width=".67" opacity=".8"/>
+    <g transform="translate(-45 -9) skewX(-13) scale(1 .7)" fill="none" stroke="#674857" stroke-width="1.1">
+      <circle r="20"/>
+      <circle r="16" stroke-dasharray="1 3.1"/>
+      <path d="M0-16 14 8h-28zm0 32 14-24h-28z"/>
+      <path d="M0-22v44m-22-22h44" stroke-width=".65" opacity=".62"/>
+      <circle r="4.3" fill="#9c8ad6" fill-opacity=".38"/>
+    </g>
+    <use href="#arcanes-false-writing" transform="translate(22 -23) rotate(-12) scale(1.18 .83)" opacity=".9"/>
+    <use href="#arcanes-false-writing" transform="translate(27 -10) rotate(-8) scale(1.28 .82)" opacity=".77"/>
+    <use href="#arcanes-false-writing" transform="translate(28 2) rotate(-6) scale(.95 .73)" opacity=".66"/>
+    <path d="M-1 29c1 13 3 27 0 40l7-4 6 5c-2-15 1-28 0-45" fill="#866ca8" stroke="#614c7a" stroke-width=".86"/>
+    <path d="M3 32v31" stroke="#b19bcd" stroke-width=".68" opacity=".75"/>
+  </g>
+  <use href="#arcanes-candle-alt" transform="translate(75 670) scale(.96)"/>
+  <use href="#arcanes-candle" transform="translate(313 681) scale(.66)"/>
+
+  <!-- Atelier d’alchimie, bas droit -->
+  <ellipse cx="1383" cy="689" rx="192" ry="169" fill="url(#arcanes-emerald-halo)" opacity=".62"/>
+  <g transform="translate(1376 735)">
+    <ellipse cy="101" rx="211" ry="28" fill="#120e23" opacity=".64"/>
+    <path d="M-161 12h322v24h-322z" fill="url(#arcanes-wood-edge)" stroke="#1f1727" stroke-width="2"/>
+    <path d="M-151 33h30l-9 79-15 10-13-4 12-38zm272 0h30l-5 47 12 38-13 4-15-10z" fill="url(#arcanes-wood-edge)" stroke="#1f1727" stroke-width="1.7"/>
+    <path d="M-166 15h332l-12 28h-308z" fill="url(#arcanes-wood)" stroke="#211728" stroke-width="2"/>
+    <path d="M-253 0h408l23 18-15 10h-432l-12-10z" fill="url(#arcanes-wood-edge)" stroke="#271929" stroke-width="1.7"/>
+    <path d="M-253 0h408l23 18-15 10h-432l-12-10z" fill="url(#arcanes-grain)" opacity=".56"/>
+    <path d="M-275 17h447m-438 6h427m-307 14h292" stroke="#aa8051" stroke-width=".9" opacity=".65"/>
+    <path d="M-108 34q30 16 60 9c22-6 31-9 48 3 17-12 26-9 48-3q30 7 60-9" fill="none" stroke="#d8a93f" stroke-width=".86" opacity=".56"/>
+    <use href="#arcanes-diamond" y="46" fill="url(#arcanes-gold)" opacity=".68"/>
+  </g>
+
+  <g transform="translate(1365 674)">
+    <ellipse cy="62" rx="100" ry="12" fill="#1a1825" opacity=".67"/>
+    <path d="M-35 27h70l-5 24-12 7h-36l-12-7z" fill="url(#arcanes-copper)" stroke="#4e3740" stroke-width="1.5"/>
+    <path d="M-38 26h76v7h-76zm12 26h52v7h-52z" fill="url(#arcanes-gold)" stroke="#684838" stroke-width="1"/>
+    <path d="M-23 44q23-7 46 0" fill="none" stroke="#e2b674" stroke-width=".9" opacity=".75"/>
+    <use href="#arcanes-flask-shape" fill="url(#arcanes-glass)" stroke="#9bb9a5" stroke-width="1.26" stroke-opacity=".81"/>
+    <g clip-path="url(#arcanes-flask-clip)">
+      <path d="M-55 0c20-9 39-8 55-2 18 6 36 5 54-2v52H-55z" fill="url(#arcanes-potion)" opacity=".88"/>
+      <path d="M-51-1c19-7 35-8 51-.7 18 6 35 5 51-.8" fill="none" stroke="#b8d4a7" stroke-width="1.2" opacity=".83"/>
+      <path d="M-44 11c18 5 29 4 46 3s28-3 42-1m-80 9c18 3 35 2 48-1 10-2 20-1 26 0" fill="none" stroke="#a8c3a6" stroke-width=".69" opacity=".48"/>
+      <g fill="none" stroke="#c0d6ad" stroke-width=".8" opacity=".65">
+        <circle cx="-21" cy="16" r="2.5"/><circle cx="4" cy="18" r="1.8"/>
+        <circle cx="14" cy="7" r="2.7"/><circle cx="-8" cy="-9" r="1.6"/>
+        <circle cx="24" cy="-10" r="1.35"/>
+      </g>
+      <path d="M-34-19c-7 9-9 18-7 24m10-21c-5 7-7 14-6 19m22-51c4-6 6-18 6-32m39 103q7-5 11-12" fill="none" stroke="#c8dcc5" stroke-width="1.17" stroke-linecap="round" opacity=".67"/>
+    </g>
+    <path d="M-17-87h34v8h-34zm1 14h32v4h-32z" fill="url(#arcanes-copper)" stroke="#6d503b" stroke-width=".95"/>
+    <path d="M-11-87v-13h22v13" fill="url(#arcanes-copper)" stroke="#75533f" stroke-width="1.05"/>
+    <path d="M0-96c1-28 25-36 47-30 23 6 19 29 37 38 16 9 39 2 39 26v27" fill="none" stroke="#523945" stroke-width="13.5" stroke-linecap="round"/>
+    <path d="M0-96c1-28 25-36 47-30 23 6 19 29 37 38 16 9 39 2 39 26v27" fill="none" stroke="url(#arcanes-copper)" stroke-width="10.5" stroke-linecap="round"/>
+    <path d="M-2-98c1-25 26-35 48-29 23 6 19 28 37 37 15 8 37 1 39 25v24" fill="none" stroke="#edd09a" stroke-width="1.17" stroke-linecap="round" opacity=".72"/>
+    <path d="M113-42h20v10h-20z" fill="url(#arcanes-copper)" stroke="#81583d" stroke-width="1"/>
+    <path d="M119-29v15" stroke="#85b594" stroke-width="1.2" stroke-linecap="round" opacity=".66"/>
+  </g>
+
+  <!-- Filets de vapeur ancrés à l’alambic -->
+  <g transform="translate(1402 546)">
+    <path class="arcanes-vapor" d="M-2 7c13-24-26-39-26-69 0-28 49-38 39-69-5-16-30-20-33-49 6 27 35 25 43 47 13 35-27 44-29 71-3 28 35 42 17 68z" fill="url(#arcanes-steam-color)" opacity=".58"/>
+    <path class="arcanes-vapor arcanes-vapor-late" d="M4 6c6-20 21-25 21-43 0-18-22-29-18-50 3-16 24-24 25-47 7 21-17 35-15 49 2 20 28 27 25 48C39-16 20-10 12 7z" fill="url(#arcanes-steam-color)" opacity=".53"/>
+    <path class="arcanes-vapor" d="M7 2c12-27-22-39-21-67 2-27 45-40 35-68-4-12-17-16-23-24" fill="none" stroke="url(#arcanes-steam-color)" stroke-width="1.2" stroke-linecap="round" opacity=".59"/>
+  </g>
+
+  <!-- Fioles de verre et sceau de cire -->
+  <g transform="translate(1489 711)">
+    <path d="M-9-49H9v24l13 12q7 7 6 17c-.6 15-12 20-28 20S-28 19-28 4q-1-10 6-17l13-12z" fill="url(#arcanes-glass)" stroke="#9ab3aa" stroke-width="1.1"/>
+    <path d="M-25 3q13-5 25-1t25-1v6c-2 11-12 15-25 15S-23 18-25 8z" fill="url(#arcanes-potion)" opacity=".78"/>
+    <path d="M-25 3q13-5 25-1t25-1m-40-10q-7 6-8 12m15-49v15" fill="none" stroke="#b1cfb3" stroke-width=".76" stroke-linecap="round" opacity=".68"/>
+    <path d="M-11-50h22v6h-22z" fill="url(#arcanes-copper)" stroke="#725742" stroke-width=".8"/>
+  </g>
+  <g transform="translate(1265 729)">
+    <path d="M-8-61H8v22c0 7 13 11 15 22 3 15-8 24-23 24s-26-9-23-24c2-11 15-15 15-22z" fill="url(#arcanes-glass)" stroke="#9d99ba" stroke-width="1.05"/>
+    <path d="M-21-13c9 3 13-2 21-1 7 1 12 3 21 .6C22 0 12 5 0 5s-21-7-21-18z" fill="url(#arcanes-vial-violet)" opacity=".84"/>
+    <path d="M-16-21q-5 6-5 11m9-10q-3 3-4 6m8-31v-12" fill="none" stroke="#d9c7e8" stroke-width=".9" stroke-linecap="round" opacity=".69"/>
+    <path d="M-11-65h22v7h-22z" fill="url(#arcanes-copper)" stroke="#6f5144" stroke-width=".9"/>
+  </g>
+  <use href="#arcanes-candle-alt" transform="translate(1532 668) scale(1.16)"/>
+  <use href="#arcanes-candle" transform="translate(1197 690) scale(.77)"/>
+  <g transform="translate(1191 746) rotate(-8)">
+    <path d="M-38-10c25 3 53 0 76-5l14 13-10 12c-27 5-51 6-77 4l-12-9z" fill="url(#arcanes-paper)" stroke="#6f5041" stroke-width=".9"/>
+    <path d="M-44 4c24 2 53 0 70-3m-60 9c18 1 44 .8 61-3" fill="none" stroke="#735345" stroke-width=".67" opacity=".72"/>
+    <path d="M34-9c-6 1-10 6-8 11-3 4 1 9 6 9 4 4 11 4 14-1 6 0 9-5 7-9 2-6-4-10-8-9-3-3-8-4-11-1z" fill="url(#arcanes-wax-seal)" stroke="#602b47" stroke-width="1"/>
+    <circle cx="39" cy="2" r="8.3" fill="none" stroke="#e2a191" stroke-width=".68" opacity=".78"/>
+    <path d="m39-4 4 6-4 5-4-5zm-6 6h12" fill="none" stroke="#e3ae98" stroke-width=".75" opacity=".76"/>
+  </g>
+
+  <!-- Poussières magiques et filet inférieur -->
+  <g class="arcanes-dust" opacity=".59">
+    <use href="#arcanes-mote" transform="translate(82 479) scale(.73)"/>
+    <use href="#arcanes-mote" transform="translate(229 362) scale(.85)"/>
+    <use href="#arcanes-mote" transform="translate(308 237) scale(.63)"/>
+    <use href="#arcanes-mote" transform="translate(352 578) scale(.78)"/>
+    <use href="#arcanes-mote" transform="translate(271 613) scale(.58)"/>
+    <use href="#arcanes-mote" transform="translate(1152 675) scale(.65)"/>
+    <use href="#arcanes-mote" transform="translate(1434 562) scale(.71)"/>
+    <use href="#arcanes-mote" transform="translate(1509 622) scale(.9)"/>
+    <use href="#arcanes-mote" transform="translate(1271 246) scale(.57)"/>
+  </g>
+  <g class="arcanes-dust arcanes-dust-late" opacity=".51">
+    <use href="#arcanes-mote" transform="translate(105 610) scale(.85)"/>
+    <use href="#arcanes-mote" transform="translate(185 557) scale(.55)"/>
+    <use href="#arcanes-mote" transform="translate(322 677) scale(.89)"/>
+    <use href="#arcanes-mote" transform="translate(415 792) scale(.66)"/>
+    <use href="#arcanes-mote" transform="translate(1182 798) scale(.67)"/>
+    <use href="#arcanes-mote" transform="translate(1235 629) scale(.7)"/>
+    <use href="#arcanes-mote" transform="translate(1334 523) scale(.63)"/>
+    <use href="#arcanes-mote" transform="translate(1472 485) scale(.56)"/>
+    <use href="#arcanes-mote" transform="translate(1538 292) scale(.7)"/>
+  </g>
+  <g class="arcanes-stars-late" opacity=".68" fill="#d8a93f">
+    <use href="#arcanes-star-shape" transform="translate(339 662) scale(.61)"/>
+    <use href="#arcanes-star-shape" transform="translate(109 595) scale(.47)"/>
+    <use href="#arcanes-star-shape" transform="translate(378 763) scale(.53)"/>
+    <use href="#arcanes-star-shape" transform="translate(1276 578) scale(.52)"/>
+    <use href="#arcanes-star-shape" transform="translate(1461 592) scale(.59)"/>
+  </g>
+  <path d="M17 835v30q0 15 15 15h719m98 0h719q15 0 15-15v-30" fill="none" stroke="url(#arcanes-gold)" stroke-width="1.08" opacity=".58"/>
+  <path d="M769 880h9q11 0 22-10 11 10 22 10h9m-62 0h9q11 0 22 10 11-10 22-10h9" fill="none" stroke="#d8a93f" stroke-width=".86" opacity=".65"/>
+  <use href="#arcanes-diamond" transform="translate(800 880) scale(.72)" fill="#d8a93f" opacity=".73"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3OTMxZjBiYS1jYmY1LTQyM2YtOGU4MC0xNWMwMzRhNDdjMDYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaKeHU3lP0CfZt44ixpaBagUAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowZmE5OGI3Mi1iMzgxLTQxNTYtOTMwYi0zMTQ1YTNkNmY0YWNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNops6kFrfS/psTarEc1npJ8QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggyjyKa0nWW67LQJH4tfFV1riyLibEWiA026Af9b51rZakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDO++/c7YDP4UQvxQ0yxhggAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPtiW3FbYVA+7TmM6U76WhN0OyMYbGNq71ITJaChOwCOZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GZz9Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjc5MzFmMGJhLWNiZjUtNDIzZi04ZTgwLTE1YzAzNGE0N2MwNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjNhMzljNjE2LWIzOGEtNGZhYy04YmM1LWQ2M2FhODMxOTdkYnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDKPIprSdZbrstAkfi18VXWuLIuJsRaIDTboB/1vnWtlqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggw+OFjRwAZWM1zyionfB58LPn7GaS8XcI0ScFQx0SI3aiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg5Gwfcdr4GtUlvUkL0o3HArIBwGtSjQjQopw0gvqxeTp0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDJXe2z3PsaLWeOc0q88/FGj0H2NtGOfcIunH94WLAy99ICx3vTGjKE3nSYRBIQfOePO57XpFB9KUrpDyFICeaQ=</c2pa:manifest></metadata></svg>

@@ -1,0 +1,446 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="tech-day-art" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="tech-day-title tech-day-desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="tech-day-title">Circuit imprimé — Terminal de jour</title>
+  <desc id="tech-day-desc">Sur une carte blanc verdâtre, des pistes vertes et bleues relient les microprocesseurs, les connecteurs et les vias en périphérie. Quelques broches cuivrées accrochent la lumière. Un terminal clair affiche des barres abstraites dans l’angle inférieur gauche. Le centre reste dégagé.</desc>
+  <style>
+    .tech-day-pulse {
+      stroke-dasharray: 3.2 96.8;
+      animation: tech-day-travel 31s linear infinite;
+    }
+    .tech-day-pulse-tail {
+      stroke-dasharray: 9 91;
+      animation: tech-day-travel 31s linear infinite;
+    }
+    .tech-day-pulse-slow { animation-duration: 46s; animation-delay: -16s; }
+    .tech-day-pulse-late { animation-duration: 38s; animation-delay: -27s; }
+    .tech-day-led { animation: tech-day-led-breathe 12s ease-in-out infinite alternate; }
+    .tech-day-led-late { animation-duration: 17s; animation-delay: -8s; }
+    .tech-day-cursor { animation: tech-day-cursor-fade 5.8s ease-in-out infinite; }
+    .tech-day-data { animation: tech-day-data-scroll 38s linear infinite; }
+    .tech-day-data-late { animation-duration: 51s; animation-delay: -19s; }
+    @keyframes tech-day-travel {
+      from { stroke-dashoffset: 100; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes tech-day-led-breathe {
+      from { opacity: .59; }
+      to { opacity: .93; }
+    }
+    @keyframes tech-day-cursor-fade {
+      0%, 100% { opacity: .84; }
+      31% { opacity: .84; }
+      62% { opacity: .22; }
+      78% { opacity: .22; }
+    }
+    @keyframes tech-day-data-scroll {
+      from { transform: translateY(0); }
+      to { transform: translateY(-48px); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <defs>
+    <linearGradient id="tech-day-board" x1=".12" y1="0" x2=".78" y2="1">
+      <stop stop-color="#e9f0ee"/>
+      <stop offset=".42" stop-color="#f3f7f6"/>
+      <stop offset=".74" stop-color="#f3f7f6"/>
+      <stop offset="1" stop-color="#e9f0ee"/>
+    </linearGradient>
+    <radialGradient id="tech-day-central-wash" cx=".51" cy=".43" r=".63">
+      <stop stop-color="#f9fcfb" stop-opacity=".46"/>
+      <stop offset=".62" stop-color="#f9fcfb" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#f9fcfb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tech-day-green-field">
+      <stop stop-color="#0b7a4b" stop-opacity=".10"/>
+      <stop offset=".4" stop-color="#0b7a4b" stop-opacity=".046"/>
+      <stop offset="1" stop-color="#0b7a4b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tech-day-blue-field">
+      <stop stop-color="#1a5f8a" stop-opacity=".10"/>
+      <stop offset=".42" stop-color="#1a5f8a" stop-opacity=".044"/>
+      <stop offset="1" stop-color="#1a5f8a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tech-day-dot-mask-light" cx=".5" cy=".47" r=".73">
+      <stop stop-color="white" stop-opacity=".26"/>
+      <stop offset=".51" stop-color="white" stop-opacity=".39"/>
+      <stop offset="1" stop-color="white" stop-opacity=".82"/>
+    </radialGradient>
+    <mask id="tech-day-dot-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+      <rect width="1600" height="900" fill="url(#tech-day-dot-mask-light)"/>
+    </mask>
+    <linearGradient id="tech-day-frame-ink" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0b7a4b" stop-opacity=".66"/>
+      <stop offset=".24" stop-color="#598f79" stop-opacity=".46"/>
+      <stop offset=".49" stop-color="#1a5f8a" stop-opacity=".63"/>
+      <stop offset=".76" stop-color="#5b8e86" stop-opacity=".43"/>
+      <stop offset="1" stop-color="#0b7a4b" stop-opacity=".63"/>
+    </linearGradient>
+    <linearGradient id="tech-day-chip-case" x1=".12" y1="0" x2=".88" y2="1">
+      <stop stop-color="#526760"/>
+      <stop offset=".27" stop-color="#354941"/>
+      <stop offset=".65" stop-color="#0f1f1a"/>
+      <stop offset="1" stop-color="#294138"/>
+    </linearGradient>
+    <linearGradient id="tech-day-chip-die" x1=".07" y1="0" x2=".92" y2="1">
+      <stop stop-color="#d9e8e0"/>
+      <stop offset=".32" stop-color="#accac0"/>
+      <stop offset=".73" stop-color="#779e96"/>
+      <stop offset="1" stop-color="#b4ccc2"/>
+    </linearGradient>
+    <linearGradient id="tech-day-pin-metal" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#a98b68"/>
+      <stop offset=".26" stop-color="#eee0bd"/>
+      <stop offset=".5" stop-color="#b5a284"/>
+      <stop offset="1" stop-color="#776a58"/>
+    </linearGradient>
+    <linearGradient id="tech-day-component-case" x1="0" y1="0" x2=".68" y2="1">
+      <stop stop-color="#e1e8e2"/>
+      <stop offset=".48" stop-color="#b7c9bf"/>
+      <stop offset="1" stop-color="#859f95"/>
+    </linearGradient>
+    <linearGradient id="tech-day-terminal-glass" x1="0" y1="0" x2=".89" y2="1">
+      <stop stop-color="#f9fcfb"/>
+      <stop offset=".49" stop-color="#f3f7f6"/>
+      <stop offset="1" stop-color="#e9f0ee"/>
+    </linearGradient>
+    <linearGradient id="tech-day-terminal-bar" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#cdded5"/>
+      <stop offset=".58" stop-color="#e4efea"/>
+      <stop offset="1" stop-color="#cbdee7"/>
+    </linearGradient>
+    <linearGradient id="tech-day-feed-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".19" stop-color="white" stop-opacity=".86"/>
+      <stop offset=".72" stop-color="white" stop-opacity=".86"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="tech-day-feed-mask" maskUnits="userSpaceOnUse" x="73" y="739" width="239" height="48">
+      <rect x="73" y="739" width="239" height="48" fill="url(#tech-day-feed-fade)"/>
+    </mask>
+    <mask id="tech-day-monitor-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="106" height="48">
+      <rect width="106" height="48" fill="url(#tech-day-feed-fade)"/>
+    </mask>
+    <pattern id="tech-day-dots" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r=".72" fill="#0b7a4b" opacity=".22"/>
+      <circle cx="24" cy="24" r=".52" fill="#1a5f8a" opacity=".17"/>
+    </pattern>
+    <pattern id="tech-day-micro-grid" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M8 0H0V8" fill="none" stroke="#537a70" stroke-width=".45" opacity=".49"/>
+      <rect x="2.9" y="3" width="1" height="1" fill="#f3f7f6" opacity=".65"/>
+    </pattern>
+    <pattern id="tech-day-scan-lines" width="2" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 3.5h2" stroke="#0b7a4b" stroke-width=".56" opacity=".09"/>
+    </pattern>
+
+    <g id="tech-day-via">
+      <circle r="4.15" fill="#e9f0ee" stroke="currentColor" stroke-width="1.15" stroke-opacity=".79"/>
+      <circle r="2.5" fill="none" stroke="#a88961" stroke-width=".53" stroke-opacity=".8"/>
+      <circle r=".93" fill="#0f1f1a" opacity=".55"/>
+    </g>
+    <g id="tech-day-land">
+      <rect x="-3.1" y="-3.1" width="6.2" height="6.2" fill="#f3f7f6" stroke="currentColor" stroke-width=".82" stroke-opacity=".76"/>
+      <rect x="-1" y="-1" width="2" height="2" fill="currentColor" opacity=".61"/>
+    </g>
+    <g id="tech-day-led-unit">
+      <rect x="-7" y="-5" width="14" height="10" fill="#dae7e0" stroke="#60877a" stroke-width=".75"/>
+      <path d="M-7-3h-4v6h4m14-6h4v6H7" fill="none" stroke="#9b896c" stroke-width="1.05"/>
+      <rect x="-3.4" y="-2.3" width="6.8" height="4.6" fill="currentColor" opacity=".9"/>
+      <rect x="-1.5" y="-1.1" width="3" height="1.25" fill="#f3f7f6" opacity=".86"/>
+      <circle r="13" fill="currentColor" opacity=".034"/>
+      <circle r="8" fill="currentColor" opacity=".059"/>
+    </g>
+    <g id="tech-day-component">
+      <rect x="-19" y="-9" width="38" height="18" fill="#e2ede7" stroke="#9ab4a7" stroke-width=".8"/>
+      <path d="M-15-5h7V5h-7zM8-5h7V5H8z" fill="url(#tech-day-pin-metal)" stroke="#99866a" stroke-width=".58"/>
+      <rect x="-9" y="-6.5" width="18" height="13" fill="url(#tech-day-component-case)" stroke="#557869" stroke-width=".85"/>
+      <path d="M-6-4h12m-3 1v6" fill="none" stroke="currentColor" stroke-width=".75" stroke-opacity=".62"/>
+    </g>
+    <g id="tech-day-capacitor">
+      <rect x="-12" y="-11" width="24" height="22" fill="#e1ebe5" stroke="#8ba99b" stroke-width=".8"/>
+      <path d="M-9-8h18v4H-9zm0 12h18v4H-9z" fill="url(#tech-day-pin-metal)"/>
+      <rect x="-7.8" y="-5.8" width="15.6" height="11.6" fill="url(#tech-day-component-case)"/>
+      <path d="M-5-3.9h10m-1 1.6v5.3" fill="none" stroke="currentColor" stroke-width=".8" stroke-opacity=".75"/>
+    </g>
+    <g id="tech-day-connector">
+      <rect x="-32" y="-12" width="64" height="24" fill="url(#tech-day-component-case)" stroke="#59766b" stroke-width=".9"/>
+      <rect x="-27" y="-7" width="54" height="14" fill="#0f1f1a" stroke="#618377" stroke-width=".8"/>
+      <path d="M-21-5v10m7-10v10m7-10v10m7-10v10m7-10v10m7-10v10m7-10v10" fill="none" stroke="url(#tech-day-pin-metal)" stroke-width="2.15"/>
+      <path d="M-30-10h60m-59 20h58" stroke="currentColor" stroke-width=".7" opacity=".5"/>
+    </g>
+    <g id="tech-day-pin">
+      <path d="M-3.5-78h7v14h-7z" fill="#d9e5dd" stroke="#9aab9e" stroke-width=".62"/>
+      <path d="M-2.1-76h4.2v19h-4.2z" fill="url(#tech-day-pin-metal)" stroke="#887a65" stroke-width=".58"/>
+      <path d="M-1-75h2" stroke="#fff4d6" stroke-width=".75" opacity=".78"/>
+    </g>
+    <g id="tech-day-pins">
+      <use href="#tech-day-pin" x="-44"/><use href="#tech-day-pin" x="-33"/>
+      <use href="#tech-day-pin" x="-22"/><use href="#tech-day-pin" x="-11"/>
+      <use href="#tech-day-pin"/><use href="#tech-day-pin" x="11"/>
+      <use href="#tech-day-pin" x="22"/><use href="#tech-day-pin" x="33"/>
+      <use href="#tech-day-pin" x="44"/>
+    </g>
+    <g id="tech-day-chip">
+      <rect x="-68" y="-68" width="136" height="136" fill="none" stroke="currentColor" stroke-width=".57" stroke-opacity=".4"/>
+      <use href="#tech-day-pins"/>
+      <use href="#tech-day-pins" transform="rotate(90)"/>
+      <use href="#tech-day-pins" transform="rotate(180)"/>
+      <use href="#tech-day-pins" transform="rotate(270)"/>
+      <rect x="-60" y="-60" width="120" height="120" fill="#0f1f1a" stroke="#a2b6ad" stroke-width="2"/>
+      <rect x="-58" y="-58" width="116" height="116" fill="url(#tech-day-chip-case)" stroke="#637d70" stroke-width="1.03"/>
+      <rect x="-52" y="-52" width="104" height="104" fill="none" stroke="#a8c9b9" stroke-width=".84" stroke-opacity=".56"/>
+      <path d="M-57-44v-13h13m88 0h13v13m0 88v13H44m-88 0h-13V44" fill="none" stroke="#d0dfd4" stroke-width="1.7" stroke-opacity=".81"/>
+      <path d="M-38-48h21m7 0H3m24 0h12M-36 48h11m8 0h18m7 0h13" fill="none" stroke="#bad0c4" stroke-width=".83" stroke-opacity=".7"/>
+      <rect x="-34" y="-34" width="68" height="68" fill="url(#tech-day-chip-die)" stroke="currentColor" stroke-width=".96" stroke-opacity=".85"/>
+      <rect x="-27" y="-27" width="54" height="54" fill="url(#tech-day-micro-grid)" opacity=".72"/>
+      <path d="M-22 17V1h13v-14H3v-9m8 0v15H0V9h10v12m11-36v14h-5v12h6m-41 12V12h7" fill="none" stroke="currentColor" stroke-width="1.03" stroke-opacity=".84"/>
+      <rect x="-4.5" y="-4.5" width="9" height="9" fill="#e9f0ee" stroke="currentColor" stroke-width=".93"/>
+      <rect x="-1.65" y="-1.65" width="3.3" height="3.3" fill="#0f1f1a" opacity=".79"/>
+      <g fill="#c1ae87" opacity=".85">
+        <rect x="-48" y="-46" width="3.5" height="3.5"/>
+        <rect x="43" y="-46" width="3.5" height="3.5"/>
+        <rect x="-48" y="42" width="3.5" height="3.5"/>
+        <rect x="43" y="42" width="3.5" height="3.5"/>
+      </g>
+    </g>
+    <g id="tech-day-memory">
+      <rect x="-21" y="-34" width="42" height="68" fill="url(#tech-day-chip-case)" stroke="#627b71" stroke-width=".94"/>
+      <rect x="-15" y="-28" width="30" height="56" fill="none" stroke="#b5cfc0" stroke-width=".68" stroke-opacity=".61"/>
+      <path d="M-21-25h-6m6 10h-6m6 10h-6m6 10h-6m6 10h-6m6 10h-6m48-50h6m-6 10h6m-6 10h6m-6 10h6m-6 10h6m-6 10h6" fill="none" stroke="#ac9670" stroke-width="2.3"/>
+      <path d="M-9-18H8m-17 5h12m-12 6H6M-9 9H8m-17 5h9m-9 5H6" fill="none" stroke="#cfdfd7" stroke-width="1" stroke-opacity=".71"/>
+      <rect x="7" y="19" width="3" height="3" fill="currentColor" stroke="#d2e5dc" stroke-width=".52"/>
+    </g>
+
+    <!-- Tracés des pistes -->
+    <path id="tech-day-route-upper-a" pathLength="100" d="M151 102V71h145V50h240"/>
+    <path id="tech-day-route-upper-b" pathLength="100" d="M184 102V87h143V66h322"/>
+    <path id="tech-day-route-upper-c" pathLength="100" d="M107 102V61H73V49H44v229h33v79h122v76h52"/>
+    <path id="tech-day-route-left-a" pathLength="100" d="M217 214h27v66h-21v98h69v126h-75v73h-99v65"/>
+    <path id="tech-day-route-left-b" pathLength="100" d="M63 192H52v293h87v58h-59v99"/>
+    <path id="tech-day-route-left-c" pathLength="100" d="M217 159h56v61h51v124h-62v79"/>
+    <path id="tech-day-route-right-a" pathLength="100" d="M1449 109V72h-163V52h-242"/>
+    <path id="tech-day-route-right-b" pathLength="100" d="M1416 109V89h-174V71H937"/>
+    <path id="tech-day-route-right-c" pathLength="100" d="M1526 188h28v209h-47v113h-77v92"/>
+    <path id="tech-day-route-right-d" pathLength="100" d="M1372 199h-49v99h-49v107h68v121h-40v77"/>
+    <path id="tech-day-route-lower-a" pathLength="100" d="M1428 756v44h-148v48h-183"/>
+    <path id="tech-day-route-lower-b" pathLength="100" d="M1494 756v64h-67v36h-207"/>
+    <path id="tech-day-route-lower-c" pathLength="100" d="M287 806v37h191v-23h95v35h193"/>
+    <path id="tech-day-route-lower-d" pathLength="100" d="M95 806v30h146v23h222"/>
+
+    <g id="tech-day-code-bars" fill="currentColor">
+      <rect width="20" height="2.7"/><rect x="25" width="36" height="2.7" opacity=".66"/>
+      <rect x="66" width="11" height="2.7" opacity=".82"/><rect x="82" width="31" height="2.7" opacity=".51"/>
+      <rect x="118" width="19" height="2.7" opacity=".72"/><rect x="142" width="4" height="2.7" opacity=".54"/>
+    </g>
+    <g id="tech-day-code-tile">
+      <use href="#tech-day-code-bars" transform="translate(4 4) scale(1.23 1)" color="#0b7a4b" opacity=".65"/>
+      <use href="#tech-day-code-bars" transform="translate(14 12) scale(.8 1)" color="#1a5f8a" opacity=".73"/>
+      <use href="#tech-day-code-bars" transform="translate(14 20) scale(1.07 1)" color="#0f1f1a" opacity=".45"/>
+      <use href="#tech-day-code-bars" transform="translate(4 28) scale(.62 1)" color="#0b7a4b" opacity=".68"/>
+      <use href="#tech-day-code-bars" transform="translate(22 36) scale(1.19 1)" color="#1a5f8a" opacity=".61"/>
+      <use href="#tech-day-code-bars" transform="translate(13 44) scale(.91 1)" color="#0b7a4b" opacity=".64"/>
+    </g>
+    <g id="tech-day-monitor">
+      <rect x="-9" y="-10" width="124" height="68" fill="#e1ece7" stroke="#729b8c" stroke-width=".85"/>
+      <rect width="106" height="48" fill="#f3f7f6" stroke="#a0b9ae" stroke-width=".68"/>
+      <g mask="url(#tech-day-monitor-mask)">
+        <g class="tech-day-data tech-day-data-late">
+          <use href="#tech-day-code-tile" transform="scale(.47 1)"/>
+          <use href="#tech-day-code-tile" transform="translate(0 48) scale(.47 1)"/>
+        </g>
+      </g>
+      <path d="M94 5h6m-3 0v37m-3 0h6" fill="none" stroke="#1a5f8a" stroke-width=".73" opacity=".61"/>
+    </g>
+  </defs>
+
+  <!-- Champ de lecture clair -->
+  <rect width="1600" height="900" fill="url(#tech-day-board)"/>
+  <rect width="1600" height="900" fill="url(#tech-day-central-wash)"/>
+  <rect width="1600" height="900" fill="url(#tech-day-dots)" mask="url(#tech-day-dot-mask)"/>
+  <g>
+    <ellipse cx="147" cy="177" rx="212" ry="184" fill="url(#tech-day-green-field)"/>
+    <ellipse cx="1404" cy="185" rx="231" ry="169" fill="url(#tech-day-blue-field)"/>
+    <ellipse cx="1470" cy="680" rx="215" ry="206" fill="url(#tech-day-green-field)"/>
+    <ellipse cx="147" cy="752" rx="226" ry="155" fill="url(#tech-day-green-field)" opacity=".77"/>
+    <ellipse cx="1512" cy="496" rx="156" ry="145" fill="url(#tech-day-blue-field)" opacity=".43"/>
+  </g>
+
+  <!-- Cadre technique à angles droits -->
+  <rect x="13.5" y="13.5" width="1573" height="873" fill="none" stroke="url(#tech-day-frame-ink)" stroke-width=".94"/>
+  <path d="M25 156V25h207m1136 0h207v131M25 744v131h207m1136 0h207V744" fill="none" stroke="#568877" stroke-width="1.04" opacity=".72"/>
+  <path d="M25 65V25h47m1456 0h47v40M25 835v40h47m1456 0h47v-40" fill="none" stroke="url(#tech-day-frame-ink)" stroke-width="2.66"/>
+  <path d="M15 19h131m1308 0h131M15 881h131m1308 0h131M19 295v310m1562-310v310" fill="none" stroke="#0b7a4b" stroke-width="1.19" stroke-linecap="square" stroke-dasharray="1 6" opacity=".44"/>
+  <g fill="#1a5f8a" opacity=".65">
+    <rect x="12" y="223" width="3" height="31"/><rect x="12" y="260" width="3" height="7"/>
+    <rect x="1585" y="633" width="3" height="28"/><rect x="1585" y="667" width="3" height="7"/>
+    <rect x="768" y="12" width="21" height="3"/><rect x="792" y="12" width="6" height="3"/>
+    <rect x="808" y="885" width="21" height="3"/><rect x="832" y="885" width="6" height="3"/>
+  </g>
+
+  <!-- Pistes principales et ramifications -->
+  <g fill="none" stroke-linejoin="miter" stroke-linecap="butt">
+    <g stroke="#0b7a4b" stroke-width="7" opacity=".036">
+      <use href="#tech-day-route-upper-a"/><use href="#tech-day-route-upper-b"/><use href="#tech-day-route-upper-c"/>
+      <use href="#tech-day-route-left-a"/><use href="#tech-day-route-left-b"/>
+      <use href="#tech-day-route-right-c"/><use href="#tech-day-route-lower-a"/><use href="#tech-day-route-lower-c"/>
+    </g>
+    <g stroke="#1a5f8a" stroke-width="7" opacity=".038">
+      <use href="#tech-day-route-left-c"/><use href="#tech-day-route-right-a"/><use href="#tech-day-route-right-b"/>
+      <use href="#tech-day-route-right-d"/><use href="#tech-day-route-lower-b"/><use href="#tech-day-route-lower-d"/>
+    </g>
+    <g stroke="#0b7a4b" stroke-width="1.26" opacity=".67">
+      <use href="#tech-day-route-upper-a"/><use href="#tech-day-route-upper-b"/><use href="#tech-day-route-upper-c"/>
+      <use href="#tech-day-route-left-a"/><use href="#tech-day-route-left-b"/><use href="#tech-day-route-right-c"/>
+      <use href="#tech-day-route-lower-a"/><use href="#tech-day-route-lower-c"/>
+    </g>
+    <g stroke="#1a5f8a" stroke-width="1.2" opacity=".69">
+      <use href="#tech-day-route-left-c"/><use href="#tech-day-route-right-a"/><use href="#tech-day-route-right-b"/>
+      <use href="#tech-day-route-right-d"/><use href="#tech-day-route-lower-b"/><use href="#tech-day-route-lower-d"/>
+    </g>
+    <g stroke="#0b7a4b" stroke-width=".85" opacity=".45">
+      <path d="M129 102V82H96V71H85m88 31V79h115V60h91m-184 42V96h155V80h61v25h50M96 102V73H65v135H63m154-27h14v49h42v98h43m-99-103h13v35h-43v54h-57m-23-58v55h13v77H91v78h73v67h34m-7-155v35h-21v74h73v53h-29v46h66m-43-18v17h62v60m-245-145v57h8v61m182-109h41v76h-19v38"/>
+      <path d="M1405 109V100h-43V92h-95m225 17V63h38v44h34v187h-30v41m-8-158h18v124h-34v30h-78v53m-60-218h-24v35h-36v77h-53m113-34h-25v127h19v66h27v76h-41v89m-32 0v-20h-48v-88h21v-58h-52m253 117v-24h25v-89h-28m-59 257v27h-38v24h-77v25h-97m-1065-77v24h127v21h104m-73-39v9h106v15h108"/>
+    </g>
+    <g stroke="#1a5f8a" stroke-width=".87" opacity=".45">
+      <path d="M217 137h38v-27h127v15h62m-227 34h78v35h33v86h26m-291-77H35v227h37v88h32m47-262v61h48v28h31m-47 33v43h-32v49h-34m146-26h56v101h-54m64-246v69h-20v37h-34m-115 172v54m-49 0v-31h35v-42h38"/>
+      <path d="M1372 155h-64v-40h-129V99h-72m265 111h-58v37h-46v78h-31m289-115h13v153h-37v73h-69v60h-20m-91-65h-22v77h29v60h-44m219 75h19v111h-18m-99 2v33h-149v39h-91m-40-12h78v-11h28m157-32h-12v80h-63m-1092-39v9h70v-18h88v37h89m-23-20v9h79v-9h50"/>
+    </g>
+    <g stroke="#a3845d" stroke-width=".69" opacity=".49">
+      <path d="M256 229h17m-11 12h33m-62 114h40m-42 12h26m-131 202h35m-126-23h12m7 16h24m25-202h37m-19 13h15m376-307h31m11 0h49m424 5h59m7 0h20m195 227h32m-19 10h13m58 123h27m107 80h24m-47 15h39m-267 89h28m-69 13h48m-16 123h19m-28 15h34"/>
+    </g>
+
+    <!-- Impulsions claires sur les pistes encrées -->
+    <g stroke="#74b69a" stroke-width="4.3" opacity=".19">
+      <use class="tech-day-pulse-tail" href="#tech-day-route-upper-a"/>
+      <use class="tech-day-pulse-tail tech-day-pulse-slow" href="#tech-day-route-upper-c"/>
+      <use class="tech-day-pulse-tail tech-day-pulse-late" href="#tech-day-route-left-a"/>
+      <use class="tech-day-pulse-tail tech-day-pulse-late" href="#tech-day-route-right-c"/>
+      <use class="tech-day-pulse-tail tech-day-pulse-slow" href="#tech-day-route-lower-a"/>
+      <use class="tech-day-pulse-tail" href="#tech-day-route-lower-c"/>
+    </g>
+    <g stroke="#75aaca" stroke-width="4.3" opacity=".2">
+      <use class="tech-day-pulse-tail tech-day-pulse-late" href="#tech-day-route-left-c"/>
+      <use class="tech-day-pulse-tail tech-day-pulse-slow" href="#tech-day-route-right-a"/>
+      <use class="tech-day-pulse-tail" href="#tech-day-route-right-d"/>
+      <use class="tech-day-pulse-tail tech-day-pulse-late" href="#tech-day-route-lower-b"/>
+    </g>
+    <g stroke="#b8ead1" stroke-width="1.86" opacity=".94">
+      <use class="tech-day-pulse" href="#tech-day-route-upper-a"/>
+      <use class="tech-day-pulse tech-day-pulse-slow" href="#tech-day-route-upper-c"/>
+      <use class="tech-day-pulse tech-day-pulse-late" href="#tech-day-route-left-a"/>
+      <use class="tech-day-pulse tech-day-pulse-late" href="#tech-day-route-right-c"/>
+      <use class="tech-day-pulse tech-day-pulse-slow" href="#tech-day-route-lower-a"/>
+      <use class="tech-day-pulse" href="#tech-day-route-lower-c"/>
+    </g>
+    <g stroke="#b5dff5" stroke-width="1.86" opacity=".95">
+      <use class="tech-day-pulse tech-day-pulse-late" href="#tech-day-route-left-c"/>
+      <use class="tech-day-pulse tech-day-pulse-slow" href="#tech-day-route-right-a"/>
+      <use class="tech-day-pulse" href="#tech-day-route-right-d"/>
+      <use class="tech-day-pulse tech-day-pulse-late" href="#tech-day-route-lower-b"/>
+    </g>
+  </g>
+
+  <!-- Vias et composants périphériques -->
+  <g color="#0b7a4b">
+    <use href="#tech-day-via" x="536" y="50"/><use href="#tech-day-land" x="649" y="66"/>
+    <use href="#tech-day-land" x="252" y="433"/><use href="#tech-day-via" x="292" y="504"/>
+    <use href="#tech-day-via" x="223" y="331"/><use href="#tech-day-land" x="198" y="533"/>
+    <use href="#tech-day-via" x="187" y="314"/><use href="#tech-day-via" x="461" y="105"/>
+    <use href="#tech-day-via" x="1430" y="544"/><use href="#tech-day-via" x="1510" y="301"/>
+    <use href="#tech-day-land" x="1280" y="825"/><use href="#tech-day-via" x="1097" y="848"/>
+    <use href="#tech-day-land" x="766" y="855"/><use href="#tech-day-via" x="573" y="820"/>
+  </g>
+  <g color="#1a5f8a">
+    <use href="#tech-day-via" x="324" y="344"/><use href="#tech-day-via" x="262" y="423"/>
+    <use href="#tech-day-land" x="354" y="280"/><use href="#tech-day-via" x="444" y="125"/>
+    <use href="#tech-day-via" x="1044" y="52"/><use href="#tech-day-land" x="937" y="71"/>
+    <use href="#tech-day-via" x="1237" y="325"/><use href="#tech-day-land" x="1274" y="405"/>
+    <use href="#tech-day-via" x="1342" y="526"/><use href="#tech-day-land" x="1302" y="603"/>
+    <use href="#tech-day-via" x="1220" y="856"/><use href="#tech-day-land" x="1166" y="828"/>
+    <use href="#tech-day-via" x="463" y="859"/><use href="#tech-day-land" x="1362" y="92"/>
+  </g>
+  <use href="#tech-day-chip" transform="translate(140 180)" color="#0b7a4b"/>
+  <use href="#tech-day-chip" transform="translate(1449 187)" color="#1a5f8a"/>
+  <use href="#tech-day-chip" transform="translate(1461 679)" color="#0b7a4b"/>
+  <use href="#tech-day-memory" transform="translate(114 418)" color="#1a5f8a"/>
+  <use href="#tech-day-memory" transform="translate(1478 425)" color="#0b7a4b"/>
+  <use href="#tech-day-memory" transform="translate(1318 711) rotate(90) scale(.83)" color="#1a5f8a"/>
+  <use href="#tech-day-connector" transform="translate(419 66) scale(.85)" color="#1a5f8a"/>
+  <use href="#tech-day-connector" transform="translate(1237 71) scale(.85)" color="#1a5f8a"/>
+  <use href="#tech-day-connector" transform="translate(1280 847) scale(.84)" color="#0b7a4b"/>
+  <g color="#0b7a4b">
+    <use href="#tech-day-component" transform="translate(251 139) rotate(90)"/>
+    <use href="#tech-day-component" transform="translate(223 280) rotate(90)"/>
+    <use href="#tech-day-component" transform="translate(218 541)"/>
+    <use href="#tech-day-component" transform="translate(1342 523) rotate(90)"/>
+    <use href="#tech-day-capacitor" transform="translate(71 300) scale(.84)"/>
+    <use href="#tech-day-capacitor" transform="translate(72 324) scale(.84)"/>
+    <use href="#tech-day-capacitor" transform="translate(1517 344) rotate(90)"/>
+    <use href="#tech-day-capacitor" transform="translate(1517 371) rotate(90)"/>
+  </g>
+  <g color="#1a5f8a">
+    <use href="#tech-day-component" transform="translate(137 531)"/>
+    <use href="#tech-day-component" transform="translate(292 559) rotate(90) scale(.92)"/>
+    <use href="#tech-day-component" transform="translate(1290 269) rotate(90)"/>
+    <use href="#tech-day-component" transform="translate(1353 760) rotate(90)"/>
+    <use href="#tech-day-capacitor" transform="translate(306 171) scale(.83)"/>
+    <use href="#tech-day-capacitor" transform="translate(306 198) scale(.83)"/>
+    <use href="#tech-day-capacitor" transform="translate(1302 575)"/>
+  </g>
+  <g class="tech-day-led" opacity=".77" color="#0b7a4b">
+    <use href="#tech-day-led-unit" transform="translate(275 103) scale(.82)"/>
+    <use href="#tech-day-led-unit" transform="translate(171 347)"/>
+    <use href="#tech-day-led-unit" transform="translate(194 347) scale(.86)"/>
+    <use href="#tech-day-led-unit" transform="translate(74 590) scale(.85)"/>
+    <use href="#tech-day-led-unit" transform="translate(1509 545) scale(.95)"/>
+    <use href="#tech-day-led-unit" transform="translate(1349 670) scale(.79)"/>
+    <use href="#tech-day-led-unit" transform="translate(1325 670) scale(.79)"/>
+  </g>
+  <g class="tech-day-led tech-day-led-late" opacity=".69" color="#1a5f8a">
+    <use href="#tech-day-led-unit" transform="translate(322 305) scale(.8)"/>
+    <use href="#tech-day-led-unit" transform="translate(257 576) scale(.86)"/>
+    <use href="#tech-day-led-unit" transform="translate(1343 132) scale(.85)"/>
+    <use href="#tech-day-led-unit" transform="translate(1330 373) scale(.76)"/>
+    <use href="#tech-day-led-unit" transform="translate(1310 373) scale(.76)"/>
+    <use href="#tech-day-led-unit" transform="translate(1544 792) scale(.9)"/>
+  </g>
+
+  <!-- Moniteurs secondaires -->
+  <use href="#tech-day-monitor" transform="translate(176 454) scale(.81)"/>
+  <use href="#tech-day-monitor" transform="translate(1382 463) scale(.79)"/>
+
+  <!-- Terminal clair dessiné en barres et en tracés -->
+  <g>
+    <rect x="53" y="645" width="277" height="166" fill="#829d93" opacity=".17"/>
+    <rect x="48" y="640" width="277" height="166" fill="url(#tech-day-terminal-glass)" stroke="#0b7a4b" stroke-width="1.19"/>
+    <rect x="51.5" y="643.5" width="270" height="159" fill="none" stroke="#a4bfb2" stroke-width=".73"/>
+    <path d="M48 654v-14h15m247 0h15v14m0 138v14h-15m-247 0H48v-14" fill="none" stroke="#1a5f8a" stroke-width="1.55" opacity=".81"/>
+    <rect x="55" y="647" width="263" height="23" fill="url(#tech-day-terminal-bar)"/>
+    <path d="M55 670h263" stroke="#70988a" stroke-width=".97" opacity=".71"/>
+    <circle cx="67" cy="658.5" r="2.75" fill="#0b7a4b" opacity=".86"/>
+    <circle cx="77.5" cy="658.5" r="2.75" fill="#1a5f8a" opacity=".83"/>
+    <circle cx="88" cy="658.5" r="2.75" fill="#b39465" opacity=".81"/>
+    <path d="M102 658.5h18m6 0h9m7 0h17m132 0h10m5 0h5" fill="none" stroke="#49695e" stroke-width="1.4" opacity=".58"/>
+    <rect x="55" y="671" width="263" height="128" fill="url(#tech-day-scan-lines)" opacity=".58"/>
+    <path d="M73 682v45m0 4h229" fill="none" stroke="#8eafa0" stroke-width=".76" opacity=".64"/>
+    <g fill="none" stroke="#0b7a4b" stroke-width="1.65" stroke-linecap="square" opacity=".95">
+      <path d="m82 684 6 4-6 4m10 1h7"/>
+    </g>
+    <rect class="tech-day-cursor" x="104" y="685" width="5.4" height="8.4" fill="#0b7a4b" opacity=".84"/>
+    <use href="#tech-day-code-bars" transform="translate(83 705) scale(1.26 1)" color="#0b7a4b" opacity=".79"/>
+    <use href="#tech-day-code-bars" transform="translate(95 713) scale(.96 1)" color="#1a5f8a" opacity=".81"/>
+    <use href="#tech-day-code-bars" transform="translate(95 721) scale(1.11 1)" color="#0f1f1a" opacity=".58"/>
+    <g mask="url(#tech-day-feed-mask)">
+      <g class="tech-day-data">
+        <use href="#tech-day-code-tile" x="79" y="739"/>
+        <use href="#tech-day-code-tile" x="79" y="787"/>
+      </g>
+    </g>
+    <path d="M307 740v46" stroke="#b9cec3" stroke-width="1.8"/>
+    <rect x="306" y="754" width="2" height="13" fill="#1a5f8a" opacity=".62"/>
+    <path d="M62 790h247" stroke="#8eafa0" stroke-width=".68" opacity=".72"/>
+    <g fill="#0b7a4b" opacity=".72">
+      <rect x="63" y="794" width="16" height="2"/><rect x="83" y="794" width="6" height="2"/>
+      <rect x="93" y="794" width="3" height="2"/><rect x="300" y="794" width="8" height="2"/>
+    </g>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3NmRjYWZkOS01OGM4LTRiNDAtOTM2Yi02ZWM2NGI4YTQwNjYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGubejW1Hm1s/xuql/Q6xl4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmYWVmZGE5YS1iNTZiLTQ5MDEtYmRkNC01NmI0YTY0YWE3MzJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoaOJlD1ePTFE3KIIVZV9WogAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggtppZQ0xhhnSKO5FGm3hYJ6GDu8kt6U40ay5ujTufmzykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHqzBOeJ1KBK6WIh3hd1X4IAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYILsokdC2eCvh3jPhIvgCVyCPvVQJygCDF5Xyn1HxJwtJZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GXOXZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjc2ZGNhZmQ5LTU4YzgtNGI0MC05MzZiLTZlYzY0YjhhNDA2Ni9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjBkYmNiYWI5LTc0ODMtNDUyNi1iYjVkLTM1YmE0OGRmZjdjOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC2mllDTGGGdIo7kUabeFgnoYO7yS3pTjRrLm6NO5+bPKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggCda8M9CedaHszIopm/rrWXe6L7SjeXZnQZ/laNRHDLGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggEMk/p9VwHMzV+vfZ4j6zf1AjszbXSCasGngZ9p3YoLt0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMeC51VCAZF/eF4aPlIRjk1gJVs8QhUlm02luWh/3/+2/uktAA+0HHLROgkEE3gWK5kuU5mRm36ZJHqjGKjUhHA=</c2pa:manifest></metadata></svg>

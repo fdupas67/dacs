@@ -192,6 +192,11 @@
   gap: 6px;
 }
 
+/* Réglage indisponible (ex. musique d'ambiance d'un thème qui n'en a pas) : grisé */
+.setting-disabled .setting-row {
+  opacity: 0.55;
+}
+
 /* ——— Parcours guidé (bloc 3) ——— */
 .tour-root {
   position: fixed;

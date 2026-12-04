@@ -10,6 +10,21 @@
  * g-beam, g-flame, g-shoot, g-vapor, g-jelly, g-route. Univers originaux : aucun élément d'œuvre protégée.
  */
 import type { DecorTheme } from './themes';
+// Illustrations plein cadre du Roi-Soleil (SVG GPT-Image-2.6) : galerie des Glaces le soir, parterres le matin.
+import roiSoleilNight from '../themes-art/roi-soleil-night.svg?raw';
+import roiSoleilDay from '../themes-art/roi-soleil-day.svg?raw';
+
+import terresNight from '../themes-art/terres-anciennes-night.svg?raw';
+import terresDay from '../themes-art/terres-anciennes-day.svg?raw';
+
+import voyagesNight from '../themes-art/voyages-extraordinaires-night.svg?raw';
+import voyagesDay from '../themes-art/voyages-extraordinaires-day.svg?raw';
+
+import arcanesNight from '../themes-art/academie-arcanes-night.svg?raw';
+import arcanesDay from '../themes-art/academie-arcanes-day.svg?raw';
+
+import odysseeNight from '../themes-art/odyssee-night.svg?raw';
+import odysseeDay from '../themes-art/odyssee-day.svg?raw';
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
 const svg = (w: number, h: number, body: string, extra = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" ${extra}>${body}</svg>`;
@@ -206,6 +221,8 @@ const ROI_SOLEIL: DecorTheme = {
     bullet: svg(32, 32, `${sunRays(16, 16, 8, 15, 13, 16, '{1}')}<circle cx="16" cy="16" r="8" fill="{1}"/><circle cx="13.3" cy="14.6" r="0.9" fill="{bg}"/><circle cx="18.7" cy="14.6" r="0.9" fill="{bg}"/><path d="M12.8 18Q16 20.6 19.2 18" stroke="{bg}" stroke-width="0.9" fill="none"/>`),
     frameCorner: `<path d="M1.5 23V1.5H23" stroke="{1}" stroke-width="1.1" fill="none"/><path d="M4.2 23V4.2H23" stroke="{1}" stroke-width="0.6" fill="none"/><path d="M5 5C10 6.5 13.5 10 13 13C10 13.5 6.5 10 5 5Z" fill="{1}"/><path d="M9 4.6Q13 3.6 15.5 5.6M4.6 9Q3.6 13 5.6 15.5" stroke="{1}" stroke-width="0.7" fill="none"/>`,
   },
+  // Musique d'ambiance (baroque) : public/themes/roi-soleil/ambient.mp3
+  ambient: { volume: 0.2 },
   grand: {
     scene: {
       dark: [
@@ -221,6 +238,12 @@ const ROI_SOLEIL: DecorTheme = {
         { slot: 'bottom', svg: parterres('#7f9b8d'), opacity: 0.06 },
       ],
     },
+    // Fond illustré plein cadre : galerie des Glaces le soir / parterres le matin (remplace les couches `scene`, gardées en repli).
+    sceneArt: { dark: roiSoleilNight, light: roiSoleilDay },
+    particles: [
+      // Fines poussières d'or qui dérivent dans la lumière.
+      { svg: svg(24, 24, `<circle cx="12" cy="12" r="4.5" fill="{1}" opacity="0.14"/><circle cx="12" cy="12" r="1.5" fill="{1}"/>`), count: 14, size: 12, anim: 'g-drift', dur: 17, opacity: 0.6 },
+    ],
     thumb: svg(
       160,
       92,
@@ -433,6 +456,8 @@ const TERRES: DecorTheme = {
     bullet: svg(32, 32, treeEmblem(16, 15, 0.82, '{2}', 1.6)),
     frameCorner: `<path d="M2 23V9Q2 2 9 2H23" stroke="{1}" stroke-width="1.2" fill="none"/><path d="M6 23V12Q6 6 12 6H23" stroke="{1}" stroke-width="0.6" fill="none"/><circle cx="8.5" cy="8.5" r="3.3" stroke="{1}" fill="none" stroke-width="1"/><path d="M8.5 5C13.5 5 15.5 8.5 15.5 11.5M5 8.5C5 13.5 8.5 15.5 11.5 15.5" stroke="{1}" fill="none" stroke-width="1"/>`,
   },
+  // Musique d'ambiance (fantasy nordique-celtique) : public/themes/terres-anciennes/ambient.mp3
+  ambient: { volume: 0.2 },
   grand: {
     scene: {
       light: [{ slot: 'full', svg: oldMap(), opacity: 0.08 }],
@@ -443,6 +468,12 @@ const TERRES: DecorTheme = {
         { slot: 'full', svg: FIREFLIES, opacity: 0.32, dense: true },
       ],
     },
+    // Fond illustré plein cadre : paysage sous la lune le soir / carte sur parchemin le jour (remplace les couches `scene`, gardées en repli).
+    sceneArt: { dark: terresNight, light: terresDay },
+    particles: [
+      // Lucioles dorées qui flottent au ras de la forêt.
+      { svg: svg(24, 24, `<circle cx="12" cy="12" r="4" fill="{1}" opacity="0.14"/><circle cx="12" cy="12" r="1.4" fill="{1}"/>`), count: 13, size: 11, anim: 'g-drift', dur: 15, opacity: 0.55 },
+    ],
     thumb: svg(
       160,
       92,
@@ -578,6 +609,8 @@ const VOYAGES: DecorTheme = {
     ),
     rivets: true,
   },
+  // Musique d'ambiance (aventure Jules Verne) : public/themes/voyages-extraordinaires/ambient.mp3
+  ambient: { volume: 0.2 },
   grand: {
     scene: {
       dark: [
@@ -586,6 +619,12 @@ const VOYAGES: DecorTheme = {
       ],
       light: [{ slot: 'full', svg: skyMap(), opacity: 0.1 }],
     },
+    // Fond illustré plein cadre : abysses au hublot le soir / ciel des ballons le jour (remplace les couches `scene`, gardées en repli).
+    sceneArt: { dark: voyagesNight, light: voyagesDay },
+    particles: [
+      // Fines poussières dorées en suspension dans la lumière.
+      { svg: svg(24, 24, `<circle cx="12" cy="12" r="4" fill="{1}" opacity="0.13"/><circle cx="12" cy="12" r="1.4" fill="{1}"/>`), count: 12, size: 11, anim: 'g-drift', dur: 18, opacity: 0.5 },
+    ],
     thumb: svg(
       160,
       92,
@@ -780,6 +819,8 @@ const ARCANES: DecorTheme = {
     headerHeight: 10,
     bullet: svg(32, 32, astrolabe(16, 17, 11, '{2}', 1.4)),
   },
+  // Musique d'ambiance (magie érudite) : public/themes/academie-arcanes/ambient.mp3
+  ambient: { volume: 0.2 },
   grand: {
     scene: {
       dark: [
@@ -792,6 +833,12 @@ const ARCANES: DecorTheme = {
         { slot: 'full', svg: marginNotes(), opacity: 0.05, dense: true },
       ],
     },
+    // Fond illustré plein cadre : bibliothèque à minuit le soir / cabinet d'alchimiste le jour (remplace les couches `scene`, gardées en repli).
+    sceneArt: { dark: arcanesNight, light: arcanesDay },
+    particles: [
+      // Poussières magiques dorées qui flottent.
+      { svg: svg(24, 24, `<circle cx="12" cy="12" r="4" fill="{1}" opacity="0.14"/><circle cx="12" cy="12" r="1.4" fill="{1}"/>`), count: 13, size: 11, anim: 'g-drift', dur: 17, opacity: 0.5 },
+    ],
     thumb: svg(
       160,
       92,
@@ -823,5 +870,54 @@ const ARCANES: DecorTheme = {
   },
 };
 
-/** Les quatre thèmes de la grande collection, dans l'ordre du sélecteur. */
-export const GRAND_THEMES: DecorTheme[] = [ROI_SOLEIL, TERRES, VOYAGES, ARCANES];
+// ═══════════════════════════════════ 5. L'ODYSSÉE ═══════════════════════════════════
+
+const ODYSSEE: DecorTheme = {
+  id: 'odyssee',
+  name: "L'Odyssée",
+  icon: '⛵',
+  description:
+    "L'épopée d'Ulysse en mer Égée : galère antique, sirènes ailées et temples doriques, céramique à figures rouges — grecques (méandre), amphores et colonnes.",
+  fonts: { ui: "'Spectral', Georgia, serif", accent: "'Cinzel', 'Trajan Pro', Georgia, serif", google: ['Cinzel:wght@500;700', 'Spectral:wght@400;500;600'] },
+  radius: { sm: 3, md: 5, lg: 8, bubble: 6 },
+  light: { bg: '#f2e9d4', bgSidebar: '#eadfc4', surface: '#f8f1df', surface2: '#efe6cf', border: '#ddcfa8', borderStrong: '#c6b483', text: '#2a3f46', text2: '#3f565d', text3: '#546a71', userBubble: '#d8e8ea', assistantBubble: '#f8f1df', codeBg: '#ece2c8', accent: '#1e6d84', accentContrast: '#ffffff', deco: ['#b8863a', '#1e6d84', '#b4471f'] },
+  dark: { bg: '#0e2436', bgSidebar: '#0a1a2a', surface: '#163247', surface2: '#122a3c', border: '#244b60', borderStrong: '#356178', text: '#eef1e8', text2: '#d3ddd2', text3: '#b4c2c0', userBubble: '#243246', assistantBubble: '#13233a', codeBg: '#081621', accent: '#d8b25a', accentContrast: '#0e2436', deco: ['#d8b25a', '#5ab0cf', '#d2693a'] },
+  decor: {
+    // Petit motif de grecque (méandre) répété, très discret.
+    pattern: svg(120, 120, `<g fill="none" stroke="{1}" stroke-width="1.3" stroke-linecap="square"><path d="M14 44h12V24h26v20H40V32h8M74 100h12V80h26v20h-12V88h8"/></g>`),
+    patternSize: 120,
+    patternOpacity: 0.05,
+    cornerTop: svg(120, 120, `<path d="M4 116V20Q4 4 20 4H116" stroke="{1}" stroke-width="1.4" fill="none"/><path d="${spiral(34, 34, 11, 1.2, 1)}" stroke="{1}" stroke-width="1.2" fill="none"/>`),
+    cornerBottom: svg(120, 120, `<path d="M4 0V100Q4 116 20 116H116" stroke="{1}" stroke-width="1.4" fill="none"/>`),
+    header: svg(60, 12, `<path d="M0 6H24M36 6H60" stroke="{1}" stroke-width="1.1"/><path d="M30 2 34 6 30 10 26 6Z" fill="{1}"/>`),
+    headerHeight: 10,
+    bullet: svg(32, 32, `${star(16, 16, 11, 8, 0.5, 'fill="{1}"')}<circle cx="16" cy="16" r="4" fill="{bg}"/><circle cx="16" cy="16" r="2.4" fill="{1}"/>`),
+    gradient: 'radial-gradient(ellipse at 85% 8%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 55%), radial-gradient(ellipse at 10% 100%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 50%)',
+  },
+  // Musique d'ambiance (Grèce antique, odyssée) : public/themes/odyssee/ambient.mp3
+  ambient: { volume: 0.2 },
+  grand: {
+    // Fond illustré plein cadre : la galère sur la mer vineuse le soir / la mer Égée en plein jour.
+    scene: { light: [], dark: [] },
+    sceneArt: { dark: odysseeNight, light: odysseeDay },
+    particles: [
+      // Embruns dorés / éclats de lumière qui dérivent.
+      { svg: svg(24, 24, `<circle cx="12" cy="12" r="4" fill="{1}" opacity="0.14"/><circle cx="12" cy="12" r="1.4" fill="{1}"/>`), count: 12, size: 11, anim: 'g-drift', dur: 17, opacity: 0.5 },
+    ],
+    thumb: odysseeNight,
+    parts: {
+      send: svg(40, 40, `<path d="M10 8V32L30 20Z" fill="{s}"/><path d="M10 20H30" stroke="{s}" stroke-width="2"/>`),
+      'send-hover': svg(56, 56, `<circle cx="28" cy="28" r="18" fill="{1}" opacity="0.3"/>`),
+      'typing-1': svg(20, 20, `<circle cx="10" cy="10" r="3" fill="{1}"/>`),
+      'typing-2': svg(20, 20, `<circle cx="10" cy="10" r="3" fill="{2}"/>`),
+      'typing-3': svg(20, 20, `<circle cx="10" cy="10" r="3" fill="{3}"/>`),
+      'scroll-thumb': svg(10, 100, `<rect x="2" y="0" width="6" height="100" rx="3" fill="{1}"/>`, NONE),
+      'scroll-cap': svg(10, 10, `<circle cx="5" cy="5" r="3" fill="{1}"/>`),
+    },
+    colors: { light: { bronze: '#b8863a', azure: '#1e6d84', clay: '#b4471f' }, dark: { bronze: '#d8b25a', azure: '#5ab0cf', clay: '#d2693a' } },
+    empty: { art: '', title: "L'Odyssée", subtitle: 'La mer vineuse' },
+  },
+};
+
+/** Les grands thèmes de la collection, dans l'ordre du sélecteur. */
+export const GRAND_THEMES: DecorTheme[] = [ROI_SOLEIL, TERRES, VOYAGES, ARCANES, ODYSSEE];

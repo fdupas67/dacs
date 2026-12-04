@@ -23,6 +23,21 @@
   width: 100%;
   height: 100%;
 }
+/* Particules de premier plan (feuilles, pollen…) : nombre et taille réglables dans Apparence */
+.decor-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.decor-particle {
+  position: absolute;
+  line-height: 0;
+}
+.decor-particle > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .gs-full {
   inset: 0;
 }
@@ -533,6 +548,14 @@ html[data-grand][data-decor-on] .welcome-logo {
   width: 100%;
   height: 100%;
 }
+
+/* Perf : vignettes du sélecteur rendues STATIQUES. Le panneau Apparence affiche ~20 scènes
+   illustrées à la fois ; laisser tourner leurs animations en même temps fait ramer/chauffer.
+   On coupe donc toute animation à l'intérieur des aperçus (la scène active, elle, reste animée). */
+.tp-scene,
+.tp-scene * {
+  animation: none !important;
+}
 .tp-swatches {
   position: absolute;
   right: 5px;
@@ -588,6 +611,58 @@ html[data-grand][data-decor-on] .welcome-logo {
 }
 .decor-scene .g-jelly {
   animation: g-jelly 11s ease-in-out infinite;
+}
+/* Sylve Elfique : feuilles qui tournoient, troncs qui se balancent */
+.decor-scene :is(.g-leaf, .g-sway) {
+  transform-box: fill-box;
+}
+.decor-scene .g-leaf {
+  transform-origin: center;
+  animation: g-leaf 15s ease-in-out infinite;
+}
+.decor-scene .g-sway {
+  transform-origin: bottom center;
+  animation: g-sway 9s ease-in-out infinite;
+}
+@keyframes g-leaf {
+  0%,
+  100% {
+    transform: rotate(-10deg) translateY(0);
+  }
+  50% {
+    transform: rotate(10deg) translateY(12px);
+  }
+}
+@keyframes g-sway {
+  0%,
+  100% {
+    transform: rotate(-1.4deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+/* Feuilles qui tombent : traversent le cadre de haut en bas, dérivent (--p-dx) et tournent (--p-rot) */
+.decor-scene .g-fall {
+  transform-origin: center;
+  animation: g-fall linear infinite;
+  will-change: transform, opacity;
+}
+@keyframes g-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--p-dx, 30px), 118vh, 0) rotate(var(--p-rot, 300deg));
+    opacity: 0;
+  }
 }
 html[data-grand-sent] .decor-scene .g-route {
   animation: g-route 1.5s ease-out;

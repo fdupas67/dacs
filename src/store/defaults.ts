@@ -99,6 +99,14 @@ export interface Appearance {
   decorTheme: string;
   /** Afficher les décorations du thème (motifs, ornements, animation). */
   decorations: boolean;
+  /** Densité des particules de premier plan des thèmes « grand » (0.1–1.5). */
+  decorDensity: number;
+  /** Taille des particules de premier plan des thèmes « grand » (0.5–2). */
+  decorScale: number;
+  /** Musique d'ambiance du thème (si le thème en a une). */
+  themeMusic: boolean;
+  /** Volume de la musique d'ambiance (0–1). */
+  themeMusicVolume: number;
 }
 
 export interface Behavior {
@@ -224,6 +232,10 @@ export const DEFAULT_APPEARANCE: Appearance = {
   codeWrap: false,
   decorTheme: 'classic',
   decorations: true,
+  decorDensity: 0.6,
+  decorScale: 1,
+  themeMusic: false,
+  themeMusicVolume: 0.2,
 };
 
 export const DEFAULT_BEHAVIOR: Behavior = {
