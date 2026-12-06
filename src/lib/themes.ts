@@ -859,6 +859,19 @@ export const THEMES: DecorTheme[] = [CLASSIC, HALLOWEEN, NOEL, KAWAII, ROSE_GLAM
 
 export const themeById = (id: string | undefined): DecorTheme => THEMES.find((t) => t.id === id) || CLASSIC;
 
+/** Mode « auto » : jour de 7h à 20h (heure locale de l'appareil), nuit en dehors. */
+export function isDaytimeNow(): boolean {
+  const h = new Date().getHours();
+  return h >= 7 && h < 20;
+}
+
+/** Résout le réglage « Mode » (clair/sombre/système/auto) en 'light' | 'dark' effectif. */
+export function resolveThemeMode(theme: 'light' | 'dark' | 'system' | 'auto', prefersDark: boolean): 'light' | 'dark' {
+  if (theme === 'system') return prefersDark ? 'dark' : 'light';
+  if (theme === 'auto') return isDaytimeNow() ? 'light' : 'dark';
+  return theme;
+}
+
 // ——— Application ———
 
 /** Remplace les jetons de couleur d'un dessin par les couleurs du mode courant. */

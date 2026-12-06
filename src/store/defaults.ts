@@ -86,7 +86,8 @@ export function clampChatWidth(v: unknown): number {
 }
 
 export interface Appearance {
-  theme: 'light' | 'dark' | 'system';
+  /** « auto » : bascule clair/sombre selon l'heure locale (jour/nuit), sans dépendre du réglage de l'appareil. */
+  theme: 'light' | 'dark' | 'system' | 'auto';
   accent: string;
   fontSize: number;
   chatWidth: number;
@@ -119,6 +120,29 @@ export interface Behavior {
   autoScroll: boolean;
   expandReasoning: boolean;
   newChatOnStart: boolean;
+}
+
+export interface Voice {
+  /** Lit automatiquement à voix haute chaque nouvelle réponse de l'IA, dès qu'elle est terminée. */
+  autoRead: boolean;
+  /** Voix de synthèse choisie (voiceURI du navigateur ; vide = voix par défaut selon la langue). */
+  voiceURI: string;
+  /** Vitesse de lecture (0.5–2, 1 = normal). */
+  rate: number;
+  /** Hauteur de la voix (0–2, 1 = normal). */
+  pitch: number;
+  /** Volume de la lecture à voix haute (0–1). */
+  volume: number;
+  /** Moteur de synthèse : navigateur (gratuit), OpenAI (cloud, réutilise la clé du fournisseur OpenAI) ou ElevenLabs (cloud, clé dédiée ci-dessous). */
+  provider: 'browser' | 'openai' | 'elevenlabs';
+  /** Voix choisie côté OpenAI (modèle gpt-4o-mini-tts). */
+  openaiVoice: string;
+  /** Clé API ElevenLabs dédiée à la lecture à voix haute (stockée localement, jamais envoyée ailleurs qu'à ElevenLabs). */
+  elevenlabsApiKey: string;
+  /** Identifiant (voice_id) de la voix ElevenLabs choisie. */
+  elevenlabsVoiceId: string;
+  /** Nom affiché de la voix ElevenLabs choisie (évite de recharger la liste juste pour l'afficher). */
+  elevenlabsVoiceName: string;
 }
 
 export interface Advanced {
@@ -210,6 +234,7 @@ export interface Settings {
   promptStudio: PromptStudioSettings;
   appearance: Appearance;
   behavior: Behavior;
+  voice: Voice;
   advanced: Advanced;
   folders: string[];
   onboarded: boolean;
@@ -248,6 +273,19 @@ export const DEFAULT_BEHAVIOR: Behavior = {
   autoScroll: true,
   expandReasoning: false,
   newChatOnStart: false,
+};
+
+export const DEFAULT_VOICE: Voice = {
+  autoRead: false,
+  voiceURI: '',
+  rate: 1,
+  pitch: 1,
+  volume: 1,
+  provider: 'browser',
+  openaiVoice: 'alloy',
+  elevenlabsApiKey: '',
+  elevenlabsVoiceId: '',
+  elevenlabsVoiceName: '',
 };
 
 export const DEFAULT_ADVANCED: Advanced = { debug: false, proxy: '', timeoutSec: 120, maxToolIterations: 5 };
@@ -289,6 +327,7 @@ export function defaultSettings(): Settings {
     ],
     appearance: { ...DEFAULT_APPEARANCE },
     behavior: { ...DEFAULT_BEHAVIOR },
+    voice: { ...DEFAULT_VOICE },
     advanced: { ...DEFAULT_ADVANCED },
     folders: ['Tests', 'Projets'],
     comfyWorkflows: [],

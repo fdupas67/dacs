@@ -4,6 +4,19 @@ Toutes les modifications notables de **DACS — Digital AI Chat Studio** sont co
 
 Le format s'appuie sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.2.0] — 2026-12-06
+
+### Ajouté
+- **Lecture vocale des réponses et dictée au micro**, intégrées au Composer et à chaque message de l'assistant, avec un nouvel onglet **Réglages → Voix** : moteur navigateur (gratuit, intégré), ou voix neuronales cloud **OpenAI** et **ElevenLabs** nettement plus naturelles (clé OpenAI réutilisée depuis Réglages → Fournisseurs, clé ElevenLabs dédiée).
+
+### Modifié
+- Accès distant (iPhone, iPad, autre appareil du réseau) passé en **HTTPS via Tailscale** (`tailscale serve`) : condition requise par Safari/iOS pour autoriser le micro (reconnaissance vocale). `start-dacs.bat` active désormais automatiquement les routes HTTPS Tailscale pour DACS, Ollama et ComfyUI à chaque démarrage.
+- Icônes d'action resserrées sur les vignettes de la galerie pour ne plus être rognées sur les formats étroits ; la rangée d'une vidéo n'affiche plus que l'icône caméra (modèle et résolution restent consultables au survol), avec un espacement uniforme entre toutes les icônes.
+
+### Corrigé
+- Lecture vocale OpenAI/ElevenLabs pouvant rester bloquée (icône figée, aucun son) en cas de double clic ou de changement rapide de message pendant l'attente de la réponse réseau.
+- La clé API ElevenLabs n'était pas retirée par l'option **« Sans les clés »** lors de l'export de configuration ou de la sauvegarde complète — elle l'est désormais, au même titre que les clés des fournisseurs.
+
 ## [1.1.0] — 2026-12-04
 
 ### Ajouté

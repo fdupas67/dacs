@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useT } from '../i18n';
 import { modKey, uid } from '../lib/util';
+import { useResolvedMode } from './ThemeDecor';
 import { APP_FULL_NAME, APP_NAME, APP_VERSION } from '../config/app-info';
 import type { Conversation } from '../providers/types';
 import { useStore } from '../store/store';
@@ -30,6 +31,7 @@ export function Sidebar() {
   const t = useT();
   const s = useStore();
   const { settings, conversations, activeId, view, streaming } = s;
+  const resolvedMode = useResolvedMode();
   const [q, setQ] = useState('');
   const [tag, setTag] = useState<string | null>(null);
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
@@ -234,12 +236,21 @@ export function Sidebar() {
             data-tour="theme"
             onClick={() =>
               s.updateSettings((st) => {
-                const order = ['light', 'dark', 'system'] as const;
-                st.appearance.theme = order[(order.indexOf(st.appearance.theme) + 1) % 3];
+                const order = ['light', 'dark', 'auto', 'system'] as const;
+                st.appearance.theme = order[(order.indexOf(st.appearance.theme) + 1) % order.length];
               })
             }
           >
-            <Icon name={settings.appearance.theme === 'dark' ? 'moon' : 'sun'} /> {t('Thème')} : {t(settings.appearance.theme === 'light' ? 'Clair' : settings.appearance.theme === 'dark' ? 'Sombre' : 'Système')}
+            <Icon name={resolvedMode === 'dark' ? 'moon' : 'sun'} /> {t('Thème')} :{' '}
+            {t(
+              settings.appearance.theme === 'light'
+                ? 'Clair'
+                : settings.appearance.theme === 'dark'
+                  ? 'Sombre'
+                  : settings.appearance.theme === 'auto'
+                    ? 'Auto'
+                    : 'Système'
+            )}
           </button>
         </div>
       </aside>

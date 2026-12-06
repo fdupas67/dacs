@@ -21,8 +21,9 @@ import { exportConversationAs, conversationHasTable, type ExportFormat } from '.
 import { useLogs } from '../../lib/logs';
 import { SHORTCUTS } from '../../lib/shortcuts';
 import { download, formatBytes, uid } from '../../lib/util';
-import { CHAT_WIDTH_MAX, CHAT_WIDTH_MIN, clampChatWidth, DEFAULT_ADVANCED, DEFAULT_APPEARANCE, DEFAULT_BEHAVIOR, defaultSettings } from '../../store/defaults';
+import { CHAT_WIDTH_MAX, CHAT_WIDTH_MIN, clampChatWidth, DEFAULT_ADVANCED, DEFAULT_APPEARANCE, DEFAULT_BEHAVIOR, DEFAULT_VOICE, defaultSettings } from '../../store/defaults';
 import { markAllDirty, mergeWithDefaults, scheduleImageCleanup, useStore } from '../../store/store';
+import { fetchElevenLabsVoices, getVoicesAsync, OPENAI_VOICES, speak, speakElevenLabs, speakOpenAI, supportsRecognition, supportsSynthesis, type ElevenLabsVoice } from '../../lib/voice';
 
 const ACCENTS = ['#c96442', '#d97757', '#2f6db5', '#2e7d4f', '#8e6bbf', '#c2410c', '#0f766e', '#be185d', '#525252'];
 const CODE_FONTS = [
@@ -130,8 +131,8 @@ export function AppearanceTab() {
         })()}
       </div>
       <div className="card">
-        <SettingRow label={t('Mode')} desc={t('« Système » suit le réglage clair/sombre de votre appareil.')}>
-          <Segmented value={a.theme} onChange={(v) => set('theme', v)} options={[{ value: 'light', label: t('Clair') }, { value: 'dark', label: t('Sombre') }, { value: 'system', label: t('Système') }]} />
+        <SettingRow label={t('Mode')} desc={t('« Système » suit le réglage clair/sombre de votre appareil. « Auto » bascule selon l\'heure (jour de 7h à 20h, nuit en dehors).')}>
+          <Segmented value={a.theme} onChange={(v) => set('theme', v)} options={[{ value: 'light', label: t('Clair') }, { value: 'dark', label: t('Sombre') }, { value: 'auto', label: t('Auto') }, { value: 'system', label: t('Système') }]} />
         </SettingRow>
         <SettingRow label={t('Couleur d\'accent')} desc={a.decorTheme && a.decorTheme !== 'classic' ? t('Thème Classique uniquement : les thèmes décoratifs ont leurs propres couleurs.') : undefined}>
           <div className="row wrap" style={{ gap: 6 }}>
@@ -234,6 +235,226 @@ export function BehaviorTab() {
   );
 }
 
+export function VoiceTab() {
+  const t = useT();
+  const s = useStore();
+  const v = s.settings.voice;
+  const set = <K extends keyof typeof v>(k: K, val: (typeof v)[K]) => s.updateSettings((st) => void (st.voice[k] = val));
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  useEffect(() => {
+    getVoicesAsync().then(setVoices);
+  }, []);
+  const lang = s.settings.behavior.language === 'en' ? 'en-US' : 'fr-FR';
+  // Priorité aux voix correspondant à la langue de l'interface, sans masquer les autres si aucune ne correspond.
+  const matching = voices.filter((vo) => vo.lang?.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
+  const voiceList = matching.length ? matching : voices;
+  const recOk = supportsRecognition();
+  const synOk = supportsSynthesis();
+
+  // Clé OpenAI réutilisée depuis le fournisseur de chat déjà configuré (Réglages → Fournisseurs).
+  const openaiProvider = s.settings.providers.find((p) => p.preset === 'openai' && p.apiKey);
+
+  // Voix ElevenLabs : chargées à la demande (clé API + bouton), car ça appelle leur API.
+  const [showElevenKey, setShowElevenKey] = useState(false);
+  const [elevenVoices, setElevenVoices] = useState<ElevenLabsVoice[]>([]);
+  const [elevenLoading, setElevenLoading] = useState(false);
+  const [elevenError, setElevenError] = useState('');
+  const loadElevenVoices = async () => {
+    if (!v.elevenlabsApiKey) {
+      setElevenError(t('Renseignez d’abord votre clé API ElevenLabs.'));
+      return;
+    }
+    setElevenLoading(true);
+    setElevenError('');
+    try {
+      const list = await fetchElevenLabsVoices(v.elevenlabsApiKey);
+      setElevenVoices(list);
+      if (!list.length) setElevenError(t('Aucune voix trouvée sur ce compte.'));
+    } catch (e: any) {
+      setElevenError(t('Impossible de charger les voix : {error}', { error: e?.message || String(e) }));
+    } finally {
+      setElevenLoading(false);
+    }
+  };
+
+  const [testing, setTesting] = useState(false);
+  const [testError, setTestError] = useState('');
+  const testSample = t('Ceci est un exemple de la voix de synthèse utilisée par DACS.');
+  const testVoice = () => {
+    setTesting(true);
+    setTestError('');
+    const onEnd = () => setTesting(false);
+    const onError = (message: string) => {
+      setTesting(false);
+      setTestError(message);
+    };
+    if (v.provider === 'openai') {
+      speakOpenAI(testSample, openaiProvider?.apiKey || '', v.openaiVoice, { rate: v.rate, volume: v.volume, onEnd, onError });
+    } else if (v.provider === 'elevenlabs') {
+      speakElevenLabs(testSample, v.elevenlabsApiKey, v.elevenlabsVoiceId, { rate: v.rate, volume: v.volume, onEnd, onError });
+    } else {
+      speak(testSample, { voiceURI: v.voiceURI, rate: v.rate, pitch: v.pitch, volume: v.volume, lang, onEnd });
+    }
+  };
+
+  const providerReady = v.provider === 'browser' ? synOk : v.provider === 'openai' ? !!openaiProvider : !!(v.elevenlabsApiKey && v.elevenlabsVoiceId);
+
+  return (
+    <div className="settings-inner">
+      <h2>{t('Voix')}</h2>
+      <p className="lead">{t('Dictez vos messages au micro et faites lire les réponses de l’IA à voix haute.')}</p>
+      <div className="section-title">{t('Dictée vocale')}</div>
+      <div className="card">
+        <SettingRow
+          label={t('Dicter un message')}
+          desc={recOk ? t('Cliquez sur l’icône micro dans la zone de saisie pour dicter votre message (langue suivant la langue de l’interface).') : t('Reconnaissance vocale non disponible dans ce navigateur. Essayez Chrome, Edge ou Safari sur iOS/macOS.')}
+        >
+          <Icon name="mic" />
+        </SettingRow>
+      </div>
+      <div className="section-title">{t('Synthèse vocale')}</div>
+      <div className="card">
+        <SettingRow label={t('Lecture automatique des réponses')} desc={t('Lit à voix haute chaque nouvelle réponse de l’IA dès qu’elle est terminée.')}>
+          <Switch checked={v.autoRead} disabled={!providerReady} onChange={(val) => set('autoRead', val)} />
+        </SettingRow>
+        <SettingRow label={t('Moteur de voix')} desc={t('Le navigateur est gratuit et instantané mais sonne robotique. OpenAI et ElevenLabs utilisent une voix neuronale (IA), bien plus naturelle, via un appel à leur API.')}>
+          <Segmented
+            value={v.provider}
+            onChange={(val) => set('provider', val)}
+            options={[
+              { value: 'browser', label: t('Navigateur') },
+              { value: 'openai', label: 'OpenAI' },
+              { value: 'elevenlabs', label: 'ElevenLabs' },
+            ]}
+          />
+        </SettingRow>
+
+        {v.provider === 'browser' && (
+          <SettingRow label={t('Voix de synthèse')} desc={!synOk ? t('Synthèse vocale non disponible dans ce navigateur.') : undefined}>
+            <select className="select" style={{ width: 260 }} value={v.voiceURI} disabled={!synOk} onChange={(e) => set('voiceURI', e.target.value)}>
+              <option value="">{t('Voix par défaut du navigateur')}</option>
+              {voiceList.map((vo) => (
+                <option key={vo.voiceURI} value={vo.voiceURI}>
+                  {vo.name} ({vo.lang})
+                </option>
+              ))}
+            </select>
+          </SettingRow>
+        )}
+
+        {v.provider === 'openai' && (
+          <>
+            <SettingRow
+              label={t('Clé API OpenAI')}
+              desc={openaiProvider ? t('Réutilise la clé du fournisseur OpenAI déjà configuré dans Réglages → Fournisseurs.') : t('Aucune clé OpenAI active trouvée : configurez et activez le fournisseur OpenAI dans Réglages → Fournisseurs.')}
+            >
+              {openaiProvider ? (
+                <span className="badge green">{t('Configurée')}</span>
+              ) : (
+                <button className="btn small" onClick={() => s.setView('settings', 'providers')}>
+                  <Icon name="settings" size={14} /> {t('Ouvrir les fournisseurs')}
+                </button>
+              )}
+            </SettingRow>
+            <SettingRow label={t('Voix OpenAI')} desc={t('Modèle gpt-4o-mini-tts (payant à l’usage, très peu coûteux).')}>
+              <select className="select" style={{ width: 200 }} value={v.openaiVoice} onChange={(e) => set('openaiVoice', e.target.value)}>
+                {OPENAI_VOICES.map((name) => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </SettingRow>
+          </>
+        )}
+
+        {v.provider === 'elevenlabs' && (
+          <>
+            <SettingRow label={t('Clé API ElevenLabs')} desc={t('Stockée uniquement dans ce navigateur, jamais envoyée ailleurs qu’à ElevenLabs.')}>
+              <div className="row" style={{ gap: 6 }}>
+                <input
+                  className="input mono"
+                  type={showElevenKey ? 'text' : 'password'}
+                  autoComplete="off"
+                  spellCheck={false}
+                  placeholder="sk_…"
+                  style={{ width: 220 }}
+                  value={v.elevenlabsApiKey}
+                  onChange={(e) => set('elevenlabsApiKey', e.target.value.trim())}
+                />
+                <button className="btn small" onClick={() => setShowElevenKey(!showElevenKey)} title={showElevenKey ? t('Masquer') : t('Afficher')}>
+                  <Icon name={showElevenKey ? 'eyeOff' : 'eye'} size={14} />
+                </button>
+              </div>
+            </SettingRow>
+            <SettingRow label={t('Voix ElevenLabs')} desc={elevenError || t('Chargez la liste des voix disponibles sur votre compte, puis choisissez-en une.')}>
+              <div className="row wrap" style={{ gap: 6 }}>
+                <select
+                  className="select"
+                  style={{ width: 220 }}
+                  value={v.elevenlabsVoiceId}
+                  onChange={(e) => {
+                    const chosen = elevenVoices.find((x) => x.voiceId === e.target.value);
+                    set('elevenlabsVoiceId', e.target.value);
+                    set('elevenlabsVoiceName', chosen?.name || v.elevenlabsVoiceName);
+                  }}
+                >
+                  {v.elevenlabsVoiceId && !elevenVoices.some((x) => x.voiceId === v.elevenlabsVoiceId) && (
+                    <option value={v.elevenlabsVoiceId}>{v.elevenlabsVoiceName || v.elevenlabsVoiceId}</option>
+                  )}
+                  {!v.elevenlabsVoiceId && <option value="">{t('Aucune voix choisie')}</option>}
+                  {elevenVoices.map((vo) => (
+                    <option key={vo.voiceId} value={vo.voiceId}>
+                      {vo.name}
+                    </option>
+                  ))}
+                </select>
+                <button className="btn small" disabled={elevenLoading} onClick={loadElevenVoices}>
+                  <Icon name="refresh" size={14} /> {elevenLoading ? t('Chargement…') : t('Charger les voix')}
+                </button>
+              </div>
+            </SettingRow>
+          </>
+        )}
+
+        <SettingRow label={t('Vitesse de lecture')} desc={`${v.rate.toFixed(1)}×`}>
+          <div style={{ width: 240 }}>
+            <Slider value={v.rate} min={0.5} max={2} step={0.1} onChange={(val) => set('rate', Number(val.toFixed(1)))} />
+          </div>
+        </SettingRow>
+        {v.provider === 'browser' && (
+          <SettingRow label={t('Hauteur de la voix')} desc={v.pitch.toFixed(1)}>
+            <div style={{ width: 240 }}>
+              <Slider value={v.pitch} min={0} max={2} step={0.1} disabled={!synOk} onChange={(val) => set('pitch', Number(val.toFixed(1)))} />
+            </div>
+          </SettingRow>
+        )}
+        <SettingRow label={t('Volume')} desc={`${Math.round(v.volume * 100)} %`}>
+          <div style={{ width: 240 }}>
+            <Slider value={Math.round(v.volume * 100)} min={0} max={100} step={5} onChange={(val) => set('volume', val / 100)} />
+          </div>
+        </SettingRow>
+        <SettingRow label={t('Tester la voix')} desc={testError || undefined}>
+          <button className="btn small" disabled={testing || !providerReady} onClick={testVoice}>
+            <Icon name="volume" size={14} /> {testing ? t('Lecture…') : t('Écouter un exemple')}
+          </button>
+        </SettingRow>
+      </div>
+      <button
+        className="btn"
+        onClick={() =>
+          s.updateSettings((st) => {
+            const keepKey = st.voice.elevenlabsApiKey;
+            st.voice = { ...DEFAULT_VOICE, elevenlabsApiKey: keepKey };
+          })
+        }
+      >
+        <Icon name="reset" size={14} /> {t('Réinitialiser la voix')}
+      </button>
+    </div>
+  );
+}
+
 export function DataTab() {
   const t = useT();
   const s = useStore();
@@ -298,7 +519,11 @@ export function DataTab() {
   /** Réglages exportables : les clés API sont retirées par défaut. */
   const settingsForExport = (withKeys: boolean) => {
     const st = structuredClone(s.settings);
-    if (!withKeys) st.providers.forEach((p) => (p.apiKey = ''));
+    if (!withKeys) {
+      st.providers.forEach((p) => (p.apiKey = ''));
+      // La clé ElevenLabs n'est pas un fournisseur : à retirer séparément du même coup.
+      st.voice.elevenlabsApiKey = '';
+    }
     return st;
   };
 

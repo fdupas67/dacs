@@ -5,10 +5,10 @@
  * Une image public/themes/<id>/background.png (ou banner.png) remplace le motif SVG si elle existe.
  */
 import { memo, useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { paint, themeById, uniqueIds } from '../lib/themes';
+import { paint, resolveThemeMode, themeById, uniqueIds } from '../lib/themes';
 import { useStore } from '../store/store';
 
-/** Mode clair / sombre réellement affiché (suit l'appareil en mode « Système »). */
+/** Mode clair / sombre réellement affiché (suit l'appareil en « Système », l'heure en « Auto »). */
 export function useResolvedMode(): 'light' | 'dark' {
   const theme = useStore((s) => s.settings.appearance.theme);
   const [dark, setDark] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -18,7 +18,14 @@ export function useResolvedMode(): 'light' | 'dark' {
     mq.addEventListener('change', on);
     return () => mq.removeEventListener('change', on);
   }, []);
-  return theme === 'system' ? (dark ? 'dark' : 'light') : theme;
+  // En mode « auto », force un nouveau rendu chaque minute pour basculer jour/nuit à l'heure dite.
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    if (theme !== 'auto') return;
+    const id = window.setInterval(() => setTick((n) => n + 1), 60_000);
+    return () => window.clearInterval(id);
+  }, [theme]);
+  return resolveThemeMode(theme, dark);
 }
 
 /** Résultat (mis en cache) du test d'existence d'une image de thème. */

@@ -39,5 +39,8 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
+    // Autorise l'accès via le nom Tailscale (MagicDNS) en plus de localhost, pour l'accès distant
+    // iPhone/iPad en HTTPS via `tailscale serve`. Le point en préfixe couvre tout le tailnet.
+    allowedHosts: ['.tail344cef.ts.net'],
   },
 });

@@ -28,7 +28,11 @@ export function usedRefIds(s: Settings): string[] {
 /** Construit le fichier de configuration (clés API incluses seulement si demandé, images de référence utilisées jointes). */
 export function buildConfigExport(settings: Settings, includeKeys: boolean, refs: Record<string, RefImage> = {}) {
   const s = structuredClone(settings);
-  if (!includeKeys) s.providers = s.providers.map(stripSecrets);
+  if (!includeKeys) {
+    s.providers = s.providers.map(stripSecrets);
+    // La clé ElevenLabs n'est pas un fournisseur : retirée séparément, sinon « sans les clés » la laisse passer.
+    s.voice = { ...s.voice, elevenlabsApiKey: '' };
+  }
   // Dernier test : propre à la machine, inutile dans un fichier partagé
   s.providers = s.providers.map(({ lastTest: _t, ...p }) => p as ProviderConfig);
   const refImages = usedRefIds(settings).map((id) => refs[id]).filter(Boolean);

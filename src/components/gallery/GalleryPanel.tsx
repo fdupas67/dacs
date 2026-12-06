@@ -593,8 +593,12 @@ function VideoTile({
         </div>
       )}
       <div className="g-actions">
-        <span className="muted small ellipsis grow" title={`${v.model || '—'} · ${v.width}×${v.height}`}>
-          <Icon name="video" size={12} /> {v.model || t('Vidéo')}
+        {/* Juste l'icône caméra : le modèle (souvent long, ex. « ComfyUI — … ») ne tient pas à côté
+            des boutons sur une vignette étroite — il reste consultable au survol (title). Pas de
+            `grow` ici : sans texte à pousser, ça écartait cette icône de la suivante au lieu de
+            garder le même espacement que les autres. */}
+        <span className="muted small" title={`${v.model || t('Vidéo')} · ${v.width}×${v.height}`}>
+          <Icon name="video" size={12} />
         </span>
         {actions}
       </div>

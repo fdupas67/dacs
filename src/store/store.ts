@@ -37,7 +37,7 @@ export const FIRST_LAUNCH = (() => {
 })();
 
 export type View = 'chat' | 'image' | 'video' | 'studio' | 'skills' | 'compare' | 'settings' | 'help';
-export type SettingsTab = 'providers' | 'models' | 'prompts' | 'tools' | 'appearance' | 'behavior' | 'data' | 'advanced' | 'about';
+export type SettingsTab = 'providers' | 'models' | 'prompts' | 'tools' | 'appearance' | 'behavior' | 'voice' | 'data' | 'advanced' | 'about';
 
 export interface Toast {
   id: string;
@@ -192,6 +192,7 @@ export function mergeWithDefaults(s: any): Settings {
     // Largeur du fil : valeur enregistrée conservée (même au-delà de 1600 px), seulement ramenée dans les bornes
     appearance: { ...def.appearance, ...s.appearance, chatWidth: clampChatWidth(s.appearance?.chatWidth ?? def.appearance.chatWidth) },
     behavior: { ...def.behavior, ...s.behavior },
+    voice: { ...def.voice, ...s.voice },
     advanced: { ...def.advanced, ...s.advanced },
     modelOverrides: { ...(s.modelOverrides || {}) },
     prompts: Array.isArray(s.prompts) ? s.prompts : def.prompts,

@@ -3,7 +3,7 @@ import { Icon } from '../components/Icon';
 import { useT } from '../i18n';
 import { APP_VERSION } from '../lib/version';
 import { useStore, type SettingsTab } from '../store/store';
-import { AdvancedTab, AppearanceTab, BehaviorTab, DataTab } from './settings/GeneralTabs';
+import { AdvancedTab, AppearanceTab, BehaviorTab, DataTab, VoiceTab } from './settings/GeneralTabs';
 import { ModelsTab, PromptsTab, ToolsTab } from './settings/LibraryTabs';
 import { ProvidersTab } from './settings/ProvidersTab';
 import { AboutTab } from './settings/AboutTab';
@@ -16,6 +16,7 @@ const TABS: { id: SettingsTab; label: string; icon: string }[] = [
   { id: 'tools', label: 'Outils', icon: 'wrench' },
   { id: 'appearance', label: 'Apparence', icon: 'palette' },
   { id: 'behavior', label: 'Comportement', icon: 'keyboard' },
+  { id: 'voice', label: 'Voix', icon: 'mic' },
   { id: 'data', label: 'Données', icon: 'database' },
   { id: 'advanced', label: 'Avancé', icon: 'terminal' },
   { id: 'about', label: 'À propos', icon: 'info' },
@@ -59,6 +60,7 @@ export function SettingsView() {
           {tab === 'tools' && <ToolsTab />}
           {tab === 'appearance' && <AppearanceTab />}
           {tab === 'behavior' && <BehaviorTab />}
+          {tab === 'voice' && <VoiceTab />}
           {tab === 'data' && <DataTab />}
           {tab === 'advanced' && <AdvancedTab />}
           {tab === 'about' && <AboutTab />}

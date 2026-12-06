@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 import { Sidebar } from './components/Sidebar';
 import { GlobalDialogs } from './components/ui';
 import { tr } from './i18n';
-import { applyTheme } from './lib/themes';
+import { applyTheme, resolveThemeMode } from './lib/themes';
 import { copyText } from './lib/util';
 import { ThemeDecor } from './components/ThemeDecor';
 import { ThemeMusic } from './components/ThemeMusic';
@@ -33,7 +33,7 @@ function useAppearance() {
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const apply = () => {
-      const theme = a.theme === 'system' ? (mq.matches ? 'dark' : 'light') : a.theme;
+      const theme = resolveThemeMode(a.theme, mq.matches);
       const root = document.documentElement;
       root.dataset.theme = theme;
       root.style.setProperty('--font-size', a.fontSize + 'px');
@@ -45,7 +45,12 @@ function useAppearance() {
     };
     apply();
     mq.addEventListener('change', apply);
-    return () => mq.removeEventListener('change', apply);
+    // En mode « auto », on revérifie l'heure toutes les minutes pour basculer jour/nuit sans recharger la page.
+    const interval = a.theme === 'auto' ? window.setInterval(apply, 60_000) : undefined;
+    return () => {
+      mq.removeEventListener('change', apply);
+      if (interval) window.clearInterval(interval);
+    };
   }, [a, lang]);
 }
 

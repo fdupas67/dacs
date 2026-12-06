@@ -2,10 +2,11 @@
  * Un message du fil : contenu (Markdown), raisonnement, appels d'outils, images, erreurs,
  * et actions (copier, régénérer, éditer et relancer, brancher, supprimer, tokens et coût).
  */
-import { memo, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { useT } from '../i18n';
 import { formatCost, formatTokens } from '../lib/tokens';
 import { copyText, downloadDataUrl } from '../lib/util';
+import { speak, speakElevenLabs, speakOpenAI, stopSpeaking, supportsSynthesis } from '../lib/voice';
 import type { Message } from '../providers/types';
 import { parseRef } from '../providers/types';
 import { deleteMessage, editAndResend, forkConversation, regenerate } from '../store/engine';
@@ -42,7 +43,58 @@ export const MessageItem = memo(function MessageItem({ convId, msg, isLast, stre
   const [draft, setDraft] = useState(msg.content);
   const [copied, setCopied] = useState(false);
   const [zoom, setZoom] = useState<string | null>(null);
-  const { behavior, appearance } = settings;
+  const [speaking, setSpeaking] = useState(false);
+  // Le temps que la réponse de l'API (OpenAI/ElevenLabs) arrive avant le premier son : sans cet
+  // état séparé, le bouton restait visuellement inerte pendant ce délai réseau et donnait
+  // l'impression d'être bloqué.
+  const [voiceLoading, setVoiceLoading] = useState(false);
+  const { behavior, appearance, voice } = settings;
+
+  /** Lit le message avec le moteur choisi dans Réglages → Voix (navigateur, OpenAI ou ElevenLabs). */
+  const speakNow = () => {
+    setSpeaking(true);
+    const lang = behavior.language === 'en' ? 'en-US' : 'fr-FR';
+    const onEnd = () => {
+      setSpeaking(false);
+      setVoiceLoading(false);
+    };
+    const onError = (message: string) => {
+      setSpeaking(false);
+      setVoiceLoading(false);
+      useStore.getState().toast(message, 'error');
+    };
+    if (voice.provider === 'openai') {
+      setVoiceLoading(true);
+      const openaiKey = settings.providers.find((p) => p.preset === 'openai' && p.apiKey)?.apiKey || '';
+      speakOpenAI(msg.content, openaiKey, voice.openaiVoice, { rate: voice.rate, volume: voice.volume, onStart: () => setVoiceLoading(false), onEnd, onError });
+    } else if (voice.provider === 'elevenlabs') {
+      setVoiceLoading(true);
+      speakElevenLabs(msg.content, voice.elevenlabsApiKey, voice.elevenlabsVoiceId, { rate: voice.rate, volume: voice.volume, onStart: () => setVoiceLoading(false), onEnd, onError });
+    } else {
+      speak(msg.content, { voiceURI: voice.voiceURI, rate: voice.rate, pitch: voice.pitch, volume: voice.volume, lang, onEnd });
+    }
+  };
+  const toggleSpeak = () => {
+    if (speaking) {
+      stopSpeaking();
+      setSpeaking(false);
+      setVoiceLoading(false);
+      return;
+    }
+    speakNow();
+  };
+  // Coupe la voix si le message change ou que le composant disparaît (ex. on supprime le message en cours de lecture).
+  useEffect(() => () => {
+    if (speaking) stopSpeaking();
+  }, [speaking]);
+  // Lecture automatique de la réponse dès qu'elle est terminée, si le réglage est activé (une seule fois par message).
+  const autoReadDone = useRef(false);
+  useEffect(() => {
+    if (msg.role !== 'assistant' || !voice.autoRead || msg.pending || !msg.content || autoReadDone.current) return;
+    autoReadDone.current = true;
+    speakNow();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [msg.pending]);
 
   const askDelete = async () => {
     if (!behavior.confirmDelete || (await useStore.getState().confirm(t('Supprimer ce message ?'), true))) deleteMessage(convId, msg.id);
@@ -267,6 +319,16 @@ export const MessageItem = memo(function MessageItem({ convId, msg, isLast, stre
               <button className="icon-btn sm" title={t('Copier')} onClick={doCopy} disabled={!msg.content}>
                 <Icon name={copied ? 'check' : 'copy'} size={15} />
               </button>
+              {supportsSynthesis() && (
+                <button
+                  className={`icon-btn sm ${speaking ? 'active' : ''}`}
+                  title={voiceLoading ? t('Génération de la voix…') : speaking ? t('Arrêter la lecture') : t('Lire à voix haute')}
+                  onClick={toggleSpeak}
+                  disabled={!msg.content}
+                >
+                  <Icon name={voiceLoading ? 'loader' : speaking ? 'stop' : 'volume'} size={15} className={voiceLoading ? 'spin' : undefined} />
+                </button>
+              )}
               <button className="icon-btn sm" title={t('Régénérer')} disabled={streaming} onClick={() => regenerate(convId, msg.id)}>
                 <Icon name="refresh" size={15} />
               </button>

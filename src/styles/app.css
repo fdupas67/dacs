@@ -225,6 +225,16 @@ a {
   background: var(--active);
   color: var(--text);
 }
+/* Micro en écoute : halo rouge qui pulse doucement, pour que l'état « j'écoute » soit sans ambiguïté. */
+.icon-btn.listening {
+  background: #e5484d;
+  color: #fff;
+  animation: mic-pulse 1.4s ease-in-out infinite;
+}
+@keyframes mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(229, 72, 77, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(229, 72, 77, 0); }
+}
 .icon-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
@@ -1913,9 +1923,18 @@ button.conv-group-title {
 }
 .gallery-item .g-actions {
   display: flex;
-  gap: 2px;
-  padding: 2px 6px 6px;
+  gap: 1px;
+  padding: 2px 4px 6px;
   align-items: center;
+}
+/* La rangée d'actions d'une image va jusqu'à 7 boutons (référence, réutiliser, infos, copier,
+   chat, télécharger, supprimer) : à 26px pièce ça déborde des vignettes les plus étroites (190px)
+   et le dernier bouton (supprimer) se fait rogner par le `overflow: hidden` de la vignette. On les
+   réduit légèrement dans cette rangée précise pour que les 7 tiennent sans jamais être coupés. */
+.gallery-item .g-actions .icon-btn.sm {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
 }
 .ratio-grid {
   display: flex;

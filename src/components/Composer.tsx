@@ -9,6 +9,7 @@ import { useT } from '../i18n';
 import { readAttachment } from '../lib/files';
 import { costOf, formatCost, formatTokens } from '../lib/tokens';
 import { modKey } from '../lib/util';
+import { startRecognition, supportsRecognition, type RecognitionHandle } from '../lib/voice';
 import type { Attachment, Conversation, GenParams, ModelInfo } from '../providers/types';
 import { estimateContext, generateImageInChat, sendMessage, stopGeneration } from '../store/engine';
 import { useStore } from '../store/store';
@@ -42,6 +43,50 @@ export function Composer({ conv, model, params, ensureConv }: Props) {
   const skills = useStore((s) => s.settings.skills);
   const ta = useRef<HTMLTextAreaElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  /** Dictée vocale : écoute en cours, texte de départ (avant dictée) pour recomposer l'aperçu en direct. */
+  const [listening, setListening] = useState(false);
+  const recRef = useRef<RecognitionHandle | null>(null);
+  const dictationBase = useRef('');
+
+  function toggleMic() {
+    if (listening) {
+      recRef.current?.stop();
+      return;
+    }
+    if (!supportsRecognition()) {
+      useStore.getState().toast(t('Reconnaissance vocale non disponible dans ce navigateur.'), 'error');
+      return;
+    }
+    const base = text ? text.replace(/\s+$/, '') + ' ' : '';
+    dictationBase.current = base;
+    const lang = behavior.language === 'en' ? 'en-US' : 'fr-FR';
+    const handle = startRecognition(
+      lang,
+      (chunk, isFinal) => {
+        if (isFinal) {
+          dictationBase.current = (dictationBase.current + chunk).replace(/\s+$/, '') + ' ';
+          setText(dictationBase.current);
+        } else {
+          setText(dictationBase.current + chunk);
+        }
+      },
+      () => {
+        setListening(false);
+        recRef.current = null;
+        setText((x) => x.trim());
+        ta.current?.focus();
+      },
+    );
+    if (!handle) {
+      useStore.getState().toast(t('Impossible de démarrer le micro (autorisation refusée ?).'), 'error');
+      return;
+    }
+    recRef.current = handle;
+    setListening(true);
+  }
+
+  // Coupe le micro si on quitte le composant ou change de conversation en pleine dictée.
+  useEffect(() => () => recRef.current?.stop(), []);
 
   // Menu « / » : oublie la fermeture par Échap dès que le « / » n'est plus là
   const slashStart = /(^|\s)\/([^\s/]*)$/.exec(text.slice(0, caret)) ? text.slice(0, caret).lastIndexOf('/') : -1;
@@ -325,6 +370,9 @@ export function Composer({ conv, model, params, ensureConv }: Props) {
           <input ref={fileInput} type="file" multiple hidden onChange={(e) => e.target.files && addFiles(e.target.files)} accept="image/*,application/pdf,text/*,audio/*,.md,.json,.csv,.py,.js,.ts,.tsx,.jsx,.html,.css,.xml,.yaml,.yml,.sql,.sh,.java,.c,.cpp,.cs,.go,.rs,.rb,.php" />
           <button className="icon-btn" title={t('Joindre des fichiers (images, PDF, texte)')} onClick={() => fileInput.current?.click()} disabled={busy}>
             <Icon name={busy ? 'loader' : 'paperclip'} className={busy ? 'spin' : ''} />
+          </button>
+          <button className={`icon-btn ${listening ? 'active listening' : ''}`} title={listening ? t('Arrêter la dictée') : t('Dicter un message')} onClick={toggleMic}>
+            <Icon name="mic" />
           </button>
           {imageProvider && (
             <button className="icon-btn" title={t('Générer une image avec ce texte ({name})', { name: imageProvider.name })} onClick={submitImage} disabled={!text.trim() || streaming}>
