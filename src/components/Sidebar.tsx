@@ -52,15 +52,21 @@ export function Sidebar() {
   const ql = q.trim().toLowerCase();
   const matches = (c: Conversation) => {
     if (tag && !c.tags.includes(tag)) return null;
-    if (!ql) return { snippet: '' };
-    if (c.title.toLowerCase().includes(ql) || c.tags.some((x) => x.toLowerCase().includes(ql))) return { snippet: '' };
-    const m = c.messages.find((x) => x.content.toLowerCase().includes(ql));
-    if (!m) return null;
+    if (!ql) return { snippet: '', messageId: undefined as string | undefined, count: 0 };
+    if (c.title.toLowerCase().includes(ql) || c.tags.some((x) => x.toLowerCase().includes(ql))) return { snippet: '', messageId: undefined as string | undefined, count: 0 };
+    const hits = c.messages.filter((x) => x.content.toLowerCase().includes(ql));
+    if (!hits.length) return null;
+    const m = hits[0];
     const i = m.content.toLowerCase().indexOf(ql);
-    return { snippet: '…' + m.content.slice(Math.max(0, i - 20), i + 50).replace(/\s+/g, ' ') + '…' };
+    return {
+      snippet: '…' + m.content.slice(Math.max(0, i - 20), i + 50).replace(/\s+/g, ' ') + '…',
+      messageId: m.id,
+      // Nombre de messages supplémentaires contenant le terme, au-delà de celui affiché en extrait.
+      count: hits.length - 1,
+    };
   };
 
-  const visible = all.map((c) => ({ c, m: matches(c) })).filter((x) => x.m) as { c: Conversation; m: { snippet: string } }[];
+  const visible = all.map((c) => ({ c, m: matches(c) })).filter((x) => x.m) as { c: Conversation; m: { snippet: string; messageId?: string; count: number } }[];
   const pinned = visible.filter((x) => x.c.pinned);
   const folders = settings.folders.map((f) => ({ f, items: visible.filter((x) => !x.c.pinned && x.c.folder === f) }));
   const rest = visible.filter((x) => !x.c.pinned && (!x.c.folder || !settings.folders.includes(x.c.folder)));
@@ -100,9 +106,9 @@ export function Sidebar() {
       } },
   ];
 
-  const renderItem = ({ c, m }: { c: Conversation; m: { snippet: string } }) => (
+  const renderItem = ({ c, m }: { c: Conversation; m: { snippet: string; messageId?: string; count: number } }) => (
     <div key={c.id}>
-      <div className={`conv-item ${c.id === activeId && view === 'chat' ? 'on' : ''}`} onClick={() => s.selectConversation(c.id)} onDoubleClick={async () => {
+      <div className={`conv-item ${c.id === activeId && view === 'chat' ? 'on' : ''}`} onClick={() => s.selectConversation(c.id, m.messageId, q)} onDoubleClick={async () => {
           const v = await s.ask(t('Renommer la conversation'), c.title);
           if (v?.trim()) s.updateConversation(c.id, (x) => void (x.title = v.trim()));
         }} title={c.title}>
@@ -118,7 +124,12 @@ export function Sidebar() {
           <Icon name="more" size={16} />
         </MenuButton>
       </div>
-      {m.snippet && <div className="conv-snippet">{m.snippet}</div>}
+      {m.snippet && (
+        <div className="conv-snippet">
+          <span className="conv-snippet-text">{m.snippet}</span>
+          {m.count > 0 && <span className="conv-snippet-more">+{m.count}</span>}
+        </div>
+      )}
     </div>
   );
 

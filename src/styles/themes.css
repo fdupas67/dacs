@@ -309,6 +309,7 @@ html[data-decor-on][data-decor-rivets] :is(.composer, .card, .msg.assistant .msg
   gap: 10px;
 }
 .theme-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -346,6 +347,38 @@ html[data-decor-on][data-decor-rivets] :is(.composer, .card, .msg.assistant .msg
   margin-left: auto;
   color: var(--accent);
 }
+.theme-fav-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  color: var(--text-3);
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s, transform 0.1s;
+  cursor: pointer;
+}
+.theme-card:hover .theme-fav-btn,
+.theme-fav-btn:focus-visible,
+.theme-fav-btn.on {
+  opacity: 1;
+}
+.theme-fav-btn.on {
+  color: #e8ad2e;
+}
+.theme-fav-btn.on svg {
+  fill: currentColor;
+}
+.theme-fav-btn:hover {
+  transform: scale(1.12);
+}
+
 .theme-preview {
   display: grid;
   grid-template-columns: 1fr 1fr;

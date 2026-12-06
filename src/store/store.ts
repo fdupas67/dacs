@@ -37,7 +37,7 @@ export const FIRST_LAUNCH = (() => {
 })();
 
 export type View = 'chat' | 'image' | 'video' | 'studio' | 'skills' | 'compare' | 'settings' | 'help';
-export type SettingsTab = 'providers' | 'models' | 'prompts' | 'tools' | 'appearance' | 'behavior' | 'voice' | 'data' | 'advanced' | 'about';
+export type SettingsTab = 'providers' | 'models' | 'prompts' | 'tools' | 'appearance' | 'behavior' | 'voice' | 'security' | 'data' | 'advanced' | 'about';
 
 export interface Toast {
   id: string;
@@ -77,6 +77,10 @@ interface State {
   wizardOpen: boolean;
   /** Skill à ouvrir dans l'éditeur de la bibliothèque (depuis le chat). */
   skillEdit: string | null;
+  /** Message à faire défiler/surligner à l'ouverture du chat (depuis un résultat de recherche de l'historique). */
+  scrollToMessageId: string | null;
+  /** Terme recherché associé (pour localiser le passage exact dans le message, pas juste le message entier). */
+  scrollToQuery: string | null;
 
   setView: (v: View, tab?: SettingsTab) => void;
   set: (p: Partial<State>) => void;
@@ -96,7 +100,7 @@ interface State {
   newConversation: (opts?: Partial<Conversation>) => string;
   updateConversation: (id: string, fn: (c: Conversation) => void) => void;
   deleteConversation: (id: string) => Promise<void>;
-  selectConversation: (id: string | null) => void;
+  selectConversation: (id: string | null, scrollToMessageId?: string, scrollToQuery?: string) => void;
 
   // Galerie
   addImages: (imgs: GalleryImage[]) => void;
@@ -190,7 +194,7 @@ export function mergeWithDefaults(s: any): Settings {
     videoProvider: s.videoProvider ?? '',
     videoDefaults: { ...def.videoDefaults, ...s.videoDefaults },
     // Largeur du fil : valeur enregistrée conservée (même au-delà de 1600 px), seulement ramenée dans les bornes
-    appearance: { ...def.appearance, ...s.appearance, chatWidth: clampChatWidth(s.appearance?.chatWidth ?? def.appearance.chatWidth) },
+    appearance: { ...def.appearance, ...s.appearance, chatWidth: clampChatWidth(s.appearance?.chatWidth ?? def.appearance.chatWidth), favoriteThemes: Array.isArray(s.appearance?.favoriteThemes) ? s.appearance.favoriteThemes : def.appearance.favoriteThemes },
     behavior: { ...def.behavior, ...s.behavior },
     voice: { ...def.voice, ...s.voice },
     advanced: { ...def.advanced, ...s.advanced },
@@ -388,6 +392,8 @@ export const useStore = create<State>((set, get) => ({
   searchFocus: 0,
   wizardOpen: false,
   skillEdit: null,
+  scrollToMessageId: null,
+  scrollToQuery: null,
 
   setView: (v, tab) => set((s) => ({ view: v, settingsTab: tab || s.settingsTab, sidebarOpen: window.innerWidth <= 900 ? false : s.sidebarOpen })),
   set: (p) => set(p),
@@ -505,7 +511,7 @@ export const useStore = create<State>((set, get) => ({
     scheduleImageCleanup(500);
   },
 
-  selectConversation: (id) => set((st) => ({ activeId: id, view: 'chat', sidebarOpen: window.innerWidth <= 900 ? false : st.sidebarOpen })),
+  selectConversation: (id, scrollToMessageId, scrollToQuery) => set((st) => ({ activeId: id, view: 'chat', sidebarOpen: window.innerWidth <= 900 ? false : st.sidebarOpen, scrollToMessageId: scrollToMessageId ?? null, scrollToQuery: scrollToMessageId ? scrollToQuery ?? null : null })),
 
   addImages: (imgs) => {
     // Champs de la galerie de projet : à la racine en tête (comme avant), ou à la fin du dossier

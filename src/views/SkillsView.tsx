@@ -505,11 +505,15 @@ function SkillImportModal({ onClose }: { onClose: () => void }) {
   const fromEntries = (entries: Record<string, string>): ImportRow[] => {
     const arch = readSkillEntries(entries);
     if (arch) return fromArchive(arch);
-    // Sinon : chaque fichier .md est un skill (comportement habituel)
+    // Sinon : chaque fichier .md est un skill — ou plusieurs si plusieurs SKILL.md y sont concaténés
     return fromParsed(
       Object.entries(entries)
         .filter(([p]) => /\.(md|markdown|txt)$/i.test(p))
-        .map(([p, text]) => parseSkillMd(text, p.split('/').pop())),
+        .flatMap(([p, text]) => {
+          const fileName = p.split('/').pop();
+          const parts = splitPastedSkills(text);
+          return parts.length > 1 ? parts.map((part) => parseSkillMd(part, fileName)) : [parseSkillMd(text, fileName)];
+        }),
     );
   };
 
@@ -529,7 +533,12 @@ function SkillImportModal({ onClose }: { onClose: () => void }) {
         const loose: ParsedSkill[] = [];
         for (const f of list) {
           if (/\.zip$/i.test(f.name) || f.type.includes('zip')) added.push(...fromEntries(unzipTextEntries(new Uint8Array(await f.arrayBuffer()))));
-          else loose.push(parseSkillMd(await f.text(), f.name));
+          else {
+            const text = await f.text();
+            const parts = splitPastedSkills(text);
+            if (parts.length > 1) loose.push(...parts.map((part) => parseSkillMd(part, f.name)));
+            else loose.push(parseSkillMd(text, f.name));
+          }
         }
         added.push(...fromParsed(loose));
       }
@@ -786,7 +795,11 @@ export function SkillsView() {
   const [selected, setSelected] = useState<string | null>(null);
   const [draft, setDraft] = useState<Skill | null>(null);
   const [importing, setImporting] = useState(false);
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  // Replié par domaine par défaut (DACS a plusieurs dizaines de skills) : on ne garde ouvert que
+  // ce qu'on déplie explicitement, plutôt que de tout afficher d'un coup à l'ouverture de l'onglet.
+  // Une recherche active force l'affichage des domaines qui contiennent un résultat, quel que soit
+  // leur état de pliage, sinon chercher un skill dans un domaine replié ne donnerait rien à voir.
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   const [attachFor, setAttachFor] = useState<Skill | null>(null);
 
   // Ouverture directe depuis le chat (« Modifier ce skill »)
@@ -885,11 +898,12 @@ export function SkillsView() {
               if (g.domain === NO_DOMAIN && !g.total) return null;
               if (ql && !g.items.length) return null;
               const key = g.domain || '__none';
+              const isOpen = ql ? true : !!openGroups[key];
               return (
                 <div key={key} className="skills-group" data-domain={g.domain || 'none'}>
                   <div className="row" style={{ gap: 0 }}>
-                    <button className="conv-group-title" onClick={() => setCollapsed((x) => ({ ...x, [key]: !x[key] }))}>
-                      <Icon name={collapsed[key] ? 'chevronRight' : 'chevronDown'} size={12} />
+                    <button className="conv-group-title" onClick={() => setOpenGroups((x) => ({ ...x, [key]: !x[key] }))}>
+                      <Icon name={isOpen ? 'chevronDown' : 'chevronRight'} size={12} />
                       <span className="ellipsis">{g.domain || t('Sans domaine')}</span>
                       <span className="skill-count">{ql ? `${g.items.length}/${g.total}` : g.total}</span>
                     </button>
@@ -899,7 +913,7 @@ export function SkillsView() {
                       </MenuButton>
                     )}
                   </div>
-                  {!collapsed[key] &&
+                  {isOpen &&
                     (g.items.length ? (
                       g.items.map((x) => (
                         <div key={x.id} className={`skill-item-row ${current?.id === x.id ? 'on' : ''}`}>

@@ -24,6 +24,7 @@ import { download, formatBytes, uid } from '../../lib/util';
 import { CHAT_WIDTH_MAX, CHAT_WIDTH_MIN, clampChatWidth, DEFAULT_ADVANCED, DEFAULT_APPEARANCE, DEFAULT_BEHAVIOR, DEFAULT_VOICE, defaultSettings } from '../../store/defaults';
 import { markAllDirty, mergeWithDefaults, scheduleImageCleanup, useStore } from '../../store/store';
 import { fetchElevenLabsVoices, getVoicesAsync, OPENAI_VOICES, speak, speakElevenLabs, speakOpenAI, supportsRecognition, supportsSynthesis, type ElevenLabsVoice } from '../../lib/voice';
+import { checkPin, disablePin, getPinLock, setAutoLockMinutes, setPin } from '../../lib/pinLock';
 
 const ACCENTS = ['#c96442', '#d97757', '#2f6db5', '#2e7d4f', '#8e6bbf', '#c2410c', '#0f766e', '#be185d', '#525252'];
 const CODE_FONTS = [
@@ -451,6 +452,213 @@ export function VoiceTab() {
       >
         <Icon name="reset" size={14} /> {t('Réinitialiser la voix')}
       </button>
+    </div>
+  );
+}
+
+export function SecurityTab() {
+  const t = useT();
+  const s = useStore();
+  const [pin, setPinLockState] = useState(getPinLock());
+  const refresh = () => setPinLockState(getPinLock());
+
+  type Stage = 'idle' | 'verify' | 'set';
+  const [stage, setStage] = useState<Stage>(pin.enabled ? 'idle' : 'set');
+  const [pendingAction, setPendingAction] = useState<'disable' | 'change' | null>(null);
+  const [verifyPin, setVerifyPin] = useState('');
+  const [verifyError, setVerifyError] = useState(false);
+  const [verifyBusy, setVerifyBusy] = useState(false);
+  const [newPin1, setNewPin1] = useState('');
+  const [newPin2, setNewPin2] = useState('');
+  const [newPinError, setNewPinError] = useState('');
+  const [saving, setSaving] = useState(false);
+
+  const digitsOnly = (v: string) => v.replace(/\D/g, '').slice(0, 8);
+
+  const cancel = () => {
+    setStage(pin.enabled ? 'idle' : 'set');
+    setPendingAction(null);
+    setVerifyPin('');
+    setVerifyError(false);
+    setNewPin1('');
+    setNewPin2('');
+    setNewPinError('');
+  };
+
+  const startVerify = (action: 'disable' | 'change') => {
+    setPendingAction(action);
+    setVerifyPin('');
+    setVerifyError(false);
+    setStage('verify');
+  };
+
+  const submitVerify = async () => {
+    if (!verifyPin || verifyBusy) return;
+    setVerifyBusy(true);
+    const ok = await checkPin(verifyPin);
+    setVerifyBusy(false);
+    if (!ok) {
+      setVerifyError(true);
+      setVerifyPin('');
+      return;
+    }
+    if (pendingAction === 'disable') {
+      disablePin();
+      refresh();
+      s.toast(t('Verrou PIN désactivé.'), 'success');
+      cancel();
+    } else {
+      setNewPin1('');
+      setNewPin2('');
+      setNewPinError('');
+      setStage('set');
+    }
+  };
+
+  const submitNewPin = async () => {
+    if (saving) return;
+    if (newPin1.length < 4) {
+      setNewPinError(t('Le code doit comporter au moins 4 chiffres.'));
+      return;
+    }
+    if (newPin1 !== newPin2) {
+      setNewPinError(t('Les deux codes ne correspondent pas.'));
+      return;
+    }
+    setSaving(true);
+    await setPin(newPin1, pin.autoLockMinutes);
+    setSaving(false);
+    refresh();
+    s.toast(t('Code PIN enregistré.'), 'success');
+    setStage('idle');
+    setPendingAction(null);
+    setNewPin1('');
+    setNewPin2('');
+  };
+
+  const autoLockOptions = [
+    { value: '0', label: t('Immédiat') },
+    { value: '1', label: t('1 min') },
+    { value: '5', label: t('5 min') },
+    { value: '15', label: t('15 min') },
+  ];
+
+  return (
+    <div className="settings-inner">
+      <h2>{t('Sécurité')}</h2>
+      <p className="lead">{t('Verrouillez l’accès à DACS avec un code PIN local. Ce n’est pas une double authentification : le code est vérifié uniquement dans ce navigateur, pas sur un serveur.')}</p>
+
+      <div className="section-title">{t('Verrou PIN')}</div>
+      <div className="card">
+        {stage === 'idle' && (
+          <>
+            <SettingRow label={t('État')} desc={t('Le verrou s’affiche au lancement de DACS et après un passage prolongé en arrière-plan.')}>
+              <span className="badge green">
+                <Icon name="lock" size={13} /> {t('Activé')}
+              </span>
+            </SettingRow>
+            <SettingRow label={t('Verrouillage automatique')} desc={t('Délai d’inactivité (onglet en arrière-plan) avant de redemander le code.')}>
+              <Segmented
+                value={String(pin.autoLockMinutes)}
+                onChange={(val) => {
+                  setAutoLockMinutes(Number(val));
+                  refresh();
+                }}
+                options={autoLockOptions}
+              />
+            </SettingRow>
+            <div className="row wrap" style={{ marginTop: 10 }}>
+              <button className="btn small" onClick={() => startVerify('change')}>
+                <Icon name="edit" size={14} /> {t('Modifier le code')}
+              </button>
+              <button className="btn small ghost" onClick={() => startVerify('disable')}>
+                <Icon name="x" size={14} /> {t('Désactiver le verrou')}
+              </button>
+            </div>
+          </>
+        )}
+
+        {stage === 'verify' && (
+          <>
+            <SettingRow label={t('Code actuel')} desc={t('Confirmez votre code PIN actuel pour continuer.')}>
+              <input
+                className={`input mono${verifyError ? ' error' : ''}`}
+                type="password"
+                inputMode="numeric"
+                autoFocus
+                style={{ width: 140, textAlign: 'center' }}
+                value={verifyPin}
+                onChange={(e) => {
+                  setVerifyPin(digitsOnly(e.target.value));
+                  setVerifyError(false);
+                }}
+                onKeyDown={(e) => e.key === 'Enter' && submitVerify()}
+                placeholder="••••"
+              />
+            </SettingRow>
+            {verifyError && <p className="error-text">{t('Code incorrect.')}</p>}
+            <div className="row wrap" style={{ marginTop: 10 }}>
+              <button className="btn small primary" disabled={!verifyPin || verifyBusy} onClick={submitVerify}>
+                {verifyBusy ? <Icon name="loader" size={14} className="spin" /> : t('Valider')}
+              </button>
+              <button className="btn small ghost" onClick={cancel}>
+                {t('Annuler')}
+              </button>
+            </div>
+          </>
+        )}
+
+        {stage === 'set' && (
+          <>
+            {!pin.enabled && <p className="muted small">{t('Aucun code configuré pour l’instant.')}</p>}
+            <SettingRow label={t('Nouveau code')} desc={t('4 à 8 chiffres.')}>
+              <input
+                className="input mono"
+                type="password"
+                inputMode="numeric"
+                autoFocus
+                style={{ width: 140, textAlign: 'center' }}
+                value={newPin1}
+                onChange={(e) => {
+                  setNewPin1(digitsOnly(e.target.value));
+                  setNewPinError('');
+                }}
+                placeholder="••••"
+              />
+            </SettingRow>
+            <SettingRow label={t('Confirmer le code')}>
+              <input
+                className="input mono"
+                type="password"
+                inputMode="numeric"
+                style={{ width: 140, textAlign: 'center' }}
+                value={newPin2}
+                onChange={(e) => {
+                  setNewPin2(digitsOnly(e.target.value));
+                  setNewPinError('');
+                }}
+                onKeyDown={(e) => e.key === 'Enter' && submitNewPin()}
+                placeholder="••••"
+              />
+            </SettingRow>
+            {newPinError && <p className="error-text">{newPinError}</p>}
+            <div className="row wrap" style={{ marginTop: 10 }}>
+              <button className="btn small primary" disabled={!newPin1 || !newPin2 || saving} onClick={submitNewPin}>
+                {saving ? <Icon name="loader" size={14} className="spin" /> : t('Enregistrer')}
+              </button>
+              {pin.enabled && (
+                <button className="btn small ghost" onClick={cancel}>
+                  {t('Annuler')}
+                </button>
+              )}
+            </div>
+          </>
+        )}
+      </div>
+
+      <p className="muted small">
+        {t('Code oublié ? Il n’y a pas de récupération dans l’application : effacez l’entrée « dacs:pinlock » du stockage local de votre navigateur (outils de développement) pour désactiver le verrou.')}
+      </p>
     </div>
   );
 }

@@ -108,6 +108,8 @@ export interface Appearance {
   themeMusic: boolean;
   /** Volume de la musique d'ambiance (0–1). */
   themeMusicVolume: number;
+  /** Ids des thèmes marqués favoris (remontés en tête du sélecteur). */
+  favoriteThemes: string[];
 }
 
 export interface Behavior {
@@ -261,6 +263,7 @@ export const DEFAULT_APPEARANCE: Appearance = {
   decorScale: 1,
   themeMusic: false,
   themeMusicVolume: 0.2,
+  favoriteThemes: [],
 };
 
 export const DEFAULT_BEHAVIOR: Behavior = {

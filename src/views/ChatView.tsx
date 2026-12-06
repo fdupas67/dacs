@@ -55,6 +55,48 @@ export function ChatView() {
     if (el) el.scrollTop = el.scrollHeight;
   }, [activeId]);
 
+  // Résultat de recherche (Sidebar) : localise le passage exact dans le message visé, pas
+  // seulement le message entier (un message peut faire plusieurs écrans). On réutilise la
+  // recherche native du navigateur (celle de Ctrl+F, via window.find) en bornant son point de
+  // départ juste avant ce message précis — ça évite de retomber sur le même mot affiché dans
+  // l'extrait de la barre latérale, et ça retrouve l'occurrence exacte même à travers une mise en
+  // forme Markdown (gras, liens…), ce qu'un simple scrollIntoView sur tout le message ne peut pas
+  // faire. Si le navigateur ne supporte pas window.find (non-Chromium), on retombe sur l'ancien
+  // comportement : centrer le message entier avec un bref flash.
+  const [highlightId, setHighlightId] = useState<string | null>(null);
+  const scrollTarget = s.scrollToMessageId;
+  const scrollQuery = s.scrollToQuery;
+  useEffect(() => {
+    if (!scrollTarget || !conv) return;
+    const raf = requestAnimationFrame(() => {
+      const el = document.getElementById(`msg-${scrollTarget}`);
+      if (!el) return;
+      let found = false;
+      const win = window as Window & { find?: (text: string, caseSensitive?: boolean, backwards?: boolean, wrap?: boolean, wholeWord?: boolean, searchInFrames?: boolean, showDialog?: boolean) => boolean };
+      if (scrollQuery && typeof win.find === 'function') {
+        try {
+          const sel = window.getSelection();
+          const range = document.createRange();
+          range.setStartBefore(el);
+          range.collapse(true);
+          sel?.removeAllRanges();
+          sel?.addRange(range);
+          found = win.find(scrollQuery, false, false, false, false, true, false);
+        } catch {
+          found = false;
+        }
+      }
+      if (!found) {
+        window.getSelection()?.removeAllRanges();
+        el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        setHighlightId(scrollTarget);
+        setTimeout(() => setHighlightId((h) => (h === scrollTarget ? null : h)), 2000);
+      }
+    });
+    useStore.setState({ scrollToMessageId: null, scrollToQuery: null });
+    return () => cancelAnimationFrame(raf);
+  }, [scrollTarget, scrollQuery, conv]);
+
   const setModel = (r: string) => {
     if (conv) s.updateConversation(conv.id, (c) => void (c.model = r));
     else s.updateSettings((st) => void (st.defaultModel = r));
@@ -220,7 +262,9 @@ export function ChatView() {
                 </div>
               )}
               {conv.messages.map((m, i) => (
-                <MessageItem key={m.id} convId={conv.id} msg={m} isLast={i === conv.messages.length - 1} streaming={streaming} />
+                <div key={m.id} id={`msg-${m.id}`} className={highlightId === m.id ? 'msg-target' : undefined}>
+                  <MessageItem convId={conv.id} msg={m} isLast={i === conv.messages.length - 1} streaming={streaming} />
+                </div>
               ))}
             </div>
           )}

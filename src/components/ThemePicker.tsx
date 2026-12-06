@@ -30,10 +30,21 @@ export function ThemePicker() {
   const t = useT();
   const s = useStore();
   const a = s.settings.appearance;
+  const favorites = a.favoriteThemes || [];
+  // Favoris en tête (ordre stable sinon) : on trie une copie, jamais THEMES lui-même.
+  const ordered = [...THEMES].sort((x, y) => Number(favorites.includes(y.id)) - Number(favorites.includes(x.id)));
+  const toggleFavorite = (id: string) =>
+    s.updateSettings((st) => {
+      const list = st.appearance.favoriteThemes || (st.appearance.favoriteThemes = []);
+      const i = list.indexOf(id);
+      if (i >= 0) list.splice(i, 1);
+      else list.push(id);
+    });
   return (
     <div className="theme-grid" role="radiogroup" aria-label={t('Thème décoratif')}>
-      {THEMES.map((th) => {
+      {ordered.map((th) => {
         const on = (a.decorTheme || 'classic') === th.id;
+        const fav = favorites.includes(th.id);
         return (
           <button
             key={th.id}
@@ -45,6 +56,27 @@ export function ThemePicker() {
             data-theme-id={th.id}
             onClick={() => s.updateSettings((st) => void (st.appearance.decorTheme = th.id))}
           >
+            <span
+              role="button"
+              tabIndex={0}
+              className={`theme-fav-btn ${fav ? 'on' : ''}`}
+              aria-pressed={fav}
+              aria-label={t(fav ? 'Retirer des favoris' : 'Ajouter aux favoris')}
+              title={t(fav ? 'Retirer des favoris' : 'Ajouter aux favoris')}
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleFavorite(th.id);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  toggleFavorite(th.id);
+                }
+              }}
+            >
+              <Icon name="star" size={14} />
+            </span>
             {th.grand ? (
               // Grande collection : mini-scène représentative (avec les teintes claire et sombre en pastilles)
               <div className="theme-preview grand" aria-hidden="true">

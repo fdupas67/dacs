@@ -10,8 +10,7 @@ export const AUTHOR = 'F. Dupas';
 export const COPYRIGHT_YEAR = 2026;
 export const COPYRIGHT_TEXT = `© ${COPYRIGHT_YEAR} ${AUTHOR}. Tous droits réservés.`;
 export const CHANNEL_NAME = 'Franck D Digital AI';
-/** À REMPLACER par l'adresse réelle de la chaîne YouTube. */
-export const CHANNEL_URL = '[URL_DE_MA_CHAINE]';
+export const CHANNEL_URL = 'https://www.youtube.com/channel/UCTS3pKQGCvskBdaYQaR5V4g';
 export const LICENSE_NAME = 'Tous droits réservés';
 
 /** L'adresse de la chaîne a-t-elle été renseignée ? */

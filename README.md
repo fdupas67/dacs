@@ -1,6 +1,6 @@
 # DACS — Digital AI Chat Studio
 
-© 2026 F. Dupas. Tous droits réservés. · Licence : Tous droits réservés (voir [LICENSE](LICENSE)) · Chaîne YouTube : [Franck D Digital AI]([URL_DE_MA_CHAINE])
+© 2026 F. Dupas. Tous droits réservés. · Licence : Tous droits réservés (voir [LICENSE](LICENSE)) · Chaîne YouTube : [Franck D Digital AI](https://www.youtube.com/channel/UCTS3pKQGCvskBdaYQaR5V4g)
 
 **Votre propre interface de chat IA multi-modèles, chez vous, sous votre contrôle.**
 
@@ -12,14 +12,16 @@ DACS réunit dans une seule interface vos modèles locaux (Ollama) et vos fourni
 
 - **Chat multi-fournisseurs** — basculez entre Ollama (local), OpenAI, Anthropic, Gemini et tout endpoint compatible OpenAI, dans la même conversation
 - **Génération d'images multi-moteurs** — GPT-Image, ComfyUI (via workflows au format API), Qwen-Image, MiniMax-H3, Stable Diffusion
-- **Bibliothèque de Skills** — chargez des compétences réutilisables (format `SKILL.md`) qui orientent le comportement de l'assistant selon vos projets
+- **Bibliothèque de Skills** — chargez des compétences réutilisables (format `SKILL.md`) qui orientent le comportement de l'assistant selon vos projets ; organisée par domaine (Cinéma & narration, Productivité, Écriture générale, Vie quotidienne, Développement, Éducation...), repliée par défaut avec recherche instantanée
+- **Verrouillage par code PIN (optionnel)** — protégez l'accès à l'application par un code à 4 chiffres avec verrouillage automatique après une période d'inactivité configurable ; entièrement facultatif et désactivé par défaut
 - **Assistant de configuration** — un assistant pas à pas détecte et configure vos connexions (Ollama, clés API, ComfyUI) sans toucher à un fichier de config à la main
 - **Comparateur de modèles** — envoyez le même prompt à plusieurs modèles et comparez les réponses côte à côte
 - **Atelier de prompts** — un espace dédié pour construire et affiner vos prompts avant génération
-- **Thèmes décoratifs** — 11 thèmes visuels pour personnaliser l'interface (Halloween, Noël, Kawaii, Rose Glam, Tech, Futur, Léonard de Vinci, Love Forever, Belle Époque, Gothique, Steampunk)
+- **Thèmes décoratifs** — 19 thèmes visuels pour personnaliser l'interface (Halloween, Noël, Kawaii, Rose Glam, Tech, Futur, Léonard de Vinci, Love Forever, Belle Époque, Gothique, Steampunk, et une grande collection incluant Roi-Soleil, Terres Anciennes, Voyages Extraordinaires, Académie des Arcanes, L'Odyssée, Sylve Elfique, Val Rond), avec possibilité de marquer vos favoris pour les retrouver en tête du sélecteur
 - **Tokens max adaptés au fournisseur** — le plafond du réglage « Tokens max (réponse) » suit le fournisseur choisi (OpenAI 16 384, Claude 128 000, Gemini 8 192, compatible OpenAI 32 768, Ollama jusqu'à 1 048 576 ou le contexte réel du modèle)
 - **Installable (PWA)** — ajoutez DACS à votre écran d'accueil comme une vraie application
 - **Export / import de configuration** — sauvegardez ou transférez tous vos réglages en un clic
+- **Recherche dans l'historique** — retrouvez une conversation à partir d'un mot-clé, avec navigation directe vers le message correspondant
 
 ![Thème décoratif](docs/screenshots/theme-davinci.png)
 
@@ -99,7 +101,7 @@ description: Quand et pourquoi utiliser ce skill
 ...méthode, exigences, livrables...
 ```
 
-Ajoutez vos propres Skills dans la bibliothèque pour adapter DACS à votre façon de travailler.
+Ajoutez vos propres Skills dans la bibliothèque pour adapter DACS à votre façon de travailler. DACS est fourni avec une bibliothèque d'exemples prêts à l'emploi, couvrant aussi bien la création (cinéma & narration, production visuelle IA, musique, YouTube, jeux vidéo) que le quotidien : productivité (comptes-rendus, aide à la décision), écriture générale (emails professionnels, lettres administratives, documents), et vie quotidienne (cuisine, voyage, forme & bien-être, recommandations ciné/séries).
 
 ## 🛠️ Stack technique
 
@@ -128,7 +130,7 @@ Les suggestions et retours sont les bienvenus via les issues GitHub.
 
 **DACS (Digital AI Chat Studio)** is a self-hosted, multi-provider AI chat interface built with React + Vite. It connects local models (Ollama) and cloud providers (OpenAI, Anthropic, Gemini, any OpenAI-compatible endpoint) in one app, alongside multiple image-generation engines (GPT-Image, ComfyUI, Qwen-Image, MiniMax-H3). All configuration and API keys are stored locally in the browser — no backend, no data sent anywhere except directly to the provider you choose.
 
-Key features: multi-provider chat, multi-engine image generation, a reusable "Skills" system (`SKILL.md` files that give the assistant task-specific instructions), a guided setup wizard, a model comparison view, a prompt studio, decorative themes, PWA installability, and full config export/import.
+Key features: multi-provider chat, multi-engine image generation, a reusable "Skills" system (`SKILL.md` files that give the assistant task-specific instructions, from filmmaking to everyday writing and life tasks), a guided setup wizard, a model comparison view, a prompt studio, conversation search with direct navigation to the matching message, an optional PIN lock with auto-lock, 19 decorative themes with favourites, PWA installability, and full config export/import.
 
 ```bash
 git clone https://github.com/fdupas67/dacs.git

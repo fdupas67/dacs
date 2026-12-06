@@ -132,6 +132,15 @@ a {
   flex-direction: column;
   position: relative;
 }
+/* Repli affiché le temps que le code d'une vue secondaire (hors Chat) se télécharge — chargement
+   à la demande, voir App.tsx. */
+.view-loading {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+}
 
 .main-row {
   flex: 1;
@@ -649,13 +658,24 @@ button.conv-group-title {
   flex-shrink: 0;
 }
 .conv-snippet {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
   font-size: 0.75em;
   color: var(--text-3);
   padding: 0 10px 4px 10px;
   margin-top: -3px;
+}
+.conv-snippet-text {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.conv-snippet-more {
+  flex-shrink: 0;
+  opacity: 0.8;
 }
 .sidebar-foot {
   border-top: 1px solid var(--border);
@@ -748,6 +768,14 @@ button.conv-group-title {
 }
 .msg.user {
   justify-content: flex-end;
+}
+.msg-target .msg-body {
+  animation: msg-flash 2s ease-out;
+  border-radius: var(--radius);
+}
+@keyframes msg-flash {
+  0% { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+  100% { background: transparent; }
 }
 .avatar {
   width: 28px;
@@ -1458,6 +1486,70 @@ button.conv-group-title {
 }
 .param-disabled {
   opacity: 0.5;
+}
+
+/* ---------- Verrou PIN ---------- */
+.error-text {
+  color: var(--danger);
+  font-size: 0.86em;
+  margin: 2px 0 0;
+}
+
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  z-index: 200;
+}
+.lock-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(300px, 90vw);
+  text-align: center;
+}
+.lock-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  color: var(--text-2);
+  margin-bottom: 4px;
+}
+.lock-title {
+  font-weight: 650;
+  font-size: 1.1em;
+}
+.lock-desc {
+  color: var(--text-2);
+  font-size: 0.92em;
+  margin-bottom: 6px;
+}
+.lock-input {
+  width: 100%;
+  text-align: center;
+  letter-spacing: 6px;
+  font-size: 1.2em;
+}
+.lock-input.error {
+  border-color: var(--danger, #e5484d);
+}
+.input.error {
+  border-color: var(--danger, #e5484d);
+}
+.lock-error {
+  color: var(--danger, #e5484d);
+  font-size: 0.86em;
+}
+.lock-submit {
+  width: 100%;
+  justify-content: center;
 }
 
 /* ---------- Modales ---------- */

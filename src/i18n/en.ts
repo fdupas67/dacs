@@ -1,6 +1,8 @@
 /** Traductions anglaises (clé = texte français exact utilisé dans l'interface). */
 export const EN: Record<string, string> = {
   "Studio de prompts": "Prompt studio",
+  "Ajouter aux favoris": "Add to favourites",
+  "Retirer des favoris": "Remove from favourites",
   "Votre idée": "Your idea",
   "Écrire le prompt": "Write the prompt",
   "Réécrire le prompt depuis l'idée": "Rewrite the prompt from the idea",

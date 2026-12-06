@@ -2,9 +2,12 @@
  * Racine de l'application : applique le thème, gère les raccourcis clavier, charge les données
  * locales, détecte Ollama au premier lancement et affiche la vue active.
  */
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Sidebar } from './components/Sidebar';
 import { GlobalDialogs } from './components/ui';
+import { Icon } from './components/Icon';
+import { LockScreen } from './components/LockScreen';
+import { getPinLock } from './lib/pinLock';
 import { tr } from './i18n';
 import { applyTheme, resolveThemeMode } from './lib/themes';
 import { copyText } from './lib/util';
@@ -14,17 +17,29 @@ import { clampChatWidth } from './store/defaults';
 import { stopGeneration } from './store/engine';
 import { FIRST_LAUNCH, hydrate, useStore } from './store/store';
 import { ChatView } from './views/ChatView';
-import { CompareView } from './views/CompareView';
-import { ImageView } from './views/ImageView';
-import { VideoView } from './views/VideoView';
-import { PromptStudioView } from './views/PromptStudioView';
-import { SetupWizard } from './components/SetupWizard';
 import { GalleryTransferHost } from './components/gallery/GalleryTransfer';
 import { StorageGuard } from './components/gallery/StorageMeter';
-import { SkillsView } from './views/SkillsView';
-import { HelpView } from './views/HelpView';
-import { SettingsView } from './views/SettingsView';
 import { OnboardingTour } from './help/OnboardingTour';
+// Vues secondaires chargées à la demande (pas au premier chargement) : chacune devient son propre
+// fichier JS, téléchargé seulement la première fois que la vue est ouverte. Seul ChatView (la vue
+// de départ) reste chargé d'emblée — tout le reste allège le bundle initial.
+const CompareView = lazy(() => import('./views/CompareView').then((m) => ({ default: m.CompareView })));
+const ImageView = lazy(() => import('./views/ImageView').then((m) => ({ default: m.ImageView })));
+const VideoView = lazy(() => import('./views/VideoView').then((m) => ({ default: m.VideoView })));
+const PromptStudioView = lazy(() => import('./views/PromptStudioView').then((m) => ({ default: m.PromptStudioView })));
+const SkillsView = lazy(() => import('./views/SkillsView').then((m) => ({ default: m.SkillsView })));
+const HelpView = lazy(() => import('./views/HelpView').then((m) => ({ default: m.HelpView })));
+const SettingsView = lazy(() => import('./views/SettingsView').then((m) => ({ default: m.SettingsView })));
+const SetupWizard = lazy(() => import('./components/SetupWizard').then((m) => ({ default: m.SetupWizard })));
+
+/** Repli affiché le temps que le code d'une vue secondaire se télécharge (quasi instantané une fois en cache). */
+function ViewLoading() {
+  return (
+    <div className="view-loading" aria-hidden="true">
+      <Icon name="loader" size={22} className="spin" />
+    </div>
+  );
+}
 
 /** Applique thème et variables d'apparence sur <html>. */
 function useAppearance() {
@@ -172,6 +187,29 @@ export default function App() {
   const loaded = useStore((s) => s.loaded);
   const wizardOpen = useStore((s) => s.wizardOpen);
 
+  // Verrou PIN (Réglages > Sécurité) : verrouillé au lancement si configuré, et re-verrouillé
+  // après un passage en arrière-plan plus long que le délai choisi (0 = immédiat). Volontairement
+  // indépendant du store Zustand (donc des exports/sauvegardes) — voir src/lib/pinLock.ts.
+  const [locked, setLocked] = useState(() => getPinLock().enabled);
+  const hiddenAtRef = useRef<number | null>(null);
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.hidden) {
+        hiddenAtRef.current = Date.now();
+        return;
+      }
+      const hiddenAt = hiddenAtRef.current;
+      hiddenAtRef.current = null;
+      if (hiddenAt == null) return;
+      const pl = getPinLock();
+      if (!pl.enabled) return;
+      const elapsedMs = Date.now() - hiddenAt;
+      if (elapsedMs >= pl.autoLockMinutes * 60000) setLocked(true);
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, []);
+
   useEffect(() => {
     hydrate().then(() => {
       const s = useStore.getState();
@@ -198,15 +236,27 @@ export default function App() {
     });
   }, []);
 
+  if (locked) return <LockScreen onUnlock={() => setLocked(false)} />;
+
   return (
     <div className="app">
       <Sidebar />
       <main className="main">
         <ThemeDecor />
         <ThemeMusic />
-        {!loaded ? null : view === 'chat' ? <ChatView /> : view === 'image' ? <ImageView /> : view === 'video' ? <VideoView /> : view === 'studio' ? <PromptStudioView /> : view === 'skills' ? <SkillsView /> : view === 'compare' ? <CompareView /> : view === 'help' ? <HelpView /> : <SettingsView />}
+        {!loaded ? null : view === 'chat' ? (
+          <ChatView />
+        ) : (
+          <Suspense fallback={<ViewLoading />}>
+            {view === 'image' ? <ImageView /> : view === 'video' ? <VideoView /> : view === 'studio' ? <PromptStudioView /> : view === 'skills' ? <SkillsView /> : view === 'compare' ? <CompareView /> : view === 'help' ? <HelpView /> : <SettingsView />}
+          </Suspense>
+        )}
       </main>
-      {loaded && wizardOpen && <SetupWizard />}
+      {loaded && wizardOpen && (
+        <Suspense fallback={null}>
+          <SetupWizard />
+        </Suspense>
+      )}
       <OnboardingTour />
       <GalleryTransferHost />
       <StorageGuard />
