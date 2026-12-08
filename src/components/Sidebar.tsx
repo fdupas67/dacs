@@ -196,6 +196,9 @@ export function Sidebar() {
           <button className={`nav-item ${view === 'video' ? 'on' : ''}`} onClick={() => s.setView('video')} data-nav="video" title={hasVideo ? '' : t('Aucun fournisseur de vidéos actif')}>
             <Icon name="video" /> {t('Vidéo')} {!hasVideo && <span className="badge" style={{ marginLeft: 'auto' }}>{t('inactif')}</span>}
           </button>
+          <button className={`nav-item ${view === 'bdalbum' ? 'on' : ''}`} onClick={() => s.setView('bdalbum')} data-nav="bdalbum">
+            <Icon name="book" /> {t('Album BD')} {settings.bdAlbum.imageIds.length > 0 && <span className="badge" style={{ marginLeft: 'auto' }}>{settings.bdAlbum.imageIds.length}</span>}
+          </button>
           <button className={`nav-item ${view === 'studio' ? 'on' : ''}`} onClick={() => s.setView('studio')}>
             <Icon name="wand" /> {t('Studio de prompts')}
           </button>

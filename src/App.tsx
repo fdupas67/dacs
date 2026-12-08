@@ -28,6 +28,7 @@ const ImageView = lazy(() => import('./views/ImageView').then((m) => ({ default:
 const VideoView = lazy(() => import('./views/VideoView').then((m) => ({ default: m.VideoView })));
 const PromptStudioView = lazy(() => import('./views/PromptStudioView').then((m) => ({ default: m.PromptStudioView })));
 const SkillsView = lazy(() => import('./views/SkillsView').then((m) => ({ default: m.SkillsView })));
+const AlbumBdView = lazy(() => import('./views/AlbumBdView').then((m) => ({ default: m.AlbumBdView })));
 const HelpView = lazy(() => import('./views/HelpView').then((m) => ({ default: m.HelpView })));
 const SettingsView = lazy(() => import('./views/SettingsView').then((m) => ({ default: m.SettingsView })));
 const SetupWizard = lazy(() => import('./components/SetupWizard').then((m) => ({ default: m.SetupWizard })));
@@ -146,10 +147,10 @@ function useResponsiveSidebar() {
  * Synchronise la vue avec l'adresse (#/chat, #/image, #/video, #/compare, #/settings/<onglet>) :
  * liens directs et bouton « Précédent » du navigateur.
  */
-const VIEWS = ['chat', 'image', 'video', 'studio', 'skills', 'compare', 'settings', 'help'] as const;
+const VIEWS = ['chat', 'image', 'video', 'studio', 'skills', 'bdalbum', 'compare', 'settings', 'help'] as const;
 /** Adresses en français pour certaines vues (#/aide → aide). */
-const HASH_ALIAS: Record<string, (typeof VIEWS)[number]> = { aide: 'help' };
-const HASH_OF: Partial<Record<(typeof VIEWS)[number], string>> = { help: 'aide' };
+const HASH_ALIAS: Record<string, (typeof VIEWS)[number]> = { aide: 'help', albumbd: 'bdalbum' };
+const HASH_OF: Partial<Record<(typeof VIEWS)[number], string>> = { help: 'aide', bdalbum: 'albumbd' };
 const TABS = ['providers', 'models', 'prompts', 'tools', 'appearance', 'behavior', 'data', 'advanced'] as const;
 function useHashRoute() {
   useEffect(() => {
@@ -248,7 +249,7 @@ export default function App() {
           <ChatView />
         ) : (
           <Suspense fallback={<ViewLoading />}>
-            {view === 'image' ? <ImageView /> : view === 'video' ? <VideoView /> : view === 'studio' ? <PromptStudioView /> : view === 'skills' ? <SkillsView /> : view === 'compare' ? <CompareView /> : view === 'help' ? <HelpView /> : <SettingsView />}
+            {view === 'image' ? <ImageView /> : view === 'video' ? <VideoView /> : view === 'studio' ? <PromptStudioView /> : view === 'skills' ? <SkillsView /> : view === 'bdalbum' ? <AlbumBdView /> : view === 'compare' ? <CompareView /> : view === 'help' ? <HelpView /> : <SettingsView />}
           </Suspense>
         )}
       </main>

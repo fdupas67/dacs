@@ -36,7 +36,7 @@ export const FIRST_LAUNCH = (() => {
   }
 })();
 
-export type View = 'chat' | 'image' | 'video' | 'studio' | 'skills' | 'compare' | 'settings' | 'help';
+export type View = 'chat' | 'image' | 'video' | 'studio' | 'skills' | 'bdalbum' | 'compare' | 'settings' | 'help';
 export type SettingsTab = 'providers' | 'models' | 'prompts' | 'tools' | 'appearance' | 'behavior' | 'voice' | 'security' | 'data' | 'advanced' | 'about';
 
 export interface Toast {
@@ -204,6 +204,11 @@ export function mergeWithDefaults(s: any): Settings {
     comfyWorkflows: Array.isArray(s.comfyWorkflows) ? s.comfyWorkflows : [],
     promptStudio: { ...def.promptStudio, ...(s.promptStudio || {}) },
     folders: Array.isArray(s.folders) ? s.folders : def.folders,
+    bdAlbum: {
+      title: typeof s.bdAlbum?.title === 'string' ? s.bdAlbum.title : def.bdAlbum.title,
+      imageIds: Array.isArray(s.bdAlbum?.imageIds) ? s.bdAlbum.imageIds.filter((x: any) => typeof x === 'string') : def.bdAlbum.imageIds,
+      pageNumbers: { ...def.bdAlbum.pageNumbers, ...(s.bdAlbum?.pageNumbers || {}) },
+    },
     skills: Array.isArray(s.skills) ? s.skills.filter((x: any) => x && x.id) : def.skills,
     skillDomains: Array.isArray(s.skillDomains) ? s.skillDomains.filter((x: any) => typeof x === 'string') : def.skillDomains,
     setupWizardDone: !!s.setupWizardDone,

@@ -217,6 +217,31 @@ export const DEFAULT_PROMPT_STUDIO: PromptStudioSettings = {
   versions: [],
 };
 
+/** Emplacement du numéro de page sur une planche exportée de l'Album BD. */
+export type PageNumberPosition = 'bottom-center' | 'bottom-left' | 'bottom-right' | 'top-center' | 'top-left' | 'top-right';
+
+/** Réglages d'affichage du numéro de page (« n / total ») sur chaque planche exportée. */
+export interface PageNumberSettings {
+  enabled: boolean;
+  color: string;
+  bold: boolean;
+  size: number;
+  position: PageNumberPosition;
+  /** Petit fond derrière le numéro, pour rester lisible sur une image claire ou chargée. */
+  background: boolean;
+  bgColor: string;
+}
+
+export const DEFAULT_PAGE_NUMBERS: PageNumberSettings = {
+  enabled: true,
+  color: '#ffffff',
+  bold: true,
+  size: 9,
+  position: 'bottom-center',
+  background: true,
+  bgColor: '#1f1e1d',
+};
+
 export interface Settings {
   version: number;
   providers: ProviderConfig[];
@@ -240,6 +265,8 @@ export interface Settings {
   advanced: Advanced;
   folders: string[];
   onboarded: boolean;
+  /** Album BD : titre et planches sélectionnées (ids de la galerie), dans l'ordre d'assemblage. */
+  bdAlbum: { title: string; imageIds: string[]; pageNumbers: PageNumberSettings };
   /** Bibliothèque de skills et domaines (personnalisables). */
   skills: Skill[];
   skillDomains: string[];
@@ -333,6 +360,7 @@ export function defaultSettings(): Settings {
     voice: { ...DEFAULT_VOICE },
     advanced: { ...DEFAULT_ADVANCED },
     folders: ['Tests', 'Projets'],
+    bdAlbum: { title: '', imageIds: [], pageNumbers: { ...DEFAULT_PAGE_NUMBERS } },
     comfyWorkflows: [],
     promptStudio: structuredClone(DEFAULT_PROMPT_STUDIO),
     onboarded: false,

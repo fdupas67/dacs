@@ -488,6 +488,22 @@ export function GalleryPanel({ actions, dragToRefs = false }: { actions: Gallery
             <button className="btn small" onClick={() => openExport({ kind: 'selection', ids: selIds })} data-action="bulk-export">
               <Icon name="download" size={14} /> {t('Exporter')}
             </button>
+            <button
+              className="btn small"
+              onClick={() => {
+                const ids = selIds.filter((id) => gallery.some((g) => g.id === id));
+                if (!ids.length) return;
+                let added = 0;
+                s.updateSettings((st) => {
+                  for (const id of ids) if (!st.bdAlbum.imageIds.includes(id)) (st.bdAlbum.imageIds.push(id), added++);
+                });
+                s.toast(added ? t("{n} planche(s) ajoutée(s) à l'Album BD.", { n: added }) : t("Déjà dans l'Album BD."), added ? 'success' : 'info');
+              }}
+              data-action="bulk-add-bdalbum"
+              disabled={!selIds.some((id) => gallery.some((g) => g.id === id))}
+            >
+              <Icon name="book" size={14} /> {t('Album BD')}
+            </button>
             <button className="btn small danger" onClick={() => setDelIds(selIds)} data-action="bulk-delete">
               <Icon name="trash" size={14} /> {t('Supprimer')}
             </button>
