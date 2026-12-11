@@ -11,6 +11,7 @@ import { MusicButton } from '../components/MusicButton';
 import { Slider, Switch } from '../components/ui';
 import { GalleryPanel } from '../components/gallery/GalleryPanel';
 import { RefImagesPicker } from '../components/RefImagesPicker';
+import { QuickPrompts } from '../components/QuickPrompts';
 import { MentionTextarea, type MentionItem } from '../components/MentionTextarea';
 import { useT } from '../i18n';
 import { addVideo } from '../lib/galleryOps';
@@ -213,6 +214,7 @@ export function VideoView() {
 
           <div className="field">
             <label>{t('Prompt')}</label>
+            <QuickPrompts target="video" current={vp.prompt} onPick={(c) => set('prompt', c)} />
             <MentionTextarea
               className="textarea"
               rows={4}

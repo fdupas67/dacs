@@ -11,7 +11,7 @@ export type ProviderCategory = 'local' | 'cloud-free' | 'paid' | 'demo';
 export type ChatAdapterType = 'ollama' | 'openai-compat' | 'anthropic' | 'gemini' | 'mock';
 
 /** Type technique d'adaptateur d'image. */
-export type ImageAdapterType = 'openai-images' | 'a1111' | 'comfyui' | 'flux-bfl' | 'imagen' | 'mock-image';
+export type ImageAdapterType = 'openai-images' | 'a1111' | 'comfyui' | 'flux-bfl' | 'imagen' | 'gemini-image' | 'mock-image';
 
 /** Type technique d'adaptateur de vidéo. */
 export type VideoAdapterType = 'comfyui-video' | 'wan-api' | 'mock-video';
@@ -302,11 +302,16 @@ export interface VideoAdapter {
 
 /** Image enregistrée dans la galerie. */
 /** Image de référence (personnage, décor, masque…), conservée dans IndexedDB. */
+/** Catégorie d'une image de référence dans la bibliothèque (Storyboard) : vide = non classée, utilisable partout. */
+export type RefCategory = 'personnage' | 'lieu' | 'objet';
+
 export interface RefImage {
   id: string;
   name: string;
   dataUrl: string;
   createdAt: number;
+  /** Catégorie dans la bibliothèque de référence (personnage, lieu, objet) ; vide = non classée. */
+  category?: RefCategory;
 }
 
 export interface GalleryImage {
@@ -393,6 +398,8 @@ export interface PromptItem {
   name: string;
   icon: string;
   content: string;
+  /** Où le prompt est proposé : chat (défaut, menu « / »), panneau Image ou panneau Vidéo. */
+  target?: 'chat' | 'image' | 'video';
   /** Persona : modèle préféré (ref) et température. */
   model?: string;
   temperature?: number;

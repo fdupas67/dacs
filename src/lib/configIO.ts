@@ -21,7 +21,7 @@ function stripSecrets(p: ProviderConfig): ProviderConfig {
 
 /** Ids des images de référence utilisées par la configuration (panneau Image, Studio, workflows). */
 export function usedRefIds(s: Settings): string[] {
-  const ids = [...(s.imageDefaults.refImageIds || []), s.imageDefaults.maskId, ...(s.promptStudio?.refImageIds || []), ...s.comfyWorkflows.flatMap((w) => w.refImageIds || [])];
+  const ids = [...(s.imageDefaults.refImageIds || []), s.imageDefaults.maskId, ...(s.promptStudio?.refImageIds || []), ...(s.promptStudio?.inspireImageIds || []), ...s.comfyWorkflows.flatMap((w) => w.refImageIds || [])];
   return [...new Set(ids.filter(Boolean))];
 }
 

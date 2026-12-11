@@ -172,7 +172,7 @@ export function Composer({ conv, model, params, ensureConv }: Props) {
     return [...skills].filter((x) => !q || norm(x.name).includes(q) || norm(x.description).includes(q)).sort((a, b) => a.name.localeCompare(b.name));
   }, [menuOpen, slash, skills]);
   // Prompts (comportement existant) : seulement pour un « / » en tout début de message
-  const slashItems = menuOpen && slash?.start === 0 && !text.startsWith('/erreur') ? prompts.filter((p) => p.name.toLowerCase().includes(slash.query.toLowerCase()) || p.id.includes(slash.query.toLowerCase())) : [];
+  const slashItems = menuOpen && slash?.start === 0 && !text.startsWith('/erreur') ? prompts.filter((p) => (!p.target || p.target === 'chat') && p.name.toLowerCase().includes(slash.query.toLowerCase()) || p.id.includes(slash.query.toLowerCase())) : [];
   const menuCount = skillItems.length + slashItems.length;
 
   /** Choisit un skill du menu « / » : retire « /recherche » du message et active le skill. */

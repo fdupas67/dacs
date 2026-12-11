@@ -13,6 +13,7 @@ import { useT } from '../i18n';
 import { fullDataUrl } from '../lib/thumbs';
 import { GALLERY_IMAGE_MIME } from './gallery/dnd';
 import { useStore } from '../store/store';
+import type { RefCategory } from '../providers/types';
 import { Icon } from './Icon';
 
 interface Props {
@@ -29,6 +30,15 @@ interface Props {
   galleryDrop?: boolean;
   /** Appelé avec l'id de l'image de galerie d'origine quand une référence est déposée depuis la galerie. */
   onGalleryAdd?: (galleryId: string) => void;
+  /** Catégorie de bibliothèque (Storyboard) : les images ajoutées ici la reçoivent, et la liste « réutiliser » ne montre que cette catégorie (+ les images non classées). */
+  category?: RefCategory;
+  /**
+   * Décalage ajouté au numéro affiché sur chaque vignette (Storyboard : plusieurs sélecteurs à la
+   * suite — Personnages, Lieux, Objets — partagent une seule numérotation « Réf. N », celle
+   * utilisée dans le prompt composé automatiquement, pour que ce que Franck voit corresponde
+   * exactement à ce que le modèle reçoit.
+   */
+  indexOffset?: number;
 }
 
 /** Type de glisser-déposer interne : réordonner les références entre elles. */
@@ -59,7 +69,7 @@ async function readImage(file: File): Promise<string> {
   });
 }
 
-export function RefImagesPicker({ ids, onChange, max = 8, maskId, onMaskChange, hint, numbered = false, galleryDrop = false, onGalleryAdd }: Props) {
+export function RefImagesPicker({ ids, onChange, max = 8, maskId, onMaskChange, hint, numbered = false, galleryDrop = false, onGalleryAdd, category, indexOffset = 0 }: Props) {
   const t = useT();
   const refImages = useStore((s) => s.refImages);
   const addRefImage = useStore((s) => s.addRefImage);
@@ -68,7 +78,10 @@ export function RefImagesPicker({ ids, onChange, max = 8, maskId, onMaskChange, 
   const maskRef = useRef<HTMLInputElement>(null);
   const [drag, setDrag] = useState(false);
   const list = ids.filter((id) => refImages[id]);
-  const library = Object.values(refImages).filter((r) => !ids.includes(r.id) && r.id !== maskId).sort((a, b) => b.createdAt - a.createdAt);
+  const library = Object.values(refImages)
+    .filter((r) => !ids.includes(r.id) && r.id !== maskId)
+    .filter((r) => !category || !r.category || r.category === category)
+    .sort((a, b) => b.createdAt - a.createdAt);
 
   async function addFiles(files: FileList | File[]) {
     const out = [...list];
@@ -78,7 +91,7 @@ export function RefImagesPicker({ ids, onChange, max = 8, maskId, onMaskChange, 
         useStore.getState().toast(t('Maximum {n} images de référence.', { n: max }), 'info');
         break;
       }
-      out.push(addRefImage(await readImage(f), f.name));
+      out.push(addRefImage(await readImage(f), f.name, category));
     }
     onChange(out);
   }
@@ -91,7 +104,7 @@ export function RefImagesPicker({ ids, onChange, max = 8, maskId, onMaskChange, 
     if (list.length >= max) return st.toast(t('Maximum {n} images de référence.', { n: max }), 'info');
     const dataUrl = await fullDataUrl(g.dataUrl);
     if (!dataUrl) return st.toast(t('Fichier de cette image introuvable.'), 'error');
-    onChange([...list, addRefImage(dataUrl, `galerie-${(g.name || g.prompt || g.id).slice(0, 30)}`)]);
+    onChange([...list, addRefImage(dataUrl, `galerie-${(g.name || g.prompt || g.id).slice(0, 30)}`, category)]);
     onGalleryAdd?.(g.id);
   }
 
@@ -153,7 +166,7 @@ export function RefImagesPicker({ ids, onChange, max = 8, maskId, onMaskChange, 
             key={id}
             className="ref-thumb"
             title={refImages[id].name}
-            data-ref={numbered ? `image${i + 1}` : undefined}
+            data-ref={numbered ? `image${i + 1 + indexOffset}` : undefined}
             draggable={numbered || undefined}
             onDragStart={numbered ? (e) => (e.dataTransfer.setData(REF_MIME, id), (e.dataTransfer.effectAllowed = 'move')) : undefined}
             onDrop={
@@ -170,7 +183,7 @@ export function RefImagesPicker({ ids, onChange, max = 8, maskId, onMaskChange, 
             }
           >
             <img src={refImages[id].dataUrl} alt={refImages[id].name} draggable={numbered ? false : undefined} />
-            {numbered ? <span className="ref-index ref-mention">@image{i + 1}</span> : <span className="ref-index">{t('Réf. {n}', { n: i + 1 })}</span>}
+            {numbered ? <span className="ref-index ref-mention">@image{i + 1 + indexOffset}</span> : <span className="ref-index">{t('Réf. {n}', { n: i + 1 + indexOffset })}</span>}
             <button className="remove-x" aria-label={t('Retirer')} onClick={() => remove(id)}>
               <Icon name="x" size={11} />
             </button>

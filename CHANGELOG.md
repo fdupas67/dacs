@@ -4,6 +4,11 @@ Toutes les modifications notables de **DACS — Digital AI Chat Studio** sont co
 
 Le format s'appuie sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.5.0] — 2026-12-11
+
+### Ajouté
+- **Nouveau panneau Storyboard** : génère une planche complète (plusieurs cases, même décor/personnages) en un seul prompt, à partir d'une bibliothèque de référence classée par catégorie (**Personnages**, **Lieux**, **Objets**), réutilisable aussi dans Images et Studio de prompts. Le prompt final (convention « Image N = Personnage/Lieu/Objet : Nom », dans l'ordre joint) est composé automatiquement à partir des références choisies, puis envoyé au fournisseur d'images actif (Google Gemini Image / Nano Banana Pro recommandé : jusqu'à 14 références). Glisser-déposer depuis la Galerie pris en charge pour peupler chaque catégorie ; le résultat est ajouté directement à la Galerie, prêt pour l'Album BD.
+
 ## [1.2.0] — 2026-12-06
 
 ### Ajouté

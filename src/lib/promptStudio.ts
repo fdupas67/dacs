@@ -35,7 +35,7 @@ const GUIDES: Record<PromptStyle, string> = {
 /** Devine le style de prompt adapté au fournisseur / workflow / modèle cible. */
 export function detectStyle(p: ProviderConfig | undefined, model: string, wf?: ComfyWorkflow): PromptStyle {
   if (!p) return 'natural';
-  if (p.adapter === 'openai-images' || p.adapter === 'imagen' || p.adapter === 'mock-image') return 'natural';
+  if (p.adapter === 'openai-images' || p.adapter === 'imagen' || p.adapter === 'gemini-image' || p.adapter === 'mock-image') return 'natural';
   if (p.adapter === 'flux-bfl') return 'flux';
   const hint = (wf ? JSON.stringify(wf.graph) : model).toLowerCase();
   if (/qwen/.test(hint)) return 'qwen';

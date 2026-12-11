@@ -12,6 +12,7 @@ import { ALL, UNFILED } from '../lib/galleryModel';
 import { useT } from '../i18n';
 import { uid } from '../lib/util';
 import { RefImagesPicker } from '../components/RefImagesPicker';
+import { QuickPrompts } from '../components/QuickPrompts';
 import { FidelitySelect } from '../components/FidelitySelect';
 import { describeTargets, resolveImageMaps, resolveTargets } from '../providers/images/comfyWorkflow';
 import { isGptImage, prepareImageParams, sizeChoicesFor, sizeLabel } from '../providers/images/sizes';
@@ -71,6 +72,8 @@ export function ImageView() {
         return t('Flux Kontext : édition de la référence ; autres modèles Flux : référence de style.');
       case 'imagen':
         return t("Imagen n'accepte pas d'image de référence.");
+      case 'gemini-image':
+        return t("Gemini Image accepte jusqu'à 14 références (3 pour Nano Banana 2.5) : décrivez leur rôle dans le prompt (« Image 1 = … », dans l'ordre joint).");
       default:
         return t('Le générateur démo superpose la référence (démonstration).');
     }
@@ -257,6 +260,7 @@ export function ImageView() {
           )}
           <div className="field">
             <label>{t('Prompt')}</label>
+            <QuickPrompts target="image" current={ip.prompt} onPick={(c) => set('prompt', c)} />
             <textarea
               className="textarea"
               rows={4}
@@ -325,7 +329,9 @@ export function ImageView() {
                   ? t('Tailles fixes imposées par ce modèle DALL·E.')
                   : provider?.adapter === 'imagen'
                     ? t('Imagen utilise le rapport largeur/hauteur le plus proche (1:1, 4:3, 3:4, 16:9, 9:16).')
-                    : t('« auto » = 1024 × 1024 pour ce fournisseur. Les très grandes tailles demandent beaucoup de mémoire.')}
+                    : provider?.adapter === 'gemini-image'
+                      ? t('Gemini Image utilise le rapport le plus proche de la taille choisie et la résolution 1K, 2K ou 4K selon son plus grand côté (ex. 2048 × 1152 = 16:9 en 2K, 3840 × 2160 = 16:9 en 4K).')
+                      : t('« auto » = 1024 × 1024 pour ce fournisseur. Les très grandes tailles demandent beaucoup de mémoire.')}
             </div>
           </div>
           <div className="field">

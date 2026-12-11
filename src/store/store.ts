@@ -7,7 +7,7 @@ import { setHttpConfig } from '../providers/http';
 import { sizeFromDims } from '../providers/images/sizes';
 import { presetOf } from '../providers/presets';
 import { chatAdapterOf, imageAdapterOf, providerFromPreset, videoAdapterOf } from '../providers/registry';
-import type { Conversation, GalleryFolder, GalleryImage, GalleryVideo, GenParams, ModelInfo, ProviderConfig, RefImage } from '../providers/types';
+import type { Conversation, GalleryFolder, GalleryImage, GalleryVideo, GenParams, ModelInfo, PromptItem, ProviderConfig, RefCategory, RefImage } from '../providers/types';
 import { makeRef, parseRef } from '../providers/types';
 import { idb, storageEstimate } from '../lib/db';
 import { collectGarbage, dehydrateConversation, dehydrateGalleryImage, forgetDataUrl, hasInlineImages, hydrateConversation, isImageRef } from '../lib/imageStore';
@@ -17,7 +17,7 @@ import { log } from '../lib/logs';
 import { migrateSkillVersions } from '../lib/skills';
 import { APP_VERSION } from '../config/app-info';
 import { uid } from '../lib/util';
-import { clampChatWidth, defaultSettings, type Settings } from './defaults';
+import { clampChatWidth, DEFAULT_PROMPTS, defaultSettings, SEEDED_PROMPT_IDS, type Settings } from './defaults';
 
 const SETTINGS_KEY = 'dacs:settings';
 /** Ancienne clé (avant le renommage en DACS) : relue une fois pour ne rien perdre. */
@@ -36,7 +36,7 @@ export const FIRST_LAUNCH = (() => {
   }
 })();
 
-export type View = 'chat' | 'image' | 'video' | 'studio' | 'skills' | 'bdalbum' | 'compare' | 'settings' | 'help';
+export type View = 'chat' | 'image' | 'video' | 'studio' | 'skills' | 'bdalbum' | 'storyboard' | 'compare' | 'settings' | 'help';
 export type SettingsTab = 'providers' | 'models' | 'prompts' | 'tools' | 'appearance' | 'behavior' | 'voice' | 'security' | 'data' | 'advanced' | 'about';
 
 export interface Toast {
@@ -106,7 +106,7 @@ interface State {
   addImages: (imgs: GalleryImage[]) => void;
   removeImage: (id: string) => void;
   updateImage: (id: string, patch: Partial<GalleryImage>) => void;
-  addRefImage: (dataUrl: string, name: string) => string;
+  addRefImage: (dataUrl: string, name: string, category?: RefCategory) => string;
   deleteRefImage: (id: string) => void;
 }
 
@@ -172,6 +172,19 @@ export function dedupeProviders(s: Settings): Settings {
 /** Copie dédiée des workflows ComfyUI importés (avec leurs correspondances prompt / graine). */
 const WORKFLOWS_KEY = 'dacs:comfy-workflows';
 
+/** Bibliothèque de prompts : ajoute une seule fois les prompts par défaut introduits après coup (sans ressusciter ceux qu'on a supprimés). */
+function seedPrompts(s: any, def: Settings): { prompts: PromptItem[]; seededPromptIds: string[] } {
+  const prompts: PromptItem[] = [...(Array.isArray(s.prompts) ? s.prompts : def.prompts)];
+  const seeded = new Set<string>(Array.isArray(s.seededPromptIds) ? s.seededPromptIds : []);
+  for (const id of SEEDED_PROMPT_IDS) {
+    if (seeded.has(id)) continue;
+    seeded.add(id);
+    const d = DEFAULT_PROMPTS.find((x) => x.id === id);
+    if (d && !prompts.some((x) => x.id === id)) prompts.push(structuredClone(d));
+  }
+  return { prompts, seededPromptIds: [...seeded] };
+}
+
 /**
  * Complète une configuration (sauvegardée ou importée) avec les valeurs par défaut, pour accepter
  * les réglages ajoutés dans une version ultérieure. Les valeurs fournies priment toujours.
@@ -199,7 +212,7 @@ export function mergeWithDefaults(s: any): Settings {
     voice: { ...def.voice, ...s.voice },
     advanced: { ...def.advanced, ...s.advanced },
     modelOverrides: { ...(s.modelOverrides || {}) },
-    prompts: Array.isArray(s.prompts) ? s.prompts : def.prompts,
+    ...seedPrompts(s, def),
     customTools: Array.isArray(s.customTools) ? s.customTools : def.customTools,
     comfyWorkflows: Array.isArray(s.comfyWorkflows) ? s.comfyWorkflows : [],
     promptStudio: { ...def.promptStudio, ...(s.promptStudio || {}) },
@@ -208,6 +221,12 @@ export function mergeWithDefaults(s: any): Settings {
       title: typeof s.bdAlbum?.title === 'string' ? s.bdAlbum.title : def.bdAlbum.title,
       imageIds: Array.isArray(s.bdAlbum?.imageIds) ? s.bdAlbum.imageIds.filter((x: any) => typeof x === 'string') : def.bdAlbum.imageIds,
       pageNumbers: { ...def.bdAlbum.pageNumbers, ...(s.bdAlbum?.pageNumbers || {}) },
+    },
+    storyboard: {
+      personnageIds: Array.isArray(s.storyboard?.personnageIds) ? s.storyboard.personnageIds.filter((x: any) => typeof x === 'string') : def.storyboard.personnageIds,
+      lieuIds: Array.isArray(s.storyboard?.lieuIds) ? s.storyboard.lieuIds.filter((x: any) => typeof x === 'string') : def.storyboard.lieuIds,
+      objetIds: Array.isArray(s.storyboard?.objetIds) ? s.storyboard.objetIds.filter((x: any) => typeof x === 'string') : def.storyboard.objetIds,
+      prompt: typeof s.storyboard?.prompt === 'string' ? s.storyboard.prompt : def.storyboard.prompt,
     },
     skills: Array.isArray(s.skills) ? s.skills.filter((x: any) => x && x.id) : def.skills,
     skillDomains: Array.isArray(s.skillDomains) ? s.skillDomains.filter((x: any) => typeof x === 'string') : def.skillDomains,
@@ -537,8 +556,8 @@ export const useStore = create<State>((set, get) => ({
     refreshStorage();
   },
   /** Ajoute une image à la bibliothèque de références (IndexedDB) et renvoie son id. */
-  addRefImage: (dataUrl, name) => {
-    const r: RefImage = { id: 'ref-' + uid(), name: name || 'référence', dataUrl, createdAt: Date.now() };
+  addRefImage: (dataUrl, name, category) => {
+    const r: RefImage = { id: 'ref-' + uid(), name: name || 'référence', dataUrl, createdAt: Date.now(), ...(category ? { category } : {}) };
     set((s) => ({ refImages: { ...s.refImages, [r.id]: r } }));
     idb.set('refimages', r.id, r).catch((e) => log('error', 'Images de référence : sauvegarde impossible', String(e)));
     return r.id;
@@ -550,7 +569,11 @@ export const useStore = create<State>((set, get) => ({
       st.imageDefaults.refImageIds?.includes(id) ||
       st.imageDefaults.maskId === id ||
       st.promptStudio.refImageIds?.includes(id) ||
-      st.comfyWorkflows.some((w) => w.refImageIds?.includes(id));
+      st.promptStudio.inspireImageIds?.includes(id) ||
+      st.comfyWorkflows.some((w) => w.refImageIds?.includes(id)) ||
+      st.storyboard.personnageIds.includes(id) ||
+      st.storyboard.lieuIds.includes(id) ||
+      st.storyboard.objetIds.includes(id);
     if (used) return;
     set((s) => {
       const { [id]: _, ...rest } = s.refImages;
@@ -762,7 +785,7 @@ export function describeError(e: any, provider?: ProviderConfig): string {
     case 'badrequest':
       // Message du fournisseur en premier : c'est lui qui dit quelle valeur (taille, qualité…) est refusée
       // Le conseil taille/qualité ne vaut que pour les API d'images en ligne (OpenAI, Imagen, Flux)
-      return `${provider ? provider.name : "L'API"} a refusé la requête : ${raw}${provider && ['openai-images', 'imagen', 'flux-bfl'].includes(provider.adapter) ? ' (vérifiez la taille, la qualité ou les autres paramètres choisis).' : ''}${tokenLimitHint(raw)}`;
+      return `${provider ? provider.name : "L'API"} a refusé la requête : ${raw}${provider && ['openai-images', 'imagen', 'gemini-image', 'flux-bfl'].includes(provider.adapter) ? ' (vérifiez la taille, la qualité ou les autres paramètres choisis).' : ''}${tokenLimitHint(raw)}`;
     case 'server':
       // Sans code HTTP, c'est une erreur rapportée par le fournisseur lui-même (ex. rendu ComfyUI) : on l'affiche telle quelle
       return e.status ? `Erreur du serveur du fournisseur (${e.status}). Réessayez plus tard. Détail : ${raw}` : `${who}${raw}`;

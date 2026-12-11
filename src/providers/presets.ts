@@ -65,6 +65,7 @@ export const PRESETS: Preset[] = [
   { key: 'comfyui', name: 'Stable Diffusion — ComfyUI', kind: 'image', adapter: 'comfyui', category: 'local', baseUrl: 'http://127.0.0.1:8188', needsKey: false, description: 'ComfyUI lancé avec --enable-cors-header.' },
   { key: 'flux', name: 'Flux (Black Forest Labs)', kind: 'image', adapter: 'flux-bfl', category: 'paid', baseUrl: 'https://api.bfl.ai/v1', needsKey: true, keyUrl: 'https://dashboard.bfl.ai', description: 'FLUX 1.1 pro, Kontext… (API BFL).' },
   { key: 'imagen', name: 'Google Imagen', kind: 'image', adapter: 'imagen', category: 'paid', baseUrl: 'https://generativelanguage.googleapis.com/v1beta', needsKey: true, keyUrl: 'https://aistudio.google.com/apikey', description: 'Imagen 4 via l\'API Gemini.' },
+  { key: 'gemini-image', name: 'Google Gemini Image (Nano Banana)', kind: 'image', adapter: 'gemini-image', category: 'paid', baseUrl: 'https://generativelanguage.googleapis.com/v1beta', needsKey: true, keyUrl: 'https://aistudio.google.com/apikey', description: 'Nano Banana / Nano Banana Pro (Gemini Image) : plusieurs images de référence, ratios libres, 1K à 4K. Clé AI Studio avec facturation activée.' },
 ];
 
 export const presetOf = (key: string) => PRESETS.find((p) => p.key === key);

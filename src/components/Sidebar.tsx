@@ -199,6 +199,9 @@ export function Sidebar() {
           <button className={`nav-item ${view === 'bdalbum' ? 'on' : ''}`} onClick={() => s.setView('bdalbum')} data-nav="bdalbum">
             <Icon name="book" /> {t('Album BD')} {settings.bdAlbum.imageIds.length > 0 && <span className="badge" style={{ marginLeft: 'auto' }}>{settings.bdAlbum.imageIds.length}</span>}
           </button>
+          <button className={`nav-item ${view === 'storyboard' ? 'on' : ''}`} onClick={() => s.setView('storyboard')} data-nav="storyboard" title={hasImage ? '' : t('Aucun fournisseur d\'images actif')}>
+            <Icon name="grid" /> {t('Storyboard')}
+          </button>
           <button className={`nav-item ${view === 'studio' ? 'on' : ''}`} onClick={() => s.setView('studio')}>
             <Icon name="wand" /> {t('Studio de prompts')}
           </button>

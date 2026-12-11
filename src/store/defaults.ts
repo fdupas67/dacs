@@ -1,6 +1,7 @@
 /** Valeurs par défaut sensées pour tous les réglages (utilisées aussi par les boutons "Réinitialiser"). */
 import { providerFromPreset } from '../providers/registry';
 import type { ComfyWorkflow } from '../providers/images/comfyWorkflow';
+import type { VideoAudioMode, VideoInputMode, VideoModelId } from '../lib/videoPromptStudio';
 import type { GenParams, ImageParams, PromptItem, ProviderConfig, ToolDef, VideoParams } from '../providers/types';
 import { DEFAULT_SKILL_DOMAINS, DEFAULT_SKILLS, type Skill } from '../lib/skills';
 
@@ -190,6 +191,22 @@ export interface PromptStudioSettings {
   seed: number;
   /** Générer l'image automatiquement après chaque nouveau prompt. */
   autoGenerate: boolean;
+  /** Session de l'autre volet (image / vidéo), mise de côté quand on change de volet. */
+  modeStash: { idea: string; turns: { role: 'user' | 'assistant'; content: string }[]; versions: StudioVersion[] } | null;
+  /** Images à analyser (facultatif) : le modèle de chat les regarde pour écrire ou compléter le prompt. */
+  inspireImageIds: string[];
+  /** Volet du Studio : prompts d'images (par défaut) ou prompts de vidéos. */
+  mode: 'image' | 'video';
+  /** Volet vidéo : modèle de génération visé et cahier des charges du clip. */
+  videoModel: VideoModelId;
+  videoDuration: number;
+  /** Nombre de plans (0 = au choix du modèle). */
+  videoShots: number;
+  videoRatio: string;
+  videoAudio: VideoAudioMode;
+  videoInput: VideoInputMode;
+  /** Rôle de chaque image de référence, dans l'ordre (texte libre). */
+  videoRefs: string;
   /** Session en cours (persistée) : idée, échanges avec le modèle et versions du prompt. */
   idea: string;
   turns: { role: 'user' | 'assistant'; content: string }[];
@@ -201,6 +218,8 @@ export const DEFAULT_PROMPT_STUDIO: PromptStudioSettings = {
   providerId: '',
   workflowId: '',
   refImageIds: [],
+  inspireImageIds: [],
+  modeStash: null,
   model: '',
   style: 'auto',
   extraInstructions: '',
@@ -212,6 +231,14 @@ export const DEFAULT_PROMPT_STUDIO: PromptStudioSettings = {
   seedMode: 'random',
   seed: 42,
   autoGenerate: false,
+  mode: 'image',
+  videoModel: 'happywan',
+  videoDuration: 10,
+  videoShots: 5,
+  videoRatio: '16:9',
+  videoAudio: 'ambient',
+  videoInput: 'refs',
+  videoRefs: '',
   idea: '',
   turns: [],
   versions: [],
@@ -254,6 +281,8 @@ export interface Settings {
   videoDefaults: VideoParams;
   modelOverrides: Record<string, { contextLength?: number; pricing?: { input: number; output: number }; capabilities?: Record<string, boolean>; alias?: string }>;
   prompts: PromptItem[];
+  /** Prompts par défaut déjà ajoutés à cette bibliothèque (voir SEEDED_PROMPT_IDS). */
+  seededPromptIds: string[];
   customTools: ToolDef[];
   /** Workflows ComfyUI importés (format API). */
   comfyWorkflows: ComfyWorkflow[];
@@ -267,6 +296,11 @@ export interface Settings {
   onboarded: boolean;
   /** Album BD : titre et planches sélectionnées (ids de la galerie), dans l'ordre d'assemblage. */
   bdAlbum: { title: string; imageIds: string[]; pageNumbers: PageNumberSettings };
+  /**
+   * Storyboard : bibliothèque de référence partagée par catégorie (ids de `refImages`, utilisés
+   * aussi par les autres panneaux) et texte libre décrivant la planche à générer en une fois.
+   */
+  storyboard: { personnageIds: string[]; lieuIds: string[]; objetIds: string[]; prompt: string };
   /** Bibliothèque de skills et domaines (personnalisables). */
   skills: Skill[];
   skillDomains: string[];
@@ -320,6 +354,9 @@ export const DEFAULT_VOICE: Voice = {
 
 export const DEFAULT_ADVANCED: Advanced = { debug: false, proxy: '', timeoutSec: 120, maxToolIterations: 5 };
 
+/** Prompts ajoutés aux bibliothèques existantes une seule fois (supprimés ensuite par l'utilisateur, ils ne reviennent pas). */
+export const SEEDED_PROMPT_IDS = ['pi-character-sheet'];
+
 export const DEFAULT_PROMPTS: PromptItem[] = [
   { id: 'p-assistant', kind: 'persona', name: 'Assistant polyvalent', icon: '✨', content: 'Tu es un assistant serviable, précis et concis. Réponds en français sauf demande contraire.' },
   { id: 'p-dev', kind: 'persona', name: 'Développeur senior', icon: '💻', content: 'Tu es un développeur senior. Donne du code propre, commenté, avec les explications essentielles et les cas limites.', temperature: 0.2 },
@@ -328,6 +365,7 @@ export const DEFAULT_PROMPTS: PromptItem[] = [
   { id: 'p-resume', kind: 'prompt', name: 'Résumer', icon: '📝', content: 'Résume le texte suivant en 5 points clés :\n\n' },
   { id: 'p-corriger', kind: 'prompt', name: 'Corriger l\'orthographe', icon: '✏️', content: 'Corrige l\'orthographe et la grammaire du texte suivant, sans changer le style :\n\n' },
   { id: 'p-expliquer-code', kind: 'prompt', name: 'Expliquer ce code', icon: '🔍', content: 'Explique ce que fait ce code, ligne par ligne si nécessaire :\n\n```\n\n```' },
+  { id: 'pi-character-sheet', kind: 'prompt', target: 'image', name: 'Character sheet 4 vues (avec image de référence)', icon: '🖼️', content: "Planche de personnage professionnelle (character sheet) du sujet de l'image de référence jointe. Hériter et reproduire l'EXACT style artistique, la technique de rendu et le support visuel de la référence (qu'il soit photographique, illustratif ou pictural). Maintenir une cohérence visuelle absolue des traits du visage, des identifiants uniques et de la tenue. La mise en page présente une séquence en plein pied (full-body) selon quatre vues (de gauche à droite) : 1. Face complète, 2. Profil, 3. Trois-quarts, 4. Vue de dos complète. Chaque vue doit correspondre à l'éclairage, à la palette de couleurs et à la qualité du trait/de la texture de l'original. AUCUN ÉLÉMENT D'ARRIÈRE-PLAN, AUCUN ACCESSOIRE, arrière-plan de studio neutre et propre. Résolution ultra-haute, 8k, préservant l'intégrité esthétique de l'original.\n\nNo text." },
 ];
 
 export function defaultProviders(): ProviderConfig[] {
@@ -346,6 +384,7 @@ export function defaultSettings(): Settings {
     videoDefaults: structuredClone(DEFAULT_VIDEO),
     modelOverrides: {},
     prompts: structuredClone(DEFAULT_PROMPTS),
+    seededPromptIds: [...SEEDED_PROMPT_IDS],
     customTools: [
       {
         id: 'tool-meteo',
@@ -361,6 +400,7 @@ export function defaultSettings(): Settings {
     advanced: { ...DEFAULT_ADVANCED },
     folders: ['Tests', 'Projets'],
     bdAlbum: { title: '', imageIds: [], pageNumbers: { ...DEFAULT_PAGE_NUMBERS } },
+    storyboard: { personnageIds: [], lieuIds: [], objetIds: [], prompt: '' },
     comfyWorkflows: [],
     promptStudio: structuredClone(DEFAULT_PROMPT_STUDIO),
     onboarded: false,

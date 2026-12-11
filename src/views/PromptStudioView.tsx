@@ -12,16 +12,30 @@ import { Icon } from '../components/Icon';
 import { RefImagesPicker } from '../components/RefImagesPicker';
 import { FidelitySelect } from '../components/FidelitySelect';
 import { CATEGORY_COLOR, ModelPicker } from '../components/ModelPicker';
-import { Lightbox, Slider, Switch } from '../components/ui';
+import { Lightbox, Segmented, Slider, Switch } from '../components/ui';
 import { GalleryThumb } from '../components/gallery/GalleryThumb';
 import { fullDataUrl, fullObjectUrl } from '../lib/thumbs';
 import { guardStorage } from '../lib/storageMeter';
 import { useT } from '../i18n';
 import { detectStyle, parseStudioReply, REFINE_PRESETS, STYLE_LABELS, styleHasNegative, studioSystemPrompt, type PromptStyle } from '../lib/promptStudio';
+import {
+  clampVideoDuration,
+  VIDEO_AUDIO_LABELS,
+  VIDEO_INPUT_LABELS,
+  VIDEO_MODEL_ORDER,
+  VIDEO_MODELS,
+  VIDEO_RATIOS,
+  VIDEO_REFINE_PRESETS,
+  videoHasNegative,
+  videoSystemPrompt,
+  type VideoAudioMode,
+  type VideoInputMode,
+  type VideoModelId,
+} from '../lib/videoPromptStudio';
 import { copyText, downloadDataUrl, uid } from '../lib/util';
 import { prepareImageParams, sizeChoicesFor, sizeLabel } from '../providers/images/sizes';
 import { imageAdapterOf } from '../providers/registry';
-import type { GalleryImage, Message } from '../providers/types';
+import type { Attachment, GalleryImage, Message } from '../providers/types';
 import { callModel } from '../store/engine';
 import { DEFAULT_PROMPT_STUDIO, type PromptStudioSettings, type StudioVersion } from '../store/defaults';
 import { describeError, resolveModel, useStore } from '../store/store';
@@ -52,7 +66,15 @@ export function PromptStudioView() {
   const workflow = isComfy ? settings.comfyWorkflows.find((w) => w.id === ps.workflowId) : undefined;
   const autoStyle = detectStyle(target, ps.model, workflow);
   const style: PromptStyle = ps.style === 'auto' ? autoStyle : ps.style;
-  const targetLabel = target ? `${target.name}${workflow ? ` — workflow « ${workflow.name} »` : ps.model ? ` — ${ps.model}` : ''}` : t('aucun fournisseur');
+  const isVideo = ps.mode === 'video';
+  const vSpec = VIDEO_MODELS[ps.videoModel] || VIDEO_MODELS.happywan;
+  /** Le prompt négatif est-il utile pour la cible courante ? */
+  const hasNeg = isVideo ? videoHasNegative(vSpec.id) : styleHasNegative(style);
+  const targetLabel = isVideo
+    ? vSpec.label
+    : target
+      ? `${target.name}${workflow ? ` — workflow « ${workflow.name} »` : ps.model ? ` — ${ps.model}` : ''}`
+      : t('aucun fournisseur');
   const sizes = sizeChoicesFor(target, ps.model);
 
   const current: StudioVersion | undefined = ps.versions[ps.versions.length - 1];
@@ -70,17 +92,41 @@ export function PromptStudioView() {
   async function writePrompt(refine?: string) {
     if (!chatProvider || !chatModel) return setError(t('Choisissez un modèle de chat pour écrire les prompts.'));
     const idea = ps.idea.trim();
-    if (!refine && !idea) return setError(t('Décrivez d\'abord votre idée.'));
+    // Images à analyser (facultatif) : lues dans la bibliothèque, envoyées avec le dernier message
+    const library = useStore.getState().refImages;
+    const attachments: Attachment[] = (ps.inspireImageIds || [])
+      .map((id) => library[id])
+      .filter((r) => !!r && !!r.dataUrl)
+      .map((r) => ({ id: r.id, kind: 'image' as const, name: r.name || 'image', mime: /^data:([^;,]+)/.exec(r.dataUrl)?.[1] || 'image/png', size: r.dataUrl.length, dataUrl: r.dataUrl }));
+    if (!refine && !idea && !attachments.length) return setError(t('Décrivez d\'abord votre idée, ou ajoutez une image à analyser.'));
+    if (attachments.length && !chatModel.capabilities.vision) return setError(t("Ce modèle de chat ne sait pas analyser les images : choisissez un modèle « vision » ou retirez l'image."));
     setError('');
     setWriting(true);
     setLive('');
     ctrl.current = new AbortController();
+    const withImages = attachments.length > 0;
+    const startText = withImages
+      ? isVideo
+        ? `Image(s) jointe(s) : point de départ du clip. ${idea ? `Suggestion de l'utilisateur, à développer et à compléter (pas à recopier) : ${idea}` : "Aucune suggestion : propose toi-même une animation ou un changement pertinent, cohérent avec l'image."}`
+        : `Image(s) jointe(s) : référence. ${idea ? `Suggestion de l'utilisateur, à développer et à compléter (pas à recopier) : ${idea}` : "Aucune suggestion : décris fidèlement l'image sous forme de prompt, de façon à pouvoir la recréer ou la décliner."}`
+      : `${isVideo ? 'Scène / clip à écrire' : 'Idée'} : ${idea}`;
     const userText = refine
       ? `Modification demandée : ${refine}\n\nDernier prompt (éventuellement modifié à la main) :\n${current?.prompt || ''}\n\nPrompt négatif actuel : ${current?.negative || '(aucun)'}`
-      : `Idée : ${idea}`;
+      : startText;
+    const imageRule = withImages
+      ? "Une ou plusieurs images sont jointes au message de l'utilisateur : regarde-les attentivement (sujets, positions, décor, style, lumière, couleurs) et base le prompt sur ce que tu y vois. Si l'utilisateur donne une suggestion, développe-la de façon complète en restant fidèle à l'image ; sinon propose toi-même une idée pertinente. Ne redécris pas inutilement ce qui doit rester identique ; précise ce qui change ou bouge."
+      : '';
+    const extra = [ps.extraInstructions, imageRule].filter(Boolean).join('\n');
     // Nouvelle idée : la conversation repart de zéro ; affinage : on garde l'historique
     const turns = refine ? ps.turns : [];
-    const messages: Message[] = [...turns, { role: 'user' as const, content: userText }].map((m, i) => ({ id: 'st' + i, role: m.role, content: m.content, createdAt: Date.now() }));
+    const messages: Message[] = [...turns, { role: 'user' as const, content: userText }].map((m, i, all) => ({
+      id: 'st' + i,
+      role: m.role,
+      content: m.content,
+      createdAt: Date.now(),
+      // Les images accompagnent le dernier message de l'utilisateur
+      ...(withImages && i === all.length - 1 ? { attachments } : {}),
+    }));
     try {
       const r = await callModel({
         provider: chatProvider,
@@ -90,9 +136,14 @@ export function PromptStudioView() {
         signal: ctrl.current.signal,
         params: {
           ...settings.defaultParams,
-          systemPrompt: studioSystemPrompt(style, targetLabel, ps.extraInstructions),
+          systemPrompt: isVideo
+            ? videoSystemPrompt(
+                { model: vSpec.id, duration: ps.videoDuration, shots: ps.videoShots, ratio: ps.videoRatio, audio: ps.videoAudio, input: ps.videoInput, refs: ps.videoRefs },
+                extra,
+              )
+            : studioSystemPrompt(style, targetLabel, extra),
           temperature: ps.temperature,
-          max_tokens: 1500,
+          max_tokens: isVideo ? 3000 : 1500,
           responseFormat: chatModel.capabilities.json ? 'json' : 'text',
           toolsEnabled: false,
           think: false,
@@ -103,13 +154,13 @@ export function PromptStudioView() {
       });
       const res = parseStudioReply(r.content);
       if (!res.prompt) throw new Error(t('Le modèle n\'a pas renvoyé de prompt exploitable.'));
-      const version: StudioVersion = { id: uid(), instruction: refine || t('Idée initiale'), prompt: res.prompt, negative: styleHasNegative(style) ? res.negative : '', notes: res.notes, imageIds: [], seed: null, at: Date.now() };
+      const version: StudioVersion = { id: uid(), instruction: refine || t('Idée initiale'), prompt: res.prompt, negative: hasNeg ? res.negative : '', notes: res.notes, imageIds: [], seed: null, at: Date.now() };
       s.updateSettings((st) => {
         st.promptStudio.turns = [...turns, { role: 'user', content: userText }, { role: 'assistant', content: JSON.stringify({ prompt: res.prompt, negative_prompt: res.negative }) }];
         st.promptStudio.versions = refine ? [...st.promptStudio.versions, version] : [version];
       });
       setInstruction('');
-      if (ps.autoGenerate) setTimeout(() => generate(), 0);
+      if (ps.autoGenerate && !isVideo) setTimeout(() => generate(), 0);
     } catch (e: any) {
       if (e?.kind !== 'aborted') setError(describeError(e, chatProvider));
     } finally {
@@ -213,6 +264,36 @@ export function PromptStudioView() {
     s.setView('image');
   }
 
+  /** Envoie le prompt courant (et le cahier des charges) au panneau Vidéo. */
+  function toVideoPanel() {
+    if (!current) return;
+    s.updateSettings((st) => {
+      const v = st.videoDefaults;
+      v.prompt = current.prompt;
+      v.negativePrompt = current.negative;
+      v.duration = Math.min(30, Math.max(2, clampVideoDuration(vSpec.id, ps.videoDuration)));
+      v.audio = ps.videoAudio !== 'none';
+      if (['16:9', '9:16', '4:3', '3:4', '1:1'].includes(ps.videoRatio)) v.ratio = ps.videoRatio as typeof v.ratio;
+    });
+    s.toast(t('Prompt envoyé au panneau Vidéo'), 'success');
+    s.setView('video');
+  }
+
+  /** Change de volet (image / vidéo) : chaque volet garde sa session, mise de côté puis restaurée au retour. */
+  function switchMode(m: 'image' | 'video') {
+    if (m === ps.mode || busy) return;
+    const other = ps.modeStash;
+    setPS({
+      mode: m,
+      idea: other?.idea ?? '',
+      turns: other?.turns ?? [],
+      versions: other?.versions ?? [],
+      modeStash: { idea: ps.idea, turns: ps.turns, versions: ps.versions },
+    });
+    setError('');
+    setInstruction('');
+  }
+
   const busy = writing || generating;
   const thumbs = (ids: string[]) => ids.map((id) => galleryById.get(id)).filter(Boolean) as GalleryImage[];
 
@@ -242,18 +323,38 @@ export function PromptStudioView() {
         {/* Colonne de gauche : idée, modèle de chat, cible image, réglages */}
         <div className="image-form">
           <div className="field">
-            <label>{t('Votre idée')}</label>
+            <Segmented<'image' | 'video'>
+              value={ps.mode}
+              options={[
+                { value: 'image', label: t('Image') },
+                { value: 'video', label: t('Vidéo') },
+              ]}
+              onChange={switchMode}
+            />
+          </div>
+          <div className="field">
+            <label>{isVideo ? t('Votre scène') : t('Votre idée')}</label>
             <textarea
               className="textarea"
               rows={4}
               data-field="studio-idea"
               value={ps.idea}
-              placeholder={t('Ex. : un vieux phare breton sous l\'orage, ambiance mystérieuse')}
+              placeholder={isVideo ? t('Ex. : la robote arrose la graine pendant que la créature observe, plans courts, ambiance douce') : t('Ex. : un vieux phare breton sous l\'orage, ambiance mystérieuse')}
               onChange={(e) => setPS({ idea: e.target.value })}
               onKeyDown={(e) => (e.ctrlKey || e.metaKey) && e.key === 'Enter' && writePrompt()}
             />
           </div>
-          <button className="btn primary block" data-field="studio-write" disabled={busy || !ps.idea.trim()} onClick={() => writePrompt()}>
+          <div className="field">
+            <label>{t('Image à analyser (facultatif)')}</label>
+            <RefImagesPicker
+              ids={ps.inspireImageIds || []}
+              onChange={(ids) => setPS({ inspireImageIds: ids })}
+              max={4}
+              galleryDrop
+              hint={t("Pour manquer moins d'idées : le modèle de chat regarde l'image et complète votre suggestion (ou propose lui-même une animation / un changement si l'idée est vide). Nécessite un modèle de chat « vision ».")}
+            />
+          </div>
+          <button className="btn primary block" data-field="studio-write" disabled={busy || (!ps.idea.trim() && !(ps.inspireImageIds || []).length)} onClick={() => writePrompt()}>
             <Icon name={writing ? 'loader' : 'sparkle'} size={16} className={writing ? 'spin' : ''} /> {ps.versions.length ? t('Réécrire le prompt depuis l\'idée') : t('Écrire le prompt')}
           </button>
 
@@ -272,6 +373,106 @@ export function PromptStudioView() {
             <textarea className="textarea" rows={2} style={{ minHeight: 50 }} value={ps.extraInstructions} placeholder={t('Ex. : toujours en anglais, style aquarelle, pas de personnages')} onChange={(e) => setPS({ extraInstructions: e.target.value })} />
           </div>
 
+          {isVideo ? (
+            <>
+              <div className="section-title">{t('Cible vidéo')}</div>
+              <div className="field">
+                <label>{t('Modèle de génération vidéo')}</label>
+                <select
+                  className="select"
+                  data-field="studio-video-model"
+                  value={vSpec.id}
+                  onChange={(e) => {
+                    const id = e.target.value as VideoModelId;
+                    setPS({ videoModel: id, videoDuration: VIDEO_MODELS[id].defaultDuration });
+                  }}
+                >
+                  {VIDEO_MODEL_ORDER.map((id) => (
+                    <option key={id} value={id}>
+                      {VIDEO_MODELS[id].label}
+                    </option>
+                  ))}
+                </select>
+                <div className="hint">{t('Durée max. indicative : {n} s. Ajustez selon la version réellement utilisée.', { n: vSpec.maxDuration })}</div>
+              </div>
+              <div className="field">
+                <label>{t('Entrée du modèle')}</label>
+                <select className="select" value={ps.videoInput} onChange={(e) => setPS({ videoInput: e.target.value as VideoInputMode })}>
+                  {(Object.keys(VIDEO_INPUT_LABELS) as VideoInputMode[]).map((k) => (
+                    <option key={k} value={k}>
+                      {t(VIDEO_INPUT_LABELS[k])}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              {ps.videoInput === 'refs' && (
+                <div className="field">
+                  <label>{t('Rôle des références (dans l\'ordre)')}</label>
+                  <textarea
+                    className="textarea"
+                    rows={3}
+                    style={{ minHeight: 60 }}
+                    data-field="studio-video-refs"
+                    value={ps.videoRefs}
+                    placeholder={t('Ex. : @Image1 = la robote Jardinière (identité) ; @Image2 = le décor ; @Image5 = dernière image de la séquence précédente')}
+                    onChange={(e) => setPS({ videoRefs: e.target.value })}
+                  />
+                  <div className="hint">{t('Syntaxe de citation : {s}', { s: vSpec.refSyntax })}</div>
+                </div>
+              )}
+              <div className="grid-2">
+                <div className="field">
+                  <label>{t('Durée (secondes)')}</label>
+                  <input
+                    className="input"
+                    type="number"
+                    min={vSpec.minDuration}
+                    max={vSpec.maxDuration}
+                    value={ps.videoDuration}
+                    onChange={(e) => setPS({ videoDuration: Number(e.target.value) || vSpec.defaultDuration })}
+                    onBlur={() => setPS({ videoDuration: clampVideoDuration(vSpec.id, ps.videoDuration) })}
+                  />
+                </div>
+                <div className="field">
+                  <label>{t('Nombre de plans')}</label>
+                  <select className="select" value={ps.videoShots} onChange={(e) => setPS({ videoShots: Number(e.target.value) })}>
+                    <option value={0}>{t('Au choix du modèle')}</option>
+                    {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+                      <option key={n} value={n}>
+                        {n}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div className="grid-2">
+                <div className="field">
+                  <label>{t('Format')}</label>
+                  <select className="select" value={ps.videoRatio} onChange={(e) => setPS({ videoRatio: e.target.value })}>
+                    {VIDEO_RATIOS.map((r) => (
+                      <option key={r} value={r}>
+                        {r}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="field">
+                  <label>{t('Son')}</label>
+                  <select className="select" value={ps.videoAudio} onChange={(e) => setPS({ videoAudio: e.target.value as VideoAudioMode })}>
+                    {(Object.keys(VIDEO_AUDIO_LABELS) as VideoAudioMode[]).map((k) => (
+                      <option key={k} value={k}>
+                        {t(VIDEO_AUDIO_LABELS[k])}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div className="hint">
+                {hasNeg ? t('Ce modèle accepte un prompt négatif : il sera proposé avec le prompt.') : t('Ce modèle intègre ses contraintes dans le prompt (pas de prompt négatif séparé).')}
+              </div>
+            </>
+          ) : (
+            <>
           <div className="section-title">{t('Cible image')}</div>
           {!imageProviders.length ? (
             <div className="hint">
@@ -404,7 +605,9 @@ export function PromptStudioView() {
               <Switch checked={ps.autoGenerate} onChange={(v) => setPS({ autoGenerate: v })} label={t("Générer l'image automatiquement après chaque prompt")} />
             </>
           )}
-          <button className="btn small ghost" style={{ marginTop: 12 }} onClick={() => setPS({ ...DEFAULT_PROMPT_STUDIO, idea: ps.idea, turns: ps.turns, versions: ps.versions })}>
+            </>
+          )}
+          <button className="btn small ghost" style={{ marginTop: 12 }} onClick={() => setPS({ ...DEFAULT_PROMPT_STUDIO, mode: ps.mode, modeStash: ps.modeStash, inspireImageIds: ps.inspireImageIds, idea: ps.idea, turns: ps.turns, versions: ps.versions })}>
             <Icon name="reset" size={13} /> {t('Réglages par défaut')}
           </button>
         </div>
@@ -432,18 +635,22 @@ export function PromptStudioView() {
           {!current && !writing ? (
             <div className="empty-state">
               <div className="big">🪄</div>
-              <p>{t("Décrivez votre idée à gauche : le modèle de chat la transforme en prompt adapté à la cible, puis « Générer l'image » l'envoie au fournisseur choisi.")}</p>
+              <p>
+                {isVideo
+                  ? t('Décrivez votre scène à gauche : le modèle de chat écrit un prompt vidéo adapté au modèle choisi (plans chronométrés, références, son), prêt à copier ou à envoyer au panneau Vidéo.')
+                  : t("Décrivez votre idée à gauche : le modèle de chat la transforme en prompt adapté à la cible, puis « Générer l'image » l'envoie au fournisseur choisi.")}
+              </p>
             </div>
           ) : (
             current && (
               <>
                 <div className="section-title">
-                  {t('Prompt')} — {t('version {n}', { n: ps.versions.length })} · {t(STYLE_LABELS[style])}
+                  {isVideo ? t('Prompt vidéo') : t('Prompt')} — {t('version {n}', { n: ps.versions.length })} · {isVideo ? vSpec.label : t(STYLE_LABELS[style])}
                 </div>
                 <div className="field">
-                  <textarea className="textarea" rows={5} data-field="studio-prompt" value={current.prompt} onChange={(e) => editCurrent({ prompt: e.target.value })} />
+                  <textarea className="textarea" rows={isVideo ? 14 : 5} data-field="studio-prompt" value={current.prompt} onChange={(e) => editCurrent({ prompt: e.target.value })} />
                 </div>
-                {(styleHasNegative(style) || current.negative) && (
+                {(hasNeg || current.negative) && (
                   <div className="field">
                     <label>{t('Prompt négatif')}</label>
                     <textarea className="textarea" rows={2} style={{ minHeight: 50 }} data-field="studio-negative" value={current.negative} onChange={(e) => editCurrent({ negative: e.target.value })} />
@@ -451,7 +658,11 @@ export function PromptStudioView() {
                 )}
                 {current.notes && <div className="hint" style={{ marginBottom: 10 }}>💡 {current.notes}</div>}
                 <div className="row wrap" style={{ marginBottom: 14 }}>
-                  {generating ? (
+                  {isVideo ? (
+                    <button className="btn primary" data-field="studio-send-video" disabled={busy || !current.prompt.trim()} onClick={toVideoPanel}>
+                      <Icon name="video" size={16} /> {t('Envoyer au panneau Vidéo')}
+                    </button>
+                  ) : generating ? (
                     <button className="btn" onClick={() => ctrl.current?.abort()}>
                       <Icon name="stop" size={14} /> {t('Annuler')}
                     </button>
@@ -460,21 +671,23 @@ export function PromptStudioView() {
                       <Icon name="image" size={16} /> {t("Générer l'image")}
                     </button>
                   )}
-                  <button className="btn" onClick={() => copyText(current.prompt).then(() => s.toast(t('Prompt copié'), 'success'))}>
+                  <button className="btn" onClick={() => copyText(isVideo && current.negative ? `${current.prompt}\n\nNegative: ${current.negative}` : current.prompt).then(() => s.toast(t('Prompt copié'), 'success'))}>
                     <Icon name="copy" size={14} /> {t('Copier')}
                   </button>
-                  <button className="btn" onClick={toImagePanel}>
-                    <Icon name="sliders" size={14} /> {t('Ouvrir dans le panneau Image')}
-                  </button>
+                  {!isVideo && (
+                    <button className="btn" onClick={toImagePanel}>
+                      <Icon name="sliders" size={14} /> {t('Ouvrir dans le panneau Image')}
+                    </button>
+                  )}
                   <span className="muted small">→ {targetLabel}</span>
                 </div>
-                {generating && (
+                {generating && !isVideo && (
                   <div className="row small" style={{ marginBottom: 12 }}>
                     <Icon name="loader" className="spin" size={14} /> {t('Génération en cours…')}
                   </div>
                 )}
 
-                {current.imageIds.length > 0 && (
+                {!isVideo && current.imageIds.length > 0 && (
                   <div className="gen-images" style={{ marginBottom: 16 }} data-field="studio-results">
                     {thumbs(current.imageIds).map((g) => (
                       <div key={g.id} className="gallery-item">
@@ -519,7 +732,7 @@ export function PromptStudioView() {
 
                 <div className="section-title">{t('Affiner le prompt')}</div>
                 <div className="row wrap" style={{ gap: 6, marginBottom: 8 }}>
-                  {REFINE_PRESETS.map((r) => (
+                  {(isVideo ? VIDEO_REFINE_PRESETS : REFINE_PRESETS).map((r) => (
                     <button key={r} className="tag-chip" disabled={busy} onClick={() => writePrompt(t(r))}>
                       {t(r)}
                     </button>
@@ -530,7 +743,7 @@ export function PromptStudioView() {
                     className="input"
                     data-field="studio-refine"
                     value={instruction}
-                    placeholder={t('Ex. : ajoute un bateau au loin, cadrage plus large')}
+                    placeholder={isVideo ? t('Ex. : caméra plus lente, ajoute un plan de coupe sur les mains') : t('Ex. : ajoute un bateau au loin, cadrage plus large')}
                     onChange={(e) => setInstruction(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && instruction.trim() && !busy && writePrompt(instruction.trim())}
                   />
@@ -573,6 +786,8 @@ export function PromptStudioView() {
             )
           )}
 
+          {!isVideo && (
+            <>
           <div className="section-title" style={{ marginTop: 26 }}>
             {t('Paires sauvegardées')} ({saved.length})
           </div>
@@ -605,6 +820,8 @@ export function PromptStudioView() {
                 </div>
               ))}
             </div>
+          )}
+            </>
           )}
         </div>
       </div>
