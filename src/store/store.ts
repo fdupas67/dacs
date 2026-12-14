@@ -37,7 +37,7 @@ export const FIRST_LAUNCH = (() => {
 })();
 
 export type View = 'chat' | 'image' | 'video' | 'studio' | 'skills' | 'bdalbum' | 'storyboard' | 'compare' | 'settings' | 'help';
-export type SettingsTab = 'providers' | 'models' | 'prompts' | 'tools' | 'appearance' | 'behavior' | 'voice' | 'security' | 'data' | 'advanced' | 'about';
+export type SettingsTab = 'providers' | 'models' | 'prompts' | 'reflib' | 'tools' | 'appearance' | 'behavior' | 'voice' | 'security' | 'data' | 'advanced' | 'about';
 
 export interface Toast {
   id: string;
@@ -108,6 +108,10 @@ interface State {
   updateImage: (id: string, patch: Partial<GalleryImage>) => void;
   addRefImage: (dataUrl: string, name: string, category?: RefCategory) => string;
   deleteRefImage: (id: string) => void;
+  /** Renomme / recatégorise une image de référence (sans toucher aux endroits qui l'utilisent). */
+  updateRefImage: (id: string, patch: Partial<Pick<RefImage, 'name' | 'category'>>) => void;
+  /** Supprime une image de référence partout où elle est utilisée (réglages par défaut, Studio, ComfyUI, Storyboard), puis la bibliothèque. */
+  removeRefImageEverywhere: (id: string) => void;
 }
 
 /**
@@ -575,6 +579,37 @@ export const useStore = create<State>((set, get) => ({
       st.storyboard.lieuIds.includes(id) ||
       st.storyboard.objetIds.includes(id);
     if (used) return;
+    set((s) => {
+      const { [id]: _, ...rest } = s.refImages;
+      return { refImages: rest };
+    });
+    idb.del('refimages', id).catch(() => {});
+  },
+  /** Renomme / recatégorise une image de référence (sans toucher aux endroits qui l'utilisent). */
+  updateRefImage: (id, patch) => {
+    set((s) => {
+      const r = s.refImages[id];
+      if (!r) return {};
+      const next = { ...r, ...patch };
+      idb.set('refimages', id, next).catch(() => {});
+      return { refImages: { ...s.refImages, [id]: next } };
+    });
+  },
+  /** Retire l'id de tous les réglages qui pourraient le référencer, puis supprime l'image de la bibliothèque. */
+  removeRefImageEverywhere: (id) => {
+    get().updateSettings((st) => {
+      st.imageDefaults.refImageIds = (st.imageDefaults.refImageIds || []).filter((x) => x !== id);
+      if (st.imageDefaults.maskId === id) st.imageDefaults.maskId = '';
+      st.videoDefaults.refImageIds = (st.videoDefaults.refImageIds || []).filter((x) => x !== id);
+      st.promptStudio.refImageIds = (st.promptStudio.refImageIds || []).filter((x) => x !== id);
+      st.promptStudio.inspireImageIds = (st.promptStudio.inspireImageIds || []).filter((x) => x !== id);
+      st.comfyWorkflows.forEach((w) => {
+        if (w.refImageIds) w.refImageIds = w.refImageIds.filter((x) => x !== id);
+      });
+      st.storyboard.personnageIds = st.storyboard.personnageIds.filter((x) => x !== id);
+      st.storyboard.lieuIds = st.storyboard.lieuIds.filter((x) => x !== id);
+      st.storyboard.objetIds = st.storyboard.objetIds.filter((x) => x !== id);
+    });
     set((s) => {
       const { [id]: _, ...rest } = s.refImages;
       return { refImages: rest };

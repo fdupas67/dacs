@@ -4,10 +4,55 @@ Toutes les modifications notables de **DACS — Digital AI Chat Studio** sont co
 
 Le format s'appuie sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.8.0] — 2026-12-13
+
+### Ajouté
+- **Détection automatique des références utiles au Storyboard** : les trois bibliothèques (Personnages / Lieux / Objets) peuvent désormais contenir toute une galerie de film (plafond relevé à 40 / 24 / 24) — à la génération, seules les références dont le nom est détecté dans le texte de la planche sont effectivement numérotées et envoyées au modèle, au lieu de systématiquement toutes les envoyer. Si le texte ne nomme personne, on retombe sur l'ensemble des références liées plutôt que de générer sans aucune référence (toast d'info dans ce cas).
+- Un aperçu live sous « Description de la planche » affiche en permanence la liste des références effectivement détectées (et donc incluses) à mesure que le texte est modifié.
+
+## [1.7.3] — 2026-12-13
+
+### Ajouté
+- **Fournisseur et modèle propres au Storyboard**, indépendants du panneau Images : un sélecteur dédié remplace le simple lien « Changer » vers le panneau Images. Par défaut (tant qu'aucun choix explicite n'a été fait pour le Storyboard), OpenAI Images / GPT-Image est préselectionné plutôt que Nano Banana Pro — plus rapide (~6-7x sur ce projet) et plus fiable avec de nombreuses images de référence, Nano Banana Pro restant disponible en un clic. La taille, la qualité et le prompt négatif restent ceux du panneau Images.
+
+## [1.7.2] — 2026-12-13
+
+### Corrigé
+- **Génération Gemini Image (Nano Banana Pro) avec plusieurs images de référence** : les images étaient toutes empilées après un seul bloc de texte, sans étiquette individuelle — chaque image de référence est désormais précédée de sa propre étiquette (« Réf. N : Catégorie : Nom »), reprenant la numérotation déjà visible à l'écran. Le modèle ancre moins bien les références numérotées par simple comptage positionnel dès qu'il y en a plusieurs ; ce changement concerne Images, Vidéo, Storyboard et Studio de prompts (tout ce qui passe par ce fournisseur).
+
+## [1.7.1] — 2026-12-12
+
+### Ajouté
+- **Auto-remplissage du « Rôle des références » dans le Studio de prompts (cible vidéo)** : un bouton régénère le texte (« @Image1 = Marguerite (Personnage) ; @Image2 = … ») depuis les noms et catégories des images actuellement choisies, sans jamais écraser le texte automatiquement — toujours un clic explicite, et le champ reste librement modifiable après coup.
+
+### Corrigé
+- La numérotation des vignettes « Images de référence » du Studio affichait « Réf. 1, Réf. 2… » même en cible vidéo, alors que le panneau Vidéo attend « @image1, @image2… » dans le prompt — les deux affichent désormais la même convention en cible vidéo.
+- « Envoyer au panneau Vidéo » ne transférait que le texte du prompt, pas les images de référence elles-mêmes : elles sont maintenant transférées avec lui.
+
+## [1.7.0] — 2026-12-12
+
+### Ajouté
+- **Galerie dans le Studio de prompts** : la colonne de droite affiche désormais la galerie complète (comme dans Images/Vidéo/Storyboard), avec glisser-déposer vers les deux zones de référence du Studio — « Image à analyser » (le modèle de chat s'en inspire pour écrire le prompt) et « Images de référence » (cohérence de personnage/décor dans le prompt final, qui ne l'avait pas encore).
+
+## [1.6.2] — 2026-12-12
+
+### Corrigé
+- **Graine ignorée par les workflows vidéo ComfyUI à champs « model.* » (ex. HappyWan I2V)** : la durée et le prompt avaient leur variante à points (`model.duration`, `model.prompt`) reconnue, mais pas la graine — le nœud gardait celle figée dans le workflow importé, et changer la graine seule dans le panneau Vidéo ne changeait donc rien au résultat. `model.seed` est maintenant reconnu au même titre que `seed` / `noise_seed` / `rand_seed`.
+
+## [1.6.1] — 2026-12-12
+
+### Corrigé
+- **Durée vidéo plafonnée à 30 s au lieu de 45 s** : le fournisseur ComfyUI (ex. workflow HappyWan I2V) acceptait des générations plus longues, mais le slider Vidéo et le clamp appliqué à la génération limitaient tout à 30 s. Plafond relevé à 45 s (slider, génération, et Studio de prompts).
+
+## [1.6.0] — 2026-12-11
+
+### Ajouté
+- **Gestion de la bibliothèque de référence** : nouvel onglet Réglages → Bibliothèque de référence listant toutes les images de référence (Personnages / Lieux / Objets / Non classées), avec renommage, changement de catégorie et suppression sûre — la suppression retire désormais l'image de tous les endroits où elle pouvait être utilisée (Images, Vidéo, Studio de prompts, Storyboard, workflows ComfyUI) avant de la retirer de la bibliothèque, au lieu d'échouer silencieusement si elle était encore utilisée quelque part.
+
 ## [1.5.0] — 2026-12-11
 
 ### Ajouté
-- **Nouveau panneau Storyboard** : génère une planche complète (plusieurs cases, même décor/personnages) en un seul prompt, à partir d'une bibliothèque de référence classée par catégorie (**Personnages**, **Lieux**, **Objets**), réutilisable aussi dans Images et Studio de prompts. Le prompt final (convention « Image N = Personnage/Lieu/Objet : Nom », dans l'ordre joint) est composé automatiquement à partir des références choisies, puis envoyé au fournisseur d'images actif (Google Gemini Image / Nano Banana Pro recommandé : jusqu'à 14 références). Glisser-déposer depuis la Galerie pris en charge pour peupler chaque catégorie ; le résultat est ajouté directement à la Galerie, prêt pour l'Album BD.
+- **Nouveau panneau Storyboard** : génère une planche complète (plusieurs cases, même décor/personnages) en un seul prompt, à partir d'une bibliothèque de référence classée par catégorie (**Personnages**, **Lieux**, **Objets**), réutilisable aussi dans Images et Studio de prompts. Le prompt final (convention « Réf. N = Personnage/Lieu/Objet : Nom », dans l'ordre joint) est composé automatiquement à partir des références choisies, puis envoyé au fournisseur d'images actif (Google Gemini Image / Nano Banana Pro recommandé : jusqu'à 14 références). Glisser-déposer depuis la Galerie pris en charge pour peupler chaque catégorie ; le résultat est ajouté directement à la Galerie, prêt pour l'Album BD.
 
 ## [1.2.0] — 2026-12-06
 

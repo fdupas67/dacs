@@ -24,7 +24,7 @@ export async function prepareVideoParams(
   const dataUrl = g ? await loadFull(g.dataUrl) : null;
   return {
     ...vp,
-    duration: Math.min(30, Math.max(2, Math.round(vp.duration))),
+    duration: Math.min(45, Math.max(2, Math.round(vp.duration))),
     refImages: (vp.refImageIds || [])
       .slice(0, MAX_VIDEO_REFS)
       .map((id) => refImages[id])

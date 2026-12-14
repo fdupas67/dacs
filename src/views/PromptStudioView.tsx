@@ -14,6 +14,7 @@ import { FidelitySelect } from '../components/FidelitySelect';
 import { CATEGORY_COLOR, ModelPicker } from '../components/ModelPicker';
 import { Lightbox, Segmented, Slider, Switch } from '../components/ui';
 import { GalleryThumb } from '../components/gallery/GalleryThumb';
+import { GalleryPanel } from '../components/gallery/GalleryPanel';
 import { fullDataUrl, fullObjectUrl } from '../lib/thumbs';
 import { guardStorage } from '../lib/storageMeter';
 import { useT } from '../i18n';
@@ -252,6 +253,26 @@ export function PromptStudioView() {
     s.toast(t('Paire chargée dans le Studio (graine fixée).'), 'success');
   }
 
+  /** Glisser-déposer / bouton « référence » depuis la galerie : ajoute à la liste « Images de référence » du Studio (ou du workflow ComfyUI choisi). */
+  function addGalleryAsReference(g: GalleryImage, dataUrl: string) {
+    const id = s.addRefImage(dataUrl, `galerie-${g.prompt.slice(0, 30)}`);
+    s.updateSettings((st) => {
+      if (workflow) {
+        const w = st.comfyWorkflows.find((x) => x.id === workflow.id);
+        if (w) w.refImageIds = [...(w.refImageIds || []), id];
+      } else st.promptStudio.refImageIds = [...(st.promptStudio.refImageIds || []), id];
+    });
+    s.toast(t('Image ajoutée aux références'), 'success');
+  }
+  function sendGalleryToChat(g: GalleryImage, dataUrl: string) {
+    const id = s.newConversation();
+    s.updateConversation(id, (c) => (c.title = g.prompt.slice(0, 50) || 'Image'));
+    window.setTimeout(() => {
+      s.updateConversation(id, (c) => c.messages.push({ id: uid(), role: 'user', content: t('Décris cette image.'), createdAt: Date.now(), attachments: [{ id: uid(), kind: 'image', name: 'image.png', mime: 'image/png', size: dataUrl.length, dataUrl }] }));
+    }, 0);
+    s.toast(t('Image envoyée dans une nouvelle conversation (utilisez un modèle vision et "Régénérer")'), 'info');
+  }
+
   /** Envoie le prompt courant au panneau Image classique. */
   function toImagePanel() {
     if (!current) return;
@@ -271,12 +292,30 @@ export function PromptStudioView() {
       const v = st.videoDefaults;
       v.prompt = current.prompt;
       v.negativePrompt = current.negative;
-      v.duration = Math.min(30, Math.max(2, clampVideoDuration(vSpec.id, ps.videoDuration)));
+      v.duration = Math.min(45, Math.max(2, clampVideoDuration(vSpec.id, ps.videoDuration)));
       v.audio = ps.videoAudio !== 'none';
       if (['16:9', '9:16', '4:3', '3:4', '1:1'].includes(ps.videoRatio)) v.ratio = ps.videoRatio as typeof v.ratio;
+      v.refImageIds = [...(ps.refImageIds || [])];
     });
     s.toast(t('Prompt envoyé au panneau Vidéo'), 'success');
     s.setView('video');
+  }
+
+  /** Remplit « Rôle des références » depuis les noms (et catégories) des images actuellement choisies — n'écrase le texte que si on clique, jamais tout seul. */
+  function autofillVideoRefs() {
+    const ids = ps.refImageIds || [];
+    const CATEGORY_LABEL: Record<string, string> = { personnage: t('Personnage'), lieu: t('Lieu'), objet: t('Objet') };
+    const lines = ids
+      .map((id, i) => {
+        const r = s.refImages[id];
+        if (!r) return null;
+        const cat = r.category ? ` (${CATEGORY_LABEL[r.category]})` : '';
+        return `@Image${i + 1} = ${r.name}${cat}`;
+      })
+      .filter((x): x is string => !!x);
+    if (!lines.length) return s.toast(t('Ajoutez d\'abord des images de référence.'), 'info');
+    setPS({ videoRefs: lines.join(' ; ') });
+    s.toast(t('Rôle des références rempli depuis les références.'), 'success');
   }
 
   /** Change de volet (image / vidéo) : chaque volet garde sa session, mise de côté puis restaurée au retour. */
@@ -407,7 +446,12 @@ export function PromptStudioView() {
               </div>
               {ps.videoInput === 'refs' && (
                 <div className="field">
-                  <label>{t('Rôle des références (dans l\'ordre)')}</label>
+                  <div className="row" style={{ alignItems: 'baseline', gap: 8 }}>
+                    <label className="grow">{t('Rôle des références (dans l\'ordre)')}</label>
+                    <button className="btn small ghost" type="button" onClick={autofillVideoRefs}>
+                      <Icon name="sparkle" size={13} /> {t('Auto-remplir')}
+                    </button>
+                  </div>
                   <textarea
                     className="textarea"
                     rows={3}
@@ -542,6 +586,8 @@ export function PromptStudioView() {
                   })
                 }
                 max={target?.adapter === 'openai-images' && ps.model === 'dall-e-2' ? 1 : 8}
+                galleryDrop
+                numbered={isVideo}
                 hint={t('Cohérence de personnage : ajoutez l\'image du personnage puis décrivez chaque nouvelle scène ; pour une character sheet, demandez « plusieurs vues du même personnage ».')}
               />
               {target?.adapter === 'openai-images' && ps.model !== 'dall-e-2' && ps.model !== 'dall-e-3' && (
@@ -823,6 +869,9 @@ export function PromptStudioView() {
           )}
             </>
           )}
+
+          <div className="section-title" style={{ marginTop: 26 }}>{t('Galerie')}</div>
+          <GalleryPanel actions={{ asReference: addGalleryAsReference, reuse: reusePair, sendToChat: sendGalleryToChat }} dragToRefs />
         </div>
       </div>
       {picker && <ModelPicker value={chatRef} title={t('Modèle qui rédige les prompts')} onSelect={(r) => setPS({ chatModel: r })} onClose={() => setPicker(false)} />}

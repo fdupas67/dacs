@@ -273,7 +273,7 @@ export function VideoView() {
           </div>
           <div className="field">
             <label>{t('Durée (secondes)')}</label>
-            <Slider value={vp.duration} min={2} max={30} step={1} onChange={(v) => set('duration', v)} />
+            <Slider value={vp.duration} min={2} max={45} step={1} onChange={(v) => set('duration', v)} />
             {provider?.adapter === 'mock-video' && <div className="hint">{t('Le générateur démo enregistre toujours environ 3 secondes.')}</div>}
           </div>
           <div className="field">

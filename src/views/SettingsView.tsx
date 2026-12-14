@@ -4,7 +4,7 @@ import { useT } from '../i18n';
 import { APP_VERSION } from '../lib/version';
 import { useStore, type SettingsTab } from '../store/store';
 import { AdvancedTab, AppearanceTab, BehaviorTab, DataTab, SecurityTab, VoiceTab } from './settings/GeneralTabs';
-import { ModelsTab, PromptsTab, ToolsTab } from './settings/LibraryTabs';
+import { ModelsTab, PromptsTab, RefLibraryTab, ToolsTab } from './settings/LibraryTabs';
 import { ProvidersTab } from './settings/ProvidersTab';
 import { AboutTab } from './settings/AboutTab';
 import { APP_NAME } from '../config/app-info';
@@ -13,6 +13,7 @@ const TABS: { id: SettingsTab; label: string; icon: string }[] = [
   { id: 'providers', label: 'Fournisseurs', icon: 'plug' },
   { id: 'models', label: 'Modèles & paramètres', icon: 'sliders' },
   { id: 'prompts', label: 'Prompts & personas', icon: 'book' },
+  { id: 'reflib', label: 'Bibliothèque de référence', icon: 'tag' },
   { id: 'tools', label: 'Outils', icon: 'wrench' },
   { id: 'appearance', label: 'Apparence', icon: 'palette' },
   { id: 'behavior', label: 'Comportement', icon: 'keyboard' },
@@ -58,6 +59,7 @@ export function SettingsView() {
           {tab === 'providers' && <ProvidersTab />}
           {tab === 'models' && <ModelsTab />}
           {tab === 'prompts' && <PromptsTab />}
+          {tab === 'reflib' && <RefLibraryTab />}
           {tab === 'tools' && <ToolsTab />}
           {tab === 'appearance' && <AppearanceTab />}
           {tab === 'behavior' && <BehaviorTab />}

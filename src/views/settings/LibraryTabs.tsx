@@ -9,7 +9,7 @@ import { Modal, Segmented } from '../../components/ui';
 import { useT } from '../../i18n';
 import { BUILTIN_TOOLS } from '../../lib/tools';
 import { uid } from '../../lib/util';
-import type { PromptItem, ToolDef } from '../../providers/types';
+import type { PromptItem, RefCategory, RefImage, ToolDef } from '../../providers/types';
 import { DEFAULT_PARAMS, DEFAULT_PROMPTS } from '../../store/defaults';
 import { resolveModel, useStore } from '../../store/store';
 
@@ -296,6 +296,72 @@ export function ToolsTab() {
           {err && <div className="error-box">{err}</div>}
         </Modal>
       )}
+    </div>
+  );
+}
+
+
+export function RefLibraryTab() {
+  const t = useT();
+  const s = useStore();
+  const [filter, setFilter] = useState<'all' | RefCategory | 'none'>('all');
+  const list = Object.values(s.refImages)
+    .filter((r) => filter === 'all' || (filter === 'none' ? !r.category : r.category === filter))
+    .sort((a, b) => b.createdAt - a.createdAt);
+
+  const remove = async (r: RefImage) => {
+    const ok = await s.confirm(t('Supprimer « {n} » de la bibliothèque ? Elle sera aussi retirée de tous les panneaux qui l\'utilisent (Images, Vidéo, Studio de prompts, Storyboard, workflows ComfyUI).', { n: r.name }), true);
+    if (ok) s.removeRefImageEverywhere(r.id);
+  };
+
+  return (
+    <div className="settings-inner">
+      <h2>{t('Bibliothèque de référence')}</h2>
+      <p className="lead">{t('Les images ajoutées ici ou depuis un panneau de génération (Images, Vidéo, Storyboard, Studio de prompts) sont rangées par catégorie et réutilisables partout. Renommez-les pour qu\'elles soient reconnaissables dans les listes (« Marguerite », « Chambre de Grand-père »…).')}</p>
+      <div className="row wrap" style={{ marginBottom: 14 }}>
+        <Segmented
+          value={filter}
+          onChange={setFilter}
+          options={[
+            { value: 'all', label: t('Toutes') },
+            { value: 'personnage', label: t('Personnages') },
+            { value: 'lieu', label: t('Lieux') },
+            { value: 'objet', label: t('Objets') },
+            { value: 'none', label: t('Non classées') },
+          ]}
+        />
+      </div>
+      {!list.length && <div className="hint">{t('Aucune image de référence pour l\'instant.')}</div>}
+      <div className="gallery">
+        {list.map((r) => (
+          <div key={r.id} className="gallery-item">
+            <img src={r.dataUrl} alt={r.name} />
+            <div style={{ padding: '8px 10px' }}>
+              <input
+                className="input"
+                style={{ width: '100%', marginBottom: 6 }}
+                value={r.name}
+                onChange={(e) => s.updateRefImage(r.id, { name: e.target.value })}
+              />
+              <div className="row" style={{ gap: 6 }}>
+                <select
+                  className="select grow"
+                  value={r.category || ''}
+                  onChange={(e) => s.updateRefImage(r.id, { category: (e.target.value || undefined) as RefCategory | undefined })}
+                >
+                  <option value="">{t('Non classée')}</option>
+                  <option value="personnage">{t('Personnage')}</option>
+                  <option value="lieu">{t('Lieu')}</option>
+                  <option value="objet">{t('Objet')}</option>
+                </select>
+                <button className="icon-btn" title={t('Supprimer')} onClick={() => remove(r)}>
+                  <Icon name="trash" size={16} />
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

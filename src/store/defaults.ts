@@ -300,7 +300,7 @@ export interface Settings {
    * Storyboard : bibliothèque de référence partagée par catégorie (ids de `refImages`, utilisés
    * aussi par les autres panneaux) et texte libre décrivant la planche à générer en une fois.
    */
-  storyboard: { personnageIds: string[]; lieuIds: string[]; objetIds: string[]; prompt: string };
+  storyboard: { personnageIds: string[]; lieuIds: string[]; objetIds: string[]; prompt: string; providerId?: string; model?: string };
   /** Bibliothèque de skills et domaines (personnalisables). */
   skills: Skill[];
   skillDomains: string[];

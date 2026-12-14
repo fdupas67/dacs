@@ -35,7 +35,7 @@ function findSaveVideoNode(graph: Graph): string | null {
   return Object.keys(graph).find((id) => (graph[id]?.class_type || '').includes('SaveVideo')) || null;
 }
 
-const SEED_KEYS = ['seed', 'noise_seed', 'rand_seed'];
+const SEED_KEYS = ['seed', 'noise_seed', 'rand_seed', 'model.seed'];
 const DURATION_KEYS = ['duration', 'model.duration', 'length'];
 const PROMPT_KEYS = ['model.prompt', 'prompt', 'prompt_text', 'positive_prompt', 'text'];
 const NEGATIVE_KEYS = ['model.negative_prompt', 'negative_prompt', 'negative'];

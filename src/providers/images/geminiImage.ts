@@ -9,6 +9,9 @@ import { ProviderError, type ImageAdapter, type ModelInfo, type ProviderConfig }
 
 const imgCaps = { text: false, vision: true, image: true, audio: false, tools: false, json: false };
 
+/** Même libellé que la convention « Réf. N = Catégorie : Nom » utilisée dans les prompts (Storyboard notamment). */
+const CATEGORY_LABEL: Record<string, string> = { personnage: 'Personnage', lieu: 'Lieu', objet: 'Objet' };
+
 /** Rapports acceptés par les modèles Gemini Image. */
 const RATIOS: [string, number][] = [
   ['1:1', 1],
@@ -108,8 +111,17 @@ export const geminiImageAdapter: ImageAdapter = {
 
     // Pas de prompt négatif natif : il est ajouté au prompt comme consigne
     const prompt = s.negativePrompt ? `${s.prompt}\n\nAvoid: ${s.negativePrompt}` : s.prompt;
-    // Texte d'abord, puis les références dans l'ordre : « Image 1 » = première référence jointe
-    const parts: any[] = [{ text: prompt }, ...refs.map((r) => ({ inlineData: splitDataUrl(r.dataUrl) }))];
+    // Texte d'abord, puis chaque référence précédée de sa propre étiquette (« Réf. N : Catégorie : Nom »)
+    // juste avant son image, plutôt qu'un empilement brut d'images après un seul bloc de texte : Nano
+    // Banana Pro ancre nettement moins bien les références numérotées par simple comptage positionnel
+    // dès qu'il y en a plusieurs (rapporté par Google et par des utilisateurs dès 3-4 images) ; répéter
+    // ici la numérotation déjà vue à l'écran (badges « Réf. N ») réduit ce risque de confusion.
+    const parts: any[] = [{ text: prompt }];
+    refs.forEach((r, i) => {
+      const label = r.category ? `${CATEGORY_LABEL[r.category] || r.category} : ${r.name}` : r.name;
+      parts.push({ text: `Réf. ${i + 1} : ${label}` });
+      parts.push({ inlineData: splitDataUrl(r.dataUrl) });
+    });
     const imageConfig: any = { aspectRatio: nearestRatio(s.width, s.height) };
     if (!isFlash25(model)) imageConfig.imageSize = imageTier(s.width, s.height);
 
