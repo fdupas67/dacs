@@ -15,7 +15,8 @@ import { QuickPrompts } from '../components/QuickPrompts';
 import { projectOf } from '../lib/projects';
 import { MentionTextarea, type MentionItem } from '../components/MentionTextarea';
 import { useT } from '../i18n';
-import { addVideo } from '../lib/galleryOps';
+import { addVideo, videoBlob } from '../lib/galleryOps';
+import { GALLERY_VIDEO_MIME } from '../components/gallery/dnd';
 import { ALL, UNFILED } from '../lib/galleryModel';
 import { firstFrame } from '../lib/videoFrame';
 import { guardStorage } from '../lib/storageMeter';
@@ -24,7 +25,7 @@ import { uid } from '../lib/util';
 import { videoAdapterOf } from '../providers/registry';
 import type { GalleryImage, VideoParams } from '../providers/types';
 import { MAX_VIDEO_REFS, prepareVideoParams } from '../providers/video/params';
-import { resolveImageMaps } from '../providers/images/comfyWorkflow';
+import { detectAudioInputs, detectVideoInputs, resolveImageMaps } from '../providers/images/comfyWorkflow';
 import { DEFAULT_VIDEO } from '../store/defaults';
 import { describeError, useStore } from '../store/store';
 
@@ -41,6 +42,9 @@ export function VideoView() {
   const [running, setRunning] = useState(false);
   const [error, setError] = useState('');
   const [lastUrl, setLastUrl] = useState<string | null>(null);
+  // Entrées ponctuelles ComfyUI (jamais conservées) : vidéo source à éditer et piste audio
+  const [srcVideo, setSrcVideo] = useState<{ file: File; url: string } | null>(null);
+  const [srcAudio, setSrcAudio] = useState<{ file: File; url: string } | null>(null);
   const ctrl = useRef<AbortController | null>(null);
 
   const set = <K extends keyof VideoParams>(k: K, v: VideoParams[K]) => s.updateSettings((st) => void (st.videoDefaults[k] = v));
@@ -49,6 +53,43 @@ export function VideoView() {
   const isComfy = provider?.adapter === 'comfyui-video';
   const currentWorkflow = isComfy ? s.settings.comfyWorkflows.find((w) => w.id === vp.workflowId) : undefined;
   const needsWorkflow = isComfy && !currentWorkflow;
+  // Le workflow courant accepte-t-il une vidéo source / un audio en entrée ? (nœuds Load Video / Load Audio)
+  const hasVideoIn = !!currentWorkflow && detectVideoInputs(currentWorkflow.graph).length > 0;
+  const hasAudioIn = !!currentWorkflow && detectAudioInputs(currentWorkflow.graph).length > 0;
+  const pickMedia = (kind: 'video' | 'audio', setter: (v: { file: File; url: string } | null) => void, current: { url: string } | null) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!file.type.startsWith(kind + '/')) {
+      s.toast(kind === 'video' ? t('Choisissez un fichier vidéo.') : t('Choisissez un fichier audio.'), 'info');
+      return;
+    }
+    setter({ file, url: URL.createObjectURL(file) });
+  };
+  const clearMedia = (setter: (v: { file: File; url: string } | null) => void, _current: { url: string } | null) => setter(null);
+  const [dragVideo, setDragVideo] = useState(false);
+  const videoDropAccepts = (e: React.DragEvent) => Array.from(e.dataTransfer.types).includes('Files') || Array.from(e.dataTransfer.types).includes(GALLERY_VIDEO_MIME);
+  async function dropSourceVideo(e: React.DragEvent) {
+    e.preventDefault();
+    setDragVideo(false);
+    const f = Array.from(e.dataTransfer.files).find((x) => x.type.startsWith('video/'));
+    if (f) {
+      setSrcVideo({ file: f, url: URL.createObjectURL(f) });
+      return;
+    }
+    const gid = e.dataTransfer.getData(GALLERY_VIDEO_MIME);
+    if (!gid) return;
+    const blob = await videoBlob(gid);
+    if (!blob) {
+      s.toast(t('Fichier de cette vidéo introuvable.'), 'error');
+      return;
+    }
+    const rec = useStore.getState().videos.find((v) => v.id === gid);
+    const base = (rec?.name || rec?.prompt || 'galerie').slice(0, 40).replace(/[^\p{L}\p{N} ._-]/gu, '') || 'galerie';
+    const name = /\.(mp4|webm|mov|mkv)$/i.test(base) ? base : `${base}.mp4`;
+    const file = new File([blob], name, { type: blob.type || 'video/mp4' });
+    setSrcVideo({ file, url: URL.createObjectURL(file) });
+  }
   /** ComfyUI : quelle référence remplace quel « Load Image » du workflow (affiché sous les références). */
   const comfyRefHint = (() => {
     if (!currentWorkflow) return '';
@@ -72,6 +113,9 @@ export function VideoView() {
     if (provider.id !== s.settings.videoProvider) s.updateSettings((st) => void (st.videoProvider = provider.id));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [provider?.id]);
+  // Libère l'aperçu (objectURL) de la vidéo/audio au remplacement et au démontage
+  useEffect(() => () => void (srcVideo && URL.revokeObjectURL(srcVideo.url)), [srcVideo]);
+  useEffect(() => () => void (srcAudio && URL.revokeObjectURL(srcAudio.url)), [srcAudio]);
 
   // Libère l'adresse de la dernière vidéo affichée
   useEffect(() => () => void (lastUrl && URL.revokeObjectURL(lastUrl)), [lastUrl]);
@@ -116,7 +160,18 @@ export function VideoView() {
     ctrl.current = new AbortController();
     try {
       // sourceImageId n'est plus utilisé : la vidéo ne dépend d'aucune image de la galerie
-      const params = await prepareVideoParams({ ...vp, sourceImageId: '' }, s.gallery, s.settings.comfyWorkflows, useStore.getState().refImages, fullDataUrl);
+      const params = await prepareVideoParams(
+        {
+          ...vp,
+          sourceImageId: '',
+          ...(srcVideo ? { sourceVideoBlob: srcVideo.file, sourceVideoName: srcVideo.file.name } : {}),
+          ...(srcAudio ? { audioBlob: srcAudio.file, audioName: srcAudio.file.name } : {}),
+        },
+        s.gallery,
+        s.settings.comfyWorkflows,
+        useStore.getState().refImages,
+        fullDataUrl,
+      );
       const res = await videoAdapterOf(provider).generate(provider, params, ctrl.current.signal);
       // Poster : 1re image (t = 0) de la vidéo ; une vidéo illisible est quand même enregistrée, sans poster
       const poster = await firstFrame(res.blob).then((f) => f.dataUrl).catch(() => undefined);
@@ -212,6 +267,58 @@ export function VideoView() {
             galleryDrop
             hint={t('La 1re référence = @image1, la 2e = @image2, etc. — citez-les dans le prompt.') + ' ' + t('Glissez ici des images de la galerie ou de l’ordinateur ; faites glisser les vignettes pour changer leur ordre.') + (comfyRefHint ? ' ' + comfyRefHint : '')}
           />
+
+          {hasVideoIn && (
+            <div
+              className="field"
+              style={{ outline: dragVideo ? '2px dashed var(--accent)' : undefined, outlineOffset: 4, borderRadius: 8 }}
+              onDragOver={(e) => videoDropAccepts(e) && (e.preventDefault(), setDragVideo(true))}
+              onDragLeave={() => setDragVideo(false)}
+              onDrop={(e) => videoDropAccepts(e) && void dropSourceVideo(e)}
+            >
+              <label>{t('Vidéo source (à éditer)')}</label>
+              {srcVideo ? (
+                <div className="row" style={{ gap: 8, alignItems: 'center' }}>
+                  <video src={srcVideo.url} style={{ maxHeight: 120, maxWidth: '100%', borderRadius: 8 }} controls muted />
+                  <div className="grow" style={{ minWidth: 0 }}>
+                    <div className="ellipsis small">{srcVideo.file.name}</div>
+                    <button className="btn small" onClick={() => clearMedia(setSrcVideo, srcVideo)}>
+                      <Icon name="trash" size={13} /> {t('Retirer')}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <label className="btn small" style={{ cursor: 'pointer' }}>
+                  <Icon name="video" size={14} /> {t('Choisir une vidéo…')}
+                  <input type="file" accept="video/*" style={{ display: 'none' }} onChange={pickMedia('video', setSrcVideo, srcVideo)} />
+                </label>
+              )}
+              <div className="hint">{t('Choisissez un fichier, ou glissez ici une vidéo de la galerie ou de l\'ordinateur. Envoyée au nœud « Load Video » du workflow. Upload ponctuel, non conservé.')}</div>
+            </div>
+          )}
+
+          {hasAudioIn && (
+            <div className="field">
+              <label>{t('Piste audio (lip-sync)')}</label>
+              {srcAudio ? (
+                <div className="row" style={{ gap: 8, alignItems: 'center' }}>
+                  <audio src={srcAudio.url} controls style={{ maxWidth: '100%' }} />
+                  <div className="grow" style={{ minWidth: 0 }}>
+                    <div className="ellipsis small">{srcAudio.file.name}</div>
+                    <button className="btn small" onClick={() => clearMedia(setSrcAudio, srcAudio)}>
+                      <Icon name="trash" size={13} /> {t('Retirer')}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <label className="btn small" style={{ cursor: 'pointer' }}>
+                  <Icon name="volume" size={14} /> {t('Choisir un audio…')}
+                  <input type="file" accept="audio/*" style={{ display: 'none' }} onChange={pickMedia('audio', setSrcAudio, srcAudio)} />
+                </label>
+              )}
+              <div className="hint">{t('Envoyée au nœud « Load Audio » du workflow (lip-sync, modèles audio). Upload ponctuel, non conservé.')}</div>
+            </div>
+          )}
 
           <div className="field">
             <label>{t('Prompt')}</label>

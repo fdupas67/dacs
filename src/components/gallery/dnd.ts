@@ -6,3 +6,6 @@ export const drag: { kind: 'images' | 'folder' | null; ids: string[] } = { kind:
  * Distinct du glisser-déposer de tri ci-dessus, qui reste inchangé.
  */
 export const GALLERY_IMAGE_MIME = 'application/x-dacs-gallery-image';
+
+/** Type dédié pour glisser une VIDÉO de la galerie vers la zone « vidéo source » (panneau Vidéo). */
+export const GALLERY_VIDEO_MIME = 'application/x-dacs-gallery-video';

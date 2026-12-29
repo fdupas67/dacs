@@ -14,8 +14,8 @@
  */
 import { log } from '../../lib/logs';
 import { joinUrl, request, requestJson } from '../http';
-import { resolveImageMaps, resolveTargets, type ComfyWorkflow } from '../images/comfyWorkflow';
-import { uploadToComfy, watchComfy } from '../images/stableDiffusion';
+import { MAX_COMFY_SEED, resolveAudioInput, resolveImageMaps, resolveTargets, resolveVideoInput, type ComfyWorkflow } from '../images/comfyWorkflow';
+import { uploadBlobToComfy, uploadToComfy, watchComfy } from '../images/stableDiffusion';
 import { ProviderError, type ModelInfo, type ProviderConfig, type VideoAdapter } from '../types';
 
 type Graph = ComfyWorkflow['graph'];
@@ -149,7 +149,10 @@ export const comfyVideoAdapter: VideoAdapter = {
   async generate(p, params, signal) {
     const wf = params.workflow;
     if (!wf) throw new ProviderError('badrequest', "Choisissez d'abord votre workflow vidéo dans le sélecteur Workflow du panneau Vidéo.");
-    const seed = params.seed ?? Math.floor(Math.random() * 2 ** 48);
+    // Graine normalisée dans [0, 2 147 483 647] (int32 max) : certains nœuds (ex. HappyWan Video Edit)
+    // rejettent toute valeur au-delà. Une graine trop grande fournie à la main est ramenée par modulo.
+    const rawSeed = params.seed ?? Math.floor(Math.random() * (MAX_COMFY_SEED + 1));
+    const seed = (((rawSeed % (MAX_COMFY_SEED + 1)) + (MAX_COMFY_SEED + 1)) % (MAX_COMFY_SEED + 1));
     // Clé API Comfy seulement pour les nœuds partenaires (« …Api », Wan) ; un workflow local n'en demande pas.
     // Vérifié avant tout envoi (téléversements compris).
     if (!p.apiKey && Object.values(wf.graph).some((n) => isPartnerNode(n?.class_type || ''))) {
@@ -213,6 +216,22 @@ export const comfyVideoAdapter: VideoAdapter = {
       log('info', `ComfyUI vidéo : ${maps.length} image(s) de référence placée(s)`, maps.map((m) => `@image${m.slot + 1} → nœud ${m.nodeId}.${m.field} = ${g[m.nodeId].inputs[m.field]}`).join(' ; '));
     }
 
+    // Vidéo source à éditer (upload ponctuel) → nœud « Load Video » du workflow
+    if (params.sourceVideoBlob) {
+      const vin = resolveVideoInput(wf);
+      if (!vin) throw new ProviderError('badrequest', `Le workflow « ${wf.name} » n'a pas de nœud « Load Video » : ajoutez-en un pour éditer une vidéo source, ou retirez la vidéo.`);
+      g[vin.nodeId].inputs[vin.field] = await uploadBlobToComfy(p, params.sourceVideoBlob, params.sourceVideoName || 'dacs_source.mp4', signal, 'la vidéo source');
+      log('info', `ComfyUI vidéo : vidéo source placée → nœud ${vin.nodeId}.${vin.field} = ${g[vin.nodeId].inputs[vin.field]}`);
+    }
+
+    // Piste audio d'entrée (lip-sync…) → nœud « Load Audio » du workflow
+    if (params.audioBlob) {
+      const ain = resolveAudioInput(wf);
+      if (!ain) throw new ProviderError('badrequest', `Le workflow « ${wf.name} » n'a pas de nœud « Load Audio » : ajoutez-en un pour fournir une piste audio, ou retirez l'audio.`);
+      g[ain.nodeId].inputs[ain.field] = await uploadBlobToComfy(p, params.audioBlob, params.audioName || 'dacs_audio.mp3', signal, "la piste audio");
+      log('info', `ComfyUI vidéo : audio placé → nœud ${ain.nodeId}.${ain.field} = ${g[ain.nodeId].inputs[ain.field]}`);
+    }
+
     // Envoi
     const clientId = Math.random().toString(36).slice(2);
     const ws = watchComfy(p, clientId);
@@ -244,11 +263,21 @@ export const comfyVideoAdapter: VideoAdapter = {
         const h = await requestJson(joinUrl(p.baseUrl, `/history/${id}`), { headers: p.extraHeaders, signal, label: 'ComfyUI history' });
         const entry = h[id];
         if (!entry) continue;
-        for (const node of Object.values<any>(entry.outputs || {})) {
-          // SaveVideo publie selon les versions sous « videos », « gifs » ou « images » (animated)
+        const outputs = entry.outputs || {};
+        // On prend la vidéo du nœud SaveVideo en PRIORITÉ ; sinon un autre nœud de sortie.
+        // On exclut les fichiers « type: input » : en édition vidéo, le nœud « Load Video » publie
+        // un aperçu de la vidéo SOURCE, qu'il ne faut surtout pas confondre avec le résultat.
+        const orderedNodes: any[] = saveId && outputs[saveId] ? [outputs[saveId], ...Object.entries<any>(outputs).filter(([nid]) => nid !== saveId).map(([, n]) => n)] : Object.values<any>(outputs);
+        let file: any = null;
+        for (const node of orderedNodes) {
           const files = [...(node.videos || []), ...(node.gifs || []), ...(node.images || [])];
-          const file = files.find((f: any) => f?.filename && (VIDEO_EXT.test(f.filename) || /^video\//.test(f.format || f.mime_type || '')));
-          if (!file) continue;
+          const cand = files.find((f: any) => f?.filename && f.type !== 'input' && (VIDEO_EXT.test(f.filename) || /^video\//.test(f.format || f.mime_type || '')));
+          if (cand) {
+            file = cand;
+            break;
+          }
+        }
+        if (file) {
           const q = new URLSearchParams({ filename: file.filename, subfolder: file.subfolder || '', type: file.type || 'output' });
           const res = await request(joinUrl(p.baseUrl, `/view?${q}`), { headers: p.extraHeaders, signal, label: 'ComfyUI view' });
           const raw = await res.blob();

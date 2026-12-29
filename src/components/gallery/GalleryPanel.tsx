@@ -18,7 +18,7 @@ import { useStore } from '../../store/store';
 import { projectOf } from '../../lib/projects';
 import { Icon } from '../Icon';
 import { Lightbox, MenuButton, Segmented, type MenuItem } from '../ui';
-import { drag } from './dnd';
+import { GALLERY_VIDEO_MIME, drag } from './dnd';
 import { FolderTree } from './FolderTree';
 import { DeleteFolderModal, DeleteImagesModal, InfoModal, MoveToModal, TagsModal, VideoPlayerModal, folderPathLabel, useAddVideo, type InfoTarget } from './GalleryDialogs';
 import { GalleryThumb } from './GalleryThumb';
@@ -401,6 +401,7 @@ export function GalleryPanel({ actions, dragToRefs = false }: { actions: Gallery
                     v={v}
                     className={`${on ? 'selected' : ''} ${dropClass(v.id)}`}
                     dragProps={dragProps(v.id)}
+                    dragId={dragToRefs ? v.id : undefined}
                     onClick={(e) => clickItem(e, v.id, () => openVideo(v))}
                     check={checkbox(v.id, t('Sélectionner cette vidéo'))}
                     menu={
@@ -556,6 +557,7 @@ function VideoTile({
   v,
   className,
   dragProps,
+  dragId,
   onClick,
   check,
   menu,
@@ -566,6 +568,8 @@ function VideoTile({
   v: GalleryVideo;
   className: string;
   dragProps: Record<string, unknown>;
+  /** Si défini, la vignette écrit aussi son id vidéo (GALLERY_VIDEO_MIME) pour la zone « vidéo source ». */
+  dragId?: string;
   onClick: (e: React.MouseEvent) => void;
   check: React.ReactNode;
   menu: React.ReactNode;
@@ -596,7 +600,20 @@ function VideoTile({
     return () => io?.disconnect();
   }, [v.id, v.poster]);
   return (
-    <div ref={ref} className={`gallery-item video-item ${className}`} data-video={v.id} {...dragProps}>
+    <div
+      ref={ref}
+      className={`gallery-item video-item ${className}`}
+      data-video={v.id}
+      {...dragProps}
+      {...(dragId
+        ? {
+            onDragStart: (e: React.DragEvent) => {
+              (dragProps.onDragStart as ((e: React.DragEvent) => void) | undefined)?.(e);
+              e.dataTransfer.setData(GALLERY_VIDEO_MIME, dragId);
+            },
+          }
+        : {})}
+    >
       <div className="g-thumb">
         <button type="button" className="video-open" onClick={onClick} title={t('Lire la vidéo')} aria-label={t('Lire la vidéo « {n} »', { n: v.name || v.prompt.slice(0, 40) || t('sans nom') })}>
           {v.poster ? <img src={v.poster} alt="" draggable={false} /> : <span className="video-ph"><Icon name="video" size={28} /></span>}

@@ -282,6 +282,12 @@ export interface VideoParams {
   refImages?: RefImage[];
   sourceImage?: RefImage;
   workflow?: import('./images/comfyWorkflow').ComfyWorkflow;
+  /** Vidéo source à éditer (upload ponctuel, jamais conservé) : blob + nom de fichier. */
+  sourceVideoBlob?: Blob;
+  sourceVideoName?: string;
+  /** Piste audio d'entrée (lip-sync…), upload ponctuel jamais conservé : blob + nom de fichier. */
+  audioBlob?: Blob;
+  audioName?: string;
 }
 
 /** Vidéo produite par un adaptateur. */

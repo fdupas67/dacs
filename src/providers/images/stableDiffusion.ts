@@ -199,12 +199,21 @@ export const comfyAdapter: ImageAdapter = {
  * et renvoie le nom à mettre dans le champ « image » du nœud LoadImage.
  */
 export async function uploadToComfy(p: ProviderConfig, ref: RefImage, signal: AbortSignal): Promise<string> {
+  return uploadBlobToComfy(p, dataUrlToBlob(ref.dataUrl), fileName(`dacs_${ref.id}`, extOf(ref.dataUrl)), signal, "l'image de référence");
+}
+
+/**
+ * Envoie un fichier binaire quelconque (image, vidéo, audio) dans le dossier « input » de ComfyUI
+ * via /upload/image (endpoint générique) et renvoie son nom (éventuellement « sous-dossier/nom »),
+ * à placer dans le champ fichier d'un nœud « Load Image / Load Video / Load Audio ».
+ */
+export async function uploadBlobToComfy(p: ProviderConfig, blob: Blob, name: string, signal: AbortSignal, label = 'le fichier'): Promise<string> {
   const form = new FormData();
-  form.append('image', dataUrlToBlob(ref.dataUrl), fileName(`dacs_${ref.id}`, extOf(ref.dataUrl)));
+  form.append('image', blob, name);
   form.append('type', 'input');
   form.append('overwrite', 'true');
-  const r = await requestJson(joinUrl(p.baseUrl, '/upload/image'), { body: form, headers: p.extraHeaders, signal, label: 'ComfyUI upload image' });
-  if (!r?.name) throw new ProviderError('server', "ComfyUI n'a pas accepté l'image de référence.");
+  const r = await requestJson(joinUrl(p.baseUrl, '/upload/image'), { body: form, headers: p.extraHeaders, signal, label: 'ComfyUI upload' });
+  if (!r?.name) throw new ProviderError('server', `ComfyUI n'a pas accepté ${label}.`);
   return r.subfolder ? `${r.subfolder}/${r.name}` : r.name;
 }
 

@@ -4,6 +4,24 @@ Toutes les modifications notables de **DACS — Digital AI Chat Studio** sont co
 
 Le format s'appuie sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.11.0] — 2026-12-29
+
+### Corrigé
+- **Édition vidéo ComfyUI : la vidéo enregistrée dans DACS était la vidéo source, pas le résultat.** Lors d'une édition (workflow avec « Load Video »), ce nœud publie dans l'historique un aperçu de la vidéo d'entrée (type « input ») ; DACS pouvait le récupérer à la place de la sortie. DACS lit désormais en priorité le nœud « Save Video » et ignore les fichiers de type « input ». Le fichier téléchargé par ComfyUI, lui, était déjà correct.
+
+### Ajouté
+- **Glisser-déposer pour la vidéo source** : on peut maintenant déposer un fichier vidéo depuis l'ordinateur, ou glisser une vidéo de la galerie, directement dans la zone « Vidéo source » du panneau Vidéo — comme pour les images de référence (le bouton « Choisir une vidéo… » reste disponible).
+
+## [1.10.1] — 2026-12-29
+
+### Corrigé
+- **Graine vidéo/image rejetée par certains nœuds ComfyUI** (« Value … bigger than max of 2147483647 », ex. HappyWan Video Edit) : la graine aléatoire était tirée jusqu'à 2⁴⁸, au-delà de l'entier 32 bits que plusieurs nœuds acceptent. Elle est désormais normalisée dans [0, 2 147 483 647] pour la génération vidéo **et** image ComfyUI ; une graine trop grande saisie à la main est ramenée dans cette plage par modulo.
+
+## [1.10.0] — 2026-12-29
+
+### Ajouté
+- **Entrées vidéo et audio pour le panneau Vidéo (ComfyUI)** : en plus des images de référence, on peut désormais fournir une **vidéo source à éditer** (pour l'édition vidéo-vers-vidéo, ex. HappyWan Video Edit) et une **piste audio** (pour le lip-sync et les modèles audio). Les deux zones n'apparaissent que si le workflow courant possède le nœud correspondant (« Load Video » / « Load Audio »), détecté automatiquement ; le fichier est envoyé à ce nœud au moment de la génération. Upload ponctuel, jamais conservé en base (pour ne pas alourdir le stockage).
+
 ## [1.9.0] — 2026-12-29
 
 ### Ajouté

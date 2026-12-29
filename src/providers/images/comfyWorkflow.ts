@@ -406,11 +406,16 @@ function setNumber(g: Graph, nodeId: string, field: string, value: number) {
   return false;
 }
 
+/** Graine maximale acceptée universellement par les nœuds ComfyUI (entier signé 32 bits). */
+export const MAX_COMFY_SEED = 2147483647;
+
 /** Remplit le workflow avec le prompt et les réglages choisis, prêt pour POST /prompt. */
 export function applyWorkflow(wf: ComfyWorkflow, s: ImageParams): Graph {
   const g: Graph = structuredClone(wf.graph);
-  // Graine neuve à chaque génération (sauf si l'utilisateur en a fixé une) : évite l'image en cache
-  const seed = s.seed ?? Math.floor(Math.random() * 2 ** 48);
+  // Graine neuve à chaque génération (sauf si l'utilisateur en a fixé une) : évite l'image en cache.
+  // Normalisée dans [0, 2 147 483 647] (int32 max) : certains nœuds rejettent toute valeur au-delà.
+  const rawSeed = s.seed ?? Math.floor(Math.random() * (MAX_COMFY_SEED + 1));
+  const seed = (((rawSeed % (MAX_COMFY_SEED + 1)) + (MAX_COMFY_SEED + 1)) % (MAX_COMFY_SEED + 1));
   const markers: Record<string, string | number> = {
     '%prompt%': s.prompt,
     '%negative%': s.negativePrompt || '',
@@ -497,6 +502,55 @@ export function detectImageInputs(g: Graph): (FieldRef & { title: string; classT
 export function resolveImageMaps(wf: ComfyWorkflow): ImageMap[] {
   if (wf.imageMaps?.length) return wf.imageMaps.filter((m) => wf.graph[m.nodeId] && m.field in (wf.graph[m.nodeId].inputs || {}));
   return detectImageInputs(wf.graph).map((x, i) => ({ nodeId: x.nodeId, field: x.field, slot: i }));
+}
+
+const VIDEO_FILE_EXT = /\.(mp4|mov|webm|mkv|avi|gif|m4v)$/i;
+const AUDIO_FILE_EXT = /\.(mp3|wav|flac|m4a|ogg|aac|opus)$/i;
+
+/**
+ * Nœuds d'entrée vidéo du workflow (Load Video, VHS_LoadVideo, chargeurs vidéo…) : on ne retient
+ * qu'un champ littéral (chaîne = nom de fichier dans le dossier input de ComfyUI), jamais une entrée
+ * reliée à un autre nœud (celle-ci est un tableau [id, slot], pas une chaîne).
+ */
+export function detectVideoInputs(g: Graph): (FieldRef & { title: string; classType: string })[] {
+  const out: (FieldRef & { title: string; classType: string })[] = [];
+  for (const id of Object.keys(g).sort(numSort)) {
+    const n = g[id];
+    const byClass = /LoadVideo|VHS_LoadVideo|Load ?Video|VideoLoader|VideoLoad/i.test(n.class_type);
+    for (const [k, v] of Object.entries(n.inputs || {})) {
+      if (typeof v !== 'string') continue;
+      const field = (byClass && (k === 'video' || k === 'file' || k === 'video_path')) || VIDEO_FILE_EXT.test(v);
+      if (field) out.push({ nodeId: id, field: k, title: titleOf(g, id), classType: n.class_type });
+    }
+  }
+  return out;
+}
+
+/** Nœuds d'entrée audio du workflow (Load Audio, VHS_LoadAudio…), même logique de champ littéral. */
+export function detectAudioInputs(g: Graph): (FieldRef & { title: string; classType: string })[] {
+  const out: (FieldRef & { title: string; classType: string })[] = [];
+  for (const id of Object.keys(g).sort(numSort)) {
+    const n = g[id];
+    const byClass = /LoadAudio|VHS_LoadAudio|Load ?Audio|AudioLoader|AudioLoad/i.test(n.class_type);
+    for (const [k, v] of Object.entries(n.inputs || {})) {
+      if (typeof v !== 'string') continue;
+      const field = (byClass && (k === 'audio' || k === 'file' || k === 'audio_path')) || AUDIO_FILE_EXT.test(v);
+      if (field) out.push({ nodeId: id, field: k, title: titleOf(g, id), classType: n.class_type });
+    }
+  }
+  return out;
+}
+
+/** Premier nœud d'entrée vidéo du workflow (ou null). */
+export function resolveVideoInput(wf: ComfyWorkflow): FieldRef | null {
+  const v = detectVideoInputs(wf.graph)[0];
+  return v ? { nodeId: v.nodeId, field: v.field } : null;
+}
+
+/** Premier nœud d'entrée audio du workflow (ou null). */
+export function resolveAudioInput(wf: ComfyWorkflow): FieldRef | null {
+  const a = detectAudioInputs(wf.graph)[0];
+  return a ? { nodeId: a.nodeId, field: a.field } : null;
 }
 
 const NOT_IMAGE: RegExp[] = [
