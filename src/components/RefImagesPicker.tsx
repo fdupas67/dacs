@@ -13,6 +13,7 @@ import { useT } from '../i18n';
 import { fullDataUrl } from '../lib/thumbs';
 import { GALLERY_IMAGE_MIME } from './gallery/dnd';
 import { useStore } from '../store/store';
+import { refVisibleIn } from '../lib/projects';
 import type { RefCategory } from '../providers/types';
 import { Icon } from './Icon';
 
@@ -72,15 +73,18 @@ async function readImage(file: File): Promise<string> {
 export function RefImagesPicker({ ids, onChange, max = 8, maskId, onMaskChange, hint, numbered = false, galleryDrop = false, onGalleryAdd, category, indexOffset = 0 }: Props) {
   const t = useT();
   const refImages = useStore((s) => s.refImages);
+  const activeProject = useStore((s) => s.settings.activeProjectId);
   const addRefImage = useStore((s) => s.addRefImage);
   const deleteRefImage = useStore((s) => s.deleteRefImage);
   const fileRef = useRef<HTMLInputElement>(null);
   const maskRef = useRef<HTMLInputElement>(null);
   const [drag, setDrag] = useState(false);
   const list = ids.filter((id) => refImages[id]);
+  // Pool proposé : références du projet actif + références « Communes »
   const library = Object.values(refImages)
     .filter((r) => !ids.includes(r.id) && r.id !== maskId)
     .filter((r) => !category || !r.category || r.category === category)
+    .filter((r) => refVisibleIn(r.projectId, activeProject))
     .sort((a, b) => b.createdAt - a.createdAt);
 
   async function addFiles(files: FileList | File[]) {

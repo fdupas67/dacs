@@ -2,7 +2,8 @@
 import { providerFromPreset } from '../providers/registry';
 import type { ComfyWorkflow } from '../providers/images/comfyWorkflow';
 import type { VideoAudioMode, VideoInputMode, VideoModelId } from '../lib/videoPromptStudio';
-import type { GenParams, ImageParams, PromptItem, ProviderConfig, ToolDef, VideoParams } from '../providers/types';
+import type { GenParams, ImageParams, Project, PromptItem, ProviderConfig, ToolDef, VideoParams } from '../providers/types';
+import { GENERAL_PROJECT_ID, generalProject } from '../lib/projects';
 import { DEFAULT_SKILL_DOMAINS, DEFAULT_SKILLS, type Skill } from '../lib/skills';
 
 export const DEFAULT_PARAMS: GenParams = {
@@ -306,6 +307,10 @@ export interface Settings {
   skillDomains: string[];
   /** L'assistant de configuration a été terminé ou fermé au moins une fois. */
   setupWizardDone: boolean;
+  /** Projets (espaces de production par film) ; « Général » toujours présent. */
+  projects: Project[];
+  /** Projet actif : filtre galerie/vidéos/références et reçoit les nouveaux éléments. */
+  activeProjectId: string;
 }
 
 export const DEFAULT_APPEARANCE: Appearance = {
@@ -407,5 +412,7 @@ export function defaultSettings(): Settings {
     skills: structuredClone(DEFAULT_SKILLS),
     skillDomains: [...DEFAULT_SKILL_DOMAINS],
     setupWizardDone: false,
+    projects: [generalProject()],
+    activeProjectId: GENERAL_PROJECT_ID,
   };
 }

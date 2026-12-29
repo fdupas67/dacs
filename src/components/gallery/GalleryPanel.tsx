@@ -15,6 +15,7 @@ import { copyText, download, downloadDataUrl } from '../../lib/util';
 import { firstFrame } from '../../lib/videoFrame';
 import type { GalleryImage, GallerySort, GalleryVideo } from '../../providers/types';
 import { useStore } from '../../store/store';
+import { projectOf } from '../../lib/projects';
 import { Icon } from '../Icon';
 import { Lightbox, MenuButton, Segmented, type MenuItem } from '../ui';
 import { drag } from './dnd';
@@ -39,7 +40,12 @@ export const fmtClock = (s: number) => `${Math.floor((s || 0) / 60)}:${String(Ma
 export function GalleryPanel({ actions, dragToRefs = false }: { actions: GalleryActions; dragToRefs?: boolean }) {
   const t = useT();
   const s = useStore();
-  const { gallery, folders, videos, galleryView: view } = s;
+  const active = s.settings.activeProjectId;
+  // Filtrage par projet actif : une entité sans projectId appartient au projet « Général »
+  const gallery = useMemo(() => s.gallery.filter((g) => projectOf(g.projectId) === active), [s.gallery, active]);
+  const folders = useMemo(() => s.folders.filter((f) => projectOf(f.projectId) === active), [s.folders, active]);
+  const videos = useMemo(() => s.videos.filter((v) => projectOf(v.projectId) === active), [s.videos, active]);
+  const view = s.galleryView;
   const openExport = useGalleryUi((x) => x.openExport);
   const setImportOpen = useGalleryUi((x) => x.setImportOpen);
   const [filters, setFilters] = useState<GalleryFilters>(NO_FILTERS);

@@ -12,6 +12,7 @@ import { Slider, Switch } from '../components/ui';
 import { GalleryPanel } from '../components/gallery/GalleryPanel';
 import { RefImagesPicker } from '../components/RefImagesPicker';
 import { QuickPrompts } from '../components/QuickPrompts';
+import { projectOf } from '../lib/projects';
 import { MentionTextarea, type MentionItem } from '../components/MentionTextarea';
 import { useT } from '../i18n';
 import { addVideo } from '../lib/galleryOps';
@@ -85,7 +86,7 @@ export function VideoView() {
       <Icon name="video" />
       <span className="header-title">{t('Génération de vidéos')}</span>
       <span className="header-spacer" />
-      {providers.length > 0 && <span className="muted small">{t('{n} vidéo(s) dans la galerie', { n: s.videos.length })}</span>}
+      {providers.length > 0 && <span className="muted small">{t('{n} vidéo(s) dans la galerie', { n: s.videos.filter((v) => projectOf(v.projectId) === s.settings.activeProjectId).length })}</span>}
       <MusicButton />
     </header>
   );

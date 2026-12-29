@@ -12,11 +12,13 @@ import type { GalleryVideo } from '../../providers/types';
 import { useStore } from '../../store/store';
 import { Icon } from '../Icon';
 import { Modal } from '../ui';
+import { projectOf } from '../../lib/projects';
 
 /** Liste déroulante des dossiers (indentés), avec la racine « Non classées ». */
 export function FolderSelect({ value, onChange, field, exclude }: { value: string | null; onChange: (v: string | null) => void; field?: string; exclude?: Set<string> }) {
   const t = useT();
-  const folders = useStore((s) => s.folders);
+  const active = useStore((s) => s.settings.activeProjectId);
+  const folders = useStore((s) => s.folders).filter((f) => projectOf(f.projectId) === active);
   return (
     <select className="select" value={value || ''} onChange={(e) => onChange(e.target.value || null)} data-field={field}>
       <option value="">{t('Non classées (racine)')}</option>

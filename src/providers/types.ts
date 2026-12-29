@@ -300,6 +300,15 @@ export interface VideoAdapter {
   generate(p: ProviderConfig, params: VideoParams, signal: AbortSignal): Promise<VideoResult>;
 }
 
+/** Projet : espace regroupant la production visuelle d'un film (galerie, vidéos, dossiers, références). */
+export interface Project {
+  id: string;
+  name: string;
+  createdAt: number;
+  /** Couleur de pastille (optionnelle). */
+  color?: string;
+}
+
 /** Image enregistrée dans la galerie. */
 /** Image de référence (personnage, décor, masque…), conservée dans IndexedDB. */
 /** Catégorie d'une image de référence dans la bibliothèque (Storyboard) : vide = non classée, utilisable partout. */
@@ -312,6 +321,8 @@ export interface RefImage {
   createdAt: number;
   /** Catégorie dans la bibliothèque de référence (personnage, lieu, objet) ; vide = non classée. */
   category?: RefCategory;
+  /** Projet propriétaire (absent = « Général ») ou « common » = partagée avec tous les projets. */
+  projectId?: string;
 }
 
 export interface GalleryImage {
@@ -339,6 +350,8 @@ export interface GalleryImage {
   tags?: string[];
   /** Vidéos rattachées à cette image (ids du magasin « videos »). */
   videoIds?: string[];
+  /** Projet propriétaire (absent = « Général »). */
+  projectId?: string;
 }
 
 /** Dossier de la galerie (sous-dossiers sur plusieurs niveaux). */
@@ -351,6 +364,8 @@ export interface GalleryFolder {
   createdAt: number;
   /** Tri choisi pour ce dossier (l'ordre manuel reste mémorisé dans `order` de chaque image). */
   sort?: GallerySort;
+  /** Projet propriétaire (absent = « Général »). */
+  projectId?: string;
 }
 
 export type GallerySort = 'manual' | 'date' | 'name' | 'model';
@@ -389,6 +404,8 @@ export interface GalleryVideo {
   createdAt: number;
   /** Taille du fichier en octets (pour l'indicateur de stockage). */
   size?: number;
+  /** Projet propriétaire (absent = « Général »). */
+  projectId?: string;
 }
 
 /** Persona / prompt réutilisable. */

@@ -7,12 +7,13 @@ import { setHttpConfig } from '../providers/http';
 import { sizeFromDims } from '../providers/images/sizes';
 import { presetOf } from '../providers/presets';
 import { chatAdapterOf, imageAdapterOf, providerFromPreset, videoAdapterOf } from '../providers/registry';
-import type { Conversation, GalleryFolder, GalleryImage, GalleryVideo, GenParams, ModelInfo, PromptItem, ProviderConfig, RefCategory, RefImage } from '../providers/types';
+import type { Conversation, GalleryFolder, GalleryImage, GalleryVideo, GenParams, ModelInfo, Project, PromptItem, ProviderConfig, RefCategory, RefImage } from '../providers/types';
 import { makeRef, parseRef } from '../providers/types';
 import { idb, storageEstimate } from '../lib/db';
 import { collectGarbage, dehydrateConversation, dehydrateGalleryImage, forgetDataUrl, hasInlineImages, hydrateConversation, isImageRef } from '../lib/imageStore';
 import { endOrder, migrateGalleryRecords, migrateVideoRecords, startOrder, type FolderView } from '../lib/galleryModel';
 import { refreshStorage, setStorageSource } from '../lib/storageMeter';
+import { GENERAL_PROJECT_ID, generalProject } from '../lib/projects';
 import { log } from '../lib/logs';
 import { migrateSkillVersions } from '../lib/skills';
 import { APP_VERSION } from '../config/app-info';
@@ -112,6 +113,18 @@ interface State {
   updateRefImage: (id: string, patch: Partial<Pick<RefImage, 'name' | 'category'>>) => void;
   /** Supprime une image de référence partout où elle est utilisée (réglages par défaut, Studio, ComfyUI, Storyboard), puis la bibliothèque. */
   removeRefImageEverywhere: (id: string) => void;
+
+  // Projets
+  /** Change le projet actif (filtre la galerie/vidéos/références et reçoit les nouveaux éléments). */
+  setActiveProject: (id: string) => void;
+  /** Crée un projet et renvoie son id. */
+  addProject: (name: string) => string;
+  /** Renomme un projet. */
+  renameProject: (id: string, name: string) => void;
+  /** Supprime un projet (sauf « Général ») : son contenu est réaffecté au projet « Général ». */
+  deleteProject: (id: string) => Promise<void>;
+  /** Déplace une image de référence vers un projet (ou « common » = partagée partout). */
+  setRefProject: (id: string, projectId: string) => void;
 }
 
 /**
@@ -235,7 +248,16 @@ export function mergeWithDefaults(s: any): Settings {
     skills: Array.isArray(s.skills) ? s.skills.filter((x: any) => x && x.id) : def.skills,
     skillDomains: Array.isArray(s.skillDomains) ? s.skillDomains.filter((x: any) => typeof x === 'string') : def.skillDomains,
     setupWizardDone: !!s.setupWizardDone,
+    ...mergeProjects(s, def),
   };
+}
+
+/** Fusion douce des projets : « Général » toujours présent, projet actif pointant vers un projet réel. */
+function mergeProjects(s: any, def: Settings): { projects: Project[]; activeProjectId: string } {
+  const raw: Project[] = Array.isArray(s.projects) ? s.projects.filter((p: any) => p && typeof p.id === 'string' && typeof p.name === 'string') : [];
+  const projects = raw.some((p) => p.id === GENERAL_PROJECT_ID) ? raw : [generalProject(), ...raw];
+  const active = typeof s.activeProjectId === 'string' && projects.some((p) => p.id === s.activeProjectId) ? s.activeProjectId : GENERAL_PROJECT_ID;
+  return { projects, activeProjectId: active };
 }
 
 function loadSettings(): Settings {
@@ -545,10 +567,11 @@ export const useStore = create<State>((set, get) => ({
     // Champs de la galerie de projet : à la racine en tête (comme avant), ou à la fin du dossier
     // précisé (ordre storyboard) ; sans tags ni vidéos
     const cur = get().gallery;
+    const active = get().settings.activeProjectId;
     const ready = imgs.map((g, i) => {
       const folderId = g.folderId ?? null;
       const order = typeof g.order === 'number' ? g.order : folderId ? endOrder(cur, folderId) + i : startOrder(cur, null) - (imgs.length - 1 - i);
-      return { ...g, folderId, order, tags: g.tags || [], videoIds: g.videoIds || [] };
+      return { ...g, folderId, order, tags: g.tags || [], videoIds: g.videoIds || [], projectId: g.projectId || active };
     });
     set((s) => ({ gallery: [...ready, ...s.gallery] }));
     ready.forEach((i) => saveGalleryImage(i));
@@ -561,7 +584,7 @@ export const useStore = create<State>((set, get) => ({
   },
   /** Ajoute une image à la bibliothèque de références (IndexedDB) et renvoie son id. */
   addRefImage: (dataUrl, name, category) => {
-    const r: RefImage = { id: 'ref-' + uid(), name: name || 'référence', dataUrl, createdAt: Date.now(), ...(category ? { category } : {}) };
+    const r: RefImage = { id: 'ref-' + uid(), name: name || 'référence', dataUrl, createdAt: Date.now(), projectId: get().settings.activeProjectId, ...(category ? { category } : {}) };
     set((s) => ({ refImages: { ...s.refImages, [r.id]: r } }));
     idb.set('refimages', r.id, r).catch((e) => log('error', 'Images de référence : sauvegarde impossible', String(e)));
     return r.id;
@@ -621,6 +644,65 @@ export const useStore = create<State>((set, get) => ({
     let updated: GalleryImage | undefined;
     set((s) => ({ gallery: s.gallery.map((g) => (g.id === id ? (updated = { ...g, ...patch }) : g)) }));
     if (updated) saveGalleryImage(updated);
+  },
+
+  // ---- Projets ----
+  setActiveProject: (id) => {
+    if (!get().settings.projects.some((p) => p.id === id)) return;
+    get().updateSettings((st) => void (st.activeProjectId = id));
+  },
+  addProject: (name) => {
+    const id = 'proj-' + uid();
+    const project: Project = { id, name: name.trim() || 'Projet', createdAt: Date.now() };
+    get().updateSettings((st) => {
+      st.projects.push(project);
+      st.activeProjectId = id;
+    });
+    return id;
+  },
+  renameProject: (id, name) => {
+    const clean = name.trim();
+    if (!clean) return;
+    get().updateSettings((st) => {
+      const p = st.projects.find((x) => x.id === id);
+      if (p) p.name = clean;
+    });
+  },
+  deleteProject: async (id) => {
+    if (id === GENERAL_PROJECT_ID) return;
+    // Réaffecte tout le contenu du projet au projet « Général » (galerie, dossiers, vidéos, références)
+    const st = get();
+    const galChanged = st.gallery.filter((g) => g.projectId === id);
+    const folChanged = st.folders.filter((f) => f.projectId === id);
+    const vidChanged = st.videos.filter((v) => v.projectId === id);
+    const refChanged = Object.values(st.refImages).filter((r) => r.projectId === id);
+    set((s) => ({
+      gallery: s.gallery.map((g) => (g.projectId === id ? { ...g, projectId: GENERAL_PROJECT_ID } : g)),
+      folders: s.folders.map((f) => (f.projectId === id ? { ...f, projectId: GENERAL_PROJECT_ID } : f)),
+      videos: s.videos.map((v) => (v.projectId === id ? { ...v, projectId: GENERAL_PROJECT_ID } : v)),
+      refImages: Object.fromEntries(Object.entries(s.refImages).map(([k, r]) => [k, r.projectId === id ? { ...r, projectId: GENERAL_PROJECT_ID } : r])),
+    }));
+    // Persistance IndexedDB : galerie et dossiers et références réécrits ; les vidéos relisent leur blob avant d'être réécrites
+    for (const g of galChanged) await saveGalleryImage({ ...g, projectId: GENERAL_PROJECT_ID }).catch(() => {});
+    if (folChanged.length) await idb.batch(folChanged.map((f) => ({ store: 'folders' as const, key: f.id, value: { ...f, projectId: GENERAL_PROJECT_ID } }))).catch(() => {});
+    for (const r of refChanged) await idb.set('refimages', r.id, { ...r, projectId: GENERAL_PROJECT_ID }).catch(() => {});
+    for (const v of vidChanged) {
+      const rec = await idb.get<GalleryVideo>('videos', v.id).catch(() => undefined);
+      if (rec) await idb.set('videos', v.id, { ...rec, projectId: GENERAL_PROJECT_ID }).catch(() => {});
+    }
+    get().updateSettings((s2) => {
+      s2.projects = s2.projects.filter((p) => p.id !== id);
+      if (s2.activeProjectId === id) s2.activeProjectId = GENERAL_PROJECT_ID;
+    });
+  },
+  setRefProject: (id, projectId) => {
+    set((s) => {
+      const r = s.refImages[id];
+      if (!r) return {};
+      const next = { ...r, projectId };
+      idb.set('refimages', id, next).catch(() => {});
+      return { refImages: { ...s.refImages, [id]: next } };
+    });
   },
 }));
 

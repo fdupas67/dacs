@@ -13,6 +13,7 @@ import { useT } from '../i18n';
 import { uid } from '../lib/util';
 import { RefImagesPicker } from '../components/RefImagesPicker';
 import { QuickPrompts } from '../components/QuickPrompts';
+import { projectOf } from '../lib/projects';
 import { FidelitySelect } from '../components/FidelitySelect';
 import { describeTargets, resolveImageMaps, resolveTargets } from '../providers/images/comfyWorkflow';
 import { isGptImage, prepareImageParams, sizeChoicesFor, sizeLabel } from '../providers/images/sizes';
@@ -193,7 +194,7 @@ export function ImageView() {
         <Icon name="image" />
         <span className="header-title">{t('Génération d\'images')}</span>
         <span className="header-spacer" />
-        <span className="muted small">{t('{n} image(s) dans la galerie', { n: s.gallery.length })}</span>
+        <span className="muted small">{t('{n} image(s) dans la galerie', { n: s.gallery.filter((g) => projectOf(g.projectId) === s.settings.activeProjectId).length })}</span>
         <MusicButton />
       </header>
       <div className="image-view">

@@ -12,6 +12,7 @@ import { uid } from '../../lib/util';
 import type { PromptItem, RefCategory, RefImage, ToolDef } from '../../providers/types';
 import { DEFAULT_PARAMS, DEFAULT_PROMPTS } from '../../store/defaults';
 import { resolveModel, useStore } from '../../store/store';
+import { COMMON_REFS_ID, projectOf, refVisibleIn, sortedProjects } from '../../lib/projects';
 
 export function ModelsTab() {
   const t = useT();
@@ -305,8 +306,16 @@ export function RefLibraryTab() {
   const t = useT();
   const s = useStore();
   const [filter, setFilter] = useState<'all' | RefCategory | 'none'>('all');
+  // Portée : références du projet actif + Communes (défaut), ou seulement Communes, ou tous les projets
+  const [scope, setScope] = useState<'project' | 'common' | 'every'>('project');
+  const active = s.settings.activeProjectId;
+  const projects = sortedProjects(s.settings.projects);
+  const activeName = projects.find((p) => p.id === active)?.name || t('Général');
+  const inScope = (r: RefImage) =>
+    scope === 'every' ? true : scope === 'common' ? r.projectId === COMMON_REFS_ID : refVisibleIn(r.projectId, active);
   const list = Object.values(s.refImages)
     .filter((r) => filter === 'all' || (filter === 'none' ? !r.category : r.category === filter))
+    .filter(inScope)
     .sort((a, b) => b.createdAt - a.createdAt);
 
   const remove = async (r: RefImage) => {
@@ -317,8 +326,8 @@ export function RefLibraryTab() {
   return (
     <div className="settings-inner">
       <h2>{t('Bibliothèque de référence')}</h2>
-      <p className="lead">{t('Les images ajoutées ici ou depuis un panneau de génération (Images, Vidéo, Storyboard, Studio de prompts) sont rangées par catégorie et réutilisables partout. Renommez-les pour qu\'elles soient reconnaissables dans les listes (« Marguerite », « Chambre de Grand-père »…).')}</p>
-      <div className="row wrap" style={{ marginBottom: 14 }}>
+      <p className="lead">{t('Les images ajoutées ici ou depuis un panneau de génération (Images, Vidéo, Storyboard, Studio de prompts) sont rangées par catégorie et réutilisables partout. Renommez-les pour qu\'elles soient reconnaissables dans les listes (« Marguerite », « Chambre de Grand-père »…). Chaque référence appartient à un projet ou est « Commune » (visible dans tous les projets).')}</p>
+      <div className="row wrap" style={{ marginBottom: 14, gap: 10 }}>
         <Segmented
           value={filter}
           onChange={setFilter}
@@ -330,7 +339,18 @@ export function RefLibraryTab() {
             { value: 'none', label: t('Non classées') },
           ]}
         />
+        <span className="grow" />
+        <Segmented
+          value={scope}
+          onChange={setScope}
+          options={[
+            { value: 'project', label: t('Projet actif') },
+            { value: 'common', label: t('Communes') },
+            { value: 'every', label: t('Tous les projets') },
+          ]}
+        />
       </div>
+      {scope === 'project' && <div className="hint" style={{ marginTop: -6, marginBottom: 12 }}>{t('Projet actif : {name} (plus les références communes).', { name: activeName })}</div>}
       {!list.length && <div className="hint">{t('Aucune image de référence pour l\'instant.')}</div>}
       <div className="gallery">
         {list.map((r) => (
@@ -358,6 +378,20 @@ export function RefLibraryTab() {
                   <Icon name="trash" size={16} />
                 </button>
               </div>
+              <select
+                className="select"
+                style={{ width: '100%', marginTop: 6 }}
+                value={r.projectId === COMMON_REFS_ID ? COMMON_REFS_ID : projectOf(r.projectId)}
+                onChange={(e) => s.setRefProject(r.id, e.target.value)}
+                title={t('Projet de cette référence')}
+              >
+                {projects.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name}
+                  </option>
+                ))}
+                <option value={COMMON_REFS_ID}>★ {t('Communes (tous les projets)')}</option>
+              </select>
             </div>
           </div>
         ))}

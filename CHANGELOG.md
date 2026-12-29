@@ -4,6 +4,21 @@ Toutes les modifications notables de **DACS — Digital AI Chat Studio** sont co
 
 Le format s'appuie sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.9.0] — 2026-12-29
+
+### Ajouté
+- **Notion de Projet** : un sélecteur en tête de la barre latérale permet de regrouper toute la production visuelle d'un film (galerie d'images, vidéos, dossiers et images de référence) dans un espace dédié. Changer de projet filtre instantanément la galerie, les vidéos, les dossiers et les références proposées dans tous les panneaux (Images, Vidéo, Storyboard, Studio de prompts) ; les nouveaux éléments générés sont automatiquement rattachés au projet actif.
+- **Références communes** : une image de référence peut appartenir à un projet précis ou être marquée « Commune » (visible dans tous les projets) — utile pour un style, un logo ou un personnage récurrent. Réglage par référence dans Réglages → Bibliothèque de référence, avec un filtre « Projet actif / Communes / Tous les projets ».
+- **Gestion des projets** : créer, renommer et supprimer un projet depuis le menu du sélecteur. Supprimer un projet rattache automatiquement tout son contenu au projet « Général ».
+
+### Note de migration
+- Un projet « Général » (non supprimable) est créé automatiquement et accueille **tout le contenu existant** (galerie, vidéos, dossiers, références déjà présents). Aucune donnée n'est déplacée ni réécrite : les éléments sans projet sont simplement considérés comme appartenant à « Général ». Tu peux ensuite les répartir dans tes films si tu le souhaites.
+
+## [1.8.1] — 2026-12-29
+
+### Ajouté
+- **Suppression d'un prompt rapide directement depuis les panneaux Images et Vidéo** : jusqu'ici, un prompt rapide créé par erreur ne pouvait être retiré que depuis Réglages → Bibliothèque de prompts et personas. Un bouton de suppression apparaît maintenant à côté de la liste déroulante dès qu'un prompt rapide y est sélectionné.
+
 ## [1.8.0] — 2026-12-13
 
 ### Ajouté

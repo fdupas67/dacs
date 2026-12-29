@@ -3,12 +3,13 @@
  * (créer, renommer, supprimer, sous-dossiers, glisser-déposer) avec le nombre d'images, et
  * l'indicateur de stockage en bas.
  */
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useT } from '../../i18n';
 import { ALL, MAX_FOLDER_DEPTH, UNFILED, canCreateIn, canMoveFolder, countByFolder, descendantsOf, flattenTree, type FolderView } from '../../lib/galleryModel';
 import { createFolder, folderContents, moveFolder, moveItems, renameFolder } from '../../lib/galleryOps';
 import { useGalleryUi } from '../../lib/galleryUi';
 import { useStore } from '../../store/store';
+import { projectOf } from '../../lib/projects';
 import { Icon } from '../Icon';
 import { MenuButton } from '../ui';
 import { drag } from './dnd';
@@ -17,7 +18,10 @@ import { StorageMeter } from './StorageMeter';
 export function FolderTree({ view, onView, onDelete }: { view: FolderView; onView: (v: FolderView) => void; onDelete: (folderId: string) => void }) {
   const t = useT();
   const s = useStore();
-  const { folders, gallery, videos } = s;
+  const active = s.settings.activeProjectId;
+  const folders = useMemo(() => s.folders.filter((f) => projectOf(f.projectId) === active), [s.folders, active]);
+  const gallery = useMemo(() => s.gallery.filter((g) => projectOf(g.projectId) === active), [s.gallery, active]);
+  const videos = useMemo(() => s.videos.filter((v) => projectOf(v.projectId) === active), [s.videos, active]);
   const openExport = useGalleryUi((x) => x.openExport);
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>(() => {
     try {

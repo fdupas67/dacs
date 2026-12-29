@@ -15,6 +15,7 @@ import { CATEGORY_COLOR, ModelPicker } from '../components/ModelPicker';
 import { Lightbox, Segmented, Slider, Switch } from '../components/ui';
 import { GalleryThumb } from '../components/gallery/GalleryThumb';
 import { GalleryPanel } from '../components/gallery/GalleryPanel';
+import { projectOf } from '../lib/projects';
 import { fullDataUrl, fullObjectUrl } from '../lib/thumbs';
 import { guardStorage } from '../lib/storageMeter';
 import { useT } from '../i18n';
@@ -80,7 +81,7 @@ export function PromptStudioView() {
 
   const current: StudioVersion | undefined = ps.versions[ps.versions.length - 1];
   const galleryById = useMemo(() => new Map(s.gallery.map((g) => [g.id, g])), [s.gallery]);
-  const saved = s.gallery.filter((g) => g.saved);
+  const saved = s.gallery.filter((g) => g.saved && projectOf(g.projectId) === s.settings.activeProjectId);
 
   /** Modifie la version courante (prompt édité à la main). */
   const editCurrent = (patch: Partial<StudioVersion>) =>

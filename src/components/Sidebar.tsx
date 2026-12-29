@@ -12,6 +12,7 @@ import type { Conversation } from '../providers/types';
 import { useStore } from '../store/store';
 import { conversationExportItems } from './exportItems';
 import { Icon } from './Icon';
+import { ProjectSelector } from './ProjectSelector';
 import { OllamaStatus } from './OllamaStatus';
 import { MenuButton, type MenuItem } from './ui';
 
@@ -187,6 +188,7 @@ export function Sidebar() {
           </button>
         </div>
         <div className="sidebar-actions">
+          <ProjectSelector />
           <button className="nav-item" onClick={() => s.newConversation()} data-tour="new-chat">
             <Icon name="plus" /> {t('Nouvelle conversation')} <span className="kbd hide-mobile">{modKey}+⇧+O</span>
           </button>

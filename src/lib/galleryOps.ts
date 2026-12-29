@@ -77,7 +77,7 @@ export async function createFolder(name: string, parentId: string | null): Promi
     return null;
   }
   const siblings = childrenOf(folders, parentId);
-  const f: GalleryFolder = { id: newId('fld'), name: name.trim().slice(0, 80) || 'Nouveau dossier', parentId, order: siblings.length ? Math.max(...siblings.map((x) => x.order)) + 1 : 0, createdAt: Date.now() };
+  const f: GalleryFolder = { id: newId('fld'), name: name.trim().slice(0, 80) || 'Nouveau dossier', parentId, order: siblings.length ? Math.max(...siblings.map((x) => x.order)) + 1 : 0, createdAt: Date.now(), projectId: st().settings.activeProjectId };
   useStore.setState((s) => ({ folders: [...s.folders, f] }));
   await writeFolders([f]);
   return f;
@@ -302,6 +302,7 @@ export async function addVideo(blob: Blob, metadata: VideoMetadata = {}, folderI
     id: newId('vid'),
     imageId: null,
     folderId,
+    projectId: st().settings.activeProjectId,
     order: endOrderAll(gallery, videos, folderId),
     tags: metadata.tags || [],
     poster: metadata.poster,
@@ -340,6 +341,7 @@ export async function attachVideoToImage(imageId: string, blob: Blob, metadata: 
   const video: GalleryVideo = {
     id: newId('vid'),
     imageId,
+    projectId: img.projectId || st().settings.activeProjectId,
     mimeType: metadata.mimeType || blob.type || 'video/mp4',
     name: metadata.name || '',
     model: metadata.model || '',
