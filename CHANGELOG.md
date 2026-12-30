@@ -4,6 +4,11 @@ Toutes les modifications notables de **DACS — Digital AI Chat Studio** sont co
 
 Le format s'appuie sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.12.0] — 2026-12-30
+
+### Ajouté
+- **Enchaîner les plans par la dernière image** : dans le menu « … » d'une vidéo de la galerie, l'action « Dernière image → plan suivant » extrait la dernière image de la vidéo, l'ajoute à la bibliothèque de référence du projet actif et la place comme image de départ (@image1) du panneau Vidéo — la fin d'un plan devient le début du suivant, pour construire des séquences continues.
+
 ## [1.11.0] — 2026-12-29
 
 ### Corrigé

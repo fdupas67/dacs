@@ -12,7 +12,8 @@ import { moveItems, renameImage, renameVideo, reorderItems, setSortOf, setVideoP
 import { useGalleryUi } from '../../lib/galleryUi';
 import { fullDataUrl, fullObjectUrl } from '../../lib/thumbs';
 import { copyText, download, downloadDataUrl } from '../../lib/util';
-import { firstFrame } from '../../lib/videoFrame';
+import { firstFrame, lastFrame } from '../../lib/videoFrame';
+import { MAX_VIDEO_REFS } from '../../providers/video/params';
 import type { GalleryImage, GallerySort, GalleryVideo } from '../../providers/types';
 import { useStore } from '../../store/store';
 import { projectOf } from '../../lib/projects';
@@ -230,10 +231,28 @@ export function GalleryPanel({ actions, dragToRefs = false }: { actions: Gallery
     ...orderItems(g.id),
     { label: t('Exporter cette image (.zip)'), icon: 'download', onClick: () => openExport({ kind: 'selection', ids: [g.id] }) },
   ];
+  /** Enchaînement de plans : la dernière image de la vidéo devient l'image de départ (@image1) du panneau Vidéo. */
+  const lastFrameAsStart = async (v: GalleryVideo) => {
+    const blob = await videoBlob(v.id);
+    if (!blob) return s.toast(t('Fichier de cette vidéo introuvable.'), 'error');
+    let frame: { dataUrl: string } | null = null;
+    try {
+      frame = await lastFrame(blob);
+    } catch {
+      return s.toast(t('Impossible de lire la dernière image de cette vidéo.'), 'error');
+    }
+    const label = (v.name || v.prompt || t('plan')).slice(0, 30).trim() || t('plan');
+    const id = s.addRefImage(frame.dataUrl, t('fin — {n}', { n: label }));
+    s.updateSettings((st) => void (st.videoDefaults.refImageIds = [id, ...(st.videoDefaults.refImageIds || []).filter((x) => x !== id)].slice(0, MAX_VIDEO_REFS)));
+    s.setView('video');
+    s.toast(t('Dernière image ajoutée comme départ du plan suivant (@image1).'), 'success');
+  };
+
   const videoMenu = (v: GalleryVideo): MenuItem[] => [
     { label: t('Lire la vidéo'), icon: 'play', onClick: () => openVideo(v) },
     { label: t('Infos'), icon: 'info', onClick: () => setInfo({ kind: 'video', id: v.id }) },
     { label: t('Renommer'), icon: 'edit', onClick: () => setRenaming(v.id) },
+    { label: t('Dernière image → plan suivant'), icon: 'video', onClick: () => void lastFrameAsStart(v) },
     { label: t('Déplacer vers…'), icon: 'move', onClick: () => setMoveIds([v.id]) },
     ...orderItems(v.id),
     { label: t('Télécharger'), icon: 'download', onClick: () => downloadVideo(v) },
