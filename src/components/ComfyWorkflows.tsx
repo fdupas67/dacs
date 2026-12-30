@@ -54,10 +54,12 @@ function mapsOf(w: ComfyWorkflow) {
   };
 }
 
-export function ComfyWorkflowsEditor() {
+export function ComfyWorkflowsEditor({ kind = 'image' }: { kind?: 'image' | 'video' }) {
   const t = useT();
   const s = useStore();
-  const workflows = s.settings.comfyWorkflows;
+  // N'afficher que les workflows de ce type de fournisseur (image ou vidéo) : un workflow vidéo
+  // n'apparaît plus dans le fournisseur Images, et sa suppression ne touche pas l'autre.
+  const workflows = s.settings.comfyWorkflows.filter((w) => (w.kind || (isVideoWorkflow(w.graph) ? 'video' : 'image')) === kind);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [err, setErr] = useState('');
   const [filter, setFilter] = useState('');
@@ -80,10 +82,10 @@ export function ComfyWorkflowsEditor() {
     if (!draft.name.trim()) return setErr(t('Donnez un nom au workflow.'));
     const { json: _j, ...rest } = draft;
     // promptMode « auto » : les choix manuels sont désormais portés par promptMap / negativeMap / seedMap
-    const wf: ComfyWorkflow = { ...rest, promptMode: 'auto', name: draft.name.trim(), graph: draft.graph };
+    const wf: ComfyWorkflow = { ...rest, kind, promptMode: 'auto', name: draft.name.trim(), graph: draft.graph };
     const tg = resolveTargets(wf);
     // Workflow vidéo (Wan, LTX, MiniMax…) : piloté par le panneau Vidéo (marqueurs, nœud vidéo principal)
-    const isVideo = isVideoWorkflow(wf.graph);
+    const isVideo = kind === 'video';
     if (!isVideo && !tg.positive && !tg.usesMarker) return setErr(t('Aucun champ de prompt détecté : choisissez « Prompt positif » dans la liste.'));
     s.updateSettings((st) => {
       const i = st.comfyWorkflows.findIndex((w) => w.id === wf.id);
@@ -189,6 +191,7 @@ export function ComfyWorkflowsEditor() {
                 s.updateSettings((st) => {
                   st.comfyWorkflows = st.comfyWorkflows.filter((x) => x.id !== w.id);
                   if (st.imageDefaults.workflowId === w.id) st.imageDefaults.workflowId = '';
+                  if (st.videoDefaults.workflowId === w.id) st.videoDefaults.workflowId = '';
                 });
             }}
           >

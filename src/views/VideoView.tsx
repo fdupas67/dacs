@@ -5,7 +5,7 @@
  * comme une vignette à part entière, avec sa 1re image comme poster. Aucune image n'y est rattachée.
  * Structure et classes reprises de ImageView pour rester cohérent visuellement.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from '../components/Icon';
 import { MusicButton } from '../components/MusicButton';
 import { Slider, Switch } from '../components/ui';
@@ -25,7 +25,8 @@ import { uid } from '../lib/util';
 import { videoAdapterOf } from '../providers/registry';
 import type { GalleryImage, VideoParams } from '../providers/types';
 import { MAX_VIDEO_REFS, prepareVideoParams } from '../providers/video/params';
-import { detectAudioInputs, detectVideoInputs, resolveImageMaps } from '../providers/images/comfyWorkflow';
+import { detectAudioInputs, detectMediaSlots, detectVideoInputs, resolveImageMaps } from '../providers/images/comfyWorkflow';
+import { MediaSlots, slotKey, type SlotMedia } from '../components/video/MediaSlots';
 import { DEFAULT_VIDEO } from '../store/defaults';
 import { describeError, useStore } from '../store/store';
 
@@ -45,17 +46,30 @@ export function VideoView() {
   // Entrées ponctuelles ComfyUI (jamais conservées) : vidéo source à éditer et piste audio
   const [srcVideo, setSrcVideo] = useState<{ file: File; url: string } | null>(null);
   const [srcAudio, setSrcAudio] = useState<{ file: File; url: string } | null>(null);
+  // Entrées média par slot (mode ComfyUI) : assignations non persistées, réinitialisées au changement de workflow
+  const [slotMedia, setSlotMedia] = useState<Record<string, SlotMedia>>({});
   const ctrl = useRef<AbortController | null>(null);
 
   const set = <K extends keyof VideoParams>(k: K, v: VideoParams[K]) => s.updateSettings((st) => void (st.videoDefaults[k] = v));
   const setRefs = (ids: string[]) => set('refImageIds', ids.slice(0, MAX_VIDEO_REFS));
   // ComfyUI (Wan 3.0) : le workflow importé choisi pilote la génération
   const isComfy = provider?.adapter === 'comfyui-video';
+  const videoWorkflows = s.settings.comfyWorkflows.filter((w) => w.kind === 'video');
   const currentWorkflow = isComfy ? s.settings.comfyWorkflows.find((w) => w.id === vp.workflowId) : undefined;
   const needsWorkflow = isComfy && !currentWorkflow;
   // Le workflow courant accepte-t-il une vidéo source / un audio en entrée ? (nœuds Load Video / Load Audio)
   const hasVideoIn = !!currentWorkflow && detectVideoInputs(currentWorkflow.graph).length > 0;
   const hasAudioIn = !!currentWorkflow && detectAudioInputs(currentWorkflow.graph).length > 0;
+  // Slots d'entrée du workflow (Load Image/Video/Audio réellement câblés). Si présents → UI par slots.
+  const slots = useMemo(() => (currentWorkflow ? detectMediaSlots(currentWorkflow.graph) : []), [currentWorkflow]);
+  const useSlots = isComfy && !!currentWorkflow && slots.length > 0;
+  const setSlot = (key: string, media: SlotMedia | null) =>
+    setSlotMedia((cur) => {
+      const next = { ...cur };
+      if (media) next[key] = media;
+      else delete next[key];
+      return next;
+    });
   const pickMedia = (kind: 'video' | 'audio', setter: (v: { file: File; url: string } | null) => void, current: { url: string } | null) => (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = '';
@@ -102,9 +116,14 @@ export function VideoView() {
   })();
   // Références citables dans le prompt (« @image1 »…) ; vidéos et audio s'ajouteront à cette liste
   const refImages = s.refImages;
-  const mentions: MentionItem[] = (vp.refImageIds || [])
-    .filter((id) => refImages[id])
-    .map((id, i) => ({ type: 'image', index: i + 1, label: `image${i + 1}`, thumb: refImages[id].dataUrl }));
+  // Mentions @image du prompt : en mode slots, les slots image remplis ; sinon les références @imageN
+  const mentions: MentionItem[] = useSlots
+    ? slots
+        .filter((sl) => sl.kind === 'image' && slotMedia[slotKey(sl)])
+        .map((sl) => ({ type: 'image' as const, index: sl.index, label: `image${sl.index}`, thumb: slotMedia[slotKey(sl)].dataUrl }))
+    : (vp.refImageIds || [])
+        .filter((id) => refImages[id])
+        .map((id, i) => ({ type: 'image' as const, index: i + 1, label: `image${i + 1}`, thumb: refImages[id].dataUrl }));
 
   // Fournisseur choisi mémorisé ; modèles chargés au besoin
   useEffect(() => {
@@ -116,6 +135,8 @@ export function VideoView() {
   // Libère l'aperçu (objectURL) de la vidéo/audio au remplacement et au démontage
   useEffect(() => () => void (srcVideo && URL.revokeObjectURL(srcVideo.url)), [srcVideo]);
   useEffect(() => () => void (srcAudio && URL.revokeObjectURL(srcAudio.url)), [srcAudio]);
+  // Changement de workflow : les slots changent, on repart d'emplacements vides
+  useEffect(() => setSlotMedia({}), [vp.workflowId]);
 
   // Libère l'adresse de la dernière vidéo affichée
   useEffect(() => () => void (lastUrl && URL.revokeObjectURL(lastUrl)), [lastUrl]);
@@ -160,12 +181,25 @@ export function VideoView() {
     ctrl.current = new AbortController();
     try {
       // sourceImageId n'est plus utilisé : la vidéo ne dépend d'aucune image de la galerie
+      // Mode slots : on envoie les assignations (slots remplis) ; l'adaptateur délie les slots vides.
+      const slotAssignments = useSlots
+        ? slots
+            .map((sl) => {
+              const m = slotMedia[slotKey(sl)];
+              return m ? { consumerNodeId: sl.consumerNodeId, consumerField: sl.consumerField, kind: sl.kind, dataUrl: m.dataUrl, blob: m.blob, name: m.name } : null;
+            })
+            .filter((x): x is NonNullable<typeof x> => !!x)
+        : undefined;
       const params = await prepareVideoParams(
         {
           ...vp,
           sourceImageId: '',
-          ...(srcVideo ? { sourceVideoBlob: srcVideo.file, sourceVideoName: srcVideo.file.name } : {}),
-          ...(srcAudio ? { audioBlob: srcAudio.file, audioName: srcAudio.file.name } : {}),
+          ...(useSlots
+            ? { refImageIds: [], slotAssignments }
+            : {
+                ...(srcVideo ? { sourceVideoBlob: srcVideo.file, sourceVideoName: srcVideo.file.name } : {}),
+                ...(srcAudio ? { audioBlob: srcAudio.file, audioName: srcAudio.file.name } : {}),
+              }),
         },
         s.gallery,
         s.settings.comfyWorkflows,
@@ -245,20 +279,24 @@ export function VideoView() {
               </label>
               <select className="select" data-field="video-workflow" aria-label={t('Workflow')} value={currentWorkflow ? vp.workflowId : ''} onChange={(e) => set('workflowId', e.target.value)}>
                 <option value="">{t('— Choisir un workflow —')}</option>
-                {s.settings.comfyWorkflows.map((w) => (
+                {videoWorkflows.map((w) => (
                   <option key={w.id} value={w.id}>
                     {w.name}
                   </option>
                 ))}
               </select>
               <div className="hint">
-                {s.settings.comfyWorkflows.length
+                {videoWorkflows.length
                   ? t('Choisissez votre workflow vidéo (Wan, LTX, MiniMax…) : le prompt, la durée et la graine remplacent %prompt%, %duration% et %seed% ou vont dans son nœud vidéo principal ; le format va à son nœud SaveVideo.')
                   : t('Importez votre workflow vidéo au format API (« Save (API Format) ») dans Réglages → Fournisseurs, sur la carte du fournisseur vidéo ComfyUI.')}
               </div>
             </div>
           )}
 
+          {useSlots ? (
+            <MediaSlots slots={slots} values={slotMedia} onChange={setSlot} />
+          ) : (
+          <>
           <RefImagesPicker
             ids={vp.refImageIds || []}
             onChange={setRefs}
@@ -318,6 +356,8 @@ export function VideoView() {
               )}
               <div className="hint">{t('Envoyée au nœud « Load Audio » du workflow (lip-sync, modèles audio). Upload ponctuel, non conservé.')}</div>
             </div>
+          )}
+          </>
           )}
 
           <div className="field">
@@ -420,7 +460,7 @@ export function VideoView() {
           </div>
           {needsWorkflow && (
             <div className="hint warn-text" style={{ marginTop: 6 }} data-field="video-needs-workflow">
-              {s.settings.comfyWorkflows.length ? t('Choisissez votre workflow vidéo ci-dessus pour pouvoir générer.') : t('Importez d’abord votre workflow vidéo (Réglages → Fournisseurs), puis choisissez-le ci-dessus.')}
+              {videoWorkflows.length ? t('Choisissez votre workflow vidéo ci-dessus pour pouvoir générer.') : t('Importez d’abord votre workflow vidéo (Réglages → Fournisseurs), puis choisissez-le ci-dessus.')}
             </div>
           )}
           <div className="hint" style={{ marginTop: 6 }} data-field="video-target">

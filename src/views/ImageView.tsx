@@ -44,6 +44,7 @@ export function ImageView() {
   const isOpenAI = provider?.adapter === 'openai-images';
   const isFlux = provider?.adapter === 'flux-bfl';
   const isComfy = provider?.adapter === 'comfyui';
+  const imageWorkflows = s.settings.comfyWorkflows.filter((w) => (w.kind || 'image') === 'image');
   const currentWorkflow = isComfy ? s.settings.comfyWorkflows.find((w) => w.id === ip.workflowId) : undefined;
 
   /** Met à jour les références : dans le workflow choisi (mémorisées avec lui) ou dans le panneau. */
@@ -219,7 +220,7 @@ export function ImageView() {
               </label>
               <select className="select" data-field="workflow" aria-label={t('Workflow')} value={currentWorkflow ? ip.workflowId : ''} onChange={(e) => set('workflowId', e.target.value)}>
                 <option value="">{t('Workflow intégré (texte → image avec un checkpoint)')}</option>
-                {s.settings.comfyWorkflows.map((w) => (
+                {imageWorkflows.map((w) => (
                   <option key={w.id} value={w.id}>
                     {w.name}
                   </option>

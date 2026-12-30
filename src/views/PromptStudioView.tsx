@@ -543,11 +543,13 @@ export function PromptStudioView() {
                   <label>{t('Workflow')}</label>
                   <select className="select" data-field="studio-workflow" value={workflow ? ps.workflowId : ''} onChange={(e) => setPS({ workflowId: e.target.value })}>
                     <option value="">{t('Workflow intégré (texte → image avec un checkpoint)')}</option>
-                    {settings.comfyWorkflows.map((w) => (
-                      <option key={w.id} value={w.id}>
-                        {w.name}
-                      </option>
-                    ))}
+                    {settings.comfyWorkflows
+                      .filter((w) => (w.kind || 'image') === 'image')
+                      .map((w) => (
+                        <option key={w.id} value={w.id}>
+                          {w.name}
+                        </option>
+                      ))}
                   </select>
                   {!workflow && (
                     <select className="select" style={{ marginTop: 4 }} value={ps.model || settings.imageDefaults.model} onChange={(e) => setPS({ model: e.target.value })}>

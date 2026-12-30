@@ -288,6 +288,22 @@ export interface VideoParams {
   /** Piste audio d'entrée (lip-sync…), upload ponctuel jamais conservé : blob + nom de fichier. */
   audioBlob?: Blob;
   audioName?: string;
+  /**
+   * Entrées média par slot (ComfyUI) : une assignation par slot rempli. Un slot détecté dans le
+   * workflow mais absent d'ici est DÉLIÉ à la génération. Défini (même vide) = mode slots actif.
+   */
+  slotAssignments?: VideoSlotAssignment[];
+}
+
+/** Assignation d'un média à un slot d'entrée du workflow (image/vidéo/audio), non persistée. */
+export interface VideoSlotAssignment {
+  consumerNodeId: string;
+  consumerField: string;
+  kind: 'image' | 'video' | 'audio';
+  /** Image : data URL. Vidéo / audio : blob (upload ponctuel). */
+  dataUrl?: string;
+  blob?: Blob;
+  name?: string;
 }
 
 /** Vidéo produite par un adaptateur. */

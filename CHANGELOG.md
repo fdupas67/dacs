@@ -4,6 +4,29 @@ Toutes les modifications notables de **DACS — Digital AI Chat Studio** sont co
 
 Le format s'appuie sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.14.0] — 2026-12-30
+
+### Corrigé
+- **Prompts et personas pouvant disparaître (stockage du navigateur saturé).** Ils ne vivaient que dans le gros bloc de réglages `dacs:settings` ; quand celui-ci saturait (nombreux workflows ComfyUI volumineux, skills, thèmes illustrés), un prompt ajouté juste après pouvait ne jamais être écrit et disparaître au rechargement. Les prompts/personas ont désormais **leur propre copie de secours** (`dacs:prompts`), relue et réintégrée au démarrage — comme les fournisseurs et les workflows. De plus, `dacs:settings` **ne duplique plus les workflows** (qui ont déjà leur propre copie), ce qui réduit fortement la pression sur le stockage. (Les prompts déjà perdus ne sont pas récupérables sans un export de configuration antérieur.)
+
+### Modifié
+- **Workflows ComfyUI séparés entre Images et Vidéo.** Ils étaient stockés dans une liste unique affichée pour les deux fournisseurs : un workflow vidéo apparaissait côté Images et le supprimer à un endroit le retirait des deux. Chaque workflow porte désormais un type (image / vidéo), déduit automatiquement pour les workflows existants (présence d'un nœud vidéo). Les éditeurs et sélecteurs (Images, Vidéo, Studio de prompts) n'affichent que les workflows de leur type, et une suppression ne touche que la bonne liste.
+
+## [1.13.1] — 2026-12-30
+
+### Corrigé
+- **Image de slot envoyée en miniature (384 px) au lieu de la pleine résolution** : en glissant une image de la galerie dans un slot vidéo, DACS pouvait utiliser la vignette déposée par le navigateur (fichier « blob: » de 384 px) au lieu de l'image complète — d'où l'erreur ComfyUI « Image resolution must be at least 240x240 ». Le glisser depuis la galerie résout désormais l'image **complète** en priorité (le fichier déposé n'est utilisé que pour un vrai import depuis l'ordinateur). Chaque slot image affiche sa taille réelle (et signale en rouge une image sous 240 px).
+
+## [1.13.0] — 2026-12-30
+
+### Ajouté
+- **Entrées média par slot pour les workflows vidéo ComfyUI.** Le panneau Vidéo détecte désormais les entrées **réellement câblées** du workflow (chaque Load Image / Load Video / Load Audio dont la sortie est reliée à un nœud) et affiche un emplacement par entrée, nommé par son rôle (first_frame, last_frame, image1…). Chaque emplacement accepte une image (miniature, glisser depuis la galerie), une vidéo (lecteur ▶) ou un audio (lecteur) ; les images restent citables @image1, @image2… dans le prompt.
+- Nombre de slots **variable selon le workflow** : 2 pour un i2v 1st-Last (image de départ / de fin), jusqu'au nombre d'entrées câblées pour un R2V (plusieurs images + vidéos + audios).
+
+### Modifié
+- **Un emplacement laissé vide est désormais vraiment délié** : à la génération, DACS retire la connexion correspondante dans le graphe, au lieu de conserver l'image figée dans le workflow. Fini les « images fantômes » (ex. une image de fin non souhaitée sur un i2v). Si l'entrée était obligatoire côté modèle, ComfyUI le signale par un message clair.
+- Un chargeur présent dans le workflow mais dont la sortie n'est reliée à rien n'est plus considéré comme un slot (comme une image de galerie non utilisée).
+
 ## [1.12.0] — 2026-12-30
 
 ### Ajouté

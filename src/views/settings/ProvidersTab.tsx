@@ -189,7 +189,7 @@ function ProviderCard({ p }: { p: ProviderConfig }) {
               </button>
             </div>
           )}
-          {(p.preset === 'comfyui' || p.adapter === 'comfyui-video') && <ComfyWorkflowsEditor />}
+          {(p.preset === 'comfyui' || p.adapter === 'comfyui-video') && <ComfyWorkflowsEditor kind={p.adapter === 'comfyui-video' ? 'video' : 'image'} />}
 
           <div className="section-title" style={{ marginTop: 18 }}>
             {t('Modèles')}

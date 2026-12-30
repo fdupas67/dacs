@@ -12,6 +12,7 @@ import { makeRef, parseRef } from '../providers/types';
 import { idb, storageEstimate } from '../lib/db';
 import { collectGarbage, dehydrateConversation, dehydrateGalleryImage, forgetDataUrl, hasInlineImages, hydrateConversation, isImageRef } from '../lib/imageStore';
 import { endOrder, migrateGalleryRecords, migrateVideoRecords, startOrder, type FolderView } from '../lib/galleryModel';
+import { workflowKind } from '../providers/images/comfyWorkflow';
 import { refreshStorage, setStorageSource } from '../lib/storageMeter';
 import { GENERAL_PROJECT_ID, generalProject } from '../lib/projects';
 import { log } from '../lib/logs';
@@ -188,6 +189,8 @@ export function dedupeProviders(s: Settings): Settings {
 
 /** Copie dédiée des workflows ComfyUI importés (avec leurs correspondances prompt / graine). */
 const WORKFLOWS_KEY = 'dacs:comfy-workflows';
+/** Copie dédiée des prompts et personas : les protège d'une saturation de `dacs:settings`. */
+const PROMPTS_KEY = 'dacs:prompts';
 
 /** Bibliothèque de prompts : ajoute une seule fois les prompts par défaut introduits après coup (sans ressusciter ceux qu'on a supprimés). */
 function seedPrompts(s: any, def: Settings): { prompts: PromptItem[]; seededPromptIds: string[] } {
@@ -322,6 +325,26 @@ function loadSettings(): Settings {
     }
   } catch {
     /* fiche illisible : on garde les réglages */
+  }
+  // Prompts et personas : copie dédiée relue si la sauvegarde complète les a perdus (stockage plein).
+  // On réintègre ceux qui manquent dans les réglages, et on complète les ids « semés ».
+  try {
+    const rawPr = localStorage.getItem(PROMPTS_KEY);
+    if (rawPr) {
+      const saved: { prompts?: PromptItem[]; seededPromptIds?: string[] } = JSON.parse(rawPr);
+      const ids = new Set(settings.prompts.map((x) => x.id));
+      const extra = (saved.prompts || []).filter((x) => x?.id && !ids.has(x.id));
+      if (extra.length) settings = { ...settings, prompts: [...settings.prompts, ...extra] };
+      const seeds = new Set([...(settings.seededPromptIds || []), ...(saved.seededPromptIds || [])]);
+      settings = { ...settings, seededPromptIds: [...seeds] };
+    }
+  } catch {
+    /* copie illisible : on garde les réglages */
+  }
+  // Workflows ComfyUI : déduire le type (image / vidéo) de ceux qui n'en ont pas encore, pour les
+  // séparer entre le fournisseur Images et le fournisseur Vidéo (un workflow vidéo n'apparaît plus côté image).
+  if (settings.comfyWorkflows.some((w) => !w.kind)) {
+    settings = { ...settings, comfyWorkflows: settings.comfyWorkflows.map((w) => (w.kind ? w : { ...w, kind: workflowKind(w.graph) })) };
   }
   return dedupeProviders(settings);
 }
@@ -812,22 +835,25 @@ export function persistSettings(settings: Settings) {
   } catch (e) {
     log('error', 'Workflows ComfyUI non sauvegardés (stockage plein ?)', String(e));
   }
+  // Copie dédiée des prompts et personas : les protège même si le bloc de réglages sature
   try {
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    localStorage.setItem(PROMPTS_KEY, JSON.stringify({ prompts: settings.prompts || [], seededPromptIds: settings.seededPromptIds || [] }));
+  } catch (e) {
+    log('error', 'Prompts non sauvegardés (stockage plein ?)', String(e));
+  }
+  // Bloc de réglages SANS les workflows ComfyUI : ils sont volumineux et ont leur propre copie
+  // (`dacs:comfy-workflows`), relue au démarrage. Cela allège fortement `dacs:settings`.
+  const lean = { ...settings, comfyWorkflows: [] as Settings['comfyWorkflows'] };
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(lean));
   } catch {
     // Stockage plein : on retente sans les listes de modèles détectés (elles se rechargent toutes seules)
-    const lighter = { ...settings, providers: settings.providers.map((p) => ({ ...p, models: [] })) };
+    const lighter = { ...lean, providers: settings.providers.map((p) => ({ ...p, models: [] })) };
     try {
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(lighter));
       log('info', 'Réglages sauvegardés sans les listes de modèles (stockage presque plein)');
-    } catch {
-      // Dernier repli : sans les workflows (ils ont leur propre copie, relue au démarrage)
-      try {
-        localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...lighter, comfyWorkflows: [] }));
-        log('info', 'Réglages sauvegardés sans listes de modèles ni workflows (copie séparée des workflows)');
-      } catch (e3) {
-        log('error', 'localStorage plein : réglages non sauvegardés', String(e3));
-      }
+    } catch (e3) {
+      log('error', 'localStorage plein : réglages non sauvegardés', String(e3));
     }
   }
 }

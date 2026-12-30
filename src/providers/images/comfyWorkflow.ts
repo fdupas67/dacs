@@ -52,6 +52,8 @@ export interface ComfyWorkflow {
   /** Images de référence propres à ce workflow (ids de la bibliothèque), mémorisées avec lui. */
   refImageIds?: string[];
   createdAt: number;
+  /** Type de workflow : « image » (panneau Images) ou « video » (panneau Vidéo). Absent = déduit. */
+  kind?: 'image' | 'video';
 }
 
 export interface ImageMap extends FieldRef {
@@ -551,6 +553,61 @@ export function resolveVideoInput(wf: ComfyWorkflow): FieldRef | null {
 export function resolveAudioInput(wf: ComfyWorkflow): FieldRef | null {
   const a = detectAudioInputs(wf.graph)[0];
   return a ? { nodeId: a.nodeId, field: a.field } : null;
+}
+
+/** Déduit si un workflow est « video » (présence d'un nœud vidéo) ou « image », d'après son graphe. */
+export function workflowKind(g: Graph): 'image' | 'video' {
+  const isVideo = Object.values(g).some((n) => /SaveVideo|VideoCombine|CreateVideo|LoadVideo|Wan[^a-z]*Video|ImageToVideo|ReferenceToVideo|TextToVideo|(^|[^a-z])[tir]2v([^a-z]|$)|HunyuanVideo|CogVideo|LTX.*Video|Mochi|AnimateDiff|(^|[^a-z])svd([^a-z]|$)|VHS_/i.test(n?.class_type || ''));
+  return isVideo ? 'video' : 'image';
+}
+
+/** Un emplacement d'entrée média du workflow, relié à un nœud consommateur. */
+export interface MediaSlot {
+  kind: 'image' | 'video' | 'audio';
+  /** Nom du champ du nœud consommateur (ex. « first_frame », « image1 », « video1 », « audio1 »). */
+  role: string;
+  /** Nœud chargeur (Load Image / Load Video / Load Audio) et son champ fichier. */
+  loaderNodeId: string;
+  loaderField: string;
+  /** Nœud qui consomme la sortie du chargeur, et le champ par lequel il la reçoit. */
+  consumerNodeId: string;
+  consumerField: string;
+  /** Position 1-based dans sa catégorie (image1 = 1re image, etc.), pour la convention @imageN du prompt. */
+  index: number;
+}
+
+/**
+ * Emplacements d'entrée média RÉELLEMENT câblés du workflow : chaque nœud Load Image / Load Video /
+ * Load Audio dont la sortie est connectée à un autre nœud devient un slot. Un chargeur présent mais
+ * dont la sortie ne va nulle part est ignoré (non lié) — comme une image de galerie non utilisée.
+ */
+export function detectMediaSlots(g: Graph): MediaSlot[] {
+  // 1. Index des nœuds chargeurs (type + champ fichier). Un nœud n'est que d'un seul type.
+  const loaders = new Map<string, { kind: 'image' | 'video' | 'audio'; field: string }>();
+  for (const x of detectImageInputs(g)) if (!loaders.has(x.nodeId)) loaders.set(x.nodeId, { kind: 'image', field: x.field });
+  for (const x of detectVideoInputs(g)) if (!loaders.has(x.nodeId)) loaders.set(x.nodeId, { kind: 'video', field: x.field });
+  for (const x of detectAudioInputs(g)) if (!loaders.has(x.nodeId)) loaders.set(x.nodeId, { kind: 'audio', field: x.field });
+
+  // 2. Slots = chargeurs dont la sortie est consommée par une entrée d'un autre nœud
+  const seen = new Set<string>();
+  const found: Omit<MediaSlot, 'index'>[] = [];
+  for (const cid of Object.keys(g).sort(numSort)) {
+    for (const [field, v] of Object.entries(g[cid].inputs || {})) {
+      if (!isLink(v)) continue;
+      const loader = loaders.get(String(v[0]));
+      if (!loader) continue;
+      const key = `${cid}:${field}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      found.push({ kind: loader.kind, role: field, loaderNodeId: String(v[0]), loaderField: loader.field, consumerNodeId: cid, consumerField: field });
+    }
+  }
+
+  // 3. Tri par catégorie (image → vidéo → audio) puis par nom de rôle, numérotation par catégorie
+  const order: Record<MediaSlot['kind'], number> = { image: 0, video: 1, audio: 2 };
+  found.sort((a, b) => order[a.kind] - order[b.kind] || a.role.localeCompare(b.role, undefined, { numeric: true }));
+  const counters: Record<MediaSlot['kind'], number> = { image: 0, video: 0, audio: 0 };
+  return found.map((f) => ({ ...f, index: ++counters[f.kind] }));
 }
 
 const NOT_IMAGE: RegExp[] = [

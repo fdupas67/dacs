@@ -13,8 +13,8 @@
  * Une clé n'est écrite que si elle existe déjà dans le workflow. Le nœud SaveVideo reçoit le format.
  */
 import { log } from '../../lib/logs';
-import { joinUrl, request, requestJson } from '../http';
-import { MAX_COMFY_SEED, resolveAudioInput, resolveImageMaps, resolveTargets, resolveVideoInput, type ComfyWorkflow } from '../images/comfyWorkflow';
+import { dataUrlToBlob, joinUrl, request, requestJson } from '../http';
+import { MAX_COMFY_SEED, detectMediaSlots, resolveAudioInput, resolveImageMaps, resolveTargets, resolveVideoInput, type ComfyWorkflow } from '../images/comfyWorkflow';
 import { uploadBlobToComfy, uploadToComfy, watchComfy } from '../images/stableDiffusion';
 import { ProviderError, type ModelInfo, type ProviderConfig, type VideoAdapter } from '../types';
 
@@ -205,31 +205,47 @@ export const comfyVideoAdapter: VideoAdapter = {
     const saveId = findSaveVideoNode(g);
     if (saveId && 'format' in (g[saveId].inputs || {})) g[saveId].inputs.format = params.format || 'mp4';
 
-    // Images de référence du panneau Vidéo → nœuds « Load Image », en REMPLAÇANT les images du workflow
-    // (même logique que comfyAdapter) : @image1 → 1er Load Image, @image2 → 2e… ; les Load Image non
-    // couverts gardent leur image, le surplus de références est ignoré.
-    const refs = params.refImages || [];
-    if (refs.length) {
-      const maps = resolveImageMaps(wf).filter((m) => m.slot >= 0 && refs[m.slot]);
-      if (!maps.length) throw new ProviderError('badrequest', `Le workflow « ${wf.name} » n'a pas de nœud « Load Image » relié à vos images de référence : ajoutez-en un, mappez-les dans Réglages → Fournisseurs → ComfyUI (vidéo) → Workflows, ou retirez les références.`);
-      for (const m of maps) g[m.nodeId].inputs[m.field] = await uploadToComfy(p, refs[m.slot], signal);
-      log('info', `ComfyUI vidéo : ${maps.length} image(s) de référence placée(s)`, maps.map((m) => `@image${m.slot + 1} → nœud ${m.nodeId}.${m.field} = ${g[m.nodeId].inputs[m.field]}`).join(' ; '));
-    }
-
-    // Vidéo source à éditer (upload ponctuel) → nœud « Load Video » du workflow
-    if (params.sourceVideoBlob) {
-      const vin = resolveVideoInput(wf);
-      if (!vin) throw new ProviderError('badrequest', `Le workflow « ${wf.name} » n'a pas de nœud « Load Video » : ajoutez-en un pour éditer une vidéo source, ou retirez la vidéo.`);
-      g[vin.nodeId].inputs[vin.field] = await uploadBlobToComfy(p, params.sourceVideoBlob, params.sourceVideoName || 'dacs_source.mp4', signal, 'la vidéo source');
-      log('info', `ComfyUI vidéo : vidéo source placée → nœud ${vin.nodeId}.${vin.field} = ${g[vin.nodeId].inputs[vin.field]}`);
-    }
-
-    // Piste audio d'entrée (lip-sync…) → nœud « Load Audio » du workflow
-    if (params.audioBlob) {
-      const ain = resolveAudioInput(wf);
-      if (!ain) throw new ProviderError('badrequest', `Le workflow « ${wf.name} » n'a pas de nœud « Load Audio » : ajoutez-en un pour fournir une piste audio, ou retirez l'audio.`);
-      g[ain.nodeId].inputs[ain.field] = await uploadBlobToComfy(p, params.audioBlob, params.audioName || 'dacs_audio.mp3', signal, "la piste audio");
-      log('info', `ComfyUI vidéo : audio placé → nœud ${ain.nodeId}.${ain.field} = ${g[ain.nodeId].inputs[ain.field]}`);
+    // Entrées média par SLOT : chaque Load Image/Video/Audio réellement câblé du workflow est un slot.
+    // Un slot assigné reçoit son média ; un slot NON fourni est délié (on retire la connexion vers le
+    // nœud consommateur), pour qu'aucune image/vidéo/audio « fantôme » du workflow ne soit utilisée.
+    const slots = detectMediaSlots(wf.graph);
+    if (params.slotAssignments !== undefined && slots.length) {
+      const EXT: Record<string, string> = { image: 'png', video: 'mp4', audio: 'mp3' };
+      const byKey = new Map((params.slotAssignments || []).map((a) => [`${a.consumerNodeId}:${a.consumerField}`, a]));
+      let filled = 0;
+      let unlinked = 0;
+      for (const slot of slots) {
+        const a = byKey.get(`${slot.consumerNodeId}:${slot.consumerField}`);
+        const blob = a?.blob || (a?.dataUrl ? dataUrlToBlob(a.dataUrl) : null);
+        if (blob) {
+          const name = a?.name || `dacs_${slot.kind}${slot.index}.${EXT[slot.kind]}`;
+          g[slot.loaderNodeId].inputs[slot.loaderField] = await uploadBlobToComfy(p, blob, name, signal, 'un média de référence');
+          filled++;
+        } else if (g[slot.consumerNodeId]?.inputs) {
+          delete g[slot.consumerNodeId].inputs[slot.consumerField];
+          unlinked++;
+        }
+      }
+      log('info', `ComfyUI vidéo : ${slots.length} slot(s) détecté(s) — ${filled} fourni(s), ${unlinked} délié(s)`);
+    } else {
+      // Compat : workflow sans slot câblé, ou appel sans slotAssignments (ancien mapping par ordre).
+      const refs = params.refImages || [];
+      if (refs.length) {
+        const maps = resolveImageMaps(wf).filter((m) => m.slot >= 0 && refs[m.slot]);
+        if (!maps.length) throw new ProviderError('badrequest', `Le workflow « ${wf.name} » n'a pas de nœud « Load Image » relié à vos images de référence : ajoutez-en un, mappez-les dans Réglages → Fournisseurs → ComfyUI (vidéo) → Workflows, ou retirez les références.`);
+        for (const m of maps) g[m.nodeId].inputs[m.field] = await uploadToComfy(p, refs[m.slot], signal);
+        log('info', `ComfyUI vidéo : ${maps.length} image(s) de référence placée(s)`, maps.map((m) => `@image${m.slot + 1} → nœud ${m.nodeId}.${m.field} = ${g[m.nodeId].inputs[m.field]}`).join(' ; '));
+      }
+      if (params.sourceVideoBlob) {
+        const vin = resolveVideoInput(wf);
+        if (!vin) throw new ProviderError('badrequest', `Le workflow « ${wf.name} » n'a pas de nœud « Load Video » : ajoutez-en un pour éditer une vidéo source, ou retirez la vidéo.`);
+        g[vin.nodeId].inputs[vin.field] = await uploadBlobToComfy(p, params.sourceVideoBlob, params.sourceVideoName || 'dacs_source.mp4', signal, 'la vidéo source');
+      }
+      if (params.audioBlob) {
+        const ain = resolveAudioInput(wf);
+        if (!ain) throw new ProviderError('badrequest', `Le workflow « ${wf.name} » n'a pas de nœud « Load Audio » : ajoutez-en un pour fournir une piste audio, ou retirez l'audio.`);
+        g[ain.nodeId].inputs[ain.field] = await uploadBlobToComfy(p, params.audioBlob, params.audioName || 'dacs_audio.mp3', signal, "la piste audio");
+      }
     }
 
     // Envoi
