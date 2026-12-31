@@ -4,6 +4,16 @@ Toutes les modifications notables de **DACS — Digital AI Chat Studio** sont co
 
 Le format s'appuie sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.15.1] — 2026-12-31
+
+### Corrigé
+- **Déplacement vers un projet (ou un dossier) depuis le menu « … » n'agissait que sur un seul élément** même quand plusieurs images étaient sélectionnées. Désormais, quand l'élément du menu fait partie d'une sélection multiple, l'action « Déplacer vers un projet… » (et « Déplacer vers… ») s'applique à **toute la sélection**. Le bouton « Projet » de la barre de sélection multiple reste l'autre façon de tout déplacer d'un coup.
+
+## [1.15.0] — 2026-12-30
+
+### Ajouté
+- **Déplacer des images et vidéos vers un autre projet.** Depuis la galerie, le menu « … » d'une image ou d'une vidéo propose « Déplacer vers un projet… », et un bouton « Projet » apparaît dans la barre d'actions de la sélection multiple. Un choix du projet de destination déplace les éléments et les remet à la racine (« Non classées ») du projet cible — les dossiers étant propres à chaque projet. Permet enfin de répartir l'existant (jusqu'ici tout dans « Général ») entre les différents films.
+
 ## [1.14.0] — 2026-12-30
 
 ### Corrigé

@@ -7,6 +7,7 @@ import { IMG_REF, isImageRef } from '../../lib/imageStore';
 import { addTags, addVideo, deleteFolder, deleteItems, deleteVideo, folderContents, removeTag, renameVideo, videoBlob } from '../../lib/galleryOps';
 import { firstFrame } from '../../lib/videoFrame';
 import { guardStorage } from '../../lib/storageMeter';
+import { sortedProjects } from '../../lib/projects';
 import { download, formatBytes } from '../../lib/util';
 import type { GalleryVideo } from '../../providers/types';
 import { useStore } from '../../store/store';
@@ -514,4 +515,45 @@ export function useAddVideo() {
 /** Chemin lisible d'un dossier (« Histoire A › Images › Scène 1 »). */
 export function folderPathLabel(folderId: string | null | undefined, folders = useStore.getState().folders) {
   return folderId ? pathOf(folders, folderId).map((f) => f.name).join(' › ') : '';
+}
+
+
+/** Choix du projet de destination pour déplacer des images/vidéos (dossiers propres à chaque projet). */
+export function MoveToProjectModal({ count, currentProject, onMove, onClose }: { count: number; currentProject: string; onMove: (projectId: string) => void; onClose: () => void }) {
+  const t = useT();
+  const projects = sortedProjects(useStore((s) => s.settings.projects)).filter((p) => p.id !== currentProject);
+  const [target, setTarget] = useState<string>(projects[0]?.id || '');
+  return (
+    <Modal
+      title={t('Déplacer {n} élément(s) vers un projet…', { n: count })}
+      icon="folder"
+      onClose={onClose}
+      footer={
+        <>
+          <button className="btn" onClick={onClose}>
+            {t('Annuler')}
+          </button>
+          <button className="btn primary" disabled={!projects.length || !target} onClick={() => onMove(target)} data-action="move-project-confirm">
+            <Icon name="check" size={14} /> {t('Déplacer')}
+          </button>
+        </>
+      }
+    >
+      {projects.length ? (
+        <div className="field">
+          <label>{t('Projet de destination')}</label>
+          <select className="select" value={target} onChange={(e) => setTarget(e.target.value)} data-field="move-project-target">
+            {projects.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
+              </option>
+            ))}
+          </select>
+          <div className="hint">{t('Les éléments sont remis à la racine (« Non classées ») du projet cible : les dossiers sont propres à chaque projet.')}</div>
+        </div>
+      ) : (
+        <div className="hint">{t('Aucun autre projet. Créez-en un depuis le sélecteur de projet, en haut de la barre latérale.')}</div>
+      )}
+    </Modal>
+  );
 }

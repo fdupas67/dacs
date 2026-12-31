@@ -8,6 +8,7 @@ import { saveGalleryImage, scheduleImageCleanup, useStore } from '../store/store
 import { idb, type BatchOp } from './db';
 import { ALL, MAX_FOLDER_DEPTH, UNFILED, canCreateIn, canMoveFolder, childrenOf, cleanTag, descendantsOf, endOrder, endOrderAll, migrateVideoRecords, reorder, type FolderView } from './galleryModel';
 import { refreshStorage } from './storageMeter';
+import { projectOf } from './projects';
 import { uid } from './util';
 
 const st = () => useStore.getState();
@@ -217,6 +218,20 @@ export async function moveItems(ids: string[], folderId: string | null) {
   await patchImages(gallery.filter((g) => order.has(g.id)).map((g) => g.id), (g) => ({ ...g, folderId, order: order.get(g.id)! }));
   await patchVideos(videos.filter((v) => order.has(v.id)).map((v) => v.id), (v) => ({ ...v, folderId, order: order.get(v.id)! }));
   return order.size;
+}
+
+/**
+ * Déplace des images/vidéos vers un autre projet : change leur `projectId` et les remet à la racine
+ * (« Non classées »), car les dossiers sont propres à chaque projet. Persiste et renvoie le nombre déplacé.
+ */
+export async function moveItemsToProject(ids: string[], projectId: string): Promise<number> {
+  const set = new Set(ids);
+  const { gallery, videos } = st();
+  const imgs = gallery.filter((g) => set.has(g.id) && projectOf(g.projectId) !== projectId).map((g) => g.id);
+  const vids = videos.filter((v) => set.has(v.id) && projectOf(v.projectId) !== projectId).map((v) => v.id);
+  if (imgs.length) await patchImages(imgs, (g) => ({ ...g, projectId, folderId: null }));
+  if (vids.length) await patchVideos(vids, (v) => ({ ...v, projectId, folderId: null }));
+  return imgs.length + vids.length;
 }
 
 /** Réordonne un dossier où images et vidéos se suivent : `moving` placés avant `beforeId` (null = à la fin). */

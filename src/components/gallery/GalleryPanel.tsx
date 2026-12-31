@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useT } from '../../i18n';
 import { ALL, NO_FILTERS, UNFILED, allTags, filterImages, filterVideos, modelOf, pathOf, rangeBetween, sortEntries, type FolderView, type GalleryFilters, type MediaType } from '../../lib/galleryModel';
-import { moveItems, renameImage, renameVideo, reorderItems, setSortOf, setVideoPoster, sortOf, videoBlob } from '../../lib/galleryOps';
+import { moveItems, moveItemsToProject, renameImage, renameVideo, reorderItems, setSortOf, setVideoPoster, sortOf, videoBlob } from '../../lib/galleryOps';
 import { useGalleryUi } from '../../lib/galleryUi';
 import { fullDataUrl, fullObjectUrl } from '../../lib/thumbs';
 import { copyText, download, downloadDataUrl } from '../../lib/util';
@@ -21,7 +21,7 @@ import { Icon } from '../Icon';
 import { Lightbox, MenuButton, Segmented, type MenuItem } from '../ui';
 import { GALLERY_VIDEO_MIME, drag } from './dnd';
 import { FolderTree } from './FolderTree';
-import { DeleteFolderModal, DeleteImagesModal, InfoModal, MoveToModal, TagsModal, VideoPlayerModal, folderPathLabel, useAddVideo, type InfoTarget } from './GalleryDialogs';
+import { DeleteFolderModal, DeleteImagesModal, InfoModal, MoveToModal, MoveToProjectModal, TagsModal, VideoPlayerModal, folderPathLabel, useAddVideo, type InfoTarget } from './GalleryDialogs';
 import { GalleryThumb } from './GalleryThumb';
 import { HelpTip } from '../HelpTip';
 
@@ -57,6 +57,7 @@ export function GalleryPanel({ actions, dragToRefs = false }: { actions: Gallery
   const [zoomId, setZoomId] = useState<string | null>(null);
   const [info, setInfo] = useState<InfoTarget | null>(null);
   const [moveIds, setMoveIds] = useState<string[] | null>(null);
+  const [moveProjectIds, setMoveProjectIds] = useState<string[] | null>(null);
   const [tagIds, setTagIds] = useState<string[] | null>(null);
   const [delIds, setDelIds] = useState<string[] | null>(null);
   const [delFolder, setDelFolder] = useState<string | null>(null);
@@ -105,6 +106,8 @@ export function GalleryPanel({ actions, dragToRefs = false }: { actions: Gallery
   const tags = useMemo(() => allTags(gallery), [gallery]);
   const models = useMemo(() => [...new Set([...gallery.map(modelOf), ...videos.map((v) => v.model)].filter(Boolean))].sort(), [gallery, videos]);
   const selIds = ids.filter((id) => selected.has(id));
+  // Cibles d'une action de menu « … » : toute la sélection si l'élément en fait partie, sinon lui seul.
+  const menuTargets = (id: string) => (selected.has(id) && selIds.length > 1 ? selIds : [id]);
   const hasItems = gallery.length + videos.length > 0;
 
   // ------------------------------------------------------------ sélection
@@ -226,7 +229,8 @@ export function GalleryPanel({ actions, dragToRefs = false }: { actions: Gallery
 
   const tileMenu = (g: GalleryImage): MenuItem[] => [
     { label: t('Renommer'), icon: 'edit', onClick: () => setRenaming(g.id) },
-    { label: t('Déplacer vers…'), icon: 'move', onClick: () => setMoveIds([g.id]) },
+    { label: t('Déplacer vers…'), icon: 'move', onClick: () => setMoveIds(menuTargets(g.id)) },
+    { label: t('Déplacer vers un projet…'), icon: 'folder', onClick: () => setMoveProjectIds(menuTargets(g.id)) },
     { label: t('Tags…'), icon: 'tag', onClick: () => setTagIds([g.id]) },
     ...orderItems(g.id),
     { label: t('Exporter cette image (.zip)'), icon: 'download', onClick: () => openExport({ kind: 'selection', ids: [g.id] }) },
@@ -253,7 +257,8 @@ export function GalleryPanel({ actions, dragToRefs = false }: { actions: Gallery
     { label: t('Infos'), icon: 'info', onClick: () => setInfo({ kind: 'video', id: v.id }) },
     { label: t('Renommer'), icon: 'edit', onClick: () => setRenaming(v.id) },
     { label: t('Dernière image → plan suivant'), icon: 'video', onClick: () => void lastFrameAsStart(v) },
-    { label: t('Déplacer vers…'), icon: 'move', onClick: () => setMoveIds([v.id]) },
+    { label: t('Déplacer vers…'), icon: 'move', onClick: () => setMoveIds(menuTargets(v.id)) },
+    { label: t('Déplacer vers un projet…'), icon: 'folder', onClick: () => setMoveProjectIds(menuTargets(v.id)) },
     ...orderItems(v.id),
     { label: t('Télécharger'), icon: 'download', onClick: () => downloadVideo(v) },
     { label: t('Exporter cette vidéo (.zip)'), icon: 'download', onClick: () => openExport({ kind: 'selection', ids: [v.id] }) },
@@ -508,6 +513,9 @@ export function GalleryPanel({ actions, dragToRefs = false }: { actions: Gallery
             <button className="btn small" onClick={() => setMoveIds(selIds)} data-action="bulk-move">
               <Icon name="move" size={14} /> {t('Déplacer')}
             </button>
+            <button className="btn small" onClick={() => setMoveProjectIds(selIds)} data-action="bulk-move-project">
+              <Icon name="folder" size={14} /> {t('Projet')}
+            </button>
             <button className="btn small" onClick={() => setTagIds(selIds.filter((id) => gallery.some((g) => g.id === id)))} data-action="bulk-tag" disabled={!selIds.some((id) => gallery.some((g) => g.id === id))}>
               <Icon name="tag" size={14} /> {t('Taguer')}
             </button>
@@ -553,6 +561,20 @@ export function GalleryPanel({ actions, dragToRefs = false }: { actions: Gallery
             const n = await moveItems(moveIds, target);
             s.toast(n ? t('{n} élément(s) déplacé(s) vers « {f} »', { n, f: target ? folders.find((f) => f.id === target)?.name || '' : t('Non classées') }) : t('Ces éléments sont déjà dans ce dossier.'), n ? 'success' : 'info');
             setMoveIds(null);
+            setSelected(new Set());
+          }}
+        />
+      )}
+      {moveProjectIds && (
+        <MoveToProjectModal
+          count={moveProjectIds.length}
+          currentProject={active}
+          onClose={() => setMoveProjectIds(null)}
+          onMove={async (projectId) => {
+            const n = await moveItemsToProject(moveProjectIds, projectId);
+            const name = s.settings.projects.find((pr) => pr.id === projectId)?.name || '';
+            s.toast(n ? t('{n} élément(s) déplacé(s) vers le projet « {p} »', { n, p: name }) : t('Ces éléments sont déjà dans ce projet.'), n ? 'success' : 'info');
+            setMoveProjectIds(null);
             setSelected(new Set());
           }}
         />
